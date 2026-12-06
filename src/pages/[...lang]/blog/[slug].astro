@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Close from '../../../components/Close.astro';
+import { langFrom, useT, href, isLang } from '../../../i18n';
+
+export const getStaticPaths = async () =>
+  (await getCollection('blog')).flatMap((entry) => {
+    const [slug, l] = entry.id.split('/');
+    return isLang(l) ? [{ params: { lang: l === 'en' ? undefined : l, slug }, props: { entry } }] : [];
+  });
+
+const { entry } = Astro.props;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const { Content } = await render(entry);
+const { title, description, date, tags, youtube } = entry.data;
+---
+
+<Base lang={lang} path={`/blog/${Astro.params.slug}`} title={title} description={description}>
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">
+          <time datetime={date.toISOString()}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(date)}</time>
+          {tags.length > 0 && ` · ${tags.join(' · ')}`}
+        </p>
+        <div class="head">
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        {youtube && (
+          <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={t.blog.watch} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+        )}
+        <div class="prose"><Content /></div>
+        <p style="margin-top:40px"><a class="link" href={href(lang, '/blog')}>{t.blog.back}</a></p>
+      </div>
+    </section>
+  </article>
+  <Close lang={lang} />
+</Base>

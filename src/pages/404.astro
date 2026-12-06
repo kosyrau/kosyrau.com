@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT } from '../i18n';
+import PageHero from '../components/PageHero.astro';
+
+const t = useT('en');
+---
+
+<Base lang="en" path="/404" title={t.notFound.h1}>
+  <PageHero title={t.notFound.h1} sub={t.notFound.sub} art="bridge">
+    <p style="margin-top:28px"><a class="btn" href="/">{t.notFound.back}</a></p>
+  </PageHero>
+</Base>

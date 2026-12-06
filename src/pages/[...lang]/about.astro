@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Close from '../../components/Close.astro';
+import { langPaths, langFrom, useT, href } from '../../i18n';
+import { site } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+// The portrait appears as soon as src/assets/vitali.(jpg|png|webp) exists.
+const photo = Object.values(import.meta.glob<{ default: ImageMetadata }>('../../assets/vitali.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
+const stack = ['Next.js', 'React', 'Swift / SwiftUI', 'Supabase', 'Docker', 'Coolify', 'GitHub Actions', 'Cloudflare', 'Vercel', 'Netlify', 'WordPress', 'Shopify', 'WooCommerce', 'n8n', 'Make', 'Zapier', 'Google Ads', 'Meta Ads'];
+---
+
+<Base lang={lang} path="/about" title={t.about.h1} description={t.about.lead}>
+  <PageHero title={t.about.h1} sub={t.about.lead} art={photo ? undefined : 'desk'}>
+    <p slot="before" class="eyebrow">{t.meta.role}</p>
+    {photo && <Image slot="media" src={photo} alt={site.name} widths={[420, 840]} sizes="(max-width: 900px) 100vw, 420px" loading="eager" style="border-radius:var(--r-m)" />}
+  </PageHero>
+  <section>
+    <div class="wrap">
+      <div class="prose">{t.about.story.map((p) => <p>{p}</p>)}</div>
+      <p class="motto">{t.about.motto}</p>
+      <ul class="facts" style="margin-top:40px">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
+      <p style="margin-top:28px"><a class="link" href={href(lang, '/products')}>{t.about.productsCta}</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{t.about.stackTitle}</h2></div>
+      <ul class="row">{stack.map((s) => <li class="pill">{s}</li>)}</ul>
+    </div>
+  </section>
+  <Close lang={lang} />
+</Base>

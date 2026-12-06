@@ -1,0 +1,83 @@
+---
+// Rendered on the server so the PayPal client id is read at run time, not baked into the build.
+import { PAYPAL_CLIENT_ID } from 'astro:env/server';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { isLang, useT, href, money, type Lang } from '../../../i18n';
+import { buyable } from '../../../data/services';
+
+export const prerender = false;
+
+const { lang: param, id } = Astro.params;
+const svc = buyable(id);
+// an empty 404 response makes Astro serve the site's 404 page (a rewrite to the prerendered /404 fails in the build)
+if (!svc || (param !== undefined && (!isLang(param) || param === 'en'))) return new Response(null, { status: 404 });
+const lang: Lang = param ?? 'en';
+const t = useT(lang);
+const it = t.services.items[svc.id];
+const c = t.checkout;
+---
+
+<Base lang={lang} path={`/checkout/${svc.id}`} title={`${c.h1}: ${it.name}`}>
+  <PageHero title={c.h1} sub={it.name} />
+  <section>
+    <div class="wrap grid cols-2">
+      <div class="card svc">
+        <h2>{it.name}</h2>
+        <p>{it.d}</p>
+        <ul class="ticks">{it.includes.map((x) => <li>{x}</li>)}</ul>
+        <p class="price"><small>{c.total}: </small>{money(lang, svc.price)}</p>
+      </div>
+      <div class="card" id="pay" data-client={PAYPAL_CLIENT_ID ?? ''} data-service={svc.id} data-paid={`${c.paid} ${c.next}`} data-failed={c.failed}>
+        {PAYPAL_CLIENT_ID ? (
+          <>
+            <div id="paypal" style="background:#fff;border-radius:var(--r-m);padding:16px;min-height:120px"></div>
+            <p class="status" role="status"></p>
+            <p class="note">{c.secure}</p>
+          </>
+        ) : (
+          <>
+            <p>{c.unavailable}</p>
+            <a class="btn" href={href(lang, '/contact') + `?service=${svc.id}`} style="align-self:flex-start">{c.contact}</a>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('#pay')!;
+  const { client, service, paid, failed } = box.dataset;
+  const status = box.querySelector<HTMLElement>('.status');
+  const say = (state: 'ok' | 'err', text: string) => {
+    status!.dataset.state = state;
+    status!.textContent = text;
+  };
+  const post = (url: string, body: unknown) =>
+    fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+
+  if (client) {
+    const sdk = document.createElement('script');
+    sdk.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(client)}&currency=USD&intent=capture&components=buttons`;
+    sdk.onerror = () => say('err', failed!);
+    sdk.onload = () =>
+      (window as any).paypal
+        .Buttons({
+          createOrder: async () => {
+            const { id } = await post('/api/paypal/order', { service });
+            if (!id) throw new Error('order not created');
+            return id;
+          },
+          onApprove: async (data: { orderID: string }) => {
+            const res = await post('/api/paypal/capture', { orderID: data.orderID });
+            if (!res.ok) return say('err', failed!);
+            document.getElementById('paypal')!.remove();
+            say('ok', paid!);
+          },
+          onError: () => say('err', failed!),
+        })
+        .render('#paypal');
+    document.head.append(sdk);
+  }
+</script>

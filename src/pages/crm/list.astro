@@ -1,0 +1,53 @@
+---
+// All deals as a table: filter by stage or contact, search, export.
+import Crm from '../../layouts/Crm.astro';
+import { STATUSES, isStatus, isClosed, type Status } from '../../lib/db';
+import { store, statusLabel, sourceLabel, serviceName, usd, due } from '../../lib/crm';
+import { str } from '../../lib/http';
+
+export const prerender = false;
+
+const p = Astro.url.searchParams;
+const status = isStatus(p.get('status')) ? (p.get('status') as Status) : undefined;
+const client = Number(p.get('client')) || undefined;
+const q = str(p.get('q'), 100);
+const leads = store.leads({ status, client, q });
+const stats = store.stats();
+const date = new Intl.DateTimeFormat('ru', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+---
+
+<Crm title="Список сделок">
+  <div class="crm-head">
+    <h1>Список сделок</h1>
+    <form method="get" role="search">
+      {status && <input type="hidden" name="status" value={status} />}
+      <input type="search" name="q" value={q} placeholder="Поиск: имя, компания, тег" aria-label="Поиск по сделкам" />
+    </form>
+    <a class="btn btn-ghost btn-s" href="/crm/export.csv">Экспорт CSV</a>
+  </div>
+
+  <nav class="filters" aria-label="Этап">
+    <a class="pill" class:list={{ 'pill-on': !status && !client }} href="/crm/list">Все · {stats.total}</a>
+    {STATUSES.map((s) => <a class="pill" class:list={{ 'pill-on': status === s }} href={`/crm/list?status=${s}`}>{statusLabel[s]} · {stats.count[s]}</a>)}
+  </nav>
+
+  {leads.length === 0 ? (
+    <p class="card muted">По этому фильтру сделок нет.</p>
+  ) : (
+    <div class="table">
+      {leads.map((l) => {
+        const task = due(l.next_due);
+        return (
+          <a class="card" href={`/crm/lead/${l.id}`} style="grid-template-columns:110px minmax(0,1fr) 160px 120px 80px 120px">
+            <span class="tag">{date.format(new Date(l.created_at))}</span>
+            <span><b>{l.name}</b>{l.company && <span class="muted"> · {l.company}</span>}<br /><span class="muted">{l.message.slice(0, 110) || sourceLabel[l.source] || l.source}</span></span>
+            <span class="muted">{l.service ? serviceName(l.service) : sourceLabel[l.source] ?? l.source}</span>
+            {isClosed(l.status) ? <span /> : <span class="due" data-state={task.state}>{task.text}</span>}
+            <span>{l.amount > 0 && usd.format(l.amount)}</span>
+            <span><span class="pill" class:list={{ 'pill-on': l.status === 'new' || l.status === 'won' }}>{statusLabel[l.status]}</span></span>
+          </a>
+        );
+      })}
+    </div>
+  )}
+</Crm>

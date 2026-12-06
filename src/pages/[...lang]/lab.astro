@@ -1,0 +1,393 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AiBox from '../../components/AiBox.astro';
+import Close from '../../components/Close.astro';
+import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { services } from '../../data/services';
+import '../../styles/lab.css';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const r = t.lab.roi;
+const lk = t.lab.leaks;
+const tools = t.lab.tools;
+const contact = href(lang, '/contact');
+// the number field takes any sensible value; the slider beside it covers the usual range (top, by)
+const fields = [
+  { name: 'people', label: r.people, value: 3, min: 1, max: 10000, step: 1, top: 50, by: 1 },
+  { name: 'hours', label: r.hours, value: 10, min: 0, max: 80, step: 0.5, top: 40, by: 0.5 },
+  { name: 'rate', label: r.rate, value: 25, min: 0, max: 1000, step: 1, top: 200, by: 1 },
+  { name: 'share', label: r.share, value: 70, min: 0, max: 100, step: 5, top: 100, by: 5 },
+  { name: 'cost', label: r.cost, value: 6000, min: 0, max: 10000000, step: 100, top: 50000, by: 500 },
+];
+// starting points for lab.roi.preset, in the order of the fields: people, hours, rate, share, cost
+const presets = ['3,6,25,70,3500', '5,10,30,60,6000', '12,15,22,75,18000'];
+// the checklist, line by line with lab.leaks.tasks: a rough range of hours a week, and the side of the company it sits on
+const rows: [lo: number, hi: number, fit: 'automation' | 'growth'][] = [
+  [3, 8, 'automation'],
+  [2, 5, 'automation'],
+  [2, 6, 'automation'],
+  [3, 8, 'automation'],
+  [2, 6, 'automation'],
+  [1, 3, 'automation'],
+  [2, 5, 'growth'],
+  [1, 4, 'growth'],
+  [2, 5, 'growth'],
+  [1, 3, 'growth'],
+];
+// the services the checklist can point to (see leaks() in src/lib/roi.ts)
+const fits = services.filter((s) => s.id !== 'product');
+const index = [
+  { id: 'roi', name: r.title },
+  { id: 'leaks', name: lk.name },
+  { id: 'audit', name: tools.audit.name },
+  { id: 'agent', name: tools.agent.name },
+  { id: 'doc', name: tools.doc.name },
+];
+const no = (id: string) => String(index.findIndex((x) => x.id === id) + 1).padStart(2, '0');
+const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
+---
+
+<Base lang={lang} path="/lab" title={t.lab.h1} description={t.lab.sub}>
+  <PageHero title={t.lab.h1} sub={t.lab.sub} art="engine">
+    <ol class="lab-index" aria-label={t.lab.index}>
+      {index.map((x) => <li><a href={`#${x.id}`}><span class="num">{no(x.id)}</span>{x.name}</a></li>)}
+    </ol>
+  </PageHero>
+
+  <section id="roi">
+    <div class="wrap">
+      <div class="head">
+        <span class="num lab-n">{no('roi')}</span>
+        <h2>{r.title}</h2>
+        <p>{r.sub}</p>
+      </div>
+      <form class="card roi lab-roi" id="roi-form" data-lang={lang} data-months={r.months} data-never={r.never} data-beyond={r.beyond}>
+        <div class="lab-in">
+          <div class="filters lab-presets">
+            <span>{r.presets}</span>
+            {presets.map((p, i) => <button type="button" data-preset={p} aria-pressed="false">{r.preset[i]}</button>)}
+          </div>
+          <div class="form">
+            {fields.map((f) => (
+              <div class="lab-field">
+                <label for={`roi-${f.name}`}>{f.label}</label>
+                <input id={`roi-${f.name}`} type="number" inputmode="decimal" name={f.name} value={f.value} min={f.min} max={f.max} step={f.step} required />
+                <input type="range" data-for={f.name} aria-label={f.label} value={f.value} min={f.min} max={f.top} step={f.by} style={`--p:${(f.value - f.min) / (f.top - f.min)}`} />
+              </div>
+            ))}
+          </div>
+          {/* filled by the script: what the manual work has cost since the page was opened */}
+          <p class="lab-tick" data-tick={r.tick} data-day={r.day}></p>
+        </div>
+        <div class="roi-out">
+          <div class="hi"><span>{r.payback}</span><output name="payback" aria-live="off"></output></div>
+          <figure class="lab-chart">
+            {/* drawn by the script in real pixels, so its lettering keeps its size on a phone */}
+            <svg class="lab-svg" role="img" aria-label={r.chart}>
+              <defs>
+                <pattern id="lab-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="3" y1="0" x2="3" y2="6" /></pattern>
+              </defs>
+              <path data-k="rules" />
+              <polygon data-k="gain" fill="url(#lab-hatch)" />
+              <path data-k="axis" />
+              <path data-k="ticks" />
+              <line data-k="build" />
+              <line data-k="drop" />
+              <path data-k="saved" pathLength="1" />
+              <circle data-k="cross" r="5" />
+              <text data-k="flag" y="18" />
+              <text data-k="total" text-anchor="end" />
+              <text data-k="price" text-anchor="end" />
+              <text data-k="from">0</text>
+              <text data-k="mid" text-anchor="middle" />
+              <text data-k="end" text-anchor="end" />
+            </svg>
+            <figcaption><span>{r.saving}</span><span>{r.build}</span></figcaption>
+          </figure>
+          <div><span>{r.monthly}</span><output name="monthly" aria-live="off"></output></div>
+          <div><span>{r.hoursSaved}</span><output name="hoursSaved" aria-live="off"></output></div>
+          <div><span>{r.year}</span><output name="year" aria-live="off"></output></div>
+          <a class="btn" href={`${contact}?service=audit`}>{r.cta}</a>
+        </div>
+        {/* the figures move while they are tweened, so a screen reader gets the settled result from here */}
+        <p class="lab-vh" role="status"></p>
+      </form>
+      <p class="note" style="margin-top:20px">{r.note}</p>
+    </div>
+  </section>
+
+  <section id="leaks">
+    <div class="wrap tool">
+      <div class="head">
+        <span class="num lab-n">{no('leaks')}</span>
+        <h2>{lk.name}</h2>
+        <p>{lk.d}</p>
+      </div>
+      <div class="card" id="leaks-box">
+        <p class="num lab-unit">{lk.unit}</p>
+        <ul class="lab-checks">
+          {lk.tasks.map((task, i) => (
+            <li>
+              <label>
+                <input type="checkbox" data-lo={rows[i][0]} data-hi={rows[i][1]} data-fit={rows[i][2]} />
+                <span>{task}</span>
+                <span class="num">{rows[i][0]}–{rows[i][1]}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <div class="lab-verdict" aria-live="polite">
+          <p class="lab-empty">{lk.empty}</p>
+          <div class="lab-result" hidden>
+            <div>
+              <span class="lab-k">{lk.range}</span>
+              <output class="lab-big"></output>
+              <span class="lab-k">{lk.unit}</span>
+            </div>
+            {fits.map((s) => (
+              <div class="lab-fit" data-fit={s.id} hidden>
+                <span class="lab-k">{lk.fit}</span>
+                <b>{t.services.items[s.id].name} <small>{s.from && `${t.services.from} `}{money(lang, s.price)}</small></b>
+                <p>{lk.why[s.id as keyof typeof lk.why]}</p>
+                <a class="btn" href={`${contact}?service=${s.id}`}>{lk.cta}</a>
+              </div>
+            ))}
+            <p class="lab-next"><a class="link" href="#roi" data-to-calc>{lk.toCalc}</a></p>
+            <p class="note">{lk.note}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap tool">
+      <div class="head">
+        <span class="num lab-n">{no('audit')}</span>
+        <h2>{tools.audit.name}</h2>
+        <p>{tools.audit.d}</p>
+      </div>
+      <div class="card">
+        <AiBox mode="audit" lang={lang} placeholder={tools.audit.placeholder} run={tools.audit.run} examples={same(tools.audit.examples)} copy contact={contact} />
+      </div>
+    </div>
+  </section>
+
+  <section id="agent">
+    <div class="wrap tool">
+      <div class="head">
+        <span class="num lab-n">{no('agent')}</span>
+        <h2>{tools.agent.name}</h2>
+        <p>{tools.agent.d}</p>
+      </div>
+      <div class="card">
+        <AiBox mode="agent" lang={lang} chat placeholder={tools.agent.placeholder} run={tools.agent.run} examples={same(tools.agent.examples)} copy contact={contact} />
+      </div>
+    </div>
+  </section>
+
+  <section id="doc">
+    <div class="wrap tool">
+      <div class="head">
+        <span class="num lab-n">{no('doc')}</span>
+        <h2>{tools.doc.name}</h2>
+        <p>{tools.doc.d}</p>
+      </div>
+      <div class="card">
+        <AiBox mode="doc" lang={lang} placeholder={tools.doc.placeholder} run={tools.doc.run} examples={tools.doc.samples} copy contact={contact} />
+      </div>
+      <p class="note" style="margin-top:16px">{t.lab.note}</p>
+    </div>
+  </section>
+
+  <Close lang={lang} />
+</Base>
+
+<script>
+  import { roi, horizon, leaks, type Leak } from '../../lib/roi';
+
+  const form = document.querySelector<HTMLFormElement>('#roi-form')!;
+  const { lang, months, never, beyond } = form.dataset;
+  const usd = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const cents = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
+  const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+  const out = (name: string) => form.elements.namedItem(name) as HTMLOutputElement;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const v = (name: string) => Math.max(0, Number(field(name).value) || 0);
+  // nothing moves by itself: the system's setting, or the visitor's choice in the footer (Base sets data-still for both)
+  // a payback past the chart's ten years is not a number anyone plans by
+  const pay = (p: number) => (Number.isFinite(p) ? `${p > 120 ? '> 120' : num.format(p)} ${months}` : never!);
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+
+  // --- the break-even chart: what is saved adds up month by month against the one-off cost of the build
+  const svg = form.querySelector<SVGSVGElement>('.lab-svg')!;
+  const part = (k: string) => svg.querySelector<SVGElement>(`[data-k=${k}]`)!;
+  const set = (k: string, attrs: Record<string, string | number>) => {
+    const el = part(k);
+    for (const a in attrs) el.setAttribute(a, String(attrs[a]));
+    return el;
+  };
+  /** what is on screen now; while the figures run it sits between the old result and the new one */
+  type State = { monthly: number; hoursSaved: number; year: number; cost: number; h: number };
+  const chart = (s: State) => {
+    const w = svg.clientWidth, ht = svg.clientHeight;
+    if (!w) return;
+    svg.setAttribute('viewBox', `0 0 ${w} ${ht}`);
+    const left = 1, right = w - 1, top = 34, base = ht - 28;
+    const max = Math.max(s.cost, s.monthly * s.h, 1) * 1.1;
+    const x = (m: number) => left + (m / s.h) * (right - left);
+    const y = (amount: number) => base - (amount / max) * (base - top);
+    const build = y(s.cost), end = y(s.monthly * s.h);
+    const p = s.monthly > 0 ? s.cost / s.monthly : Infinity; // the month the two lines cross
+    const hit = p <= s.h, cross = hit ? x(p) : 0;
+    set('rules', { d: [0, 1, 2, 3].map((i) => `M${left} ${top + (i * (base - top)) / 4}H${right}`).join('') });
+    set('axis', { d: `M${left} ${base}H${right}` });
+    const by = s.h <= 24 ? 1 : s.h <= 72 ? 3 : 6;
+    let ticks = '';
+    for (let m = 0; m <= s.h + 0.01; m += by) ticks += `M${x(m)} ${base}v5`;
+    set('ticks', { d: ticks });
+    set('build', { x1: left, x2: right, y1: build, y2: build });
+    set('saved', { d: `M${left} ${base}L${right} ${end}` });
+    // what is earned after the crossing, hatched the way an engraver shades
+    set('gain', { points: hit ? `${cross},${build} ${right},${end} ${right},${build}` : '' });
+    set('drop', { x1: cross, x2: cross, y1: 26, y2: base }).style.display = hit ? '' : 'none';
+    set('cross', { cx: cross, cy: build }).style.display = hit ? '' : 'none';
+    // the flag over the crossing; when the lines never meet on the chart it says why
+    const side = cross < 0.2 * w ? 'start' : cross > 0.8 * w ? 'end' : 'middle';
+    set('flag', hit ? { x: cross, 'text-anchor': side } : { x: s.monthly > 0 ? right : left, 'text-anchor': s.monthly > 0 ? 'end' : 'start' }).textContent = hit
+      ? `${num.format(p)} ${months}`
+      : s.monthly > 0 ? beyond! : never!;
+    // the two sums in figures, at the right edge: what is saved by the end of the chart, and the cost under its rule
+    // (over it when the lines do not meet); each steps aside when it would sit on the flag or on the axis
+    const total = set('total', { x: right, y: end - 9 }), price = set('price', { x: right, y: hit ? build + 16 : build - 8 });
+    total.textContent = usd.format(s.monthly * s.h);
+    total.style.display = hit && side !== 'end' ? '' : 'none';
+    price.textContent = usd.format(s.cost);
+    price.style.display = hit && build + 16 > base - 6 ? 'none' : '';
+    set('from', { x: left, y: ht - 6 });
+    set('mid', { x: (left + right) / 2, y: ht - 6 }).textContent = String(Math.round(s.h / 2));
+    set('end', { x: right, y: ht - 6 }).textContent = `${Math.round(s.h)} ${months}`;
+  };
+
+  // --- the figures: each runs from what it shows to its new value, and the chart follows
+  let shown: State | undefined, raf = 0, say = 0;
+  const show = (s: State) => {
+    shown = s;
+    out('payback').value = pay(s.monthly > 0 ? s.cost / s.monthly : Infinity);
+    out('monthly').value = usd.format(s.monthly);
+    out('hoursSaved').value = num.format(s.hoursSaved);
+    out('year').value = usd.format(s.year);
+    chart(s);
+  };
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const label = (name: string) => out(name).previousElementSibling!.textContent;
+  let perSecond = 0, perDay = 0;
+  const update = () => {
+    const cost = v('cost');
+    const res = roi({ people: v('people'), hours: v('hours'), rate: v('rate'), share: Math.min(100, v('share')), cost });
+    const to: State = { monthly: res.monthly, hoursSaved: res.hoursSaved, year: res.year, cost, h: horizon(res.payback) };
+    perSecond = res.monthly / 4.33 / (40 * 3600); // a week's worth of it, spread over a 40-hour week
+    perDay = res.monthly / (4.33 * 5);
+    cancelAnimationFrame(raf);
+    const from = shown, t0 = performance.now();
+    // no run on the first paint, and none to or from "nothing saved": the payback would count through millions of months on the way
+    const jump = !from?.monthly || !to.monthly;
+    const step = (now: number) => {
+      const k = jump || still() ? 1 : Math.min(1, (now - t0) / 500), e = 1 - (1 - k) ** 3;
+      const mix = (key: keyof State) => from![key] + (to[key] - from![key]) * e;
+      show(k < 1 ? { monthly: mix('monthly'), hoursSaved: mix('hoursSaved'), year: mix('year'), cost: mix('cost'), h: mix('h') } : to);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    step(t0);
+    clearTimeout(say);
+    if (!from) return; // the first paint is not news
+    say = window.setTimeout(() => {
+      status.textContent = `${label('payback')}: ${pay(res.payback)}. ${label('monthly')}: ${usd.format(res.monthly)}.`;
+    }, 700);
+  };
+
+  // --- the fields: a number and its slider say the same thing
+  const numbers = [...form.querySelectorAll<HTMLInputElement>('input[type=number]')];
+  const ranges = [...form.querySelectorAll<HTMLInputElement>('input[type=range]')];
+  const chips = [...form.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+  const sync = () =>
+    ranges.forEach((range) => {
+      range.value = String(v(range.dataset.for!)); // the browser keeps it inside the slider's own range
+      range.style.setProperty('--p', String((+range.value - +range.min) / (+range.max - +range.min)));
+    });
+  const press = (on?: HTMLButtonElement) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c === on)));
+  form.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.type === 'range') field(el.dataset.for!).value = el.value;
+    press();
+    sync();
+    update();
+  });
+  form.addEventListener('click', (e) => {
+    const chip = (e.target as Element).closest<HTMLButtonElement>('[data-preset]');
+    if (!chip) return;
+    chip.dataset.preset!.split(',').forEach((value, i) => (numbers[i].value = value));
+    press(chip);
+    sync();
+    update();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  sync();
+  update();
+  new ResizeObserver(() => shown && chart(shown)).observe(svg);
+  // the first time the chart comes into view its line is drawn, then the hatching comes in
+  new IntersectionObserver(
+    ([entry], io) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      if (still()) return;
+      part('saved').animate({ strokeDasharray: ['1 1', '1 1'], strokeDashoffset: [1, 0] }, { duration: 1100, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+      part('gain').animate({ opacity: [0, 0, 1], offset: [0, 0.6, 1] }, { duration: 1500 });
+    },
+    { threshold: 0.6 },
+  ).observe(svg);
+
+  // --- one live line: what the part of the work a machine could do has cost since the page was opened
+  const tick = form.querySelector<HTMLElement>('.lab-tick')!;
+  const sum = document.createElement('b');
+  let spent = 0, last = performance.now();
+  const count = () => {
+    const now = performance.now();
+    spent += (perSecond * (now - last)) / 1000;
+    last = now;
+    // standing still, the line gives the cost of a working day instead of counting
+    const quiet = still();
+    const [before, after] = (quiet ? tick.dataset.day! : tick.dataset.tick!).split('{sum}');
+    sum.textContent = quiet ? usd.format(perDay) : cents.format(spent);
+    if (tick.firstChild?.textContent !== before || tick.lastChild?.textContent !== after) tick.replaceChildren(before, sum, after);
+  };
+  count();
+  setInterval(count, 250);
+
+  // --- where the hours go: tick the lines, get the hours added up and the service that fits
+  const box = document.querySelector<HTMLElement>('#leaks-box')!;
+  const checks = [...box.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+  const toCalc = box.querySelector<HTMLElement>('[data-to-calc]')!;
+  const judge = () => {
+    const verdict = leaks(checks.filter((c) => c.checked).map((c): Leak => ({ hours: [+c.dataset.lo!, +c.dataset.hi!], fit: c.dataset.fit as Leak['fit'] })));
+    box.querySelector<HTMLElement>('.lab-empty')!.hidden = !!verdict;
+    box.querySelector<HTMLElement>('.lab-result')!.hidden = !verdict;
+    if (!verdict) return;
+    box.querySelector('output')!.value = `${verdict.lo}–${verdict.hi}`;
+    box.querySelectorAll<HTMLElement>('.lab-fit').forEach((f) => (f.hidden = f.dataset.fit !== verdict.service));
+    toCalc.dataset.hours = String(Math.min(80, Math.round((verdict.lo + verdict.hi) / 2)));
+  };
+  box.addEventListener('change', judge);
+  judge(); // a reload or the back button can bring the page back with lines already ticked
+  // the middle of the range goes to the calculator as one person's hours; the link itself scrolls there
+  toCalc.addEventListener('click', () => {
+    field('people').value = '1';
+    field('hours').value = toCalc.dataset.hours!;
+    press();
+    sync();
+    update();
+  });
+</script>

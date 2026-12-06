@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { langPaths, langFrom, useT } from '../../i18n';
+import { site } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const c = t.contact;
+---
+
+<Base lang={lang} path="/contact" title={c.h1} description={c.sub}>
+  <PageHero title={c.h1} sub={c.sub} art="telegraph" />
+  <section>
+    <div class="wrap grid cols-2">
+      <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed}>
+        <label>{c.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
+        <label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+        <label>{c.company} ({c.optional})<input name="company" autocomplete="organization" maxlength="200" /></label>
+        <label>{c.message}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+        <!-- honeypot: people never see it, bots fill it -->
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="service" />
+        <button class="btn" type="submit" style="justify-self:start">{c.send}</button>
+        <p class="status" role="status"></p>
+      </form>
+      <div class="grid" style="align-content:start">
+        {site.bookingUrl && (
+          <div class="card">
+            <h2 style="font-size:1.25rem">{c.bookTitle}</h2>
+            <p>{c.bookSub}</p>
+            <a class="btn" href={site.bookingUrl} style="align-self:flex-start">{t.nav.cta}</a>
+          </div>
+        )}
+        {site.socials.length > 0 && (
+          <div class="card">
+            <h2 style="font-size:1.25rem">{c.socialTitle}</h2>
+            <ul class="row">{site.socials.map((s) => <li><a class="link" href={s.url} rel="me noopener">{s.label}</a></li>)}</ul>
+          </div>
+        )}
+        {site.email && <div class="card"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></div>}
+        {/* the two answers a visitor wants at this point: what it costs to start, and a way to judge first */}
+        {t.home.why.slice(2).map((w) => (
+          <div class="card">
+            <h2 style="font-size:1.25rem">{w.t}</h2>
+            <p>{w.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#lead')!;
+  const status = form.querySelector<HTMLElement>('.status')!;
+  const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  // "Request a quote" and the calculator pass the service along
+  (form.elements.namedItem('service') as HTMLInputElement).value = new URLSearchParams(location.search).get('service') ?? '';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.dataset.state = '';
+    status.textContent = form.dataset.sending!;
+    let ok = false;
+    try {
+      const body = { ...Object.fromEntries(new FormData(form)), lang: form.dataset.lang, page: document.referrer };
+      ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok;
+    } catch {}
+    status.dataset.state = ok ? 'ok' : 'err';
+    status.textContent = ok ? form.dataset.sent! : form.dataset.failed!;
+    if (ok) form.reset();
+    button.disabled = false;
+  });
+</script>

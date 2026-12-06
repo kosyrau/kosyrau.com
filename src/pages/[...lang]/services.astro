@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Plans from '../../components/Plans.astro';
+import Framework from '../../components/Framework.astro';
+import Close from '../../components/Close.astro';
+import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { services } from '../../data/services';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const s = t.services;
+---
+
+<Base lang={lang} path="/services" title={s.h1} description={s.sub}>
+  <PageHero title={s.h1} sub={s.sub} />
+
+  <section>
+    <div class="wrap">
+      {services.map((svc) => {
+        const it = s.items[svc.id];
+        return (
+          <article class="card svc svc-row" id={svc.id}>
+            <div>
+              <h2>{it.name}</h2>
+              <p>{it.for}</p>
+            </div>
+            <div>
+              <p>{it.d}</p>
+              <ul class="ticks" aria-label={s.includes}>{it.includes.map((x) => <li>{x}</li>)}</ul>
+              <dl>
+                <div><dt>{s.duration}: </dt><dd>{it.duration}</dd></div>
+                <div><dt>{s.steps}: </dt><dd>{svc.steps.map((n) => t.framework[n - 1].name).join(' · ')}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p class="price">
+                {svc.from && <small>{s.from} </small>}
+                {money(lang, svc.price)}
+              </p>
+              {svc.buy ? (
+                <a class="btn" href={href(lang, `/checkout/${svc.id}`)} data-astro-prefetch="false">{s.buy}</a>
+              ) : (
+                <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=${svc.id}`}>{s.quote}</a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.plans.title}</h2>
+        <p>{t.plans.sub}</p>
+      </div>
+      <Plans lang={lang} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.home.frameworkTitle}</h2>
+        <p>{t.home.frameworkSub}</p>
+      </div>
+      <Framework lang={lang} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <div class="head"><h2>{s.faqTitle}</h2></div>
+      {s.faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <Close lang={lang} />
+</Base>

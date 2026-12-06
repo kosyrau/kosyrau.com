@@ -1,0 +1,31 @@
+---
+import { CRM_PASSWORD } from 'astro:env/server';
+import Crm from '../../layouts/Crm.astro';
+import { issue, same } from '../../lib/auth';
+import { allow } from '../../lib/limit';
+
+export const prerender = false;
+
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (form.get('logout')) {
+    Astro.cookies.delete('crm', { path: '/crm' });
+    return Astro.redirect('/crm/login');
+  }
+  if (!allow(`login:${Astro.clientAddress}`, 10)) error = 'Слишком много попыток. Попробуйте через час.';
+  else if (same(String(form.get('password') ?? ''), CRM_PASSWORD!)) {
+    Astro.cookies.set('crm', issue(CRM_PASSWORD!), { path: '/crm', httpOnly: true, sameSite: 'lax', secure: import.meta.env.PROD, maxAge: 7 * 24 * 3600 });
+    return Astro.redirect('/crm');
+  } else error = 'Неверный пароль.';
+}
+---
+
+<Crm title="Вход" nav={false}>
+  <form method="post" class="card form" style="max-width:380px;margin-inline:auto">
+    <h1 style="font-size:1.5rem">Вход в CRM</h1>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required autofocus /></label>
+    <button class="btn" type="submit">Войти</button>
+    {error && <p class="status" data-state="err" role="alert">{error}</p>}
+  </form>
+</Crm>

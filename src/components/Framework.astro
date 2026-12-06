@@ -1,0 +1,21 @@
+---
+import { useT, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+// one engraved tool per step: look, find, draw, forge, tune, grow
+const tools = ['telescope', 'magnifier', 'compass', 'anvil', 'cogs', 'sapling'];
+---
+
+<ol class="steps">
+  {t.framework.map((s, i) => (
+    <li>
+      <Icon name={tools[i]} />
+      <h3>{s.name}</h3>
+      <p>{s.d}</p>
+    </li>
+  ))}
+</ol>

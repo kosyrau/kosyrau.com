@@ -1,0 +1,35 @@
+---
+import Crm from '../../layouts/Crm.astro';
+import { store, usd } from '../../lib/crm';
+import { str } from '../../lib/http';
+
+export const prerender = false;
+
+const q = str(Astro.url.searchParams.get('q'), 100).toLowerCase();
+const all = store.clients();
+const clients = q ? all.filter((c) => [c.name, c.email, c.phone, c.company].join(' ').toLowerCase().includes(q)) : all;
+const date = new Intl.DateTimeFormat('ru', { dateStyle: 'medium' });
+---
+
+<Crm title="Контакты">
+  <div class="crm-head">
+    <h1>Контакты</h1>
+    <span class="muted">Всего {all.length}</span>
+    <form method="get" role="search"><input type="search" name="q" value={q} placeholder="Поиск: имя, email, компания" aria-label="Поиск по контактам" /></form>
+  </div>
+  {clients.length === 0 ? (
+    <p class="card muted">{q ? 'По этому запросу контактов нет.' : 'Контактов пока нет. Контакт создаётся автоматически из первой сделки.'}</p>
+  ) : (
+    <div class="table">
+      {clients.map((c) => (
+        <a class="card" href={`/crm/list?client=${c.id}`} style="grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) 100px 90px 110px">
+          <span><b>{c.name}</b>{c.company && <span class="muted"> · {c.company}</span>}</span>
+          <span class="muted">{[c.email, c.phone].filter(Boolean).join(' · ')}</span>
+          <span class="muted">Сделок: {c.leads}</span>
+          <span>{c.paid > 0 && usd.format(c.paid)}</span>
+          <span class="tag">{date.format(new Date(c.last_at))}</span>
+        </a>
+      ))}
+    </div>
+  )}
+</Crm>

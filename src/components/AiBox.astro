@@ -1,0 +1,70 @@
+---
+// One AI box for everything: the site consultant, the sales-agent demo (chat) and the one-shot Lab tools.
+import { useT, type Lang } from '../i18n';
+
+interface Props {
+  mode: 'consultant' | 'agent' | 'audit' | 'doc';
+  lang: Lang;
+  /** chat keeps the conversation; without it each run replaces the previous answer */
+  chat?: boolean;
+  hello?: string;
+  placeholder: string;
+  run: string;
+  /** chips that put a ready prompt into the field */
+  examples?: { label: string; text: string }[];
+  /** a button under the answer that copies it */
+  copy?: boolean;
+  /** where an error sends the visitor instead: the contact page */
+  contact?: string;
+}
+const { mode, lang, chat, hello, placeholder, run, examples, copy, contact } = Astro.props;
+const t = useT(lang).lab;
+---
+
+<ai-box
+  data-mode={mode}
+  data-lang={lang}
+  data-chat={chat ? '' : undefined}
+  data-tool={t.toolCall}
+  data-offline={t.offline}
+  data-limit={t.limit}
+  data-failed={t.failed}
+  data-contact={contact}
+  data-contact-label={contact && t.contact}
+>
+  <div class="ai-log" role="log" aria-live="polite">{hello && <p class="ai-msg ai-bot">{hello}</p>}</div>
+  {copy && <button class="ai-copy" type="button" data-copy data-done={t.copied}>{t.copy}</button>}
+  {/* shown in the answer bubble until the first word arrives: a 5x5 dot matrix that ripples from its centre (--d = ring) */}
+  <template>
+    <span class="think">
+      <span class="think-dots" aria-hidden="true">
+        {Array.from({ length: 25 }, (_, i) => <i style={`--d:${Math.max(Math.abs((i % 5) - 2), Math.abs(Math.floor(i / 5) - 2))}`} />)}
+      </span>
+      <span class="think-label">{t.thinking}</span>
+    </span>
+  </template>
+  {
+    examples && (
+      <div class="ai-try">
+        <span>{t.try}</span>
+        {examples.map((e) => <button type="button" data-fill={e.text}>{e.label}</button>)}
+      </div>
+    )
+  }
+  <form class:list={['ai-form', { inline: chat }]}>
+    {
+      chat ? (
+        <input name="q" type="text" placeholder={placeholder} aria-label={placeholder} maxlength="1000" autocomplete="off" required />
+      ) : (
+        <textarea name="q" rows="5" placeholder={placeholder} aria-label={placeholder} maxlength="4000" required />
+      )
+    }
+    <div class="ai-actions">
+      <button class="btn btn-s" type="submit">{run}</button>
+    </div>
+  </form>
+</ai-box>
+
+<script>
+  import '../scripts/ai-box';
+</script>

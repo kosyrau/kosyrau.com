@@ -1,0 +1,131 @@
+---
+// Pipeline board: one column per stage, cards are dragged between columns.
+import Crm from '../../layouts/Crm.astro';
+import { STATUSES, isStatus, isClosed } from '../../lib/db';
+import { store, statusLabel, serviceName, usd, due, move } from '../../lib/crm';
+import { str } from '../../lib/http';
+
+export const prerender = false;
+
+const CLOSED_ON_BOARD = 15;
+let error = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  // a card dropped on another column
+  if (f.has('move')) {
+    const status = f.get('status');
+    if (!isStatus(status)) return new Response(null, { status: 400 });
+    move(Number(f.get('move')), status);
+    return new Response(null, { status: 204 });
+  }
+  // manual entry: a request that came by phone, messenger or social network
+  const name = str(f.get('name'), 120);
+  const email = str(f.get('email'), 200);
+  if (name && (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    const id = store.addLead({
+      name,
+      email,
+      phone: str(f.get('phone'), 40),
+      company: str(f.get('company'), 200),
+      message: str(f.get('message'), 5000),
+      amount: Math.max(0, Number(f.get('amount')) || 0),
+      source: 'manual',
+    });
+    return Astro.redirect(`/crm/lead/${id}`);
+  }
+  error = 'Нужно имя; email, если указан, должен быть корректным.';
+}
+
+const q = str(Astro.url.searchParams.get('q'), 100);
+const leads = store.leads({ q });
+const stats = store.stats();
+const open = stats.sum.new + stats.sum.contacted + stats.sum.proposal;
+---
+
+<Crm title="Воронка" wide>
+  <div class="crm-head">
+    <h1>Воронка</h1>
+    <span class="muted">В работе {usd.format(open)} · выиграно {usd.format(stats.sum.won)}</span>
+    <form method="get" role="search"><input type="search" name="q" value={q} placeholder="Поиск: имя, компания, тег" aria-label="Поиск по сделкам" /></form>
+    <button class="btn btn-s" type="button" onclick="document.getElementById('new').showModal()">Новая сделка</button>
+  </div>
+
+  <div class="board">
+    {STATUSES.map((s) => {
+      const all = leads.filter((l) => l.status === s);
+      const shown = isClosed(s) ? all.slice(0, CLOSED_ON_BOARD) : all;
+      return (
+        <section class="col" data-status={s} aria-label={statusLabel[s]}>
+          <header>
+            <h2>{statusLabel[s]}</h2>
+            <span>{all.length} · {usd.format(all.reduce((a, l) => a + l.amount, 0))}</span>
+          </header>
+          <div class="deals">
+            {shown.map((l) => {
+              const task = due(l.next_due);
+              return (
+                <a class="deal" href={`/crm/lead/${l.id}`} draggable="true" data-id={l.id}>
+                  <b>{l.name}</b>
+                  {l.company && <span class="muted">{l.company}</span>}
+                  {(l.service || l.tags) && <span class="tag">{[l.service && serviceName(l.service), l.tags].filter(Boolean).join(' · ')}</span>}
+                  <span class="deal-foot">
+                    {isClosed(s) ? <span /> : <span class="due" data-state={task.state}>{task.text}</span>}
+                    {l.amount > 0 && <span>{usd.format(l.amount)}</span>}
+                  </span>
+                </a>
+              );
+            })}
+            {all.length > shown.length && <a class="muted" href={`/crm/list?status=${s}`}>Ещё {all.length - shown.length} в списке →</a>}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+  {leads.length === 0 && <p class="muted" style="margin-top:16px">{q ? 'По этому запросу сделок нет.' : 'Сделок пока нет. Они появляются после отправки формы на сайте, оплаты через PayPal или вручную.'}</p>}
+
+  <dialog class="card" id="new" open={!!error}>
+    <form method="post" class="form">
+      <h2 style="font-size:1.25rem">Новая сделка</h2>
+      <label>Имя<input name="name" maxlength="120" required /></label>
+      <label>Email<input name="email" type="email" maxlength="200" /></label>
+      <label>Телефон или мессенджер<input name="phone" maxlength="40" /></label>
+      <label>Компания<input name="company" maxlength="200" /></label>
+      <label>Что нужно<textarea name="message" rows="3" maxlength="5000"></textarea></label>
+      <label>Бюджет, USD<input type="number" name="amount" min="0" step="1" /></label>
+      <div class="row">
+        <button class="btn" type="submit">Создать сделку</button>
+        <button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">Отмена</button>
+      </div>
+      {error && <p class="status" data-state="err" role="alert">{error}</p>}
+    </form>
+  </dialog>
+</Crm>
+
+<script>
+  // Drag a card to another column: the server moves the deal, then the page reloads with new sums and tasks.
+  // On touch screens, where native drag does not start, the stage is changed inside the deal card.
+  let dragged: HTMLElement | null = null;
+  const board = document.querySelector<HTMLElement>('.board')!;
+  board.addEventListener('dragstart', (e) => {
+    dragged = (e.target as HTMLElement).closest<HTMLElement>('.deal');
+    dragged?.classList.add('dragging');
+  });
+  board.addEventListener('dragend', () => dragged?.classList.remove('dragging'));
+  for (const col of board.querySelectorAll<HTMLElement>('.col')) {
+    col.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      col.classList.add('over');
+    });
+    col.addEventListener('dragleave', (e) => {
+      if (!col.contains(e.relatedTarget as Node)) col.classList.remove('over');
+    });
+    col.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      col.classList.remove('over');
+      if (!dragged || dragged.closest('.col') === col) return;
+      const res = await fetch('/crm', { method: 'POST', body: new URLSearchParams({ move: dragged.dataset.id!, status: col.dataset.status! }) });
+      if (res.ok) location.reload();
+      else alert('Не удалось переместить сделку. Обновите страницу и попробуйте ещё раз.');
+    });
+  }
+</script>

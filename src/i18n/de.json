@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "role": "KI-Systemarchitekt & Entwickler",
+    "title": "Vitali Kosyrau – KI-Systeme und Automatisierung für wachsende Unternehmen",
+    "description": "Ich finde heraus, wo ein Unternehmen seine Stunden verliert, und baue den KI-Agenten, die Automatisierung oder die App, die diese Arbeit übernimmt. Zuerst in meinen eigenen Firmen erprobt."
+  },
+  "nav": {
+    "services": "Leistungen",
+    "work": "Projekte",
+    "products": "Produkte",
+    "blog": "Blog",
+    "lab": "Lab",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "cta": "Gespräch buchen",
+    "menu": "Menü",
+    "language": "Sprache",
+    "theme": "Zwischen Tag und Nacht wechseln",
+    "day": "Tag",
+    "night": "Nacht"
+  },
+  "home": {
+    "h1": "Ihr Team wurde nicht zum Abtippen eingestellt.",
+    "sub": "Ich finde heraus, wo ein Unternehmen seine Stunden verliert. Dann baue ich den KI-Agenten, das Tool oder die App, die diese Arbeit übernimmt. Jede Methode läuft erst in meinen eigenen Firmen, bevor sie zu Ihnen kommt.",
+    "cta2": "Erst die Tools ausprobieren",
+    "facts": [
+      "10 eigene Produkte und Unternehmen",
+      "18 Kunden-Websites",
+      "Kunden in den USA, Kanada und Belarus"
+    ],
+    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsSub": "Drei Arten von Arbeit. Einer steht für alle gerade.",
+    "pillarCta": "Leistungen ansehen",
+    "whyTitle": "Ein Unternehmer, keine Agentur",
+    "why": [
+      {
+        "t": "Zuerst an mir selbst getestet",
+        "d": "Ich leite eine Zertifizierungsstelle und baue mein eigenes SaaS. Scheitert eine Methode, dann in meiner Firma und auf meine Kosten. Sie bekommen die Version, die überlebt hat."
+      },
+      {
+        "t": "Eine Person, keine Übergaben",
+        "d": "Strategie, Code, Infrastruktur, Start und Marketing liegen bei mir. Zwischen Abteilungen geht nichts verloren. Es gibt nämlich keine."
+      },
+      {
+        "t": "Erst der Preis, dann die Arbeit",
+        "d": "Sie beginnen mit einem Audit zum Festpreis und einem schriftlichen Plan. Jeder weitere Schritt bekommt seinen Preis, bevor er beginnt. Die Rechnung überrascht Sie also nie."
+      },
+      {
+        "t": "Ausprobieren, bevor wir reden",
+        "d": "Im Lab finden Sie funktionierende KI-Demos und einen Amortisationsrechner. Machen Sie sich selbst ein Bild vom Ansatz, gern auch nachts um zwei, noch vor dem ersten Gespräch."
+      }
+    ],
+    "workTitle": "Ausgewählte Projekte",
+    "workSub": "Eigene Produkte neben Kundenprojekten. Dieselben Hände, derselbe Anspruch.",
+    "workAll": "Alle Projekte ansehen",
+    "frameworkTitle": "Das Kosyrau Framework",
+    "frameworkSub": "Sechs Schritte vom ersten Gespräch bis zu einem System, das mitwächst. Die ersten drei kommen, bevor eine einzige Zeile Code entsteht.",
+    "labTitle": "Testen Sie die Tools vor dem Gespräch",
+    "labSub": "Ein Amortisationsrechner und KI-Agenten zum Ausprobieren, live auf dieser Website. Geben Sie Ihre eigenen Zahlen ein: Rechnet sich Automatisierung bei Ihnen nicht, sagt der Rechner das auch. Ohne Anmeldung.",
+    "labCta": "Lab öffnen",
+    "testimonialsTitle": "Kundenstimmen",
+    "closeLine": "Less manual work. More intelligent business.",
+    "closeSub": "Sagen Sie mir, welcher Prozess die meisten Stunden frisst. Ich zeige Ihnen, wo sich Automatisierung rechnet. Und wo nicht.",
+    "eyebrow": "Vitali Kosyrau – KI-Systemarchitekt & Entwickler",
+    "eraLines": [
+      "Dampf nahm uns das Schleppen ab.",
+      "Strom nahm uns die Dunkelheit.",
+      "KI nimmt uns das Abtippen ab."
+    ],
+    "eraSub": "Jedes Jahrhundert bekommt seine Maschine. Ich baue Ihre."
+  },
+  "pillars": {
+    "build": {
+      "name": "Build",
+      "d": "Ihre Idee steckt in einer Präsentation fest. Ich hole sie da heraus: KI-Produkte, SaaS, Web- und native Apps, vom ersten Prototyp bis zum Start.",
+      "items": [
+        "KI-Anwendungen und SaaS",
+        "MVPs und Produktstarts",
+        "Websites und Web-Apps",
+        "Native macOS-Apps"
+      ],
+      "hook": "1804 lernte ein Webstuhl, Lochkarten zu lesen. Seitdem nimmt uns Software Arbeit ab."
+    },
+    "automate": {
+      "name": "Automate",
+      "d": "Ihr Team tippt Dokumente ab und beantwortet immer wieder dieselben E-Mails. KI-Agenten und Integrationen übernehmen diesen Teil, und Ihre Leute bekommen ihre Nachmittage zurück.",
+      "items": [
+        "KI-Agenten und Assistenten",
+        "Dokumentenverarbeitung",
+        "Anbindung von CRM und Tools",
+        "Workflows mit n8n, Make und Zapier"
+      ],
+      "hook": "Babbage entwarf 1822 seine Rechenmaschine, weil von Hand abgeschriebene Tabellen voller Fehler waren. Derselbe Auftrag, zwei Jahrhunderte später."
+    },
+    "grow": {
+      "name": "Grow",
+      "d": "Die Anzeigen laufen, aber niemand kann sagen, aus welcher Anfrage ein zahlender Kunde wurde. Ich verbinde Website, Werbung, Analytics und CRM zu einem System, das jede Anfrage vom ersten Klick bis zum Verkauf verfolgt.",
+      "items": [
+        "Google Ads und Meta Ads",
+        "SEO und E-Mail-Marketing",
+        "Conversion-Optimierung",
+        "Analytics und Berichte"
+      ],
+      "hook": "Der Telegraf machte einen Kunden drei Städte weiter so nah wie den von nebenan."
+    }
+  },
+  "framework": [
+    {
+      "name": "Discover",
+      "d": "Ich lerne, wie Ihr Unternehmen wirklich läuft. Nicht, wie es im Organigramm steht."
+    },
+    {
+      "name": "Identify",
+      "d": "Ich finde die Stellen, an denen Geld, Zeit und Chancen leise versickern."
+    },
+    {
+      "name": "Design",
+      "d": "Ich entwerfe die Lösung und rechne aus, was sie einbringt. Bevor irgendjemand etwas baut."
+    },
+    {
+      "name": "Build",
+      "d": "Ich entwickle das System, binde es in Ihre vorhandenen Tools ein und nehme es in Betrieb."
+    },
+    {
+      "name": "Optimize",
+      "d": "Ich messe, was passiert ist, und bessere nach, wo zu wenig herauskommt."
+    },
+    {
+      "name": "Scale",
+      "d": "Was funktioniert, wandert weiter zum nächsten Prozess."
+    }
+  ],
+  "services": {
+    "h1": "KI und Automatisierung zum Festpreis",
+    "sub": "Fangen Sie klein an: erst ein Audit, dann ein System nach dem anderen. Jede Leistung deckt bestimmte Schritte des Frameworks ab, und jeder Preis steht fest, bevor die Arbeit beginnt. Im Hintergrund läuft kein Taxameter.",
+    "from": "ab",
+    "buy": "Mit PayPal bezahlen",
+    "quote": "Angebot anfordern",
+    "includes": "Das erhalten Sie",
+    "duration": "Dauer",
+    "steps": "Framework-Schritte",
+    "items": {
+      "consult": {
+        "name": "Strategiegespräch",
+        "for": "Für Inhaber, die zu einer Entscheidung eine zweite Meinung möchten.",
+        "d": "Sechzig Minuten im Videogespräch über Ihren Prozess, eine Tool-Entscheidung oder eine Produktidee. Am Ende haben Sie schriftliche Notizen und die nächsten Schritte. Kein Verkaufsgespräch.",
+        "includes": [
+          "60 Minuten Videogespräch",
+          "Schriftliche Zusammenfassung nach dem Gespräch",
+          "Nächste Schritte mit groben Kosten"
+        ],
+        "duration": "60 Minuten"
+      },
+      "audit": {
+        "name": "AI Business Audit",
+        "for": "Für Unternehmen, die wissen wollen, wo sich Automatisierung zuerst rechnet.",
+        "d": "Ich erfasse Ihre Prozesse, finde heraus, wo Zeit und Geld verloren gehen, und entwerfe einen Automatisierungsplan für 60–90 Tage, mit geschätztem Ertrag für jeden Schritt. Umsetzen können Sie ihn mit mir, mit Ihrem eigenen Team oder mit jemand anderem.",
+        "includes": [
+          "Übersicht der Prozesse und Verluste",
+          "Automatisierungsplan für 60–90 Tage",
+          "Geschätzte Kosten und Amortisation pro Schritt",
+          "Besprechung der Ergebnisse mit Ihrem Team"
+        ],
+        "duration": "1–2 Wochen"
+      },
+      "automation": {
+        "name": "Automation Sprint",
+        "for": "Für Teams mit einem Prozess, der zu viele Stunden kostet.",
+        "d": "Ein Prozess, von Anfang bis Ende automatisiert: ein KI-Agent, Dokumentenverarbeitung oder Integrationen zwischen Ihren Tools. In Betrieb genommen, dokumentiert und den Menschen erklärt, die damit arbeiten.",
+        "includes": [
+          "Funktionierendes System in Ihren Tools",
+          "Anbindung an CRM, E-Mail und Dokumente",
+          "Dokumentation und Schulung der Mitarbeiter",
+          "Support nach dem Start"
+        ],
+        "duration": "2–4 Wochen"
+      },
+      "product": {
+        "name": "AI Product Build",
+        "for": "Für Gründer und Unternehmen, die ein SaaS, eine App oder ein internes Tool starten.",
+        "d": "Produktkonzept, Entwicklung, KI-Funktionen, Zahlungen und Infrastruktur, vom ersten Prototyp bis zum öffentlichen Start.",
+        "includes": [
+          "Produktumfang und UX",
+          "Web-, Mobil- oder macOS-App",
+          "KI-Funktionen, Zahlungen und Hosting",
+          "Begleitung beim Start"
+        ],
+        "duration": "6–12 Wochen"
+      },
+      "growth": {
+        "name": "Growth System",
+        "for": "Für Unternehmen, die regelmäßig neue Kunden brauchen.",
+        "d": "Website, Werbung, Analytics und CRM, verbunden zu einem System. So wird jede Anfrage vom ersten Klick bis zum Verkauf erfasst. Sie wissen endlich, welche Anzeige sich bezahlt gemacht hat.",
+        "includes": [
+          "Website oder Landingpages",
+          "Einrichtung von Google Ads und Meta Ads",
+          "Analytics und Conversion-Tracking",
+          "CRM und automatisches Nachfassen"
+        ],
+        "duration": "3–6 Wochen"
+      }
+    },
+    "faqTitle": "Fragen zur Zusammenarbeit",
+    "faq": [
+      {
+        "q": "Wie bezahle ich?",
+        "a": "Leistungen zum Festpreis bezahlen Sie online mit PayPal. Größere Projekte rechne ich in Etappen über das Kundenportal ab, zahlbar mit PayPal oder Karte."
+      },
+      {
+        "q": "Wem gehören der Code und die Daten?",
+        "a": "Ihnen. Nach der letzten Zahlung gehören der Code, die Konten und die Dokumentation Ihnen."
+      },
+      {
+        "q": "Was passiert nach dem Audit?",
+        "a": "Sie erhalten einen Plan, den Sie mit mir, mit Ihrem eigenen Team oder mit einem anderen Dienstleister umsetzen können. Sie sind nicht verpflichtet, weiterzumachen."
+      },
+      {
+        "q": "Arbeiten Sie auch mit kleinen Unternehmen?",
+        "a": "Ja. Das Audit zeigt, ob sich Automatisierung bei Ihrer Größe rechnet, bevor Sie mehr ausgeben."
+      },
+      {
+        "q": "Wie verfolge ich das Projekt?",
+        "a": "Jeder Kunde erhält ein Portal mit Aufgaben, Nachrichten, Dateien und Rechnungen an einem Ort."
+      },
+      {
+        "q": "Ist eine einzelne Person nicht ein Risiko?",
+        "a": "Dokumentation und Schulung Ihrer Mitarbeiter gehören zu jedem Projekt. Die Arbeit liegt im Kundenportal, dort sehen Sie jede Aufgabe und jede Datei. Falle ich einmal aus, läuft Ihr System weiter, und ein anderer Entwickler kann es anhand der Dokumentation übernehmen."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Monatspläne für laufende Arbeit",
+    "sub": "Jederzeit pausieren oder kündigen. Kein Vertrag.",
+    "perMonth": "pro Monat",
+    "cta": "Mit diesem Plan starten",
+    "rule": "Eine Anfrage ist ein klares Ergebnis, das bis zu zwei Arbeitstage braucht: ein Automatisierungsschritt, eine Integration, ein Bericht oder eine Seite. Größere Aufgaben werden in Anfragen aufgeteilt oder als Festpreisprojekt angeboten.",
+    "items": {
+      "care": {
+        "name": "Care",
+        "for": "Für Systeme, die ich für Sie gebaut habe.",
+        "includes": [
+          "Monitoring und Fehlerbehebung innerhalb eines Werktags",
+          "Updates, Backups und Prüfung der KI-Nutzung",
+          "Bis zu 4 kleine Änderungen pro Monat",
+          "Monatlicher Bericht"
+        ]
+      },
+      "flow": {
+        "name": "Flow",
+        "for": "Für Teams mit einem stetigen Strom an Automatisierungs- und Produktaufgaben.",
+        "includes": [
+          "Eine Anfrage gleichzeitig in Arbeit",
+          "Unbegrenzt viele Anfragen in der Warteschlange",
+          "Die meisten Anfragen in 2–3 Werktagen erledigt",
+          "Anfragen-Board und Dateien im Kundenportal"
+        ]
+      },
+      "partner": {
+        "name": "Partner",
+        "for": "Für Unternehmen, die technische Führung wollen, ohne jemanden einzustellen.",
+        "includes": [
+          "Zwei Anfragen gleichzeitig in Arbeit",
+          "Wöchentliches Gespräch und Quartals-Roadmap",
+          "Messung und Berichte zu jedem System",
+          "Antwort am selben Werktag"
+        ]
+      }
+    }
+  },
+  "work": {
+    "h1": "Projekte und Fallstudien",
+    "sub": "Eigene Produkte, Kunden-Websites und KI-Systeme. Filtern Sie nach Art der Arbeit, und achten Sie auf den Status: Prototypen nenne ich auch Prototypen.",
+    "all": "Alle",
+    "visit": "Website besuchen",
+    "view": "Fallstudie lesen",
+    "role": "Rolle",
+    "scope": "Leistungsumfang",
+    "category": "Kategorie",
+    "market": "Markt",
+    "status": "Status",
+    "kinds": {
+      "own": "Eigenes Produkt",
+      "joint": "Gemeinsames Produkt",
+      "client": "Kundenprojekt",
+      "worked": "Mitarbeit am Projekt"
+    },
+    "websiteProject": "Website-Projekt",
+    "statuses": {
+      "live": "Live",
+      "development": "In Entwicklung",
+      "built": "Umgesetzt",
+      "prototype": "Prototyp"
+    },
+    "back": "Alle Projekte ansehen",
+    "next": "Ähnliches Projekt besprechen"
+  },
+  "projects": {
+    "accountant-ai": {
+      "d": "KI-Plattform, die die Buchhaltung für Unternehmen in Belarus automatisiert: Belege, Banktransaktionen, Berichte und Steuern.",
+      "scope": "Produktkonzept, Entwicklung, KI-Integrationen, Teamführung, Tests und Serverinfrastruktur.",
+      "market": "Belarus"
+    },
+    "vernu": {
+      "d": "Überwacht den Rücklauf unterschriebener Buchhaltungsdokumente: Fristen, automatische Erinnerungen an Geschäftspartner, Verarbeitung von Scans und Abgleich der Dokumente.",
+      "scope": "Produktentwicklung, Kundenoberflächen, Automatisierung und Integrationen.",
+      "market": "Belarus"
+    },
+    "belcert": {
+      "d": "Zertifizierungsstelle für die Zertifizierung und Deklaration von Produkten. Die Unterlagen werden mit KI automatisch vorbereitet.",
+      "scope": "Leitung des Unternehmens, Entwicklung der Website, Automatisierung der Dokumentenerstellung und Einführung von KI.",
+      "market": "Belarus und EAWU"
+    },
+    "master-wang": {
+      "d": "Lern-Apps für Chinesisch: Vorbereitung auf HSK, YCT und die Zulassung an chinesischen Universitäten, in regionalen und internationalen Versionen.",
+      "scope": "Produktentwicklung, Oberflächen, visueller Stil, Vermarktung und Lokalisierung.",
+      "market": "Belarus, Russland und international"
+    },
+    "dotwatt": {
+      "d": "Native macOS-App, die das Laden des Akkus und den Stromverbrauch auf Macs mit Apple Silicon steuert.",
+      "scope": "App in Swift und SwiftUI, Produkt-Website, Lokalisierung, Lizenzierung, Updates und Zahlungen.",
+      "market": "International"
+    },
+    "kadroved": {
+      "d": "KI-Assistent für Arbeitsrecht und Personalverwaltung in Belarus: Antworten aus den Rechtsvorschriften, Rechner und Dokumentenerstellung.",
+      "scope": "Web-App, RAG über Rechtsvorschriften, Rechner, Dokumentenerstellung, Telegram-Bot und Admin-Bereich.",
+      "market": "Belarus"
+    },
+    "submitpilot": {
+      "d": "Dienst, der Start-ups in Verzeichnisse einträgt und für jedes Verzeichnis eine angepasste Produktbeschreibung erstellt.",
+      "scope": "Kunden-Dashboard, Verzeichnisdatenbank, Automatisierung, KI-Textgenerierung, Auftragsverwaltung und Berichte.",
+      "market": "International"
+    },
+    "newdesk": {
+      "d": "macOS-App zum Wechseln zwischen Arbeitskontexten und zum Ordnen von Schreibtischen und Arbeitsbereichen.",
+      "scope": "Produktkonzept, UX, Architektur, Umsetzung und Plan für die Monetarisierung.",
+      "market": "International"
+    },
+    "shopik": {
+      "d": "Verzeichnis belarussischer Onlineshops mit Kategorien, Bewertungen, Profilen und redaktionellen Rubriken.",
+      "scope": "Verzeichnis, Admin-Bereich und Funktionen für Nutzer.",
+      "market": "Belarus"
+    },
+    "berezka": {
+      "d": "Prototyp eines Dienstes für den Einkauf in polnischen Onlineshops mit Lieferung nach Belarus und Russland.",
+      "scope": "Oberfläche und Struktur des Shop- und Markenkatalogs.",
+      "market": "Belarus und Russland"
+    },
+    "edstone-design-studio": {
+      "d": "KI-Designer für Küchenarbeitsplatten: Besucher laden ein Foto ihrer Küche hoch und sehen sie mit Materialien aus dem Katalog des Unternehmens.",
+      "scope": "Oberfläche für den Foto-Upload, KI-Designgenerierung, Vergleich von Varianten, gespeicherte Ergebnisse, PDF-Export, Anfrageformulare, E-Mail-Anbindung und Bereitstellung."
+    },
+    "reviewbooster": {
+      "d": "Plattform, die Kundenbewertungen sammelt, den Ruf des Unternehmens pflegt und Antworten mit KI entwirft."
+    },
+    "edstone-inc": {
+      "d": "Unternehmen für Arbeitsplatten: Werbung und Digitalprojekte, darunter das KI-Designstudio.",
+      "scope": "Google Ads, Meta Ads, Online-Marketing und digitale Lösungen."
+    },
+    "greeklife": {
+      "d": "Shopify-Shop: Arbeit an Conversion, Personalisierung und E-Mail-Marketing.",
+      "scope": "Conversion-Optimierung, Personalisierung, Bundles und Upsells, UX, E-Mail-Marketing und Content-Automatisierung."
+    },
+    "grumpy-dad-co": {
+      "d": "WooCommerce-Shop: Werbung, Analytics und technischer Support.",
+      "scope": "Google Ads, Conversion-Optimierung, Analytics, Migration, technischer Support und Optimierung der Website."
+    },
+    "completesoft": {
+      "d": "WordPress-Entwicklung und Serveradministration.",
+      "scope": "WordPress, Servereinrichtung, HestiaCP, SSH und MU-plugins."
+    },
+    "mural-artist": {
+      "d": "Website für Wandmalerei mit Leistungen, Portfolio und Terminbuchung.",
+      "scope": "WordPress, Struktur für Leistungen und Portfolio, SEO, Formulare, Calendly, Bewertungen und lokale Vermarktung."
+    },
+    "boosted-movers": {
+      "d": "Automatisierung von Marketing und Kommunikation für ein Umzugsunternehmen.",
+      "scope": "Marketing-Automatisierung und Kundenkommunikation."
+    },
+    "dependable-movers": {
+      "d": "Automatisierte Kommunikation und Marketing-Integrationen für ein Umzugsunternehmen.",
+      "scope": "Automatisierung der Kommunikation und Marketing-Integrationen."
+    }
+  },
+  "products": {
+    "h1": "Produkte, die ich baue und betreibe",
+    "sub": "Eigene SaaS, Apps und Unternehmen. Das ist mein Testgelände: Jede Methode, die ich Kunden anbiete, muss zuerst hier überleben."
+  },
+  "blog": {
+    "h1": "Artikel über KI, Automatisierung und SaaS",
+    "sub": "Praktische Notizen aus der Arbeit an eigenen Produkten und Kundensystemen: Methoden, Zahlen und das, was eine Methode nicht kann.",
+    "read": "Artikel lesen",
+    "back": "Alle Artikel ansehen",
+    "watch": "Video ansehen"
+  },
+  "lab": {
+    "h1": "KI-Tools und Demos zum Testen",
+    "sub": "Funktionierende Tools, keine Screenshots. Rechnen Sie aus, was Automatisierung einbringt, und versuchen Sie dann, die Demo-Agenten aus dem Konzept zu bringen.",
+    "index": "Instrumente",
+    "roi": {
+      "title": "Amortisationsrechner für Automatisierung",
+      "sub": "Schieben Sie die Regler oder tippen Sie Ihre Zahlen ein. Das Diagramm zeichnet sich dabei neu.",
+      "people": "Personen, die die Aufgabe erledigen",
+      "hours": "Stunden pro Person und Woche",
+      "rate": "Kosten pro Stunde, USD",
+      "share": "Automatisierbarer Anteil, %",
+      "cost": "Kosten der Umsetzung, USD",
+      "monthly": "Ersparnis pro Monat",
+      "hoursSaved": "Gesparte Stunden pro Monat",
+      "payback": "Amortisationszeit",
+      "months": "Monate",
+      "year": "Nettoertrag im ersten Jahr",
+      "never": "Keine Amortisation mit diesen Zahlen",
+      "cta": "Genaue Schätzung anfordern",
+      "note": "Die Formel lässt Hosting- und KI-Kosten weg. Ziehen Sie sie ab, wenn sie ins Gewicht fallen.",
+      "presets": "Ausgangspunkt",
+      "preset": [
+        "Kleines Team",
+        "Vertrieb",
+        "Backoffice"
+      ],
+      "chart": "Break-even-Diagramm: Die Ersparnis wächst Monat für Monat gegen die einmaligen Baukosten",
+      "saving": "Bisher gespart",
+      "build": "Baukosten",
+      "beyond": "rechnet sich erst jenseits dieses Diagramms",
+      "tick": "Seit Sie diese Seite geöffnet haben, hat der Teil dieser Arbeit, den eine Maschine erledigen könnte, {sum} gekostet. Gerechnet mit einer 40-Stunden-Woche.",
+      "day": "Jeder Arbeitstag des Wartens kostet {sum}."
+    },
+    "leaks": {
+      "name": "Wo die Stunden bleiben",
+      "d": "Zehn Stellen, an denen kleine Teams Zeit von Hand verlieren. Kreuzen Sie an, was Sie wiedererkennen, und Sie erhalten eine grobe Zahl und die Leistung, die es behebt. Keine KI, nur Arithmetik.",
+      "tasks": [
+        "Daten aus E-Mails oder Formularen ins CRM kopieren",
+        "Jede Woche denselben Bericht neu bauen",
+        "Rechnungen, Angebote oder Verträge aus einer Vorlage abtippen",
+        "Immer wieder dieselben Kundenfragen beantworten",
+        "Dokumente lesen, um ein paar Felder herauszuziehen",
+        "E-Mail-Pingpong, um einen Termin zu finden",
+        "Neue Leads warten stundenlang auf die erste Antwort",
+        "Nachfassen, das davon abhängt, dass jemand daran denkt",
+        "Das CRM nach jedem Anruf nachpflegen",
+        "Raten, welche Anzeige den Kunden gebracht hat"
+      ],
+      "empty": "Noch nichts angekreuzt. Entweder führen Sie ein sehr aufgeräumtes Unternehmen, oder Sie haben noch nicht angefangen.",
+      "range": "Grobe Schätzung",
+      "unit": "Stunden pro Woche",
+      "note": "Typische Spannen für ein kleines Team, keine Messung. Ein Audit ersetzt die Schätzung durch Ihre Zahlen.",
+      "fit": "Was passt",
+      "why": {
+        "consult": "Ein einzelnes Leck. Eine Stunde im Gespräch reicht, um zu entscheiden, ob sich die Automatisierung lohnt.",
+        "audit": "Lecks auf beiden Seiten des Unternehmens. Erst nach Ertrag ordnen, dann bauen.",
+        "automation": "Vor allem Papierkram zwischen Systemen: die Art Prozess, die ein Sprint von Anfang bis Ende automatisiert.",
+        "growth": "Vor allem Leads und Nachfassen: Der Vertrieb braucht ein System aus einem Guss."
+      },
+      "cta": "Darüber sprechen",
+      "toCalc": "Stunden in den Rechner übernehmen"
+    },
+    "tools": {
+      "audit": {
+        "name": "Generator für Automatisierungspläne",
+        "d": "Beschreiben Sie einen Prozess in wenigen Sätzen. Die KI entwirft einen Automatisierungsplan nach den sechs Schritten des Frameworks.",
+        "placeholder": "Beispiel: Zwei Mitarbeiter übertragen Bestellungen von Hand aus E-Mails ins CRM, etwa drei Stunden am Tag.",
+        "run": "Plan erstellen",
+        "examples": [
+          "Rechnungen werden von Hand in die Buchhaltung getippt, etwa vierzig pro Woche.",
+          "Leads von der Website warten bis zum nächsten Morgen auf die erste Antwort.",
+          "Jeden Montag baut eine Person den Vertriebsbericht aus fünf Tabellen."
+        ]
+      },
+      "agent": {
+        "name": "Demo eines Vertriebsagenten",
+        "d": "Sprechen Sie mit dem KI-Agenten einer Demo-Reinigungsfirma. Er beantwortet Fragen, prüft Preise und den Kalender und speichert die Anfrage. Jeder Tool-Aufruf wird angezeigt, sobald er erfolgt. So sehen Sie: Zauberei ist das nicht.",
+        "placeholder": "Schreiben Sie als Kunde: Fragen Sie nach einem Preis oder einem Termin",
+        "run": "Nachricht senden",
+        "examples": [
+          "Was kostet die Reinigung einer Dreizimmerwohnung?",
+          "Kann am Samstagvormittag jemand kommen?",
+          "Wir brauchen jede Woche eine Büroreinigung."
+        ]
+      },
+      "doc": {
+        "name": "Demo eines Dokumentenlesers",
+        "d": "Fügen Sie den Text einer Rechnung, eines Vertrags oder einer E-Mail ein. Die KI liest die wichtigsten Felder aus, so wie es ein Agent im Backoffice tun würde.",
+        "placeholder": "Dokumenttext hier einfügen",
+        "run": "Felder auslesen",
+        "samples": [
+          {
+            "label": "Rechnung",
+            "text": "RECHNUNG Nr. 2024-118\nDatum: 14. März 2024\nVerkäufer: Northwind Supplies LLC\nKäufer: Harbor Cafe Inc.\nPositionen: Kaffeebohnen 12 kg x $18.50; Pappbecher 2,000 Stk. x $0.04\nZwischensumme: $302.00\nSteuer 7%: $21.14\nGesamtbetrag: $323.14\nZahlbar bis: 28. März 2024"
+          },
+          {
+            "label": "Bestell-E-Mail",
+            "text": "Von: Dana Whitfield <dana@harborcafe.example>\nBetreff: Bestellung für nächste Woche\n\nHallo, bitte schicken Sie 20 kg der Hausmischung und 3,000 Pappbecher bis Dienstag, 2. April, an Harbor Cafe. Rechnung wie üblich, Bestellnummer HC-0412. Falls die Becher nicht lieferbar sind, schicken Sie stattdessen Deckel und rufen Sie mich am Montag an.\nDanke, Dana"
+          },
+          {
+            "label": "Vertragsklausel",
+            "text": "DIENSTLEISTUNGSVERTRAG (Auszug)\n4.1 Der Auftragnehmer liefert den Monatsbericht spätestens am 5. Werktag jedes Monats.\n4.2 Die Vergütung beträgt USD 2,400 pro Monat, zahlbar innerhalb von 15 Tagen ab Rechnungsdatum.\n4.3 Jede Partei kann diesen Vertrag mit einer Frist von 30 Tagen schriftlich kündigen.\n4.4 Bei Zahlungsverzug fallen Zinsen von 0.5% pro Woche an."
+          }
+        ]
+      }
+    },
+    "toolCall": "Tool-Aufruf",
+    "thinking": "Denke nach",
+    "try": "Ausprobieren",
+    "copy": "Ergebnis kopieren",
+    "copied": "Kopiert",
+    "contact": "Schildern Sie mir lieber die Aufgabe",
+    "note": "Die Demos laufen mit Claude von Anthropic. Geben Sie keine vertraulichen Daten ein.",
+    "offline": "Die KI-Demo ist auf diesem Server noch nicht angebunden.",
+    "limit": "Zu viele Anfragen. Versuchen Sie es in einer Stunde erneut.",
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+  },
+  "chat": {
+    "open": "KI-Berater fragen",
+    "title": "KI-Berater",
+    "hello": "Hallo, ich bin Vitalis KI-Assistent. Fragen Sie mich nach Leistungen, Preisen oder dem Ablauf eines Projekts. Für ein verbindliches Angebot brauchen Sie allerdings Vitali selbst.",
+    "placeholder": "Ihre Frage eingeben",
+    "send": "Senden",
+    "close": "Schließen"
+  },
+  "about": {
+    "h1": "Über Vitali Kosyrau",
+    "lead": "Ich bin Unternehmer und Entwickler. Ich leite ein Zertifizierungsunternehmen, baue eigene KI-Produkte und helfe anderen Unternehmen, ihre Routine an Maschinen abzugeben.",
+    "story": [
+      "Meine eigenen Unternehmen sind mein Testgelände. Bei BelCert, einer Zertifizierungsstelle, die ich leite, bereitet KI die Unterlagen vor, und ich nutze sie selbst. Accountant AI, Vernu und КадроВед AI übertragen denselben Ansatz auf Buchhaltung, Dokumentenrücklauf und Personalverwaltung.",
+      "Ich entwickle auch Produkte außerhalb des Backoffice: Dotwatt, eine native macOS-App, und Master Wang, ein gemeinsames Projekt mit Lern-Apps für Chinesisch.",
+      "Für Kunden baue ich Websites und Web-Apps, richte Werbung und Analytics ein und automatisiere Marketing und Kommunikation. Darunter sind Unternehmen in den USA, Kanada und Belarus.",
+      "Strategie, Code und Start mache ich selbst. Wer mit Ihnen spricht, baut auch Ihr System."
+    ],
+    "stackTitle": "Tools, mit denen ich arbeite",
+    "productsCta": "Meine Produkte ansehen",
+    "motto": "Human ambition. Machine intelligence."
+  },
+  "contact": {
+    "h1": "Kontakt und Projektanfragen",
+    "sub": "Beschreiben Sie die Aufgabe in wenigen Zeilen. Ich lese jede Nachricht selbst und antworte per E-Mail.",
+    "name": "Name",
+    "email": "E-Mail",
+    "company": "Unternehmen oder Website",
+    "optional": "optional",
+    "message": "Was Sie automatisieren oder bauen möchten",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet",
+    "sent": "Anfrage gesendet. Ich antworte per E-Mail.",
+    "failed": "Die Anfrage wurde nicht gesendet. Versuchen Sie es in einer Minute erneut oder nutzen Sie den Chat.",
+    "bookTitle": "Videogespräch",
+    "bookSub": "Wählen Sie eine Zeit, die Ihnen passt.",
+    "socialTitle": "Soziale Netzwerke"
+  },
+  "checkout": {
+    "h1": "Kasse",
+    "total": "Gesamtbetrag",
+    "paid": "Zahlung erhalten. Vielen Dank.",
+    "next": "Ich melde mich per E-Mail, um die Arbeit zu planen.",
+    "failed": "Die Zahlung ist nicht durchgegangen. Es wurde nichts abgebucht.",
+    "unavailable": "Die Online-Zahlung ist noch nicht angebunden. Senden Sie eine Anfrage, und ich stelle Ihnen eine Rechnung.",
+    "contact": "Anfrage senden",
+    "secure": "Die Zahlung wird von PayPal abgewickelt. Kartendaten gelangen nie auf diese Website."
+  },
+  "footer": {
+    "rights": "Alle Rechte vorbehalten.",
+    "portal": "Kundenportal",
+    "trademarks": "Produktnamen und Logos sind Marken ihrer jeweiligen Inhaber.",
+    "tagline": "Less manual work. More intelligent business.",
+    "art": "Die Stiche sind neu: von KI im Stil der 1850er-Jahre gezeichnet, dann von Hand in Bewegung gesetzt.",
+    "motionOff": "Animation anhalten",
+    "motionOn": "Animation fortsetzen"
+  },
+  "notFound": {
+    "h1": "Hier fehlt die Brücke",
+    "sub": "Diese Seite gibt es nicht, oder noch nicht. Der Rest der Strecke ist frei.",
+    "back": "Zur Startseite gehen"
+  }
+}

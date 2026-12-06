@@ -1,0 +1,13 @@
+---
+// The theme before the first paint, for every layout: the visitor's choice, else night after dark or when the system asks for it.
+---
+
+<meta name="theme-color" content="#e6dbc7" />
+<script is:inline>
+  (() => {
+    const s = localStorage.getItem('theme'), h = new Date().getHours();
+    if (!(s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches || h >= 21 || h < 6)) return;
+    document.documentElement.dataset.theme = 'dark';
+    document.querySelector('meta[name=theme-color]').content = '#0a0d14';
+  })();
+</script>

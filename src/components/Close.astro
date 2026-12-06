@@ -1,0 +1,20 @@
+---
+import { href, useT, type Lang } from '../i18n';
+import { site } from '../data/site';
+import Art from './Art.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="close">
+  <div class="wrap close-in">
+    <h2>{t.home.closeLine}</h2>
+    <p>{t.home.closeSub}</p>
+    <a class="btn" href={site.bookingUrl || href(lang, '/contact')}>{t.nav.cta}</a>
+  </div>
+  <Art name="balloon" sizes="(max-width: 760px) 170vw, 100vw" />
+</section>

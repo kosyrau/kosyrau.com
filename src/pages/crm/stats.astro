@@ -1,0 +1,64 @@
+---
+// Analytics: the funnel by stage, win rate, where deals come from and what was won each month.
+import Crm from '../../layouts/Crm.astro';
+import { STATUSES } from '../../lib/db';
+import { store, statusLabel, sourceLabel, usd } from '../../lib/crm';
+
+export const prerender = false;
+
+const stats = store.stats();
+const { sources, months } = store.report();
+const max = Math.max(1, ...STATUSES.map((s) => stats.count[s]));
+const closed = stats.count.won + stats.count.lost;
+const month = new Intl.DateTimeFormat('ru', { month: 'long', year: 'numeric' });
+---
+
+<Crm title="Аналитика">
+  <div class="crm-head"><h1>Аналитика</h1></div>
+  <div class="grid cols-3" style="margin-bottom:24px">
+    <div class="card"><span class="muted">Выиграно</span><span class="kpi">{usd.format(stats.sum.won)}</span><span class="muted">Сделок: {stats.count.won}</span></div>
+    <div class="card"><span class="muted">Доля выигранных</span><span class="kpi">{closed ? `${Math.round((stats.count.won / closed) * 100)}%` : '—'}</span><span class="muted">Из закрытых: {closed}</span></div>
+    <div class="card"><span class="muted">Средний чек</span><span class="kpi">{stats.count.won ? usd.format(stats.sum.won / stats.count.won) : '—'}</span><span class="muted">По выигранным сделкам</span></div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>Воронка</h2>
+      <div class="bars">
+        {STATUSES.map((s) => (
+          <div class="bar" data-status={s}>
+            <span>{statusLabel[s]}</span>
+            <i style={`width:${(stats.count[s] / max) * 100}%`}></i>
+            <span>{stats.count[s]} · {usd.format(stats.sum[s])}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Источники</h2>
+        {sources.length === 0 && <p class="muted">Данных пока нет.</p>}
+        <div class="bars">
+          {sources.map((r) => (
+            <div class="bar" style="grid-template-columns:minmax(0,1fr) auto">
+              <span>{sourceLabel[r.source] ?? r.source}</span>
+              <span>сделок {r.n} · выиграно {r.won} · {usd.format(r.sum)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Выиграно по месяцам</h2>
+        {months.length === 0 && <p class="muted">Выигранных сделок пока нет.</p>}
+        <div class="bars">
+          {months.map((r) => (
+            <div class="bar" style="grid-template-columns:minmax(0,1fr) auto">
+              <span>{month.format(new Date(`${r.month}-15`))}</span>
+              <span>сделок {r.n} · {usd.format(r.sum)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</Crm>

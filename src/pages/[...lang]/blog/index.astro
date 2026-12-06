@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Close from '../../../components/Close.astro';
+import { langPaths, langFrom, useT, href } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
+const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
+---
+
+<Base lang={lang} path="/blog" title={t.blog.h1} description={t.blog.sub}>
+  <PageHero title={t.blog.h1} sub={t.blog.sub} art="desk" />
+  <section>
+    <div class="wrap posts">
+      {posts.map((post) => (
+        <a class="card post" href={href(lang, `/blog/${post.id.split('/')[0]}`)}>
+          <span class="tag"><time datetime={post.data.date.toISOString()}>{date.format(post.data.date)}</time></span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <span class="tag">{post.data.tags.join(' · ')}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Close lang={lang} />
+</Base>

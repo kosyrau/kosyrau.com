@@ -1,0 +1,53 @@
+// @ts-check
+import { defineConfig, envField, fontProviders } from 'astro/config';
+import node from '@astrojs/node';
+import sitemap from '@astrojs/sitemap';
+
+const secret = () => envField.string({ context: 'server', access: 'secret', optional: true });
+
+export default defineConfig({
+  site: 'https://kosyrau.com',
+  // Pages are prerendered to static HTML; only /api/*, /checkout and /crm run on the server.
+  // The CRM keeps its data in a SQLite file, so the site needs a Node host with a persistent disk
+  // (VPS, Coolify, Docker volume) — not a serverless platform.
+  adapter: node({ mode: 'standalone' }),
+  // Hosts the server answers for. Behind a proxy (Coolify/Traefik) Astro only trusts the forwarded host and
+  // protocol for these, and the CSRF check on CRM forms needs them: add any other domain you deploy to.
+  security: { allowedDomains: [{ hostname: 'kosyrau.com' }, { hostname: '**.kosyrau.com' }, { hostname: 'localhost' }, { hostname: '127.0.0.1' }] },
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', de: 'de', fr: 'fr', ru: 'ru' } },
+      filter: (page) => !page.includes('/checkout/'),
+    }),
+  ],
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Geist',
+      cssVariable: '--font-sans',
+      weights: ['400 700'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext', 'cyrillic'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Geist Mono',
+      cssVariable: '--font-mono',
+      weights: [400, 500],
+      styles: ['normal'],
+      subsets: ['latin', 'cyrillic'],
+    },
+  ],
+  env: {
+    schema: {
+      ANTHROPIC_API_KEY: secret(),
+      PAYPAL_CLIENT_ID: secret(),
+      PAYPAL_SECRET: secret(),
+      PAYPAL_ENV: envField.enum({ context: 'server', access: 'secret', values: ['sandbox', 'live'], default: 'sandbox' }),
+      LEAD_WEBHOOK_URL: secret(),
+      CRM_PASSWORD: secret(),
+      CRM_DB_PATH: envField.string({ context: 'server', access: 'secret', default: './data/crm.db' }),
+    },
+  },
+});

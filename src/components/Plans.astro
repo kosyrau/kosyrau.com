@@ -1,0 +1,31 @@
+---
+// The three monthly plans (prices in src/data/services.ts): on the home page and on the services page.
+import { href, money, useT, type Lang } from '../i18n';
+import { plans } from '../data/services';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// care keeps time, flow feeds the cards through, a partner sails with you
+const tools = { care: 'watch', flow: 'card', partner: 'ship' };
+---
+
+<div class="grid cols-3">
+  {plans.map((plan) => {
+    const it = t.plans.items[plan.id];
+    return (
+      <article class="card svc plan" id={`plan-${plan.id}`}>
+        <Icon name={tools[plan.id]} />
+        <h3>{it.name}</h3>
+        <p>{it.for}</p>
+        <p class="price">{money(lang, plan.price)}<small> {t.plans.perMonth}</small></p>
+        <ul class="ticks" aria-label={t.services.includes}>{it.includes.map((x) => <li>{x}</li>)}</ul>
+        <a class="btn" href={href(lang, '/contact') + `?service=${plan.id}`}>{t.plans.cta}</a>
+      </article>
+    );
+  })}
+</div>
+<p class="note" style="margin-top:28px;max-width:52rem">{t.plans.rule}</p>

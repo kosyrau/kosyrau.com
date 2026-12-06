@@ -1,0 +1,25 @@
+---
+// The head of an inner page: its title and lead, with a print beside them when the page has one.
+import Art from './Art.astro';
+import Words from './Words.astro';
+
+interface Props {
+  title: string;
+  sub?: string;
+  /** a print from src/assets/art; without it the page may fill the "media" slot itself */
+  art?: string;
+}
+const { title, sub, art } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap page-hero-in">
+    <div class="head">
+      <slot name="before" />
+      <h1><Words text={title} /></h1>
+      {sub && <p>{sub}</p>}
+      <slot />
+    </div>
+    {art ? <Art name={art} eager sizes="(min-width: 900px) 45vw, 100vw" /> : <slot name="media" />}
+  </div>
+</section>

@@ -1,0 +1,139 @@
+---
+// Deal card: stage, budget, contact, tasks and the feed of everything that happened.
+import Crm from '../../../layouts/Crm.astro';
+import { STATUSES, isStatus, isDay, day } from '../../../lib/db';
+import { store, statusLabel, sourceLabel, serviceName, due, move } from '../../../lib/crm';
+import { str } from '../../../lib/http';
+import { site } from '../../../data/site';
+
+export const prerender = false;
+
+const id = Number(Astro.params.id);
+let lead = store.lead(id);
+if (!lead) return Astro.redirect('/crm');
+
+let error = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  const act = f.get('do');
+  if (act === 'delete') {
+    store.deleteLead(id);
+    return Astro.redirect('/crm');
+  }
+  if (act === 'note') {
+    const text = str(f.get('text'), 10_000);
+    if (text) store.note(id, text);
+  } else if (act === 'task') {
+    const text = str(f.get('text'), 300);
+    const date = f.get('due');
+    if (text && isDay(date)) store.addTask(id, text, date);
+    else error = 'Задаче нужны текст и дата.';
+  } else if (act === 'done') {
+    store.doneTask(Number(f.get('task')));
+  } else if (act === 'save') {
+    const name = str(f.get('name'), 120);
+    const email = str(f.get('email'), 200);
+    if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) error = 'Нужно имя; email, если указан, должен быть корректным.';
+    else if (!store.updateClient(lead.client_id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200) })) error = 'Этот email уже записан у другого контакта.';
+    else {
+      store.updateLead(id, { amount: Math.max(0, Number(f.get('amount')) || 0), tags: str(f.get('tags'), 200) });
+      const status = f.get('status');
+      if (isStatus(status)) move(id, status);
+    }
+  }
+  if (!error) return Astro.redirect(`/crm/lead/${id}`);
+  lead = store.lead(id)!;
+}
+
+const tasks = store.tasks(id);
+const events = store.events(id);
+const date = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeStyle: 'short' });
+const when = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const eventText = (e: (typeof events)[number]) => {
+  if (e.kind === 'created') return `Сделка создана · ${sourceLabel[e.text] ?? e.text}`;
+  if (e.kind === 'task') return `Задача выполнена: ${e.text}`;
+  const [from, to] = e.text.split('>');
+  return `Этап: ${isStatus(from) ? statusLabel[from] : from} → ${isStatus(to) ? statusLabel[to] : to}`;
+};
+---
+
+<Crm title={lead.name}>
+  <p style="margin-bottom:16px"><a class="muted" href="/crm">← Воронка</a></p>
+  <div class="grid cols-2">
+    <div class="grid" style="align-content:start">
+      <form method="post" class="card form">
+        <input type="hidden" name="do" value="save" />
+        <h1 style="font-size:1.5rem">{lead.name}</h1>
+        <div class="pair">
+          <label>Этап
+            <select name="status">{STATUSES.map((s) => <option value={s} selected={s === lead.status}>{statusLabel[s]}</option>)}</select>
+          </label>
+          <label>Бюджет, USD<input type="number" name="amount" min="0" step="1" value={lead.amount} /></label>
+        </div>
+        <label>Теги через запятую<input name="tags" maxlength="200" value={lead.tags} /></label>
+        <label>Имя<input name="name" maxlength="120" value={lead.name} required /></label>
+        <div class="pair">
+          <label>Email<input name="email" type="email" maxlength="200" value={lead.email} /></label>
+          <label>Телефон или мессенджер<input name="phone" maxlength="40" value={lead.phone} /></label>
+        </div>
+        <label>Компания<input name="company" maxlength="200" value={lead.company} /></label>
+        <div class="row">
+          <button class="btn" type="submit">Сохранить изменения</button>
+          {lead.email && <a class="btn btn-ghost" href={`mailto:${lead.email}`}>Написать на email</a>}
+        </div>
+        {error && <p class="status" data-state="err" role="alert">{error}</p>}
+        <p class="note">
+          Получена {date.format(new Date(lead.created_at))} · {sourceLabel[lead.source] ?? lead.source}{lead.lang && ` · ${lead.lang.toUpperCase()}`}{lead.service && ` · ${serviceName(lead.service)}`}.{' '}
+          <a href={`/crm/list?client=${lead.client_id}`}>Все сделки контакта</a>.
+          {site.portalUrl && <> Проект и приглашение клиента — в <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>.</>}
+        </p>
+      </form>
+      {lead.message && <div class="card"><h2>Сообщение клиента</h2><p style="white-space:pre-wrap;color:var(--text)">{lead.message}</p></div>}
+      <form method="post" onsubmit="return confirm('Удалить сделку вместе с лентой и задачами? Восстановить будет нельзя.')">
+        <input type="hidden" name="do" value="delete" />
+        <button class="btn btn-ghost btn-s" type="submit">Удалить сделку</button>
+      </form>
+    </div>
+
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Задачи</h2>
+        {tasks.length === 0 && <p class="due" data-state="none">Нет задач: сделка может потеряться.</p>}
+        {tasks.map((t) => {
+          const d = due(t.due);
+          return (
+            <form method="post" class="task">
+              <input type="hidden" name="do" value="done" />
+              <input type="hidden" name="task" value={t.id} />
+              <span>{t.text}<br /><span class="due" data-state={d.state}>{d.text}</span></span>
+              <button class="btn btn-ghost btn-s" type="submit">Готово</button>
+            </form>
+          );
+        })}
+        <form method="post" class="inline" style="margin-top:14px">
+          <input type="hidden" name="do" value="task" />
+          <input name="text" maxlength="300" placeholder="Что сделать" aria-label="Текст задачи" required />
+          <input type="date" name="due" value={day(1)} min={day()} aria-label="Срок" required />
+          <button class="btn btn-s" type="submit">Добавить задачу</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Лента</h2>
+        <form method="post" class="inline">
+          <input type="hidden" name="do" value="note" />
+          <textarea name="text" rows="2" maxlength="10000" placeholder="Заметка: о чём договорились, что ответил клиент" aria-label="Заметка" required></textarea>
+          <button class="btn btn-s" type="submit" style="align-self:flex-end">Добавить заметку</button>
+        </form>
+        <ul class="feed" style="margin-top:8px">
+          {events.map((e) => (
+            <li>
+              <time datetime={e.at}>{when.format(new Date(e.at))}</time>
+              {e.kind === 'note' ? <span class="note">{e.text}</span> : <span class="muted">{eventText(e)}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Crm>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Close from '../../../components/Close.astro';
+import { locales, langFrom, useT, href } from '../../../i18n';
+import { projects, shot } from '../../../data/projects';
+
+export const getStaticPaths = () =>
+  locales.flatMap((l) =>
+    projects.filter((p) => p.detailed).map((p) => ({ params: { lang: l === 'en' ? undefined : l, slug: p.slug } })),
+  );
+
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const p = projects.find((x) => x.slug === Astro.params.slug)!;
+const text = (t.projects as Record<string, { d: string; scope?: string; market?: string }>)[p.slug];
+const img = shot(p.slug);
+const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.links ?? [])];
+---
+
+<Base lang={lang} path={`/work/${p.slug}`} title={p.name} description={text.d}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{t.work.kinds[p.kind]}</p>
+      <div class="head">
+        <h1>{p.name}</h1>
+        <p>{text.d}</p>
+      </div>
+      <div class="row">
+        {links.map((l, i) => <a class:list={['btn', { 'btn-ghost': i > 0 }]} href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+      </div>
+      {img && <div class="case-shot"><Image src={img} alt={p.name} widths={[720, 1120, 1440]} sizes="(max-width: 1160px) 100vw, 1120px" loading="eager" /></div>}
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <dl class="meta">
+        <dt>{t.work.category}</dt><dd>{p.tags}</dd>
+        {text.scope && <><dt>{t.work.scope}</dt><dd>{text.scope}</dd></>}
+        {text.market && <><dt>{t.work.market}</dt><dd>{text.market}</dd></>}
+        {p.status && <><dt>{t.work.status}</dt><dd>{t.work.statuses[p.status]}</dd></>}
+      </dl>
+      <div class="row" style="margin-top:32px">
+        <a class="btn" href={href(lang, '/contact')}>{t.work.next}</a>
+        <a class="btn btn-ghost" href={href(lang, '/work')}>{t.work.back}</a>
+      </div>
+    </div>
+  </section>
+  <Close lang={lang} />
+</Base>

@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "role": "AI Systems Architect & Builder",
+    "title": "Vitali Kosyrau — AI systems and automation for growing businesses",
+    "description": "I find where a company loses its hours, then build the AI agent, automation or app that takes that work over. Tested in my own companies first."
+  },
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "products": "Products",
+    "blog": "Blog",
+    "lab": "Lab",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Book a call",
+    "menu": "Menu",
+    "language": "Language",
+    "theme": "Switch between day and night",
+    "day": "Day",
+    "night": "Night"
+  },
+  "home": {
+    "h1": "Your team wasn't hired to copy and paste.",
+    "sub": "I find where a company loses its hours, then build the AI agent, tool or app that takes that work over. Every method runs in my own companies before it reaches yours.",
+    "cta2": "Try the tools first",
+    "facts": [
+      "10 own products and businesses",
+      "18 client websites",
+      "Clients in the US, Canada and Belarus"
+    ],
+    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsSub": "Three kinds of work. One person answers for all of them.",
+    "pillarCta": "See the services",
+    "whyTitle": "An operator, not an agency",
+    "why": [
+      {
+        "t": "Tested on myself first",
+        "d": "I run a certification centre and ship my own SaaS. If a method fails, it fails in my company, on my money. You get the version that survived."
+      },
+      {
+        "t": "One person, no hand-offs",
+        "d": "Strategy, code, infrastructure, launch and marketing sit with me. Nothing gets lost between departments, because there aren't any."
+      },
+      {
+        "t": "A price before the work",
+        "d": "You start with a fixed-price audit and a written plan. Every next step is quoted before it begins, so the invoice never surprises you."
+      },
+      {
+        "t": "Try it before we talk",
+        "d": "The Lab has working AI demos and a payback calculator. Judge the approach yourself, at two in the morning if you like, before the first call."
+      }
+    ],
+    "workTitle": "Selected work",
+    "workSub": "My own products next to client projects. Same hands, same standards.",
+    "workAll": "See all projects",
+    "frameworkTitle": "The Kosyrau Framework",
+    "frameworkSub": "Six steps from the first conversation to a system that scales. The first three happen before a single line of code.",
+    "labTitle": "Try the tools before the call",
+    "labSub": "A payback calculator and demo AI agents, running live on this site. Enter your own numbers: if automation doesn't pay off for you, the calculator says so. No sign-up.",
+    "labCta": "Open the Lab",
+    "testimonialsTitle": "Client feedback",
+    "closeLine": "Less manual work. More intelligent business.",
+    "closeSub": "Tell me which process eats the most hours. I'll show you where automation pays off, and where it doesn't.",
+    "eyebrow": "Vitali Kosyrau — AI systems architect & builder",
+    "eraLines": [
+      "Steam took the heavy lifting.",
+      "Electricity took the dark.",
+      "AI takes the copy-paste."
+    ],
+    "eraSub": "Every century gets its machine. I build yours."
+  },
+  "pillars": {
+    "build": {
+      "name": "Build",
+      "d": "Your idea is stuck in a slide deck. I get it out: AI products, SaaS, web and native apps, from the first prototype to launch day.",
+      "items": [
+        "AI applications and SaaS",
+        "MVPs and product launches",
+        "Websites and web apps",
+        "Native macOS apps"
+      ],
+      "hook": "In 1804 a loom learned to read punched cards. Software has been taking over work ever since."
+    },
+    "automate": {
+      "name": "Automate",
+      "d": "Your team retypes documents and answers the same emails again and again. AI agents and integrations take that part, and your people get their afternoons back.",
+      "items": [
+        "AI agents and assistants",
+        "Document processing",
+        "CRM and tool integrations",
+        "n8n, Make and Zapier workflows"
+      ],
+      "hook": "Babbage drew up his calculating engine in 1822 because hand-copied tables were full of mistakes. Same brief, two centuries on."
+    },
+    "grow": {
+      "name": "Grow",
+      "d": "The ads are running, but nobody can say which lead paid. I join the website, ads, analytics and CRM into one system that tracks every lead from the first click to the sale.",
+      "items": [
+        "Google Ads and Meta Ads",
+        "SEO and email marketing",
+        "Conversion optimisation",
+        "Analytics and reporting"
+      ],
+      "hook": "The telegraph made a customer three towns away as close as the one next door."
+    }
+  },
+  "framework": [
+    {
+      "name": "Discover",
+      "d": "I learn how your business actually runs, not how the org chart says it does."
+    },
+    {
+      "name": "Identify",
+      "d": "I find where money, time and opportunities quietly leak."
+    },
+    {
+      "name": "Design",
+      "d": "I design the fix and work out what it returns, before anyone builds anything."
+    },
+    {
+      "name": "Build",
+      "d": "I develop, integrate and launch the system inside the tools you already use."
+    },
+    {
+      "name": "Optimize",
+      "d": "I measure what happened and fix what underperforms."
+    },
+    {
+      "name": "Scale",
+      "d": "What works moves on to the next process."
+    }
+  ],
+  "services": {
+    "h1": "AI and automation services with fixed prices",
+    "sub": "Start small: an audit first, then one system at a time. Every service maps to steps of the framework, and every price is agreed before work begins. No hourly meter runs in the background.",
+    "from": "from",
+    "buy": "Buy with PayPal",
+    "quote": "Request a quote",
+    "includes": "What you get",
+    "duration": "Duration",
+    "steps": "Framework steps",
+    "items": {
+      "consult": {
+        "name": "Strategy session",
+        "for": "For owners who want a second opinion on one decision.",
+        "d": "Sixty minutes on a video call about your process, a tool choice or a product idea. You leave with written notes and next steps, not a sales pitch.",
+        "includes": [
+          "60-minute video call",
+          "Written summary after the call",
+          "Next steps with rough costs"
+        ],
+        "duration": "60 minutes"
+      },
+      "audit": {
+        "name": "AI Business Audit",
+        "for": "For companies that want to know where automation pays off first.",
+        "d": "I map your processes, find where time and money are lost, and design a 60–90 day automation plan with an estimated return for each step. Carry it out with me, with your own team or with someone else.",
+        "includes": [
+          "Process map and loss points",
+          "Automation plan for 60–90 days",
+          "Estimated cost and payback per step",
+          "Review call with your team"
+        ],
+        "duration": "1–2 weeks"
+      },
+      "automation": {
+        "name": "Automation Sprint",
+        "for": "For teams with one process that takes too many hours.",
+        "d": "One process automated end to end: an AI agent, document processing or integrations between your tools. Launched, documented and explained to the people who will use it.",
+        "includes": [
+          "Working system inside your tools",
+          "Integrations with CRM, email and documents",
+          "Documentation and staff training",
+          "Support after launch"
+        ],
+        "duration": "2–4 weeks"
+      },
+      "product": {
+        "name": "AI Product Build",
+        "for": "For founders and companies launching a SaaS, app or internal tool.",
+        "d": "Product design, development, AI features, payments and infrastructure, from the first prototype to a public launch.",
+        "includes": [
+          "Product scope and UX",
+          "Web, mobile or macOS app",
+          "AI features, payments and hosting",
+          "Launch support"
+        ],
+        "duration": "6–12 weeks"
+      },
+      "growth": {
+        "name": "Growth System",
+        "for": "For businesses that need a steady flow of customers.",
+        "d": "Website, ads, analytics and CRM joined into one system, so every lead is tracked from the first click to the sale. You finally know which ad paid.",
+        "includes": [
+          "Website or landing pages",
+          "Google Ads and Meta Ads setup",
+          "Analytics and conversion tracking",
+          "CRM and follow-up automation"
+        ],
+        "duration": "3–6 weeks"
+      }
+    },
+    "faqTitle": "Questions about working together",
+    "faq": [
+      {
+        "q": "How do I pay?",
+        "a": "Fixed-price services are paid online with PayPal. Larger projects are invoiced in stages through the client portal, payable with PayPal or a card."
+      },
+      {
+        "q": "Who owns the code and the data?",
+        "a": "You do. After the final payment the code, accounts and documentation are yours."
+      },
+      {
+        "q": "What happens after the audit?",
+        "a": "You get a plan you can carry out with me, with your own team or with another contractor. There is no obligation to continue."
+      },
+      {
+        "q": "Do you work with small companies?",
+        "a": "Yes. The audit shows whether automation pays off at your size before you spend more."
+      },
+      {
+        "q": "How do I follow the project?",
+        "a": "Every client gets a portal with tasks, messages, files and invoices in one place."
+      },
+      {
+        "q": "Isn't one person a risk?",
+        "a": "Documentation and staff training are part of every project, and the work lives in a client portal where you see each task and file. If I am ever unavailable, your system keeps running and another developer can pick it up from the documentation."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Monthly plans for ongoing work",
+    "sub": "Pause or cancel anytime. No contract.",
+    "perMonth": "per month",
+    "cta": "Start this plan",
+    "rule": "A request is one clear result that takes up to two working days: an automation step, an integration, a report or a page. Larger work is split into requests or quoted as a fixed-price build.",
+    "items": {
+      "care": {
+        "name": "Care",
+        "for": "For systems I have built for you.",
+        "includes": [
+          "Monitoring and fixes within one business day",
+          "Updates, backups and AI usage review",
+          "Up to 4 small changes a month",
+          "Monthly report"
+        ]
+      },
+      "flow": {
+        "name": "Flow",
+        "for": "For teams with a steady stream of automation and product tasks.",
+        "includes": [
+          "One request in work at a time",
+          "Unlimited requests in the queue",
+          "Most requests done in 2–3 business days",
+          "Request board and files in the client portal"
+        ]
+      },
+      "partner": {
+        "name": "Partner",
+        "for": "For companies that want a technology lead without hiring one.",
+        "includes": [
+          "Two requests in work at a time",
+          "Weekly call and quarterly roadmap",
+          "Measurement and reports on every system",
+          "Same-day response on business days"
+        ]
+      }
+    }
+  },
+  "work": {
+    "h1": "Projects and case studies",
+    "sub": "Own products, client websites and AI systems. Filter by the kind of work, and mind the status: I label prototypes as prototypes.",
+    "all": "All",
+    "visit": "Visit the site",
+    "view": "Read the case",
+    "role": "Role",
+    "scope": "Scope of work",
+    "category": "Category",
+    "market": "Market",
+    "status": "Status",
+    "kinds": {
+      "own": "Own product",
+      "joint": "Joint product",
+      "client": "Client project",
+      "worked": "Project I worked on"
+    },
+    "websiteProject": "Website project",
+    "statuses": {
+      "live": "Live",
+      "development": "In development",
+      "built": "Built",
+      "prototype": "Prototype"
+    },
+    "back": "See all projects",
+    "next": "Discuss a similar project"
+  },
+  "projects": {
+    "accountant-ai": {
+      "d": "AI platform that automates bookkeeping for companies in Belarus: source documents, bank transactions, reports and taxes.",
+      "scope": "Product design, development, AI integrations, team management, testing and server infrastructure.",
+      "market": "Belarus"
+    },
+    "vernu": {
+      "d": "Tracks the return of signed accounting documents: deadlines, automatic reminders to counterparties, scan processing and document matching.",
+      "scope": "Product development, client interfaces, automation and integrations.",
+      "market": "Belarus"
+    },
+    "belcert": {
+      "d": "Certification centre for product certification and declaration, with document preparation automated by AI.",
+      "scope": "Running the business, developing the website, automating document preparation and introducing AI.",
+      "market": "Belarus and the EAEU"
+    },
+    "master-wang": {
+      "d": "Learning apps for Chinese: preparation for HSK, YCT and admission to Chinese universities, in regional and international versions.",
+      "scope": "Product development, interfaces, visual style, promotion and localisation.",
+      "market": "Belarus, Russia and international"
+    },
+    "dotwatt": {
+      "d": "Native macOS app that manages battery charging and power use on Apple Silicon Macs.",
+      "scope": "Swift and SwiftUI app, product website, localisation, licensing, updates and payments.",
+      "market": "International"
+    },
+    "kadroved": {
+      "d": "AI assistant for labour law and HR records in Belarus: answers from regulations, calculators and document generation.",
+      "scope": "Web app, RAG over regulations, calculators, document generation, Telegram bot and admin panel.",
+      "market": "Belarus"
+    },
+    "submitpilot": {
+      "d": "Service that submits startups to directories and prepares a product description adapted to each one.",
+      "scope": "Client dashboard, directory database, automation, AI text generation, order management and reports.",
+      "market": "International"
+    },
+    "newdesk": {
+      "d": "macOS app for switching work contexts and organising desktops and workspaces.",
+      "scope": "Product design, UX, architecture, implementation and monetisation plan.",
+      "market": "International"
+    },
+    "shopik": {
+      "d": "Directory of Belarusian online shops with categories, reviews, profiles and editorial sections.",
+      "scope": "Directory, admin panel and user features.",
+      "market": "Belarus"
+    },
+    "berezka": {
+      "d": "Prototype of a service for shopping in Polish online stores with delivery to Belarus and Russia.",
+      "scope": "Interface and structure of the store and brand catalogue.",
+      "market": "Belarus and Russia"
+    },
+    "edstone-design-studio": {
+      "d": "AI designer for kitchen countertops: a visitor uploads a photo of their kitchen and sees it with materials from the company catalogue.",
+      "scope": "Photo upload interface, AI design generation, comparison of options, saved results, PDF export, lead forms, email integration and deployment."
+    },
+    "reviewbooster": {
+      "d": "Platform that collects customer reviews, manages business reputation and drafts replies with AI."
+    },
+    "edstone-inc": {
+      "d": "Countertop company: advertising and digital projects, including the AI design studio.",
+      "scope": "Google Ads, Meta Ads, internet marketing and digital solutions."
+    },
+    "greeklife": {
+      "d": "Shopify store: conversion, personalisation and email marketing work.",
+      "scope": "Conversion optimisation, personalisation, bundles and upsells, UX, email marketing and content automation."
+    },
+    "grumpy-dad-co": {
+      "d": "WooCommerce store: advertising, analytics and technical support.",
+      "scope": "Google Ads, conversion optimisation, analytics, migration, technical support and site optimisation."
+    },
+    "completesoft": {
+      "d": "WordPress development and server administration.",
+      "scope": "WordPress, server setup, HestiaCP, SSH and MU-plugins."
+    },
+    "mural-artist": {
+      "d": "Website for a mural artist with services, portfolio and booking.",
+      "scope": "WordPress, service and portfolio structure, SEO, forms, Calendly, reviews and local promotion."
+    },
+    "boosted-movers": {
+      "d": "Marketing and communication automation for a moving company.",
+      "scope": "Marketing automation and customer communications."
+    },
+    "dependable-movers": {
+      "d": "Communication automation and marketing integrations for a moving company.",
+      "scope": "Communication automation and marketing integrations."
+    }
+  },
+  "products": {
+    "h1": "Products I build and run",
+    "sub": "SaaS, apps and businesses of my own. This is my test ground: every method I offer to clients has to survive here first."
+  },
+  "blog": {
+    "h1": "Articles on AI, automation and SaaS",
+    "sub": "Practical notes from building my own products and client systems: methods, numbers, and what each method cannot do.",
+    "read": "Read the article",
+    "back": "See all articles",
+    "watch": "Watch the video"
+  },
+  "lab": {
+    "h1": "AI tools and demos to try",
+    "sub": "Working tools, not screenshots. Work out what automation returns, then try to confuse the demo agents.",
+    "index": "Instruments",
+    "roi": {
+      "title": "Automation payback calculator",
+      "sub": "Move the sliders or type your numbers. The chart redraws as you go.",
+      "people": "People doing the task",
+      "hours": "Hours per person per week",
+      "rate": "Hourly cost, USD",
+      "share": "Share that can be automated, %",
+      "cost": "Cost to build, USD",
+      "monthly": "Saved per month",
+      "hoursSaved": "Hours saved per month",
+      "payback": "Payback period",
+      "months": "months",
+      "year": "Net return in the first year",
+      "never": "No payback at these numbers",
+      "cta": "Get an exact estimate",
+      "note": "The formula leaves out hosting and AI costs. Subtract them when they matter.",
+      "presets": "Start from",
+      "preset": [
+        "Small team",
+        "Sales desk",
+        "Back office"
+      ],
+      "chart": "Break-even chart: the saving adds up month by month against the one-off cost of the build",
+      "saving": "Saved so far",
+      "build": "Cost to build",
+      "beyond": "pays back beyond this chart",
+      "tick": "Since you opened this page, the part of this work a machine could do has cost {sum}. Counted at a 40-hour week.",
+      "day": "Each working day of waiting costs {sum}."
+    },
+    "leaks": {
+      "name": "Where the hours go",
+      "d": "Ten places where small teams lose time by hand. Tick the ones you recognise and get a rough number and the service that fixes it. No AI here, just arithmetic.",
+      "tasks": [
+        "Copying data from email or forms into the CRM",
+        "Rebuilding the same report every week",
+        "Typing invoices, quotes or contracts from a template",
+        "Answering the same customer questions again and again",
+        "Reading documents to pull out a few fields",
+        "Emailing back and forth to agree a meeting time",
+        "New leads wait hours for a first reply",
+        "Follow-ups that depend on somebody remembering",
+        "Updating the CRM after every call",
+        "Guessing which ad brought the customer"
+      ],
+      "empty": "Nothing ticked yet. Either you run a very tidy company or you haven't started.",
+      "range": "Rough estimate",
+      "unit": "hours a week",
+      "note": "Typical ranges for a small team, not a measurement. An audit replaces the guess with your numbers.",
+      "fit": "What fits",
+      "why": {
+        "consult": "One leak. An hour on a call is enough to decide whether it is worth automating.",
+        "audit": "Leaks on both sides of the company. Rank them by return before building anything.",
+        "automation": "Mostly paperwork between systems: the kind of process one sprint automates end to end.",
+        "growth": "Mostly leads and follow-ups: the sales side needs one joined-up system."
+      },
+      "cta": "Talk it through",
+      "toCalc": "Send the hours to the calculator"
+    },
+    "tools": {
+      "audit": {
+        "name": "Automation plan generator",
+        "d": "Describe one process in a few sentences. The AI drafts an automation plan that follows the six framework steps.",
+        "placeholder": "Example: two managers copy orders from email into the CRM by hand, about three hours a day.",
+        "run": "Generate the plan",
+        "examples": [
+          "Invoices are typed into accounting by hand, about forty a week.",
+          "Website leads wait until the next morning for a first reply.",
+          "Every Monday one person builds the sales report from five spreadsheets."
+        ]
+      },
+      "agent": {
+        "name": "Sales agent demo",
+        "d": "Talk to the AI agent of a demo cleaning company. It answers questions, checks prices and the calendar, and saves the lead. Every tool call is shown as it happens, so you can see it isn't magic.",
+        "placeholder": "Write as a customer: ask for a price or a visit",
+        "run": "Send the message",
+        "examples": [
+          "How much for a two-bedroom flat?",
+          "Can someone come this Saturday morning?",
+          "We need an office cleaned every week."
+        ]
+      },
+      "doc": {
+        "name": "Document reader demo",
+        "d": "Paste the text of an invoice, contract or email. The AI extracts the key fields the way a back-office agent would.",
+        "placeholder": "Paste the document text here",
+        "run": "Extract the fields",
+        "samples": [
+          {
+            "label": "Invoice",
+            "text": "INVOICE No. 2024-118\nDate: 14 March 2024\nSeller: Northwind Supplies LLC\nBuyer: Harbor Cafe Inc.\nItems: Coffee beans 12 kg x $18.50; Paper cups 2,000 pcs x $0.04\nSubtotal: $302.00\nTax 7%: $21.14\nTotal due: $323.14\nPayment due: 28 March 2024"
+          },
+          {
+            "label": "Order email",
+            "text": "From: Dana Whitfield <dana@harborcafe.example>\nSubject: Order for next week\n\nHi, please send 20 kg of the house blend and 3,000 paper cups to Harbor Cafe by Tuesday 2 April. Invoice us as usual, PO number HC-0412. If the cups are out of stock, send lids instead and call me on Monday.\nThanks, Dana"
+          },
+          {
+            "label": "Contract clause",
+            "text": "SERVICE AGREEMENT (excerpt)\n4.1 The Contractor delivers the monthly report no later than the 5th business day of each month.\n4.2 The fee is USD 2,400 per month, payable within 15 days of the invoice date.\n4.3 Either party may end this agreement with 30 days' written notice.\n4.4 Late payment bears interest of 0.5% per week."
+          }
+        ]
+      }
+    },
+    "toolCall": "Tool call",
+    "thinking": "Thinking",
+    "try": "Try",
+    "copy": "Copy the result",
+    "copied": "Copied",
+    "contact": "Tell me about the task instead",
+    "note": "The demos run on Claude by Anthropic. Do not enter confidential data.",
+    "offline": "The AI demo is not connected on this server yet.",
+    "limit": "Too many requests. Try again in an hour.",
+    "failed": "Something went wrong. Try again."
+  },
+  "chat": {
+    "open": "Ask the AI consultant",
+    "title": "AI consultant",
+    "hello": "Hi, I'm Vitali's AI assistant. Ask me about services, prices or how a project runs. For a firm quote you will still need Vitali.",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "close": "Close"
+  },
+  "about": {
+    "h1": "About Vitali Kosyrau",
+    "lead": "I'm an entrepreneur and developer. I run a certification business, build my own AI products and help other companies hand their routine to machines.",
+    "story": [
+      "My own companies are my test ground. At BelCert, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
+      "I also ship products outside the back office: Dotwatt, a native macOS app, and Master Wang, a joint project of learning apps for Chinese.",
+      "For clients I build websites and web apps, set up advertising and analytics, and automate marketing and communications. They include businesses in the United States, Canada and Belarus.",
+      "I do the strategy, the code and the launch myself. The person you talk to is the person who builds your system."
+    ],
+    "stackTitle": "Tools I work with",
+    "productsCta": "See my products",
+    "motto": "Human ambition. Machine intelligence."
+  },
+  "contact": {
+    "h1": "Contact and project requests",
+    "sub": "Describe the task in a few lines. I read every message myself and reply by email.",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company or website",
+    "optional": "optional",
+    "message": "What do you want to automate or build",
+    "send": "Send the request",
+    "sending": "Sending",
+    "sent": "Request sent. I'll reply by email.",
+    "failed": "The request was not sent. Try again in a minute or use the chat.",
+    "bookTitle": "Video call",
+    "bookSub": "Pick a time that suits you.",
+    "socialTitle": "Social profiles"
+  },
+  "checkout": {
+    "h1": "Checkout",
+    "total": "Total",
+    "paid": "Payment received. Thank you.",
+    "next": "I will email you to schedule the work.",
+    "failed": "The payment did not go through. You have not been charged.",
+    "unavailable": "Online payment is not connected yet. Send a request and I will invoice you.",
+    "contact": "Send a request",
+    "secure": "The payment is processed by PayPal. Card details never reach this site."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "portal": "Client portal",
+    "trademarks": "Product names and logos are trademarks of their owners.",
+    "tagline": "Less manual work. More intelligent business.",
+    "art": "The engravings are new: drawn by AI in the manner of the 1850s, then set in motion by hand.",
+    "motionOff": "Pause motion",
+    "motionOn": "Play motion"
+  },
+  "notFound": {
+    "h1": "The bridge is out",
+    "sub": "This page doesn't exist, or not yet. The rest of the road is fine.",
+    "back": "Go to the home page"
+  }
+}

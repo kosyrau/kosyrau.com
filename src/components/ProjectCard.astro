@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { href, useT, type Lang } from '../i18n';
+import { shot, type Project } from '../data/projects';
+
+interface Props {
+  p: Project;
+  lang: Lang;
+  /** two cards in a row (the home page) instead of three */
+  wide?: boolean;
+}
+const { p, lang, wide } = Astro.props;
+const t = useT(lang);
+const text = (t.projects as Record<string, { d: string } | undefined>)[p.slug];
+const img = shot(p.slug);
+// projects with a written case open it; the rest link straight to the live site
+const url = p.detailed ? href(lang, `/work/${p.slug}`) : p.url;
+const Tag = url ? 'a' : 'div';
+const external = !p.detailed && url ? { rel: 'noopener', target: '_blank' } : {};
+---
+
+<Tag class="card" href={url} data-pillar={p.pillar} {...external}>
+  <span class="shot">
+    {img ? (
+      <Image src={img} alt={p.name} widths={[400, 800, 1280]} sizes={`${wide ? '(max-width: 950px) 100vw, (max-width: 1400px) 46vw, 640px' : '(max-width: 700px) 100vw, 400px'}`} />
+    ) : (
+      // no public screenshot yet: keep the grid even with a name plate
+      <span class="shot-name" aria-hidden="true">{p.name}</span>
+    )}
+  </span>
+  <h3>{p.name}</h3>
+  <p>{text?.d ?? t.work.websiteProject}</p>
+  <span class="tag">{p.tags}</span>
+</Tag>

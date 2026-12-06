@@ -1,0 +1,204 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Words from '../../components/Words.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Framework from '../../components/Framework.astro';
+import Plans from '../../components/Plans.astro';
+import Close from '../../components/Close.astro';
+import { langPaths, langFrom, useT, href } from '../../i18n';
+import { featured, shot } from '../../data/projects';
+import { site } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const cta = site.bookingUrl || href(lang, '/contact');
+// each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph
+const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph']] as const;
+---
+
+<Base lang={lang} path="/">
+  <section class="hero">
+    <div class="wrap hero-text">
+      <p class="eyebrow">{t.home.eyebrow}</p>
+      {/* --n: the headline's length, so a longer language gets smaller type and the same two lines */}
+      <h1 class="display" style={`--n:${t.home.h1.length}`}><Words text={t.home.h1} /></h1>
+      <div class="hero-foot">
+        <p class="lead">{t.home.sub}</p>
+        <div class="row">
+          <a class="btn" href={cta}>{t.nav.cta}</a>
+          <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.cta2}</a>
+        </div>
+      </div>
+    </div>
+    <Art name="surveyor" eager sizes="(min-width: 900px) 100vw, 170vw" class="hero-art" />
+    <ul class="wrap facts">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
+  </section>
+
+  <section class="era">
+    <div class="wrap">
+      <h2 class="era-lines">{t.home.eraLines.map((l) => <span>{l}</span>)}</h2>
+      <p class="era-sub">{t.home.eraSub}</p>
+    </div>
+  </section>
+
+  <section class="chapters">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.home.pillarsTitle}</h2>
+        <p>{t.home.pillarsSub}</p>
+      </div>
+      {pillars.map(([k, art], i) => (
+        <article class="chapter">
+          <div class="chapter-text">
+            <span class="num">0{i + 1}</span>
+            <h3 class="chapter-name">{t.pillars[k].name}</h3>
+            <p class="chapter-hook">{t.pillars[k].hook}</p>
+            <p class="chapter-d">{t.pillars[k].d}</p>
+            <ul class="ticks">{t.pillars[k].items.map((it) => <li>{it}</li>)}</ul>
+            <a class="link" href={href(lang, '/services')}>{t.home.pillarCta}</a>
+          </div>
+          <Art name={art} sizes="(min-width: 900px) 60vw, 100vw" class="chapter-art" />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{t.home.whyTitle}</h2></div>
+      <div class="grid cols-4 why">
+        {t.home.why.map((w, i) => (
+          <div class="card">
+            <span class="num">0{i + 1}</span>
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.home.workTitle}</h2>
+        <p>{t.home.workSub}</p>
+      </div>
+      <div class="grid cols-2 work">{featured.filter((p) => shot(p.slug)).slice(0, 4).map((p) => <ProjectCard p={p} lang={lang} wide />)}</div>
+      <p style="margin-top:40px"><a class="link" href={href(lang, '/work')}>{t.home.workAll}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.home.frameworkTitle}</h2>
+        <p>{t.home.frameworkSub}</p>
+      </div>
+      <Framework lang={lang} />
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.plans.title}</h2>
+        <p>{t.plans.sub}</p>
+      </div>
+      <Plans lang={lang} />
+    </div>
+  </section>
+
+  <section class="lab-band">
+    <div class="wrap lab-in">
+      <div>
+        <div class="head">
+          <h2>{t.home.labTitle}</h2>
+          <p>{t.home.labSub}</p>
+        </div>
+        <ul class="tools">
+          <li><a href={href(lang, '/lab') + '#roi'}>{t.lab.roi.title}</a></li>
+          {(['audit', 'agent', 'doc'] as const).map((k) => <li><a href={href(lang, '/lab') + `#${k}`}>{t.lab.tools[k].name}</a></li>)}
+        </ul>
+        <a class="btn" href={href(lang, '/lab')}>{t.home.labCta}</a>
+      </div>
+      <Art name="workshop" sizes="(min-width: 900px) 55vw, 100vw" class="chapter-art" />
+    </div>
+  </section>
+
+  {site.testimonials.length > 0 && (
+    <section>
+      <div class="wrap">
+        <div class="head"><h2>{t.home.testimonialsTitle}</h2></div>
+        <div class="grid cols-3">
+          {site.testimonials.map((q) => (
+            <figure class="card">
+              <blockquote style="margin:0">{q.quote}</blockquote>
+              <figcaption class="tag">{q.name} · {q.role}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Close lang={lang} />
+</Base>
+
+<style is:global>
+  /* hero: the headline and its lead stand in the sky of the surveyor's valley (the top 36% of that print is
+     empty paper), where the gulls cross behind the words */
+  .hero { padding-block: clamp(20px, 2.6vw, 44px) 0; overflow: clip; }
+  .hero-text { position: relative; z-index: 1; }
+  .display { font-size: clamp(2.6rem, min(7.4vw, 340vw / var(--n)), 7.25rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .hero-foot { display: grid; gap: 24px; margin-top: clamp(24px, 3vw, 44px); }
+  .hero-foot .lead { margin: 0; }
+  .hero-art { width: 170%; margin: -28vw 0 0 -62%; }
+  .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
+  @media (min-width: 900px) {
+    .hero-foot { width: 46%; margin-left: auto; }
+    .hero-art { width: 100%; margin: -24vw 0 0; }
+  }
+
+  /* three lines that take ink as they come up the page */
+  .era { padding-block: clamp(72px, 11vw, 184px); }
+  .era-lines { font-size: clamp(2.2rem, 6.6vw, 6.5rem); line-height: 1.02; letter-spacing: -0.05em; }
+  .era-lines span { display: block; }
+  .era-sub { margin: clamp(28px, 4vw, 60px) 0 0 auto; width: min(100%, 34rem); text-wrap: balance; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--muted); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .era-lines span { animation: ink-in linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
+      @keyframes ink-in { from { opacity: 0.14; } }
+    }
+  }
+
+  /* chapters: a kind of work and its machine, the print running off the page's edge */
+  .chapters { padding-top: 0; }
+  .chapter { display: grid; gap: 28px clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(36px, 5vw, 80px); border-top: 1px solid var(--line-2); }
+  .chapter-name { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 0.9; letter-spacing: -0.06em; margin-block: 10px clamp(18px, 2vw, 28px); }
+  .chapter-hook { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 30rem; text-wrap: pretty; }
+  .chapter-d { color: var(--muted); margin-top: 14px; max-width: 30rem; }
+  .chapter .ticks { margin-block: 14px 26px; }
+  @media (min-width: 900px) {
+    .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .chapter-art { margin-right: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
+    .chapter:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .chapter:nth-of-type(even) .chapter-text { order: 2; }
+    .chapter:nth-of-type(even) .chapter-art { margin-right: 0; margin-left: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
+  }
+
+  .why h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: clamp(20px, 3vw, 44px); }
+  .work h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
+
+  /* the lab: a list of the tools, the workshop beside it */
+  .lab-in { display: grid; gap: 32px clamp(24px, 5vw, 88px); align-items: center; }
+  .lab-in .head { margin-bottom: 28px; }
+  .tools { margin-bottom: 32px; border-bottom: 1px solid var(--line-2); }
+  .tools a { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-top: 1px solid var(--line-2); text-decoration: none; font-size: clamp(1.1rem, 1.5vw, 1.3rem); letter-spacing: -0.015em; transition: padding 0.3s var(--out); }
+  .tools a::after { content: '→'; transition: translate 0.3s var(--out); }
+  .tools a:hover { padding-left: 10px; }
+  .tools a:hover::after { translate: 4px 0; }
+  @media (min-width: 900px) { .lab-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+</style>

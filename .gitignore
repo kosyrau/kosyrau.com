@@ -1,0 +1,36 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# CRM database and local secrets (the folder in the project root only: src/data is code)
+/data/
+
+# design drafts: the prototype with the design kit's files, screenshots and previews.
+# The engravings' originals (design/art/src) stay in the repository: scripts/art.mjs prints from them.
+design/home/
+design/art/out/
+design/art/preview/
+
+# internal brand notes: kept on disk, not published
+/docs/

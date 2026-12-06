@@ -1,0 +1,48 @@
+---
+// A print: an engraving from src/assets/art shown in the theme's ink, with its small moving details.
+import { Picture } from 'astro:assets';
+import { life } from '../data/art';
+
+interface Props {
+  /** file name in src/assets/art, without .webp */
+  name: string;
+  /** leave empty when the picture only decorates the text beside it */
+  alt?: string;
+  /** the first picture of the page: loaded at once instead of lazily */
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const prints = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', { eager: true });
+const { name, alt = '', eager = false, sizes = '(min-width: 1536px) 1536px, 100vw', class: cls } = Astro.props;
+const print = prints[`../assets/art/${name}.webp`];
+if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
+---
+
+<figure class:list={['art', cls]}>
+  <Picture
+    src={print.default}
+    alt={alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[640, 960, 1536]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  <Fragment set:html={life[name] ?? ''} />
+</figure>
+
+<script>
+  // the moving details run only while their print is on screen
+  const seen = new IntersectionObserver((all) => all.forEach((e) => e.target.toggleAttribute('data-live', e.isIntersecting)));
+  document.querySelectorAll<HTMLElement>('.art').forEach((a) => {
+    seen.observe(a);
+    // where the pointer is over the print: at night it carries a lantern (.art::after in global.css)
+    a.addEventListener('pointermove', (e) => {
+      const r = a.getBoundingClientRect();
+      a.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      a.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+</script>

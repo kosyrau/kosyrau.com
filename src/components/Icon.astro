@@ -1,0 +1,14 @@
+---
+// An engraved icon from src/assets/art/icons, printed in the theme's ink like every picture.
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** file name in src/assets/art/icons, without .webp */
+  name: string;
+}
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/art/icons/*.webp', { eager: true });
+const icon = icons[`../assets/art/icons/${Astro.props.name}.webp`];
+if (!icon) throw new Error(`Icon: no src/assets/art/icons/${Astro.props.name}.webp`);
+---
+
+<span class="icon" aria-hidden="true"><Image src={icon.default} alt="" widths={[96, 192, 256]} sizes="128px" /></span>

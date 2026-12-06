@@ -1,0 +1,130 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import ThemeBoot from '../components/ThemeBoot.astro';
+import { site } from '../data/site';
+import { store } from '../lib/crm';
+
+interface Props {
+  title: string;
+  /** false on the login page */
+  nav?: boolean;
+  /** full-width page: the pipeline board */
+  wide?: boolean;
+}
+const { title, nav = true, wide } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const dueNow = nav ? store.dueCount() : 0;
+const links = [
+  { url: '/crm', label: 'Воронка', on: path === '/crm' || path.startsWith('/crm/lead') },
+  { url: '/crm/list', label: 'Список' },
+  { url: '/crm/tasks', label: 'Задачи', badge: dueNow },
+  { url: '/crm/clients', label: 'Контакты' },
+  { url: '/crm/stats', label: 'Аналитика' },
+  { url: '/crm/auto', label: 'Автоматизация' },
+];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} — CRM</title>
+    <ThemeBoot />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-sans" preload={[{ subset: 'latin' }, { subset: 'cyrillic' }]} />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body class="crm">
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="logo" href="/crm">kosyrau<span>.crm</span></a>
+        {nav && (
+          <nav class="nav-links crm-nav" aria-label="CRM">
+            {links.map((l) => (
+              <a href={l.url} aria-current={(l.on ?? path === l.url) ? 'page' : undefined}>
+                {l.label}
+                {!!l.badge && <span class="badge" title="Задачи на сегодня и просроченные">{l.badge}</span>}
+              </a>
+            ))}
+            {site.portalUrl && <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>}
+            <a href="/">Сайт</a>
+          </nav>
+        )}
+        {nav && (
+          <form method="post" action="/crm/login" class="nav-end">
+            <input type="hidden" name="logout" value="1" />
+            <button class="btn btn-ghost btn-s" type="submit">Выйти</button>
+          </form>
+        )}
+      </div>
+    </header>
+    <main>
+      <div class:list={['crm-page', { wrap: !wide }]}><slot /></div>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  /* CRM-only styles: kept out of the public site's stylesheet. A working tool: its cards are boxes, its type is small */
+  .crm .card { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+  .crm h1 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .crm h3 { font-size: 1rem; }
+  .crm section { padding-block: 0; }
+  .crm-page { padding-block: 28px 64px; }
+  .crm-page:not(.wrap) { padding-inline: var(--gutter); }
+  .crm-nav { display: flex; overflow-x: auto; flex: 1; min-width: 0; }
+  .crm-nav a { white-space: nowrap; }
+  @media (max-width: 480px) { .crm .nav-end > .btn { display: inline-flex; } }
+  .badge { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: var(--err); color: #1a0b0a; font: 600 0.6875rem/1.2 var(--mono); }
+  .crm-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  .crm-head h1 { font-size: 1.5rem; margin-right: auto; }
+  .crm-head input[type='search'] { width: 220px; }
+  .crm h2 { font-size: 1rem; }
+  .table { display: grid; gap: 8px; }
+  .table > .card { display: grid; gap: 16px; align-items: center; padding: 12px 16px; }
+  @media (max-width: 820px) { .table > .card { grid-template-columns: 1fr !important; gap: 6px; } }
+  .due { font: 500 0.75rem/1.3 var(--mono); color: var(--muted); }
+  .due[data-state='none'], .due[data-state='late'] { color: var(--err); }
+  .due[data-state='today'] { color: var(--accent); }
+
+  /* pipeline board */
+  .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; align-items: start; padding-bottom: 12px; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: 12px; min-height: 60vh; transition: border-color 0.15s, background 0.15s; }
+  .col.over { border-color: var(--accent); background: var(--surface-2); }
+  .col > header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 2px 4px 10px; margin-bottom: 10px; border-bottom: 2px solid var(--line-2); }
+  .col[data-status='won'] > header { border-color: var(--accent); }
+  .col[data-status='lost'] > header { border-color: var(--err); }
+  .col > header span { font: 500 0.75rem/1 var(--mono); color: var(--muted); white-space: nowrap; }
+  .deals { display: grid; gap: 8px; }
+  .deal { display: grid; gap: 4px; padding: 12px; color: inherit; text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-m); font-size: 0.875rem; cursor: grab; transition: transform 0.15s, border-color 0.15s; }
+  .deal:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .deal.dragging { opacity: 0.4; }
+  .deal b { font-size: 0.9375rem; }
+  .deal-foot { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-top: 4px; }
+  dialog:not([open]) { display: none; }
+  dialog.card { margin: auto; width: min(480px, 100% - 32px); color: var(--text); }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+  /* deal card: tasks and feed */
+  .task { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .task > span { flex: 1; min-width: 0; }
+  .feed { display: grid; gap: 0; }
+  .feed li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .feed time { font: 500 0.75rem/1.6 var(--mono); color: var(--faint); }
+  .feed .note { white-space: pre-wrap; color: var(--text); background: var(--surface-2); border-radius: var(--r-s); padding: 8px 10px; }
+  .inline { display: flex; flex-wrap: wrap; gap: 8px; }
+  .inline > input:not([type='date']), .inline > textarea { flex: 1; min-width: 160px; }
+  .inline > input[type='date'] { width: auto; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; }
+
+  /* analytics */
+  .bars { display: grid; gap: 10px; }
+  .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 150px; gap: 12px; align-items: center; font-size: 0.9375rem; }
+  .bar i { display: block; height: 10px; min-width: 2px; border-radius: 999px; background: var(--accent); }
+  .bar[data-status='lost'] i { background: var(--err); }
+  .bar span:last-child { text-align: right; color: var(--muted); font: 500 0.8125rem/1 var(--mono); }
+  .kpi { font-size: 1.75rem; font-weight: 600; }
+</style>
