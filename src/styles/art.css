@@ -70,6 +70,17 @@
 .life-puff img { position: relative; filter: url(#print); }
 .lens .life-puff img { filter: url(#print-alt); }
 @keyframes life-puff { 0% { opacity: 0; translate: 0 0; scale: 0.3; rotate: -8deg; } 14% { opacity: 1; } 60% { opacity: 0.7; } 100% { opacity: 0; translate: var(--dx, -3cqw) var(--dy, -9cqw); scale: 1.7; rotate: 10deg; } }
+/* the smoke of an engine under way: it lifts off the funnel, then lies back along the train instead of climbing.
+   A path of straight pieces run at one speed, so the puff turns without a stop. */
+.life-trail { animation-name: life-trail; animation-timing-function: linear; }
+@keyframes life-trail {
+  0% { opacity: 0; translate: 0 0; scale: 0.3; rotate: -8deg; }
+  10% { opacity: 1; translate: calc(var(--dx) * 0.06) calc(var(--dy) * 0.45); }
+  22% { translate: calc(var(--dx) * 0.17) calc(var(--dy) * 0.8); scale: 0.8; }
+  40% { translate: calc(var(--dx) * 0.36) calc(var(--dy) * 0.95); }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); scale: 1.1; rotate: 10deg; }
+}
 /* fog passes over the picture: paper, not ink, so it hides what is behind it */
 .life-fog { aspect-ratio: 2.4; background: radial-gradient(closest-side, var(--p) 25%, transparent); animation: life-fog var(--t, 38s) var(--ease) infinite alternate; animation-delay: var(--d, 0s); }
 @keyframes life-fog { from { translate: 0 0; opacity: 0.3; } to { translate: var(--dx, 10cqw) -1cqw; opacity: 0.85; } }

@@ -19,9 +19,10 @@ const pic = (img: string) => `<img src="/art/life/${img}.webp" alt="" ${sizes[im
 const flock = (v: Vars, gulls: [number, number, number][], cls = 'life-day') =>
   el(`life-flock ${cls}`, v, gulls.map(([x, y, w], i) => `<i class="gull" style="${css({ ...at(x, y, w), d: `${-1.37 * i}s`, beat: `${0.84 + ((i * 7) % 5) * 0.06}s`, bob: `${2.8 + ((i * 3) % 4) * 0.5}s` })}"><b></b><b></b><b></b><b></b></i>`).join(''));
 
-/** steam from a chimney at [x, y]: `n` puffs `w` wide, one after another, drifting dx/dy cqw */
-const steam = (x: number, y: number, w: number, dx: number, dy: number, n = 5, t = 7) =>
-  Array.from({ length: n }, (_, i) => el('life-puff', { ...at(x - w / 2, y - w * 1.85, w), dx: `${dx * (0.7 + (i % 3) * 0.3)}cqw`, dy: `${dy}cqw`, t: `${t}s`, d: `${(-t / n) * i}s` }, pic('puff'))).join('');
+/** steam from a chimney at [x, y]: `n` puffs `w` wide, one after another, drifting dx/dy cqw.
+ *  `trail`: the smoke of an engine under way, which lifts off the funnel and then lies back level along the train */
+const steam = (x: number, y: number, w: number, dx: number, dy: number, n = 5, t = 7, trail = false) =>
+  Array.from({ length: n }, (_, i) => el(`life-puff${trail ? ' life-trail' : ''}`, { ...at(x - w / 2, y - w * 1.85, w), dx: `${dx * (0.7 + (i % 3) * 0.3)}cqw`, dy: `${dy}cqw`, t: `${t}s`, d: `${(-t / n) * i}s` }, pic('puff'))).join('');
 
 /** n points spread over a box of the picture, the same on every build */
 const scatter = (n: number, [x0, y0, x1, y1]: number[], seed = 1): Pt[] => {
@@ -63,8 +64,8 @@ export const life: Record<string, string> = {
   surveyor:
     stars([2, 3, 98, 38]) +
     flock({ ...at(-20, 14, 18), dx: '135cqw', t: '46s' }, [[0, 30, 15], [24, 6, 17], [47, 44, 14], [72, 18, 17]]) +
-    // the engine's funnel: the smoke trails back over the carriages, as the drawn smoke does
-    steam(40.4, 55.5, 2.6, -5.4, -3.2, 5, 6) +
+    // the engine's funnel: the drawn smoke lies level over the carriages (to 30% across, 51-54% down), and the puffs run along it
+    steam(40.4, 55.5, 1.5, -7.6, -1.3, 5, 6, true) +
     // the mill's chimney
     steam(87.4, 65.4, 2.2, 2.4, -3.8, 4, 8) +
     // pole to pole; between the first two the wires run behind a tree

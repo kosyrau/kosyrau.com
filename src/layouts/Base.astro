@@ -6,6 +6,7 @@ import '../styles/art.css';
 import { locales, langNames, href, useT, type Lang } from '../i18n';
 import { site } from '../data/site';
 import AiBox from '../components/AiBox.astro';
+import Logo from '../components/Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -44,7 +45,9 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     <meta property="og:url" content={abs(lang)} />
     <meta property="og:locale" content={lang} />
     <ThemeBoot />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {/* only the alphabet this page is set in: Latin, plus Cyrillic for Russian */}
     <Font cssVariable="--font-sans" preload={[{ subset: 'latin' }, ...(lang === 'ru' ? [{ subset: 'cyrillic' }] : [])]} />
@@ -81,7 +84,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     </svg>
     <header class="nav">
       <div class="wrap nav-in">
-        <a class="logo" href={href(lang)}>kosyrau</a>
+        <Logo href={href(lang)} />
         <nav class="nav-links" aria-label={t.nav.menu}>
           {links.map((l) => <a href={l.url} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
         </nav>
@@ -120,7 +123,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
       <div class="wrap">
         <div class="foot">
           <div>
-            <a class="logo" href={href(lang)}>kosyrau</a>
+            <Logo href={href(lang)} copy />
             <p>{t.footer.tagline}</p>
           </div>
           {/* its own name, so a screen reader's list of landmarks tells it from the menu in the header */}
