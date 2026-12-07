@@ -31,7 +31,8 @@ const c = t.checkout;
       <div class="card" id="pay" data-client={PAYPAL_CLIENT_ID ?? ''} data-service={svc.id} data-paid={`${c.paid} ${c.next}`} data-failed={c.failed}>
         {PAYPAL_CLIENT_ID ? (
           <>
-            <div id="paypal" style="background:#fff;border-radius:var(--r-m);padding:16px;min-height:120px"></div>
+            {/* not id="paypal": an element's id is also a global of that name, and PayPal's script takes the global `paypal` for an earlier copy of itself and stops */}
+            <div id="pay-buttons" style="background:#fff;border-radius:var(--r-m);padding:16px;min-height:120px"></div>
             <p class="status" role="status"></p>
             <p class="note">{c.secure}</p>
           </>
@@ -61,8 +62,11 @@ const c = t.checkout;
     const sdk = document.createElement('script');
     sdk.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(client)}&currency=USD&intent=capture&components=buttons`;
     sdk.onerror = () => say('err', failed!);
-    sdk.onload = () =>
-      (window as any).paypal
+    sdk.onload = () => {
+      const paypal = (window as any).paypal;
+      // the script came but did not start (an ad blocker, a clash on the page): say so instead of an empty box
+      if (!paypal?.Buttons) return say('err', failed!);
+      paypal
         .Buttons({
           createOrder: async () => {
             const { id } = await post('/api/paypal/order', { service });
@@ -72,12 +76,13 @@ const c = t.checkout;
           onApprove: async (data: { orderID: string }) => {
             const res = await post('/api/paypal/capture', { orderID: data.orderID });
             if (!res.ok) return say('err', failed!);
-            document.getElementById('paypal')!.remove();
+            document.getElementById('pay-buttons')!.remove();
             say('ok', paid!);
           },
           onError: () => say('err', failed!),
         })
-        .render('#paypal');
+        .render('#pay-buttons');
+    };
     document.head.append(sdk);
   }
 </script>
