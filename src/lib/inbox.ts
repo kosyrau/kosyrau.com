@@ -55,6 +55,33 @@ export function reply(text: string) {
   return (fresh || text.trim()).slice(0, 10_000);
 }
 
+// shortcut: only the entities mail programs commonly write are decoded and the rest stay as written; take a decoder library if letters start showing `&name;`
+const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', laquo: '«', raquo: '»', hellip: '…' };
+const entity = (all: string, e: string) => {
+  if (e[0] !== '#') return ENTITY[e.toLowerCase()] ?? all;
+  const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+  return code <= 0x10ffff ? String.fromCodePoint(code) : all;
+};
+/**
+ * The text of a letter that came as HTML only: block ends become line breaks and the markup goes.
+ * Like reply(), it keeps what stands above the quoted earlier letter, or everything when nothing does.
+ * Every pattern ends at the closing mark or at the end of the text, so a broken letter cannot make it crawl.
+ */
+export function plainOf(html: string) {
+  const text = (s: string) =>
+    s
+      .replace(/<(head|style|script)\b[\s\S]*?(?:<\/\1>|$)|<!--[\s\S]*?(?:-->|$)/gi, '')
+      .replace(/<br\s*\/?>|<\/(p|div|tr|li|h[1-6])>/gi, '\n')
+      .replace(/<[^>]*(?:>|$)/g, '')
+      .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, entity)
+      .replace(/[ \t\u00a0]+/g, ' ')
+      .replace(/ ?\n ?/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  const quote = html.search(/<blockquote\b/i);
+  return (quote > 0 && text(html.slice(0, quote))) || text(html);
+}
+
 /** A letter from a known contact goes to the feed of their deal; other senders are not the CRM's business. Returns the deal. */
 export function onMail(store: Store, m: { from: string; subject: string; text: string }) {
   const lead = store.dealOf('email', m.from);

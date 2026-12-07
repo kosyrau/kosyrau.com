@@ -9,7 +9,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createStore, day } from './db.ts';
-import { onTelegram, onMail, reply } from './inbox.ts';
+import { onTelegram, onMail, reply, plainOf } from './inbox.ts';
 import { sendMail } from './mail.ts';
 import { issue, valid, same } from './auth.ts';
 
@@ -291,6 +291,16 @@ test('incoming Telegram messages and letters find their deal', () => {
   assert.equal(won < open, true);
   assert.equal(reply('Да, подходит\n\nпн, 7 дек. 2026 г. в 10:00, Vitali <v@kosyrau.com>:\n> Привет'), 'Да, подходит');
   assert.equal(reply('> only a quote'), '> only a quote', 'nothing above the quote: keep the text');
+});
+
+test('a letter that came as HTML only is read as text', () => {
+  const html =
+    '<html><head><style>p{color:red}</style></head><body><div>Да, подходит &amp; спасибо!<br>Жду&nbsp;счёт &#8212; Анна</div>' +
+    '<p>Tom &lt;tom@example.com&gt; &bogus; &#99999999;</p><blockquote>Привет<blockquote>старое</blockquote>ещё</blockquote><!-- x --></body></html>';
+  assert.equal(plainOf(html), 'Да, подходит & спасибо!\nЖду счёт — Анна\nTom <tom@example.com> &bogus; &#99999999;');
+  assert.equal(plainOf('<blockquote>only a quote</blockquote>'), 'only a quote', 'nothing above the quote: keep the text');
+  assert.equal(plainOf('<p>broken <style>p{} <!-- never closed <b'), 'broken');
+  assert.equal(reply(plainOf('<div>Looks good.</div><div>On Mon, Dec 7, 2026 Vitali &lt;v@kosyrau.com&gt; wrote:</div><blockquote>Here is the quote</blockquote>')), 'Looks good.');
 });
 
 test('a mail server that cannot be reached is named in the error', async () => {

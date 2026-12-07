@@ -2,6 +2,7 @@
 import { text as read } from 'node:stream/consumers';
 import nodemailer from 'nodemailer';
 import { ImapFlow, type MessageStructureObject } from 'imapflow';
+import { plainOf } from './inbox.ts';
 
 /** `user` and `pass` open the mailbox (IMAP); `send` is the login of a relay when letters do not leave through the mailbox's own server */
 export type MailCfg = { user: string; pass: string; smtp: string; port: number; send?: { user: string; pass: string }; imap: string; from: string };
@@ -25,8 +26,9 @@ export const sendMail = (cfg: MailCfg, to: string, subject: string, text: string
       throw err?.command === 'CONN' ? new Error(`нет связи с ${cfg.smtp}:${cfg.port} — хостинг может закрывать исходящую почту (порты SMTP)`) : err;
     });
 
-/** the body part that holds the plain text of a letter */
-const plain = (n: MessageStructureObject): string | undefined => (n.type === 'text/plain' && n.disposition !== 'attachment' ? (n.part ?? '1') : n.childNodes?.map(plain).find(Boolean));
+/** the body part of this type that is not an attached file */
+const part = (n: MessageStructureObject, type: string): string | undefined =>
+  n.type === type && n.disposition !== 'attachment' ? (n.part ?? '1') : n.childNodes?.map((c) => part(c, type)).find(Boolean);
 
 /**
  * Letters that came to the inbox after `cursor` ("<uidvalidity>:<last uid>") from the senders `wanted` accepts.
@@ -48,9 +50,14 @@ export async function fetchMail(cfg: MailCfg, cursor: string | undefined, wanted
       for (const m of fresh) {
         const from = m.envelope?.from?.[0]?.address?.toLowerCase() ?? '';
         if (!wanted(from)) continue;
-        const part = m.bodyStructure && plain(m.bodyStructure);
-        const { content } = part ? await client.download(String(m.uid), part, { uid: true, maxBytes: 200_000 }) : {};
-        letters.push({ from, subject: m.envelope?.subject ?? '', text: content ? await read(content) : '(В письме нет текстовой версии: откройте его в почте.)' });
+        const body = async (type: string, maxBytes: number) => {
+          const id = m.bodyStructure && part(m.bodyStructure, type);
+          const { content } = id ? await client.download(String(m.uid), id, { uid: true, maxBytes }) : {};
+          return content ? read(content) : '';
+        };
+        // relays and some mail programs send HTML only, or leave the text part blank
+        const text = (await body('text/plain', 200_000)).trim() || plainOf(await body('text/html', 500_000));
+        letters.push({ from, subject: m.envelope?.subject ?? '', text: text || '(В письме нет текста: откройте его в почте.)' });
       }
       return { cursor: `${box.uidValidity}:${Math.max(Number(last), ...fresh.map((m) => m.uid))}`, letters };
     } finally {
