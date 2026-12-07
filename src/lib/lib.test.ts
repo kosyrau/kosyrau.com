@@ -23,7 +23,7 @@ function fakePayPal(apiResponse: unknown, status = 201) {
 const captured = (value: string, status = 'COMPLETED') => ({
   status: 'COMPLETED',
   payer: { email_address: 'buyer@example.com', name: { given_name: 'A', surname: 'B' } },
-  purchase_units: [{ reference_id: 'audit', payments: { captures: [{ id: 'CAP1', status, amount: { currency_code: 'USD', value } }] } }],
+  purchase_units: [{ reference_id: 'audit', custom_id: '42', payments: { captures: [{ id: 'CAP1', status, amount: { currency_code: 'USD', value } }] } }],
 });
 const priceOf = (id: string) => (id === 'audit' ? 950 : undefined);
 
@@ -58,18 +58,35 @@ test('rate limit blocks after max calls per key', () => {
   assert.ok(allow('other', 2));
 });
 
-test('createOrder sends the catalogue price to the sandbox API', async () => {
-  const calls = fakePayPal({ id: 'ORDER12345' });
-  assert.equal(await createOrder(cfg, { id: 'audit', price: 950, description: 'AI Business Audit' }), 'ORDER12345');
+test('createOrder sends the catalogue price and the buyer, and returns the page to pay on', async () => {
+  const item = { id: 'audit', price: 950, description: 'AI Business Audit' };
+  const buyer = { ref: '42', email: 'ann@example.com', brand: 'kosyrau.com', back: 'https://kosyrau.com/checkout/audit', cancel: 'https://kosyrau.com/checkout/audit?cancelled=1' };
+  const page = 'https://www.sandbox.paypal.com/checkoutnow?token=ORDER12345';
+  const calls = fakePayPal({ id: 'ORDER12345', links: [{ rel: 'self', href: 'https://api' }, { rel: 'payer-action', href: page }] });
+  assert.deepEqual(await createOrder(cfg, item, buyer), { id: 'ORDER12345', url: page });
   assert.match(calls[1].url, /^https:\/\/api-m\.sandbox\.paypal\.com\/v2\/checkout\/orders$/);
-  assert.deepEqual(calls[1].body.purchase_units[0].amount, { currency_code: 'USD', value: '950.00' });
-  assert.equal(calls[1].body.purchase_units[0].reference_id, 'audit');
+  const unit = calls[1].body.purchase_units[0];
+  assert.deepEqual(unit.amount, { currency_code: 'USD', value: '950.00' });
+  assert.equal(unit.reference_id, 'audit');
+  assert.equal(unit.custom_id, '42', 'the deal comes back with the payment');
+  const { email_address, experience_context } = calls[1].body.payment_source.paypal;
+  assert.equal(email_address, 'ann@example.com');
+  assert.equal(experience_context.return_url, buyer.back);
+  assert.equal(experience_context.cancel_url, buyer.cancel);
+
+  const odd = fakePayPal({ id: 'ORDER12345', links: [{ rel: 'approve', href: page }] });
+  assert.equal((await createOrder(cfg, item, { ...buyer, ref: '', email: 'имя@почта.рф' })).url, page, 'the older name of the link');
+  assert.ok(!('custom_id' in odd[1].body.purchase_units[0]), 'no deal: nothing sent, not an empty id');
+  assert.ok(!('email_address' in odd[1].body.payment_source.paypal), 'an address PayPal may refuse is left out');
+
+  fakePayPal({ id: 'ORDER12345' });
+  await assert.rejects(createOrder(cfg, item, buyer), /create order failed/, 'an order without a page to pay on');
 });
 
 test('captureOrder accepts only a completed capture for the exact price', async () => {
   fakePayPal(captured('950.00'));
   const okRes = await captureOrder(cfg, 'ORDER12345', priceOf);
-  assert.ok(okRes.ok && okRes.service === 'audit' && okRes.payerEmail === 'buyer@example.com');
+  assert.ok(okRes.ok && okRes.service === 'audit' && okRes.payerEmail === 'buyer@example.com' && okRes.ref === '42');
 
   fakePayPal(captured('1.00'));
   assert.equal((await captureOrder(cfg, 'ORDER12345', priceOf)).ok, false, 'wrong amount');
@@ -79,6 +96,9 @@ test('captureOrder accepts only a completed capture for the exact price', async 
 
   fakePayPal({ name: 'UNPROCESSABLE_ENTITY' }, 422);
   assert.equal((await captureOrder(cfg, 'ORDER12345', priceOf)).ok, false, 'PayPal error');
+
+  fakePayPal({ name: 'UNPROCESSABLE_ENTITY', details: [{ issue: 'ORDER_ALREADY_CAPTURED' }] }, 422);
+  assert.deepEqual(await captureOrder(cfg, 'ORDER12345', priceOf), { ok: false, issue: 'ORDER_ALREADY_CAPTURED' }, 'a refusal says why');
 
   const calls = fakePayPal(captured('950.00'));
   assert.equal((await captureOrder(cfg, '../v1/evil', priceOf)).ok, false, 'malformed id');

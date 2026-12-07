@@ -567,7 +567,14 @@
     "failed": "The payment did not go through. You have not been charged.",
     "unavailable": "Online payment is not connected yet. Send a request and I will invoice you.",
     "contact": "Send a request",
-    "secure": "The payment is processed by PayPal. Card details never reach this site."
+    "secure": "The payment is processed by PayPal. Card details never reach this site.",
+    "details": "Your details",
+    "note": "Anything I should know before we start",
+    "after": "After the payment I will write to this email address to schedule the work.",
+    "pay": "Pay with PayPal",
+    "opening": "Opening PayPal…",
+    "cancelled": "The payment was cancelled. You have not been charged.",
+    "agree": "I have read and agree to the <terms>Terms of service</terms> and the <privacy>Privacy policy</privacy>."
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -576,7 +583,9 @@
     "tagline": "Less manual work. More intelligent business.",
     "art": "The engravings are new: drawn by AI in the manner of the 1850s, then set in motion by hand.",
     "motionOff": "Pause motion",
-    "motionOn": "Play motion"
+    "motionOn": "Play motion",
+    "terms": "Terms",
+    "privacy": "Privacy"
   },
   "notFound": {
     "h1": "The bridge is out",

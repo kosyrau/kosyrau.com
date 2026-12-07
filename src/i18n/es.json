@@ -567,7 +567,14 @@
     "failed": "El pago no se completó. No se le ha cobrado nada.",
     "unavailable": "El pago en línea todavía no está conectado. Envíe una solicitud y le haré llegar la factura.",
     "contact": "Enviar una solicitud",
-    "secure": "PayPal procesa el pago. Los datos de la tarjeta nunca llegan a este sitio."
+    "secure": "PayPal procesa el pago. Los datos de la tarjeta nunca llegan a este sitio.",
+    "details": "Sus datos",
+    "note": "Lo que debo saber antes de empezar",
+    "after": "Después del pago le escribiré a este correo para programar el trabajo.",
+    "pay": "Pagar con PayPal",
+    "opening": "Abriendo PayPal…",
+    "cancelled": "El pago se canceló. No se le ha cobrado nada.",
+    "agree": "He leído y acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>."
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -576,7 +583,9 @@
     "tagline": "Less manual work. More intelligent business.",
     "art": "Los grabados son nuevos: dibujados por IA al estilo de la década de 1850 y luego animados a mano.",
     "motionOff": "Pausar la animación",
-    "motionOn": "Reanudar la animación"
+    "motionOn": "Reanudar la animación",
+    "terms": "Términos",
+    "privacy": "Privacidad"
   },
   "notFound": {
     "h1": "El puente está caído",

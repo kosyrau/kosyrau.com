@@ -196,6 +196,10 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
           <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
           <span>{t.footer.art}</span>
           <span>{t.footer.trademarks}</span>
+          <span class="row">
+            <a class="quiet" href={href(lang, '/terms')}>{t.footer.terms}</a>
+            <a class="quiet" href={href(lang, '/privacy')}>{t.footer.privacy}</a>
+          </span>
           {/* everything that moves by itself can be stopped here (and stays stopped on the next visit) */}
           <button class="quiet" type="button" id="motion" data-off={t.footer.motionOff} data-on={t.footer.motionOn}>{t.footer.motionOff}</button>
         </div>

@@ -1,0 +1,95 @@
+---
+// The buyer's details and the way to PayPal: inside the sheet on the Services page, and on the checkout page itself.
+import { useT, href, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** the service being paid for; the sheet sets it (and the price) when it opens */
+  service?: string;
+  price?: string;
+  /** how the last attempt ended, when PayPal sent the buyer back without a payment */
+  state?: 'cancelled' | 'failed';
+}
+const { lang, service = '', price = '', state } = Astro.props;
+const t = useT(lang);
+const c = t.checkout;
+// the two documents are named inside the sentence, so each language keeps its own grammar
+const agree = c.agree.replace(/<(terms|privacy)>(.*?)<\/\1>/g, (_, doc, text) => `<a href="${href(lang, `/${doc}`)}" target="_blank">${text}</a>`);
+---
+
+<form class="form pay" data-lang={lang} data-opening={c.opening} data-failed={c.failed}>
+  <p class="pay-after">{c.after}</p>
+  <fieldset>
+    <legend>{c.details}</legend>
+    <div class="pay-fields">
+      <label>{t.contact.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
+      <label>{t.contact.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+      <label>{c.note} ({t.contact.optional})<textarea name="note" rows="2" maxlength="2000"></textarea></label>
+    </div>
+  </fieldset>
+  <!-- honeypot: people never see it, bots fill it -->
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <input type="hidden" name="service" value={service} />
+  <p class="pay-total"><span>{c.total}</span><b data-price>{price}</b></p>
+  <label class="pay-agree"><input type="checkbox" name="agree" required /><span set:html={agree} /></label>
+  <button class="btn" type="submit">{c.pay}</button>
+  <p class="status" role="status" data-state={state === 'failed' ? 'err' : undefined}>{state && c[state]}</p>
+  <p class="note">{c.secure}</p>
+</form>
+
+<style is:global>
+  .pay { gap: 20px; }
+  /* what happens after the payment is said first, on a slip of its own */
+  .pay .pay-after { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--text); font-size: 0.9375rem; }
+  .pay fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pay legend { padding: 0; margin-bottom: 10px; color: var(--text); font-weight: 500; }
+  /* the fields share one frame, a hairline between them */
+  .pay-fields { border: 1px solid var(--line-2); border-radius: var(--r-m); overflow: hidden; }
+  .pay-fields label { gap: 2px; padding: 10px 14px 0; font-size: 0.8125rem; transition: background 0.15s; }
+  .pay-fields label + label { border-top: 1px solid var(--line-2); }
+  .pay-fields input, .pay-fields textarea { border: 0; border-radius: 0; background: none; padding: 2px 0 12px; }
+  .pay-fields textarea { min-height: 0; resize: none; }
+  /* the frame clips an outline, so the row that has the keyboard is marked from the inside */
+  .pay-fields input:focus-visible, .pay-fields textarea:focus-visible { outline: none; background: none; }
+  .pay-fields label:focus-within { background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  .pay .pay-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line-2); color: var(--muted); }
+  .pay-total b { color: var(--text); font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .pay-agree { grid-template-columns: auto 1fr; gap: 12px; align-items: start; color: var(--text); cursor: pointer; }
+  .pay-agree input { width: 18px; height: 18px; margin: 2px 0 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+  .pay-agree a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .pay .btn { width: 100%; padding-block: 16px; font-size: 1rem; }
+  .pay .status:empty { display: none; }
+  .pay .note { font-size: 0.875rem; }
+</style>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.pay')) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const say = (text: string, state = '') => {
+      status.dataset.state = state;
+      status.textContent = text;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      say(form.dataset.opening!);
+      let url: unknown;
+      try {
+        const body = { ...Object.fromEntries(new FormData(form)), agree: true, lang: form.dataset.lang };
+        const res = await fetch('/api/paypal/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        url = (await res.json()).url;
+      } catch {}
+      // the button stays off while PayPal's page loads, so the order is not made twice
+      if (typeof url === 'string') return location.assign(url);
+      say(form.dataset.failed!, 'err');
+      button.disabled = false;
+    });
+    // Back from PayPal brings this page out of the browser's memory as it was left: let the buyer try again
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      button.disabled = false;
+      say('');
+    });
+  }
+</script>

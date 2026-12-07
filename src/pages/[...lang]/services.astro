@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Plans from '../../components/Plans.astro';
 import Framework from '../../components/Framework.astro';
 import Close from '../../components/Close.astro';
+import PaySheet from '../../components/PaySheet.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { services } from '../../data/services';
 
@@ -47,7 +48,7 @@ const ld = [
                 {money(lang, svc.price)}
               </p>
               {svc.buy ? (
-                <a class="btn" href={href(lang, `/checkout/${svc.id}`)} data-astro-prefetch="false">{s.buy}</a>
+                <a class="btn" href={href(lang, `/checkout/${svc.id}`)} data-astro-prefetch="false" data-pay={svc.id} data-name={it.name} data-price={money(lang, svc.price)}>{s.buy}</a>
               ) : (
                 <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=${svc.id}`}>{s.quote}</a>
               )}
@@ -91,4 +92,5 @@ const ld = [
   </section>
 
   <Close lang={lang} />
+  <PaySheet lang={lang} />
 </Base>

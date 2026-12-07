@@ -567,7 +567,14 @@
     "failed": "Die Zahlung ist nicht durchgegangen. Es wurde nichts abgebucht.",
     "unavailable": "Die Online-Zahlung ist noch nicht angebunden. Senden Sie eine Anfrage, und ich stelle Ihnen eine Rechnung.",
     "contact": "Anfrage senden",
-    "secure": "Die Zahlung wird von PayPal abgewickelt. Kartendaten gelangen nie auf diese Website."
+    "secure": "Die Zahlung wird von PayPal abgewickelt. Kartendaten gelangen nie auf diese Website.",
+    "details": "Ihre Angaben",
+    "note": "Was ich vor dem Start wissen sollte",
+    "after": "Nach der Zahlung schreibe ich an diese E-Mail-Adresse, um die Arbeit zu planen.",
+    "pay": "Mit PayPal bezahlen",
+    "opening": "PayPal wird geöffnet…",
+    "cancelled": "Die Zahlung wurde abgebrochen. Es wurde nichts abgebucht.",
+    "agree": "Ich stimme den <terms>Nutzungsbedingungen</terms> zu und habe die <privacy>Datenschutzerklärung</privacy> gelesen."
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
@@ -576,7 +583,9 @@
     "tagline": "Less manual work. More intelligent business.",
     "art": "Die Stiche sind neu: von KI im Stil der 1850er-Jahre gezeichnet, dann von Hand in Bewegung gesetzt.",
     "motionOff": "Animation anhalten",
-    "motionOn": "Animation fortsetzen"
+    "motionOn": "Animation fortsetzen",
+    "terms": "Bedingungen",
+    "privacy": "Datenschutz"
   },
   "notFound": {
     "h1": "Hier fehlt die Brücke",

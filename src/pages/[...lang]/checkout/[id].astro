@@ -1,10 +1,15 @@
 ---
-// Rendered on the server so the PayPal client id is read at run time, not baked into the build.
-import { PAYPAL_CLIENT_ID } from 'astro:env/server';
+// Rendered on the server: PayPal's keys are read at run time, and this is the page PayPal sends the buyer back to.
+// The payment is taken here, on the way in.
+import { PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_ENV } from 'astro:env/server';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import PayForm from '../../../components/PayForm.astro';
 import { isLang, useT, href, money, type Lang } from '../../../i18n';
 import { buyable } from '../../../data/services';
+import { allow } from '../../../lib/limit';
+import { store, notify, move } from '../../../lib/crm';
+import { captureOrder } from '../../../lib/paypal';
 
 export const prerender = false;
 
@@ -16,6 +21,47 @@ const lang: Lang = param ?? 'en';
 const t = useT(lang);
 const it = t.services.items[svc.id];
 const c = t.checkout;
+const q = Astro.url.searchParams;
+const on = !!(PAYPAL_CLIENT_ID && PAYPAL_SECRET);
+
+/** Takes the money for an order the buyer approved at PayPal and marks their deal as won. */
+async function settle(orderId: string): Promise<'paid' | 'cancelled' | 'failed'> {
+  if (!allow(`pay:${Astro.clientAddress}`, 20)) return 'failed';
+  try {
+    const r = await captureOrder({ clientId: PAYPAL_CLIENT_ID!, secret: PAYPAL_SECRET!, env: PAYPAL_ENV }, orderId, (s) => buyable(s)?.price);
+    // a second visit to the same address: the first one took the payment and recorded it
+    if (!r.ok) return r.issue === 'ORDER_ALREADY_CAPTURED' ? 'paid' : r.issue === 'ORDER_NOT_APPROVED' ? 'cancelled' : 'failed';
+    const line = `Paid online. PayPal order ${orderId}, capture ${r.captureId} (${r.captureStatus}). Payer: ${[r.payerName, r.payerEmail].filter(Boolean).join(', ')}`;
+    // The money is already taken and recorded by PayPal; a CRM hiccup must not turn that into an error page.
+    try {
+      const lead = Number(r.ref);
+      if (lead && store.lead(lead)) {
+        // shortcut: the CRM store is being rewritten on another branch: a deal's feed is written with `note` today
+        // and with `say` once that lands. Keep the one call that exists then.
+        const feed = store as unknown as { say?: (lead: number, kind: 'note', text: string) => void; note?: (lead: number, text: string) => void };
+        if (feed.say) feed.say(lead, 'note', line);
+        else feed.note?.(lead, line);
+        await move(lead, 'won');
+      } else {
+        // the order was made without a deal (the CRM was down then): keep what PayPal knows about the payer
+        store.addLead({ name: r.payerName || r.payerEmail || 'PayPal buyer', email: r.payerEmail ?? `order-${orderId}@paypal.invalid`, message: line, service: r.service, source: 'payment', status: 'won', amount: Number(r.amount) });
+      }
+    } catch (err) {
+      console.error('[paypal] paid but not saved to CRM:', String(err), orderId);
+    }
+    notify({ type: 'payment', orderId, at: new Date().toISOString(), ...r });
+    return 'paid';
+  } catch (err) {
+    console.error('[paypal]', String(err));
+    return 'failed';
+  }
+}
+
+const here = href(lang, `/checkout/${svc.id}`);
+const token = q.get('token');
+// back from PayPal: take the payment, then leave this address, so a reload cannot ask for it again
+if (on && token && !q.has('cancelled')) return Astro.redirect(`${here}?${await settle(token)}=1`, 303);
+const state = (['paid', 'cancelled', 'failed'] as const).find((s) => q.has(s));
 ---
 
 <Base lang={lang} path={`/checkout/${svc.id}`} title={`${c.h1}: ${it.name}`} noindex>
@@ -26,16 +72,17 @@ const c = t.checkout;
         <h2>{it.name}</h2>
         <p>{it.d}</p>
         <ul class="ticks">{it.includes.map((x) => <li>{x}</li>)}</ul>
-        <p class="price"><small>{c.total}: </small>{money(lang, svc.price)}</p>
+        {/* the form names the total next to its button; without the form the price stands here */}
+        {(state === 'paid' || !on) && <p class="price"><small>{c.total}: </small>{money(lang, svc.price)}</p>}
       </div>
-      <div class="card" id="pay" data-client={PAYPAL_CLIENT_ID ?? ''} data-service={svc.id} data-paid={`${c.paid} ${c.next}`} data-failed={c.failed}>
-        {PAYPAL_CLIENT_ID ? (
+      <div class:list={['card', state === 'paid' && 'svc']}>
+        {state === 'paid' ? (
           <>
-            {/* not id="paypal": an element's id is also a global of that name, and PayPal's script takes the global `paypal` for an earlier copy of itself and stops */}
-            <div id="pay-buttons" style="background:#fff;border-radius:var(--r-m);padding:16px;min-height:120px"></div>
-            <p class="status" role="status"></p>
-            <p class="note">{c.secure}</p>
+            <h2>{c.paid}</h2>
+            <p>{c.next}</p>
           </>
+        ) : on ? (
+          <PayForm lang={lang} service={svc.id} price={money(lang, svc.price)} state={state} />
         ) : (
           <>
             <p>{c.unavailable}</p>
@@ -46,43 +93,3 @@ const c = t.checkout;
     </div>
   </section>
 </Base>
-
-<script>
-  const box = document.querySelector<HTMLElement>('#pay')!;
-  const { client, service, paid, failed } = box.dataset;
-  const status = box.querySelector<HTMLElement>('.status');
-  const say = (state: 'ok' | 'err', text: string) => {
-    status!.dataset.state = state;
-    status!.textContent = text;
-  };
-  const post = (url: string, body: unknown) =>
-    fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
-
-  if (client) {
-    const sdk = document.createElement('script');
-    sdk.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(client)}&currency=USD&intent=capture&components=buttons`;
-    sdk.onerror = () => say('err', failed!);
-    sdk.onload = () => {
-      const paypal = (window as any).paypal;
-      // the script came but did not start (an ad blocker, a clash on the page): say so instead of an empty box
-      if (!paypal?.Buttons) return say('err', failed!);
-      paypal
-        .Buttons({
-          createOrder: async () => {
-            const { id } = await post('/api/paypal/order', { service });
-            if (!id) throw new Error('order not created');
-            return id;
-          },
-          onApprove: async (data: { orderID: string }) => {
-            const res = await post('/api/paypal/capture', { orderID: data.orderID });
-            if (!res.ok) return say('err', failed!);
-            document.getElementById('pay-buttons')!.remove();
-            say('ok', paid!);
-          },
-          onError: () => say('err', failed!),
-        })
-        .render('#pay-buttons');
-    };
-    document.head.append(sdk);
-  }
-</script>

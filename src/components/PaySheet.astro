@@ -1,0 +1,65 @@
+---
+// Checkout without leaving the page: a sheet that comes in from the right when a "Buy with PayPal" link is pressed.
+// Without JavaScript the link opens the checkout page, which holds the same form.
+import PayForm from './PayForm.astro';
+import { useT, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<dialog class="sheet" id="pay-sheet" aria-labelledby="pay-sheet-title">
+  {/* the padding is on this box, so a click on the dialog itself can only be a click beside the sheet */}
+  <div class="sheet-in">
+    <header>
+      <div>
+        <p class="eyebrow">{t.checkout.h1}</p>
+        {/* the keyboard starts on the title, so a screen reader says what opened and a phone keeps its keyboard down */}
+        <h2 id="pay-sheet-title" tabindex="-1" autofocus></h2>
+      </div>
+      <button type="button" class="sheet-x" aria-label={t.chat.close}>×</button>
+    </header>
+    <PayForm lang={lang} />
+  </div>
+</dialog>
+
+<style is:global>
+  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; border: 0; border-left: 1px solid var(--line-2); background: var(--bg); color: var(--text); overflow-y: auto; overscroll-behavior: contain; box-shadow: -30px 0 80px color-mix(in srgb, #000 22%, transparent); }
+  /* it slides in from the edge and back out; display and overlay wait for the slide to end */
+  .sheet { translate: 100% 0; transition: translate 0.45s var(--out), display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  .sheet[open] { translate: 0 0; }
+  @starting-style { .sheet[open] { translate: 100% 0; } }
+  .sheet::backdrop { background: transparent; transition: background 0.45s, display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  .sheet[open]::backdrop { background: color-mix(in srgb, #000 45%, transparent); }
+  @starting-style { .sheet[open]::backdrop { background: transparent; } }
+  html[data-still] .sheet, html[data-still] .sheet::backdrop { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .sheet, .sheet::backdrop { transition: none; } }
+  html:has(.sheet[open]) { overflow: hidden; }
+  .sheet-in { display: grid; gap: 28px; align-content: start; min-height: 100%; padding: clamp(20px, 5vw, 32px); }
+  .sheet header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .sheet .eyebrow { margin-bottom: 6px; }
+  .sheet h2 { font-size: clamp(1.75rem, 6vw, 2.25rem); letter-spacing: -0.03em; outline: none; }
+  .sheet-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0 0 2px; border: 1px solid var(--line-2); border-radius: 50%; background: none; color: var(--text); font: 400 1.5rem/1 var(--font); cursor: pointer; transition: rotate 0.35s var(--out), border-color 0.2s; }
+  .sheet-x:hover { border-color: var(--ink); rotate: 90deg; }
+  html[data-still] .sheet-x { transition: none; rotate: none; }
+</style>
+
+<script>
+  const sheet = document.querySelector<HTMLDialogElement>('#pay-sheet')!;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-pay]');
+    // a click that asks for a new tab or window gets the checkout page there
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    sheet.querySelector('h2')!.textContent = a.dataset.name!;
+    sheet.querySelector('[data-price]')!.textContent = a.dataset.price!;
+    sheet.querySelector<HTMLInputElement>('[name=service]')!.value = a.dataset.pay!;
+    sheet.showModal();
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || (e.target as Element).closest('.sheet-x')) sheet.close();
+  });
+</script>

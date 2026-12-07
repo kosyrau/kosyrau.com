@@ -1,0 +1,27 @@
+---
+// A legal page (the terms, the privacy policy): its text is a Markdown file per language in src/legal.
+import type { MarkdownInstance } from 'astro';
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  doc: 'terms' | 'privacy';
+}
+const { lang, doc } = Astro.props;
+const texts = import.meta.glob<MarkdownInstance<{ title: string; description: string; updated: string }>>('../legal/*/*.md', { eager: true });
+const { frontmatter: f, Content } = texts[`../legal/${doc}/${lang}.md`];
+---
+
+<Base lang={lang} path={`/${doc}`} title={f.title} description={f.description}>
+  <PageHero title={f.title} sub={f.updated} />
+  <section>
+    <div class="wrap prose"><Content /></div>
+  </section>
+</Base>
+
+<style is:global>
+  /* a title here can be one long word (Datenschutzerklärung, конфиденциальности): on a phone it has to fit the line */
+  .page-hero h1 { font-size: min(clamp(2.6rem, 6.4vw, 5.5rem), 8vw); }
+</style>
