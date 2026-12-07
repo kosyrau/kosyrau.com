@@ -217,7 +217,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
   const out = (name: string) => form.elements.namedItem(name) as HTMLOutputElement;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
   const v = (name: string) => Math.max(0, Number(field(name).value) || 0);
-  // nothing moves by itself: the system's setting, or the visitor's choice in the footer (Base sets data-still for both)
+  // nothing moves by itself under the system's reduced-motion setting (Base also sets data-still for it)
   // a payback past the chart's ten years is not a number anyone plans by
   const pay = (p: number) => (Number.isFinite(p) ? `${p > 120 ? '> 120' : num.format(p)} ${months}` : never!);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');

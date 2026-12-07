@@ -411,7 +411,7 @@ footer { padding-block: clamp(56px, 7vw, 96px) 96px; color: var(--muted); font-s
 .foot p { margin-top: 14px; max-width: 24rem; }
 .quiet { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .quiet:hover { color: var(--text); }
-/* the visitor paused the motion: every loop holds where it is */
+/* reduced motion: every loop holds where it is */
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
