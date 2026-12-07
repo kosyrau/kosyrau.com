@@ -3,10 +3,27 @@ import { text as read } from 'node:stream/consumers';
 import nodemailer from 'nodemailer';
 import { ImapFlow, type MessageStructureObject } from 'imapflow';
 
-export type MailCfg = { user: string; pass: string; smtp: string; imap: string; from: string };
+/** `user` and `pass` open the mailbox (IMAP); `send` is the login of a relay when letters do not leave through the mailbox's own server */
+export type MailCfg = { user: string; pass: string; smtp: string; port: number; send?: { user: string; pass: string }; imap: string; from: string };
 
 export const sendMail = (cfg: MailCfg, to: string, subject: string, text: string) =>
-  nodemailer.createTransport({ host: cfg.smtp, port: 465, secure: true, auth: { user: cfg.user, pass: cfg.pass } }).sendMail({ from: cfg.from, to, subject, text });
+  nodemailer
+    .createTransport({
+      host: cfg.smtp,
+      port: cfg.port,
+      // 465 is TLS from the first byte; any other port starts plain and must switch to TLS before the password is sent
+      secure: cfg.port === 465,
+      requireTLS: true,
+      auth: cfg.send ?? { user: cfg.user, pass: cfg.pass },
+      // hosts often close outgoing SMTP, and without the timeouts a closed port holds the page for two minutes
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 30_000,
+    })
+    .sendMail({ from: cfg.from, to, subject, text })
+    .catch((err) => {
+      throw err?.command === 'CONN' ? new Error(`нет связи с ${cfg.smtp}:${cfg.port} — хостинг может закрывать исходящую почту (порты SMTP)`) : err;
+    });
 
 /** the body part that holds the plain text of a letter */
 const plain = (n: MessageStructureObject): string | undefined => (n.type === 'text/plain' && n.disposition !== 'attachment' ? (n.part ?? '1') : n.childNodes?.map(plain).find(Boolean));

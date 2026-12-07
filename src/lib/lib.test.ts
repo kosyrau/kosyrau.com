@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createStore, day } from './db.ts';
 import { onTelegram, onMail, reply } from './inbox.ts';
+import { sendMail } from './mail.ts';
 import { issue, valid, same } from './auth.ts';
 
 const cfg: PayPalCfg = { clientId: 'id', secret: 'secret', env: 'sandbox' };
@@ -290,6 +291,11 @@ test('incoming Telegram messages and letters find their deal', () => {
   assert.equal(won < open, true);
   assert.equal(reply('Да, подходит\n\nпн, 7 дек. 2026 г. в 10:00, Vitali <v@kosyrau.com>:\n> Привет'), 'Да, подходит');
   assert.equal(reply('> only a quote'), '> only a quote', 'nothing above the quote: keep the text');
+});
+
+test('a mail server that cannot be reached is named in the error', async () => {
+  // nothing listens on 127.0.0.1:2525, so the connection is refused at once
+  await assert.rejects(sendMail({ user: 'a@b.c', pass: 'x', smtp: '127.0.0.1', port: 2525, imap: '', from: 'a@b.c' }, 'a@b.c', 's', 't'), /нет связи с 127\.0\.0\.1:2525/);
 });
 
 test('crm session tokens expire and cannot be forged', () => {

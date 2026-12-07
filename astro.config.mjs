@@ -53,6 +53,10 @@ export default defineConfig({
       MAIL_PASS: secret(),
       MAIL_FROM: secret(),
       SMTP_HOST: envField.string({ context: 'server', access: 'secret', default: 'smtp.gmail.com' }),
+      // a host that closes the mail ports sends through a relay: its port (often 2525) and its own login
+      SMTP_PORT: envField.number({ context: 'server', access: 'secret', default: 465 }),
+      SMTP_USER: secret(),
+      SMTP_PASS: secret(),
       IMAP_HOST: envField.string({ context: 'server', access: 'secret', default: 'imap.gmail.com' }),
       TELEGRAM_BOT_TOKEN: secret(),
     },
