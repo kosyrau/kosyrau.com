@@ -1,5 +1,5 @@
 // Turns any picture into the site's print: black ink on pure white paper, as an engraving's own
-// lines (--line) or as dots (ordered dither). The page shows it in the theme's ink (the #print filter
+// lines (--line), as dots (ordered dither) or, for a photograph, under a printer's screen (--screen). The page shows it in the theme's ink (the #print filter
 // in Base.astro and src/styles/art.css), so one file serves the light and the dark theme.
 // The file's alpha is the print's body: clear where the paper is empty (the sky, the margin round a
 // vignette). By day it does nothing; at night the body is lit and the lines stay dark, so the dark
@@ -7,6 +7,7 @@
 //
 //   node scripts/art.mjs <in> <out.webp> [--cells 400] [--dot 4] [--contrast 1.15] [--gamma 1] [--invert]
 //   node scripts/art.mjs <in> <out.webp> --line [--width 1600] [--contrast 1.6] [--blank x,y,w,h] [--around] [--close 6]
+//   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60]
 //   node scripts/art.mjs <in> <out.webp> --cut [--box x,y,w,h] [--width 200]
 //   node scripts/art.mjs --test
 //
@@ -14,6 +15,10 @@
 // --gamma   above 1 lightens the mid tones before the dots are laid (a dense engraving needs about 2)
 // --invert  for a picture that is light on dark (the ink goes where the picture is light)
 // --line    no dots: an engraving or line drawing keeps its own lines; its paper is cleaned to pure white
+// --screen  a halftone: round dots --period pixels apart that grow with the tone until they join, so a
+//           photograph keeps its whole range (a portrait: cut the figure onto white paper first, then --around)
+// --fade    from this % of its height down, the print dissolves into the page, ink and body alike (a bust
+//           that the photograph cuts at the chest ends softly instead of on a straight line)
 // --blank   with --line: this box of the output is left as empty paper (its subject moves, see --cut)
 // --around  the empty paper is on every side of the subject (an icon, a view that runs off the side),
 //           not only above it as the sky of a scene is
@@ -30,6 +35,15 @@ const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 
 export const dither = (grey, w, h) => {
   const ink = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) ink[y * w + x] = grey[y * w + x] < ((BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64) * 255 ? 1 : 0;
+  return ink;
+};
+
+/** A printer's screen: on a grid turned 45 degrees, `period` pixels from dot to dot, each dot grows with the
+ *  tone under it; past mid grey the dots join and the paper is what is left between them.
+ *  grey: 0 = black. Returns 1 (ink) or 0 (paper) for every pixel. */
+export const screen = (grey, w, h, period = 8) => {
+  const k = (Math.PI * 2) / (period * Math.SQRT2), ink = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) ink[y * w + x] = +((Math.cos((x + y) * k) + Math.cos((x - y) * k)) / 4 + 0.5 > grey[y * w + x] / 255);
   return ink;
 };
 
@@ -97,6 +111,9 @@ if (process.argv.includes('--test')) {
   assert.equal(flat(0), 64, 'black is all ink');
   assert.equal(flat(255), 0, 'white is all paper');
   assert.equal(flat(128), 32, 'mid grey is half the dots');
+  const under = (v) => screen(new Uint8Array(64 * 64).fill(v), 64, 64).reduce((a, b) => a + b, 0) / (64 * 64);
+  assert.deepEqual([under(0), under(255)], [1, 0], 'screen: black is all ink, white all paper');
+  assert.ok(Math.abs(under(128) - 0.5) < 0.05 && under(64) > under(128) && under(128) > under(192), 'screen: the ink follows the tone');
   assert.deepEqual([...dots(new Uint8Array([1, 0]), 2, 1, 3)], [255, 255, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'a dot is a square with a gap');
   // a ring of ink on paper: the paper outside goes, the ring and the paper inside it stay
   const ring = [255, 255, 255, 255, 255, 255, 0, 0, 0, 255, 255, 0, 255, 0, 255, 255, 0, 0, 0, 255, 255, 255, 255, 255, 255];
@@ -109,10 +126,11 @@ if (process.argv.includes('--test')) {
 } else {
   const [src, out] = process.argv.slice(2);
   if (!src || !out) throw new Error('usage: node scripts/art.mjs <in> <out.webp> [--line | --cut] (see the top of this file)');
-  const line = process.argv.includes('--line'), cutout = process.argv.includes('--cut');
+  const line = process.argv.includes('--line'), cutout = process.argv.includes('--cut'), halftone = process.argv.includes('--screen');
+  const own = line || halftone; // the print keeps the picture's own pixels, it is not built of dot cells
   const cells = arg('cells', 400), dot = arg('dot', 4), contrast = arg('contrast', line || cutout ? 1.6 : 1.15);
   let img = sharp(src).flatten({ background: '#fff' }).greyscale();
-  if (!cutout) img = img.resize({ width: line ? arg('width', 1600) : cells, withoutEnlargement: line });
+  if (!cutout) img = img.resize({ width: own ? arg('width', 1600) : cells, withoutEnlargement: line });
   img = img.normalise();
   if (process.argv.includes('--invert')) img = img.negate();
   img = img.gamma(arg('gamma', 1)).linear(contrast, -(128 * contrast) + 128);
@@ -141,14 +159,17 @@ if (process.argv.includes('--test')) {
     const blank = box('blank');
     if (blank) for (let y = blank[1]; y < blank[1] + blank[3]; y++) data.fill(255, y * info.width + blank[0], y * info.width + blank[0] + blank[2]);
     // one channel, 0 = ink and 255 = paper: the picture's own lines, or the dots
-    const grey = line ? data : dots(dither(data, info.width, info.height), info.width, info.height, dot).map((v) => 255 - v);
-    const W = info.width * (line ? 1 : dot), H = info.height * (line ? 1 : dot);
+    const grey = line ? data : halftone ? screen(data, info.width, info.height, arg('period', 8)).map((v) => (v ? 0 : 255)) : dots(dither(data, info.width, info.height), info.width, info.height, dot).map((v) => 255 - v);
+    const W = info.width * (own ? 1 : dot), H = info.height * (own ? 1 : dot);
     // the body, its edge softened by a pixel; every pixel that holds ink stays whole, so the day print is untouched
     const body = await sharp(Buffer.from(matte(grey, W, H, arg('close', 6), process.argv.includes('--around'))), { raw: { width: W, height: H, channels: 1 } }).blur(0.8).toColourspace('b-w').raw().toBuffer();
-    const both = Buffer.alloc(W * H * 2);
-    for (let i = 0; i < W * H; i++) (both[i * 2] = grey[i]), (both[i * 2 + 1] = grey[i] < 232 ? 255 : body[i]);
+    const both = Buffer.alloc(W * H * 2), fade = (H * arg('fade', 100)) / 100; // the row where the print starts to dissolve
+    for (let i = 0; i < W * H; i++) {
+      const t = Math.min(1, (H - ((i / W) | 0)) / (H - fade || 1)); // 1 above that row, 0 at the bottom edge; eased, so neither end shows as a line
+      (both[i * 2] = grey[i]), (both[i * 2 + 1] = (grey[i] < 232 ? 255 : body[i]) * t * t * (3 - 2 * t));
+    }
     // lossless: this is the master in src/assets/art, the site's <Picture> makes the sizes and formats from it
     await sharp(both, { raw: { width: W, height: H, channels: 2 } }).webp({ lossless: true, effort: 6 }).toFile(out);
-    console.log(`${out}: ${W}x${H}${line ? ', line' : `, ${cells} dots across`}`);
+    console.log(`${out}: ${W}x${H}${line ? ', line' : halftone ? ', screen' : `, ${cells} dots across`}`);
   }
 }

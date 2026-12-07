@@ -8,8 +8,10 @@ interface Props {
   sub?: string;
   /** a print from src/assets/art; without it the page may fill the "media" slot itself */
   art?: string;
+  /** what the print shows, when it is more than decoration (a portrait) */
+  alt?: string;
 }
-const { title, sub, art } = Astro.props;
+const { title, sub, art, alt } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -20,6 +22,6 @@ const { title, sub, art } = Astro.props;
       {sub && <p>{sub}</p>}
       <slot />
     </div>
-    {art ? <Art name={art} eager sizes="(min-width: 900px) 45vw, 100vw" /> : <slot name="media" />}
+    {art ? <Art name={art} alt={alt} eager sizes="(min-width: 900px) 45vw, 100vw" /> : <slot name="media" />}
   </div>
 </section>

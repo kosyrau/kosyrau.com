@@ -3,6 +3,7 @@
 // The cut-outs are in public/art/life (made by `node scripts/art.mjs --cut`); the rules are in src/styles/art.css.
 // Every place here was read off the print itself: a detail that sits beside its chimney or window is a mistake.
 // The prints' bodies (see scripts/art.mjs) use the defaults, except bridge (--close 16) and telegraph (--around --close 1).
+// vitali is a photograph: its figure cut onto white paper, then --screen --width 1536 --contrast 1 --around --close 5 --fade 58.
 // The light theme is the day (gulls, glints on water), the dark theme is the night (stars, lamps, lit windows).
 type Vars = Record<string, string | number>;
 type Pt = [x: number, y: number];
