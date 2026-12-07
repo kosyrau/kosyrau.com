@@ -32,7 +32,8 @@ export type Lead = {
   stage_at: string;
 };
 export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; created_at: string; leads: number; paid: number; last_at: string };
-export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'auto';
+/** chat_in is the visitor's line in the site's AI chat, chat_bot the consultant's answer */
+export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'chat_in' | 'chat_bot' | 'auto';
 export type Event = { id: number; lead_id: number; at: string; kind: EventKind; subject: string; text: string };
 export type Task = { id: number; lead_id: number; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
 export type Field = { id: number; name: string; kind: (typeof FIELD_KINDS)[number]; options: string };
@@ -135,6 +136,17 @@ export function createStore(path: string) {
   const addTask = (lead: number, text: string, due: string, kind: Task['kind'] = 'todo', time = '') =>
     void run(`INSERT INTO tasks (lead_id, due, text, kind, time) VALUES (?, ?, ?, ?, ?)`, lead, due, text, kind, time);
 
+  /** The contact with this email, made or renamed; without an email it is always a new contact. */
+  const contact = (c: { name: string; email?: string; phone?: string; company?: string; tg?: string }, at: string) =>
+    one<{ id: number }>(
+      `INSERT INTO clients (email, name, phone, company, tg, created_at) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(email) DO UPDATE SET name = excluded.name,
+         phone = CASE WHEN excluded.phone != '' THEN excluded.phone ELSE clients.phone END,
+         company = CASE WHEN excluded.company != '' THEN excluded.company ELSE clients.company END
+       RETURNING id`,
+      c.email?.trim().toLowerCase() || null, c.name, c.phone ?? '', c.company ?? '', c.tg ?? null, at,
+    )!;
+
   /** Moves a deal to a stage and logs it in the feed. Returns the previous stage, or undefined when nothing changed. */
   const move = (id: number, status: string, reason = '') => {
     const from = one<{ status: string }>(`SELECT status FROM leads WHERE id = ?`, id)?.status;
@@ -156,14 +168,7 @@ export function createStore(path: string) {
       const at = now();
       const list = stages();
       const status = list.some((s) => s.key === input.status) ? input.status! : list[0].key;
-      const client = one<{ id: number }>(
-        `INSERT INTO clients (email, name, phone, company, tg, created_at) VALUES (?, ?, ?, ?, ?, ?)
-         ON CONFLICT(email) DO UPDATE SET name = excluded.name,
-           phone = CASE WHEN excluded.phone != '' THEN excluded.phone ELSE clients.phone END,
-           company = CASE WHEN excluded.company != '' THEN excluded.company ELSE clients.company END
-         RETURNING id`,
-        input.email?.trim().toLowerCase() || null, input.name, input.phone ?? '', input.company ?? '', input.tg ?? null, at,
-      )!;
+      const client = contact(input, at);
       const { id } = one<{ id: number }>(
         `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
         client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0,
@@ -205,6 +210,17 @@ export function createStore(path: string) {
       } catch {
         return false;
       }
+    },
+    /**
+     * A deal that began without a contact (a dialog in the site's chat) gets the name and email its visitor left in the form:
+     * it goes to the contact with that email, an existing one included, and the nameless contact it began with is removed.
+     */
+    identify(id: number, p: { name: string; email: string; company?: string; message: string; service?: string }) {
+      const was = one<{ client_id: number }>(`SELECT client_id FROM leads WHERE id = ?`, id);
+      if (!was) return;
+      const at = now();
+      run(`UPDATE leads SET client_id = ?, message = ?, service = CASE WHEN ? != '' THEN ? ELSE service END, updated_at = ? WHERE id = ?`, contact(p, at).id, p.message, p.service ?? '', p.service ?? '', at, id);
+      run(`DELETE FROM clients WHERE id = ? AND email IS NULL AND tg IS NULL AND NOT EXISTS (SELECT 1 FROM leads WHERE client_id = ?)`, was.client_id, was.client_id);
     },
     deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
     /** the deal was opened: the client's message is read */

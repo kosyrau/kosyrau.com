@@ -80,6 +80,8 @@ const bubble: Partial<Record<Event['kind'], [dir: string, label: string]>> = {
   mail_in: ['in', `Письмо · ${lead.name}`],
   tg_out: ['out', 'Telegram'],
   tg_in: ['in', `Telegram · ${lead.name}`],
+  chat_in: ['in', `Чат на сайте · ${lead.name}`],
+  chat_bot: ['out', 'AI-консультант'],
 };
 const line = (e: Event) => {
   if (e.kind === 'created') return `Сделка создана · ${sourceLabel[e.text] ?? e.text}`;

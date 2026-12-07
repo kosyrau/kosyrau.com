@@ -26,20 +26,7 @@
 /* a field: its name, the number, and under them the slider that says the same */
 .lab-field { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 4px 16px; align-items: center; }
 .lab-field input[type='number'] { padding: 9px 12px; text-align: right; font-variant-numeric: tabular-nums; }
-.lab-field input[type='range'] {
-  grid-column: 1 / -1; height: 28px; padding: 0; border: 0; border-radius: 0; cursor: pointer;
-  -webkit-appearance: none; appearance: none;
-  /* a hairline, inked up to the handle (--p is the value as 0..1, set by the script; the handle is 16px wide) */
-  background:
-    linear-gradient(var(--ink), var(--ink)) 0 50% / calc(8px + var(--p, 0) * (100% - 16px)) 2px no-repeat,
-    linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 1px no-repeat;
-}
-.lab-field input[type='range']::-webkit-slider-runnable-track { height: 16px; background: none; }
-.lab-field input[type='range']::-moz-range-track { height: 16px; background: none; }
-.lab-field input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); transition: background 0.15s, scale 0.2s var(--out); }
-.lab-field input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); transition: background 0.15s, scale 0.2s var(--out); }
-.lab-field input[type='range']:is(:hover, :active)::-webkit-slider-thumb { background: var(--ink); scale: 1.15; }
-.lab-field input[type='range']:is(:hover, :active)::-moz-range-thumb { background: var(--ink); scale: 1.15; }
+.lab-field input[type='range'] { grid-column: 1 / -1; }
 
 /* the live line under the fields */
 .lab-tick { min-height: 4.6em; padding-top: 18px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }

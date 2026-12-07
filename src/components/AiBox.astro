@@ -1,6 +1,6 @@
 ---
 // One AI box for everything: the site consultant, the sales-agent demo (chat) and the one-shot Lab tools.
-import { useT, type Lang } from '../i18n';
+import { href, useT, type Lang } from '../i18n';
 
 interface Props {
   mode: 'consultant' | 'agent' | 'audit' | 'doc';
@@ -19,6 +19,9 @@ interface Props {
 }
 const { mode, lang, chat, hello, placeholder, run, examples, copy, contact } = Astro.props;
 const t = useT(lang).lab;
+// the site's consultant has more than text: questions to start with, a request form and a slider it can show (lib/chat.ts)
+const c = mode === 'consultant' ? useT(lang) : undefined;
+const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, label) => `<a href="${href(lang, '/privacy')}" target="_blank">${label}</a>`);
 ---
 
 <ai-box
@@ -32,7 +35,7 @@ const t = useT(lang).lab;
   data-contact={contact}
   data-contact-label={contact && t.contact}
 >
-  <div class="ai-log" role="log" aria-live="polite">{hello && <p class="ai-msg ai-bot">{hello}</p>}</div>
+  <div class="ai-log" role="log" aria-live="polite" tabindex="-1">{hello && <p class="ai-msg ai-bot">{hello}</p>}{c && <div class="ai-chips" data-starters>{c.chat.starters.map((q) => <button type="button" data-ask>{q}</button>)}</div>}</div>
   {copy && <button class="ai-copy" type="button" data-copy data-done={t.copied}>{t.copy}</button>}
   {/* shown in the answer bubble until the first word arrives: a 5x5 dot matrix that ripples from its centre (--d = ring) */}
   <template>
@@ -43,6 +46,32 @@ const t = useT(lang).lab;
       <span class="think-label">{t.thinking}</span>
     </span>
   </template>
+  {
+    c && (
+      <>
+        <template data-block="form">
+          <form class="ai-lead" data-sent={c.chat.sent}>
+            <label>{c.contact.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
+            <label>{c.contact.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+            <label>{c.contact.message}<textarea name="message" rows="3" maxlength="5000" required /></label>
+            {/* honeypot: people never see it, bots fill it */}
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <input type="hidden" name="service" />
+            <label class="ai-agree"><input type="checkbox" required /><span set:html={privacy(c.chat.agree)} /></label>
+            <button class="btn btn-s" type="submit" data-sending={c.contact.sending}>{c.contact.send}</button>
+            <p class="status" role="status" data-failed={c.chat.notSent} />
+          </form>
+        </template>
+        {/* the value is read out by the slider itself, so the printed one is kept out of its name */}
+        <template data-block="slider">
+          <div class="ai-slider">
+            <label><span><span /><b aria-hidden="true" /></span><input type="range" /></label>
+            <button class="btn btn-s" type="button">{run}</button>
+          </div>
+        </template>
+      </>
+    )
+  }
   {
     examples && (
       <div class="ai-try">
@@ -63,6 +92,7 @@ const t = useT(lang).lab;
       <button class="btn btn-s" type="submit">{run}</button>
     </div>
   </form>
+  {c && <p class="ai-legal" set:html={privacy(c.chat.legal)} />}
 </ai-box>
 
 <script>

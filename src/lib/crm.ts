@@ -10,7 +10,7 @@ import en from '../i18n/en.json';
 
 export const store = createStore(CRM_DB_PATH);
 
-export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную', telegram: 'Telegram' };
+export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную', telegram: 'Telegram', chat: 'Чат на сайте' };
 export const taskLabel: Record<Task['kind'], string> = { todo: 'Дело', call: 'Звонок', meet: 'Встреча', mail: 'Письмо' };
 export const fieldLabel: Record<Field['kind'], string> = { text: 'Текст', number: 'Число', date: 'Дата', list: 'Список' };
 export const actionLabel: Record<Rule['action'], string> = {

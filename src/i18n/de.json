@@ -529,7 +529,22 @@
     "hello": "Hallo, ich bin Vitalis KI-Assistent. Fragen Sie mich nach Leistungen, Preisen oder dem Ablauf eines Projekts. Für ein verbindliches Angebot brauchen Sie allerdings Vitali selbst.",
     "placeholder": "Ihre Frage eingeben",
     "send": "Senden",
-    "close": "Schließen"
+    "close": "Schließen",
+    "starters": [
+      "Was lässt sich in meinem Unternehmen automatisieren?",
+      "Was kostet das?",
+      "Zeigen Sie mir Beispielprojekte",
+      "Ich möchte ein Gespräch buchen"
+    ],
+    "legal": "Mit der Nutzung des Chats stimmen Sie der <privacy>Datenschutzerklärung</privacy> zu.",
+    "agree": "Ich habe die <privacy>Datenschutzerklärung</privacy> gelesen.",
+    "sent": "Anfrage gesendet. Vitali antwortet per E-Mail.",
+    "notSent": "Die Anfrage wurde nicht gesendet. Versuchen Sie es in einer Minute erneut.",
+    "sliders": {
+      "hours": "Stunden pro Woche für Routineaufgaben",
+      "team": "Personen im Team",
+      "budget": "Budget, USD"
+    }
   },
   "about": {
     "h1": "Über Vitali Kosyrau",

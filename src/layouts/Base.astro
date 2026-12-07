@@ -227,7 +227,12 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
         open.hidden = show;
         open.setAttribute('aria-expanded', String(show));
         sessionStorage.setItem('chat-open', show ? '1' : '');
-        if (show) panel.querySelector('input')?.focus();
+        if (show) {
+          panel.querySelector<HTMLElement>('[name=q]')?.focus();
+          // a dialog restored from an earlier page opens at its latest lines
+          const log = panel.querySelector('.ai-log')!;
+          log.scrollTop = log.scrollHeight;
+        }
         else open.focus(); // back to where the keyboard was
       };
       open.addEventListener('click', () => toggle(true));

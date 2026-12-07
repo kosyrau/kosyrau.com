@@ -529,7 +529,22 @@
     "hello": "Hola, soy el asistente de IA de Vitali. Pregúnteme por los servicios, los precios o cómo se desarrolla un proyecto. Para un presupuesto en firme seguirá necesitando a Vitali.",
     "placeholder": "Escriba su pregunta",
     "send": "Enviar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "starters": [
+      "¿Qué se puede automatizar en mi empresa?",
+      "¿Cuánto cuesta?",
+      "Muéstreme ejemplos de proyectos",
+      "Quiero reservar una llamada"
+    ],
+    "legal": "Al usar el chat, acepta la <privacy>política de privacidad</privacy>.",
+    "agree": "He leído y acepto la <privacy>Política de privacidad</privacy>.",
+    "sent": "Solicitud enviada. Vitali le responderá por correo electrónico.",
+    "notSent": "La solicitud no se envió. Vuelva a intentarlo en un minuto.",
+    "sliders": {
+      "hours": "Horas a la semana dedicadas a tareas rutinarias",
+      "team": "Personas en el equipo",
+      "budget": "Presupuesto, USD"
+    }
   },
   "about": {
     "h1": "Sobre Vitali Kosyrau",

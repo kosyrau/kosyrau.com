@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { allow } from '../../lib/limit';
 import { json, readJson, str } from '../../lib/http';
 import { store, notify, arrived } from '../../lib/crm';
+import { chatDeal } from '../../lib/chat';
 
 export const prerender = false;
 
@@ -25,9 +26,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // Never report success for a request that was not saved: the visitor is told to try another channel.
   try {
-    const id = store.addLead({ ...lead, source: 'form' });
+    // the form inside the consultant's chat: the dialog's own deal gets the contact, and the form is one more line of its feed
+    const chat = chatDeal(store, b.chat);
+    if (chat) {
+      store.identify(chat, lead);
+      store.say(chat, 'chat_in', `Форма в чате · ${lead.name}, ${lead.email}\n${lead.message}`);
+    }
+    const id = chat ?? store.addLead({ ...lead, source: b.chat ? 'chat' : 'form' });
     notify({ type: 'lead', id, ...lead });
-    arrived(id, 'Новая заявка с сайта');
+    arrived(id, chat ? 'Заявка из чата' : 'Новая заявка с сайта');
     return json(200);
   } catch (err) {
     console.error('[lead] not saved:', String(err), JSON.stringify(lead));

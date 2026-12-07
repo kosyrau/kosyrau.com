@@ -243,6 +243,21 @@ textarea { resize: vertical; min-height: 112px; }
 .status { font-size: 1rem; min-height: 1.5em; }
 .status[data-state='ok'] { color: var(--accent); }
 .status[data-state='err'] { color: var(--err); }
+/* a slider: the Lab's calculator and the consultant's chat */
+input[type='range'] {
+  height: 28px; padding: 0; border: 0; border-radius: 0; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  /* a hairline, inked up to the handle (--p is the value as 0..1, set by the script; the handle is 16px wide) */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 50% / calc(8px + var(--p, 0) * (100% - 16px)) 2px no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 1px no-repeat;
+}
+input[type='range']::-webkit-slider-runnable-track { height: 16px; background: none; }
+input[type='range']::-moz-range-track { height: 16px; background: none; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); transition: background 0.15s, scale 0.2s var(--out); }
+input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); transition: background 0.15s, scale 0.2s var(--out); }
+input[type='range']:is(:hover, :active)::-webkit-slider-thumb { background: var(--ink); scale: 1.15; }
+input[type='range']:is(:hover, :active)::-moz-range-thumb { background: var(--ink); scale: 1.15; }
 
 /* ROI calculator */
 .roi { display: grid; gap: clamp(24px, 4vw, 64px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
@@ -283,6 +298,32 @@ ai-box { display: grid; gap: 12px; }
 .ai-form.inline { grid-template-columns: 1fr auto; }
 .ai-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .note { color: var(--muted); font-size: 0.875rem; }
+/* what the consultant shows besides text (lib/chat.ts): questions to press, cards, a request form, a slider */
+.ai-log:focus { outline: none; }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-chips button { padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--text); font: 400 0.875rem/1.35 var(--font); text-align: left; cursor: pointer; transition: border-color 0.15s, translate 0.15s; }
+.ai-chips button:hover { border-color: var(--ink); translate: 0 -1px; }
+/* cards are a ruled price list, as on the services page */
+.ai-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--line-2); }
+.ai-card:last-child { border-bottom: 1px solid var(--line-2); }
+.ai-card strong { font-weight: 500; letter-spacing: -0.01em; }
+.ai-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ai-card p { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.ai-card .btn { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
+.ai-lead, .ai-slider { display: grid; gap: 10px; padding-block: 12px; border-block: 1px solid var(--line-2); }
+.ai-lead label { gap: 4px; font-size: 0.875rem; }
+.ai-lead :is(input, textarea) { padding: 9px 12px; }
+.ai-lead textarea { min-height: 76px; }
+.ai-lead .ai-agree { grid-template-columns: auto 1fr; gap: 10px; align-items: start; color: var(--text); cursor: pointer; }
+.ai-agree input { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.ai-lead .btn, .ai-slider .btn { justify-self: start; }
+.ai-lead .status:empty { display: none; }
+.ai-slider label { gap: 0; color: var(--text); font-size: 1rem; }
+.ai-slider label > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ai-slider b { font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ai-slider input { height: 40px; } /* a finger needs more to hold than a pointer does */
+.ai-legal { margin-top: -4px; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+.ai-agree a, .ai-legal a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* floating AI consultant */
 .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; box-shadow: 0 10px 30px color-mix(in srgb, #000 25%, transparent); }

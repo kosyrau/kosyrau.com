@@ -529,7 +529,22 @@
     "hello": "Hi, I'm Vitali's AI assistant. Ask me about services, prices or how a project runs. For a firm quote you will still need Vitali.",
     "placeholder": "Type your question",
     "send": "Send",
-    "close": "Close"
+    "close": "Close",
+    "starters": [
+      "What can be automated in my business?",
+      "How much does it cost?",
+      "Show me examples of work",
+      "I'd like to book a call"
+    ],
+    "legal": "By chatting, you agree to the <privacy>privacy policy</privacy>.",
+    "agree": "I have read and agree to the <privacy>Privacy policy</privacy>.",
+    "sent": "Request sent. Vitali will reply by email.",
+    "notSent": "The request was not sent. Try again in a minute.",
+    "sliders": {
+      "hours": "Hours a week spent on routine work",
+      "team": "People in the team",
+      "budget": "Budget, USD"
+    }
   },
   "about": {
     "h1": "About Vitali Kosyrau",
