@@ -59,7 +59,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-  /* a short page still ends on the globe at the bottom of the window */
+  /* a short page still ends with the footer at the bottom of the window */
   min-height: 100dvh; display: flex; flex-direction: column;
 }
 main { flex: 1; }
@@ -401,8 +401,8 @@ a.pill:hover { color: var(--text); border-color: var(--ink); }
 .close .art { margin-top: 8px; }
 @media (min-width: 1100px) { .close .art { margin-top: clamp(-240px, -15vw, -40px); } }
 
-/* footer: the links, then an engraver's globe rising from the bottom edge, with the cities and countries marked */
-footer { padding-block: clamp(56px, 7vw, 96px) 0; color: var(--muted); font-size: 0.9375rem; overflow: clip; }
+/* footer: the links and the legal line, kept clear of the chat button below them */
+footer { padding-block: clamp(56px, 7vw, 96px) 96px; color: var(--muted); font-size: 0.9375rem; overflow: clip; }
 .foot { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 32px); }
 .foot nav { display: grid; gap: 10px; align-content: start; }
 .foot a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
@@ -414,9 +414,7 @@ footer { padding-block: clamp(56px, 7vw, 96px) 0; color: var(--muted); font-size
 /* the visitor paused the motion: every loop holds where it is */
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
-.globe { display: block; width: 100%; aspect-ratio: 2.2; margin-top: clamp(24px, 4vw, 56px); color: var(--ink); cursor: grab; touch-action: pan-y; }
-.globe:active { cursor: grabbing; }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } .globe { aspect-ratio: 1.1; } }
+@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
 
 /* a headline's words (Words.astro): each in its own box that hides it until it comes up */
 .w { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.06em 0.05em 0.16em; margin: -0.06em -0.05em -0.16em; }

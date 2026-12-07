@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "node --test src/lib/*.test.ts && node scripts/art.mjs --test && node scripts/blog-art.mjs --test && node scripts/globe.mjs --test && node scripts/logo.mjs --test",
+    "test": "node --test src/lib/*.test.ts && node scripts/art.mjs --test && node scripts/blog-art.mjs --test && node scripts/logo.mjs --test",
     "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {
@@ -25,7 +25,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "sharp": "0.35.6",
-    "typescript": "^6.0.3",
-    "world-atlas": "2.0.2"
+    "typescript": "^6.0.3"
   }
 }

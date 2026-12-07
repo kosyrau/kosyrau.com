@@ -204,7 +204,6 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
           <button class="quiet" type="button" id="motion" data-off={t.footer.motionOff} data-on={t.footer.motionOn}>{t.footer.motionOff}</button>
         </div>
       </div>
-      <canvas class="globe" id="globe" aria-hidden="true"></canvas>
     </footer>
 
     <!-- AI consultant: closed by default, opens on demand, remembers the conversation per tab -->
@@ -218,8 +217,6 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     </aside>
 
     <script>
-      import { cities, countries, mine } from '../data/globe';
-
       const panel = document.getElementById('chat')!;
       const open = document.getElementById('chat-open')!;
       const toggle = (show: boolean) => {
@@ -260,7 +257,6 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
         still = !still;
         localStorage.setItem('motion', still ? 'off' : 'on');
         rest();
-        if (!still && on) requestAnimationFrame(globe);
       });
       document.getElementById('theme')!.addEventListener('click', () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -269,172 +265,10 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
           else delete root.dataset.theme;
           localStorage.setItem('theme', next);
           document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = next === 'dark' ? '#0a0d14' : '#e6dbc7';
-          if (still) requestAnimationFrame(() => globe(0));
         };
         if (still || !document.startViewTransition) return set();
         root.dataset.turn = next;
         document.startViewTransition(set).finished.finally(() => delete root.dataset.turn);
-      });
-
-      // The footer's globe: an engraver's globe turning slowly. Its coasts and borders are fetched when the
-      // footer comes on screen (public/globe.json, baked by scripts/globe.mjs); on it are the cities and
-      // countries business comes from (src/data/globe.ts) and messages flying between them. It turns only
-      // while it is on screen, and under the visitor's pointer.
-      const cv = document.getElementById('globe') as HTMLCanvasElement;
-      const g = cv.getContext('2d')!;
-      type V = [x: number, y: number, z: number];
-      const rad = Math.PI / 180, tilt = 22 * rad, ct = Math.cos(tilt), st = Math.sin(tilt);
-      // latitude and longitude → a point of the unit sphere
-      const unit = (lat: number, lon: number): V => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
-      const grid: V[][] = [];
-      for (let lon = 0; lon < 360; lon += 15) grid.push(Array.from({ length: 56 }, (_, i) => unit(i * 3 - 75, lon)));
-      for (let lat = -60; lat < 90; lat += 15) grid.push(Array.from({ length: 121 }, (_, i) => unit(lat, i * 3)));
-      const region = new Intl.DisplayNames([root.lang], { type: 'region', style: 'short' });
-      // what is written on the globe, the most telling first: my clients' countries (kind 2), the cities (1), the other countries (0)
-      const marks = [
-        ...countries.slice(0, mine).map(([c, lat, lon]) => ({ text: region.of(c) ?? c, v: unit(lat, lon), kind: 2, a: 0, w: 0 })),
-        ...cities.map(([name, ru, lat, lon]) => ({ text: root.lang === 'ru' ? ru : name, v: unit(lat, lon), kind: 1, a: 0, w: 0 })),
-        ...countries.slice(mine).map(([c, lat, lon]) => ({ text: (region.of(c) ?? c).toUpperCase(), v: unit(lat, lon), kind: 0, a: 0, w: 0 })),
-      ];
-      const fonts = ['500 10px', '500 12px', '600 13px'];
-      // messages on their way: from a to b (om radians apart), sent at t0, dur ms long
-      const mail = Array.from({ length: 5 }, (_, i) => ({ a: marks[0].v, b: marks[0].v, om: 0, t0: -1e9, dur: 1, wait: i * 700 }));
-      let map: Record<'coast' | 'border', V[][]> | undefined;
-      let on = false, loaded = false;
-      let turned = 0; // how far the visitor has dragged the globe round, radians
-      function globe(now: number) {
-        const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio, 2);
-        if (cv.width !== Math.round(w * dpr)) (cv.width = Math.round(w * dpr)), (cv.height = Math.round(h * dpr));
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        g.clearRect(0, 0, w, h);
-        const R = h / 1.3, cx = w / 2, cy = R + h * 0.03, spin = 0.35 + now / 21000 + turned, cs = Math.cos(spin), sn = Math.sin(spin);
-        // a point of the sphere → x, y on the canvas and depth (above 0 faces the viewer); k lifts it off the surface
-        const at = ([x, y, z]: V, k = 1): V => {
-          const x1 = x * cs + z * sn, z1 = z * cs - x * sn;
-          return [cx + R * k * x1, cy - R * k * (y * ct - z1 * st), y * st + z1 * ct];
-        };
-        const family = getComputedStyle(cv).fontFamily;
-        g.strokeStyle = g.fillStyle = getComputedStyle(cv).color;
-        // lines on the sphere: the far side first and faint (or not at all), then the near side
-        const draw = (set: V[][], near: number, far: number) => {
-          for (const side of [false, true]) {
-            if (!(g.globalAlpha = side ? near : far)) continue;
-            g.beginPath();
-            for (const line of set) {
-              let p = at(line[0]);
-              for (let i = 1; i < line.length; i++) {
-                const q = at(line[i]);
-                if (p[2] + q[2] > 0 === side && (p[1] < h || q[1] < h)) g.moveTo(p[0], p[1]), g.lineTo(q[0], q[1]);
-                p = q;
-              }
-            }
-            g.stroke();
-          }
-        };
-        g.lineWidth = 1;
-        draw(grid, 0.2, 0.07);
-        if (map) {
-          draw(map.border, 0.34, 0);
-          g.lineWidth = 1.3;
-          draw(map.coast, 0.9, 0.13);
-          g.lineWidth = 1;
-        }
-        g.globalAlpha = 0.6;
-        g.beginPath();
-        g.arc(cx, cy, R, 0, 2 * Math.PI);
-        g.stroke();
-
-        // messages fly from city to city, a little above the ground; each leaves a short trail
-        if (!still && now)
-          for (const m of mail) {
-            let f = (now - m.t0) / m.dur;
-            if (f > 1.3) {
-              const from = marks[Math.floor(Math.random() * marks.length)].v, to = marks[Math.floor(Math.random() * marks.length)].v;
-              const om = Math.acos(Math.min(1, from[0] * to[0] + from[1] * to[1] + from[2] * to[2]));
-              if (om < 0.25 || om > 2.4 || now < m.wait) continue;
-              Object.assign(m, { a: from, b: to, om, t0: now, dur: 1500 + om * 1500 });
-              f = 0;
-            }
-            const so = Math.sin(m.om);
-            let p: V | undefined;
-            g.lineWidth = 1.6;
-            for (let i = 0; i <= 12; i++) {
-              const u = Math.min(1, Math.max(0, f - 0.24 + i * 0.02)), ka = Math.sin((1 - u) * m.om) / so, kb = Math.sin(u * m.om) / so;
-              const q = at([m.a[0] * ka + m.b[0] * kb, m.a[1] * ka + m.b[1] * kb, m.a[2] * ka + m.b[2] * kb], 1 + 0.09 * m.om * Math.sin(Math.PI * u));
-              if (p && p[2] > 0 && q[2] > 0 && u > 0 && u < 1) {
-                g.globalAlpha = (i / 12) ** 2;
-                g.beginPath();
-                g.moveTo(p[0], p[1]);
-                g.lineTo(q[0], q[1]);
-                g.stroke();
-              }
-              p = q;
-            }
-            g.lineWidth = 1;
-          }
-
-        // the names: a name is written only where it does not run into one written before it
-        const taken: number[][] = [], k = Math.min(1, Math.max(0.8, R / 420));
-        g.textBaseline = 'middle';
-        marks.forEach((m, i) => {
-          const [x, y, z] = at(m.v), face = Math.min(1, Math.max(0, (z - 0.1) / 0.3));
-          if (face && m.kind) {
-            g.globalAlpha = face;
-            g.beginPath();
-            g.arc(x, y, m.kind > 1 ? 3.5 : 1.9, 0, 2 * Math.PI);
-            g.fill();
-            taken.push([x - 4, y - 4, x + 4, y + 4]); // no later name is written across a dot
-            if (m.kind > 1) {
-              // my clients' countries: a ring spreads from the mark
-              const beat = still || !now ? 0.45 : (now / 2200 + i / mine) % 1;
-              g.globalAlpha = face * (1 - beat) * 0.8;
-              g.beginPath();
-              g.arc(x, y, 4 + 12 * beat, 0, 2 * Math.PI);
-              g.stroke();
-            }
-          }
-          g.font = `${fonts[m.kind]} ${family}`;
-          g.font = g.font.replace(/[\d.]+px/, (px) => `${(parseFloat(px) * k).toFixed(1)}px`);
-          g.letterSpacing = m.kind ? '0px' : '0.14em';
-          m.w ||= g.measureText(m.text).width;
-          // a city's name stands to the right of its dot, a country's name is centred on its place
-          const box = m.kind ? [x + 6, y - 8, x + 12 + m.w, y + 8] : [x - m.w / 2 - 4, y - 7, x + m.w / 2 + 4, y + 7];
-          let show = z > 0.2 && box[0] > 4 && box[2] < w - 4 && box[3] < h - 4 && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
-          if (show) taken.push(box);
-          m.a = still || !now ? +show : m.a + (+show - m.a) * 0.12;
-          if (m.a < 0.03) return;
-          g.globalAlpha = m.a * face * (m.kind ? 1 : 0.6);
-          g.fillText(m.text, m.kind ? x + 9 : x - m.w / 2, y + 0.5);
-        });
-        g.globalAlpha = 1;
-        if (on && !still) requestAnimationFrame(globe);
-      }
-      new IntersectionObserver(([e]) => {
-        const was = on;
-        on = e.isIntersecting;
-        if (on && !was) requestAnimationFrame(globe);
-        if (on && !loaded) {
-          loaded = true;
-          // a line of the map: tenths of a degree, the first point and then the steps from point to point
-          const open = (line: number[]) => {
-            let lon = 0, lat = 0;
-            return Array.from({ length: line.length / 2 }, (_, i) => unit((lat += line[i * 2 + 1]) / 10, (lon += line[i * 2]) / 10));
-          };
-          fetch('/globe.json')
-            .then((r) => r.json())
-            .then((raw: Record<'coast' | 'border', number[][]>) => {
-              map = { coast: raw.coast.map(open), border: raw.border.map(open) };
-              if (still) globe(0);
-            })
-            .catch(() => {}); // without its map the globe still turns, with its grid and names
-        }
-      }).observe(cv);
-      addEventListener('resize', () => (!on || still) && globe(0));
-      // the globe turns under the pointer (sideways only: touch-action leaves the page's own scroll alone)
-      cv.addEventListener('pointermove', (e) => {
-        if (!(e.buttons & 1) && e.pointerType === 'mouse') return;
-        turned += e.movementX / (cv.clientHeight / 1.3);
-        if (still) globe(0);
       });
     </script>
   </body>
