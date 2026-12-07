@@ -12,7 +12,7 @@ La mayoría de los proyectos de automatización se aprueban por intuición. Hay 
 1. **Personas** que hacen la tarea.
 2. **Horas** que cada una le dedica a la semana.
 3. **Costo por hora** de ese tiempo, con impuestos y gastos generales incluidos.
-4. **Parte de la tarea** que un sistema puede asumir. En el trabajo con documentos y carga de datos que sigue reglas, un 60–80% es un rango realista; el resto queda en manos de personas, como revisión y excepciones.
+4. **Parte de la tarea** que un sistema puede asumir. En tareas basadas en reglas, con documentos y carga de datos, un 60–80% es un rango realista; el resto queda en manos de personas, como revisión y excepciones.
 
 ## La fórmula
 

@@ -17,6 +17,8 @@ const img = shot(p.slug);
 const url = p.detailed ? href(lang, `/work/${p.slug}`) : p.url;
 const Tag = url ? 'a' : 'div';
 const external = !p.detailed && url ? { rel: 'noopener', target: '_blank' } : {};
+// on the home page the cards stand under a section's h2; on the Work and Products pages straight under the h1
+const Title = wide ? 'h3' : 'h2';
 ---
 
 <Tag class="card" href={url} data-pillar={p.pillar} {...external}>
@@ -28,7 +30,7 @@ const external = !p.detailed && url ? { rel: 'noopener', target: '_blank' } : {}
       <span class="shot-name" aria-hidden="true">{p.name}</span>
     )}
   </span>
-  <h3>{p.name}</h3>
+  <Title>{p.name}</Title>
   <p>{text?.d ?? t.work.websiteProject}</p>
   <span class="tag">{p.tags}</span>
 </Tag>

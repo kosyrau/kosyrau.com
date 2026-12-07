@@ -51,27 +51,33 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     <Font cssVariable="--font-mono" />
   </head>
   <body>
+    <a class="btn skip" href="#main">{t.nav.skip}</a>
     {/* How every print gets the theme's ink (src/styles/art.css sets the two colours). */}
     <svg class="defs" width="0" height="0" aria-hidden="true">
       {/* By day dark becomes ink and light becomes clear: the page is the paper. At night nothing is inverted:
           the print's body (its alpha, from scripts/art.mjs) is lit and its lines are the dark of the page */}
-      <filter id="print" color-interpolation-filters="sRGB">
-        <feFlood class="flood-body"></feFlood>
-        <feComposite operator="in" in2="SourceAlpha" result="body"></feComposite>
-        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="lines"></feColorMatrix>
-        <feFlood class="flood-ink"></feFlood>
-        <feComposite operator="in" in2="lines" result="inked"></feComposite>
-        <feMerge><feMergeNode in="body"></feMergeNode><feMergeNode in="inked"></feMergeNode></feMerge>
-      </filter>
-      {/* the same with a body of paper by day too, for a cut-out that must hide what it passes over */}
-      <filter id="print-solid" color-interpolation-filters="sRGB">
-        <feFlood class="flood-paper"></feFlood>
-        <feComposite operator="in" in2="SourceAlpha" result="body"></feComposite>
-        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="lines"></feColorMatrix>
-        <feFlood class="flood-ink"></feFlood>
-        <feComposite operator="in" in2="lines" result="inked"></feComposite>
-        <feMerge><feMergeNode in="body"></feMergeNode><feMergeNode in="inked"></feMergeNode></feMerge>
-      </filter>
+      {/* twice: in the theme's colours, and (alt) in the other theme's, for the glass on the home page's print */}
+      {['', '-alt'].map((alt) => (
+        <>
+          <filter id={`print${alt}`} color-interpolation-filters="sRGB">
+            <feFlood class:list={['flood-body', alt && 'alt']}></feFlood>
+            <feComposite operator="in" in2="SourceAlpha" result="body"></feComposite>
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="lines"></feColorMatrix>
+            <feFlood class:list={['flood-ink', alt && 'alt']}></feFlood>
+            <feComposite operator="in" in2="lines" result="inked"></feComposite>
+            <feMerge><feMergeNode in="body"></feMergeNode><feMergeNode in="inked"></feMergeNode></feMerge>
+          </filter>
+          {/* the same with a body of paper by day too, for a cut-out that must hide what it passes over */}
+          <filter id={`print-solid${alt}`} color-interpolation-filters="sRGB">
+            <feFlood class:list={['flood-paper', alt && 'alt']}></feFlood>
+            <feComposite operator="in" in2="SourceAlpha" result="body"></feComposite>
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="lines"></feColorMatrix>
+            <feFlood class:list={['flood-ink', alt && 'alt']}></feFlood>
+            <feComposite operator="in" in2="lines" result="inked"></feComposite>
+            <feMerge><feMergeNode in="body"></feMergeNode><feMergeNode in="inked"></feMergeNode></feMerge>
+          </filter>
+        </>
+      ))}
     </svg>
     <header class="nav">
       <div class="wrap nav-in">
@@ -108,7 +114,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
       </div>
     </header>
 
-    <main><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
 
     <footer>
       <div class="wrap">
@@ -117,7 +123,8 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
             <a class="logo" href={href(lang)}>kosyrau</a>
             <p>{t.footer.tagline}</p>
           </div>
-          <nav aria-label={t.nav.menu}>
+          {/* its own name, so a screen reader's list of landmarks tells it from the menu in the header */}
+          <nav aria-label={`kosyrau.com: ${t.nav.menu}`}>
             {links.map((l) => <a href={l.url}>{l.label}</a>)}
             {site.portalUrl && <a href={site.portalUrl}>{t.footer.portal}</a>}
           </nav>
@@ -157,9 +164,11 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
         open.setAttribute('aria-expanded', String(show));
         sessionStorage.setItem('chat-open', show ? '1' : '');
         if (show) panel.querySelector('input')?.focus();
+        else open.focus(); // back to where the keyboard was
       };
       open.addEventListener('click', () => toggle(true));
       document.getElementById('chat-close')!.addEventListener('click', () => toggle(false));
+      panel.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
       if (sessionStorage.getItem('chat-open')) toggle(true);
       // close the nav dropdowns when clicking elsewhere
       document.addEventListener('click', (e) => {

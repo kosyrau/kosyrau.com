@@ -14,6 +14,7 @@
     "contact": "Contacto",
     "cta": "Reservar una llamada",
     "menu": "Menú",
+    "skip": "Saltar al contenido",
     "language": "Idioma",
     "theme": "Cambiar entre día y noche",
     "day": "Día",
@@ -107,7 +108,7 @@
   "framework": [
     {
       "name": "Discover",
-      "d": "Aprendo cómo funciona de verdad su negocio, no cómo dice el organigrama que funciona."
+      "d": "Averiguo cómo funciona de verdad su negocio, no cómo dice el organigrama que funciona."
     },
     {
       "name": "Identify",
@@ -156,7 +157,7 @@
         "for": "Para empresas que quieren saber dónde conviene automatizar primero.",
         "d": "Hago un mapa de sus procesos, encuentro dónde se pierden tiempo y dinero, y diseño un plan de automatización de 60–90 días con el retorno estimado de cada paso. Ejecútelo conmigo, con su propio equipo o con quien prefiera.",
         "includes": [
-          "Mapa de procesos y puntos de pérdida",
+          "Mapa de procesos con las fugas marcadas",
           "Plan de automatización para 60–90 días",
           "Costo y retorno estimados por paso",
           "Llamada de revisión con su equipo"
@@ -204,7 +205,7 @@
     "faq": [
       {
         "q": "¿Cómo se paga?",
-        "a": "Los servicios de precio fijo se pagan en línea con PayPal. Los proyectos más grandes se facturan por etapas en el portal del cliente y se pueden pagar con PayPal o con tarjeta."
+        "a": "Los servicios a precio fijo se pagan en línea con PayPal. Los proyectos más grandes se facturan por etapas en el portal del cliente y se pueden pagar con PayPal o con tarjeta."
       },
       {
         "q": "¿De quién son el código y los datos?",
@@ -224,7 +225,7 @@
       },
       {
         "q": "¿No es un riesgo depender de una sola persona?",
-        "a": "La documentación y la formación del personal forman parte de cada proyecto, y el trabajo vive en un portal del cliente donde usted ve cada tarea y cada archivo. Si algún día no estoy disponible, su sistema sigue funcionando y otro desarrollador puede retomarlo a partir de la documentación."
+        "a": "La documentación y la formación del personal forman parte de cada proyecto, y el trabajo está en el portal del cliente, donde usted ve cada tarea y cada archivo. Si algún día no estoy disponible, su sistema sigue funcionando y otro desarrollador puede retomarlo a partir de la documentación."
       }
     ]
   },
@@ -272,7 +273,7 @@
     "sub": "Productos propios, sitios web de clientes y sistemas de IA. Filtre por tipo de trabajo y fíjese en el estado: a los prototipos los llamo prototipos.",
     "all": "Todos",
     "visit": "Visitar el sitio",
-    "view": "Leer el caso",
+    "view": "Leer el caso de estudio",
     "role": "Rol",
     "scope": "Alcance del trabajo",
     "category": "Categoría",
@@ -307,7 +308,7 @@
     },
     "belcert": {
       "d": "Centro de certificación y declaración de productos, con la preparación de documentos automatizada con IA.",
-      "scope": "Dirección del negocio, desarrollo del sitio web, automatización de la preparación de documentos e introducción de la IA.",
+      "scope": "Dirección del negocio, desarrollo del sitio web, automatización de la preparación de documentos e implantación de la IA.",
       "market": "Bielorrusia y la UEEA"
     },
     "master-wang": {
@@ -326,7 +327,7 @@
       "market": "Bielorrusia"
     },
     "submitpilot": {
-      "d": "Servicio que envía startups a directorios y prepara una descripción del producto adaptada a cada uno.",
+      "d": "Servicio que da de alta startups en directorios y prepara una descripción del producto adaptada a cada uno.",
       "scope": "Panel del cliente, base de datos de directorios, automatización, generación de textos con IA, gestión de pedidos e informes.",
       "market": "Internacional"
     },
@@ -395,7 +396,7 @@
   "lab": {
     "h1": "Herramientas y demos de IA para probar",
     "sub": "Herramientas que funcionan, no capturas de pantalla. Calcule cuánto le devuelve la automatización y después intente confundir a los agentes de demostración.",
-    "index": "Instrumentos",
+    "index": "Herramientas",
     "roi": {
       "title": "Calculadora de retorno de la automatización",
       "sub": "Mueva los controles o escriba sus cifras. El gráfico se redibuja sobre la marcha.",
@@ -409,7 +410,7 @@
       "payback": "Plazo de recuperación",
       "months": "meses",
       "year": "Retorno neto en el primer año",
-      "never": "Con estos números no hay retorno",
+      "never": "Con estos números no se amortiza",
       "cta": "Pedir una estimación exacta",
       "note": "La fórmula no incluye los costos de hosting ni de IA. Réstelos cuando pesen en la cuenta.",
       "presets": "Empezar desde",
@@ -418,16 +419,16 @@
         "Equipo de ventas",
         "Back office"
       ],
-      "chart": "Gráfico de equilibrio: el ahorro se acumula mes a mes frente al coste único de la construcción",
+      "chart": "Gráfico de punto de equilibrio: el ahorro se acumula mes a mes frente al costo único de desarrollo",
       "saving": "Ahorrado hasta ahora",
-      "build": "Coste de construcción",
+      "build": "Costo de desarrollo",
       "beyond": "se amortiza más allá de este gráfico",
-      "tick": "Desde que abrió esta página, la parte de este trabajo que podría hacer una máquina ha costado {sum}. Contado a 40 horas semanales.",
+      "tick": "Desde que abrió esta página, la parte de este trabajo que podría hacer una máquina ha costado {sum}. Calculado con una semana de 40 horas.",
       "day": "Cada día laborable de espera cuesta {sum}."
     },
     "leaks": {
       "name": "Adónde se van las horas",
-      "d": "Diez sitios donde los equipos pequeños pierden tiempo a mano. Marque los que reconozca y obtendrá una cifra aproximada y el servicio que lo arregla. Aquí no hay IA, solo aritmética.",
+      "d": "Diez sitios donde los equipos pequeños pierden tiempo en trabajo manual. Marque los que reconozca y obtendrá una cifra aproximada y el servicio que los arregla. Aquí no hay IA, solo aritmética.",
       "tasks": [
         "Copiar datos del correo o de formularios al CRM",
         "Rehacer el mismo informe cada semana",
@@ -435,7 +436,7 @@
         "Responder una y otra vez a las mismas preguntas de clientes",
         "Leer documentos para sacar unos pocos datos",
         "Cruzar correos para acordar la hora de una reunión",
-        "Los leads nuevos esperan horas la primera respuesta",
+        "Nuevos clientes potenciales que esperan horas la primera respuesta",
         "Seguimientos que dependen de que alguien se acuerde",
         "Actualizar el CRM después de cada llamada",
         "Adivinar qué anuncio trajo al cliente"
@@ -446,10 +447,10 @@
       "note": "Rangos típicos de un equipo pequeño, no una medición. Una auditoría sustituye la suposición por sus cifras.",
       "fit": "Qué encaja",
       "why": {
-        "consult": "Una sola fuga. Una hora de llamada basta para decidir si merece la pena automatizarla.",
-        "audit": "Fugas en los dos lados de la empresa. Conviene ordenarlas por retorno antes de construir nada.",
+        "consult": "Una sola fuga. Una hora de llamada basta para decidir si aquí merece la pena automatizar algo.",
+        "audit": "Fugas tanto en el papeleo como en las ventas. Conviene ordenarlas por retorno antes de construir nada.",
         "automation": "Sobre todo papeleo entre sistemas: el tipo de proceso que un sprint automatiza de principio a fin.",
-        "growth": "Sobre todo leads y seguimientos: la parte de ventas necesita un único sistema conectado."
+        "growth": "Sobre todo clientes potenciales y seguimientos: la parte de ventas necesita un único sistema conectado."
       },
       "cta": "Hablemos de ello",
       "toCalc": "Llevar las horas a la calculadora"
@@ -519,7 +520,7 @@
   },
   "about": {
     "h1": "Sobre Vitali Kosyrau",
-    "lead": "Soy empresario y desarrollador. Dirijo un negocio de certificación, creo mis propios productos de IA y ayudo a otras empresas a dejar la rutina en manos de las máquinas.",
+    "lead": "Soy empresario y desarrollador. Dirijo un negocio de certificación, creo mis propios productos de IA y ayudo a otras empresas a dejar el trabajo rutinario en manos de las máquinas.",
     "story": [
       "Mis propias empresas son mi campo de pruebas. En BelCert, un centro de certificación que dirijo, la IA prepara los documentos y yo mismo la uso. Accountant AI, Vernu y КадроВед AI aplican el mismo enfoque a la contabilidad, la devolución de documentos y la gestión de personal.",
       "También lanzo productos fuera del área administrativa: Dotwatt, una aplicación nativa para macOS, y Master Wang, un proyecto conjunto de aplicaciones para aprender chino.",
@@ -552,7 +553,7 @@
     "paid": "Pago recibido. Gracias.",
     "next": "Le escribiré por correo para programar el trabajo.",
     "failed": "El pago no se completó. No se le ha cobrado nada.",
-    "unavailable": "El pago en línea todavía no está conectado. Envíe una solicitud y le enviaré la factura.",
+    "unavailable": "El pago en línea todavía no está conectado. Envíe una solicitud y le haré llegar la factura.",
     "contact": "Enviar una solicitud",
     "secure": "PayPal procesa el pago. Los datos de la tarjeta nunca llegan a este sitio."
   },

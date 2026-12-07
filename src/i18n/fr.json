@@ -14,6 +14,7 @@
     "contact": "Contact",
     "cta": "Réserver un appel",
     "menu": "Menu",
+    "skip": "Aller au contenu",
     "language": "Langue",
     "theme": "Basculer entre le jour et la nuit",
     "day": "Jour",
@@ -39,11 +40,11 @@
       },
       {
         "t": "Une seule personne, aucun passage de relais",
-        "d": "Stratégie, code, infrastructure, lancement et marketing : tout passe par moi. Rien ne se perd entre les services, puisqu'il n'y en a pas."
+        "d": "Stratégie, code, infrastructure, lancement et marketing : tout passe par moi. Rien ne se perd entre les services, puisqu'il n'y en a pas."
       },
       {
         "t": "Le prix avant le travail",
-        "d": "Vous commencez par un audit à prix fixe et un plan écrit. Chaque étape suivante est chiffrée avant de démarrer : la facture ne vous réserve aucune surprise."
+        "d": "Vous commencez par un audit à prix fixe et un plan écrit. Chaque étape suivante est chiffrée avant de démarrer : la facture ne vous réserve aucune surprise."
       },
       {
         "t": "Essayez d'abord, on se parle ensuite",
@@ -56,9 +57,9 @@
     "frameworkTitle": "Le Kosyrau Framework",
     "frameworkSub": "Six étapes, de la première conversation à un système qui s'étend à d'autres processus. Les trois premières se passent avant la moindre ligne de code.",
     "labTitle": "Essayez les outils avant l'appel",
-    "labSub": "Un calculateur de rentabilité et des agents IA de démonstration, qui tournent en direct sur ce site. Saisissez vos propres chiffres : si l'automatisation n'est pas rentable pour vous, le calculateur vous le dit. Sans inscription.",
+    "labSub": "Un calculateur de rentabilité et des agents IA de démonstration, qui tournent en direct sur ce site. Saisissez vos propres chiffres : si l'automatisation n'est pas rentable pour vous, le calculateur vous le dit. Sans inscription.",
     "labCta": "Ouvrir le Lab",
-    "testimonialsTitle": "Avis de clients",
+    "testimonialsTitle": "Avis clients",
     "closeLine": "Less manual work. More intelligent business.",
     "closeSub": "Dites-moi quel processus vous dévore le plus d'heures. Je vous montrerai où l'automatisation est rentable, et où elle ne l'est pas.",
     "eyebrow": "Vitali Kosyrau — architecte et développeur de systèmes d'IA",
@@ -72,7 +73,7 @@
   "pillars": {
     "build": {
       "name": "Build",
-      "d": "Votre idée est coincée dans une présentation. Je l'en sors : produits IA, SaaS, applications web et natives, du premier prototype au jour du lancement.",
+      "d": "Votre idée est coincée dans une présentation. Je l'en sors : produits IA, SaaS, applications web et natives, du premier prototype au jour du lancement.",
       "items": [
         "Applications IA et SaaS",
         "MVP et lancements de produits",
@@ -83,7 +84,7 @@
     },
     "automate": {
       "name": "Automate",
-      "d": "Votre équipe ressaisit des documents et répond encore et encore aux mêmes e-mails. Des agents IA et des intégrations prennent cette part, et vos collaborateurs récupèrent leurs après-midi.",
+      "d": "Votre équipe ressaisit des documents et répond encore et encore aux mêmes e-mails. Des agents IA et des intégrations se chargent de cette partie, et vos collaborateurs récupèrent leurs après-midi.",
       "items": [
         "Agents et assistants IA",
         "Traitement de documents",
@@ -107,7 +108,7 @@
   "framework": [
     {
       "name": "Discover",
-      "d": "J'apprends comment votre entreprise fonctionne vraiment, pas comment l'organigramme le raconte."
+      "d": "Je regarde comment votre entreprise fonctionne vraiment, pas ce qu'en dit l'organigramme."
     },
     {
       "name": "Identify",
@@ -132,7 +133,7 @@
   ],
   "services": {
     "h1": "Services d'IA et d'automatisation à prix fixe",
-    "sub": "Commencez petit : d'abord un audit, puis un système à la fois. Chaque service correspond à des étapes du framework, et chaque prix est convenu avant le début des travaux. Aucun compteur horaire ne tourne en coulisses.",
+    "sub": "Commencez petit : d'abord un audit, puis un système à la fois. Chaque service correspond à des étapes du framework, et chaque prix est convenu avant le début des travaux. Aucun compteur horaire ne tourne en coulisses.",
     "from": "à partir de",
     "buy": "Payer avec PayPal",
     "quote": "Demander un devis",
@@ -156,7 +157,7 @@
         "for": "Pour les entreprises qui veulent savoir où l'automatisation sera rentable en premier.",
         "d": "Je cartographie vos processus, je repère où vous perdez du temps et de l'argent, et je prépare un plan d'automatisation sur 60 à 90 jours, avec un retour estimé pour chaque étape. À réaliser avec moi, avec votre propre équipe ou avec quelqu'un d'autre.",
         "includes": [
-          "Cartographie des processus et points de perte",
+          "Cartographie des processus avec les fuites repérées",
           "Plan d'automatisation sur 60 à 90 jours",
           "Coût et rentabilité estimés par étape",
           "Appel de bilan avec votre équipe"
@@ -166,7 +167,7 @@
       "automation": {
         "name": "Sprint d'automatisation",
         "for": "Pour les équipes dont un processus prend trop d'heures.",
-        "d": "Un processus automatisé de bout en bout : un agent IA, le traitement de documents ou des intégrations entre vos outils. Mis en service, documenté et expliqué à ceux qui vont s'en servir.",
+        "d": "Un processus automatisé de bout en bout : un agent IA, le traitement de documents ou des intégrations entre vos outils. Mis en service, documenté et expliqué à ceux qui vont s'en servir.",
         "includes": [
           "Système opérationnel dans vos outils",
           "Intégrations avec le CRM, l'e-mail et les documents",
@@ -190,7 +191,7 @@
       "growth": {
         "name": "Système de croissance",
         "for": "Pour les entreprises qui ont besoin d'un flux régulier de clients.",
-        "d": "Site web, publicité, statistiques et CRM réunis en un seul système : chaque prospect est suivi du premier clic à la vente. Vous savez enfin quelle publicité a rapporté.",
+        "d": "Site web, publicité, statistiques et CRM réunis en un seul système : chaque prospect est suivi du premier clic à la vente. Vous savez enfin quelle publicité a rapporté.",
         "includes": [
           "Site web ou pages d'atterrissage",
           "Configuration de Google Ads et Meta Ads",
@@ -203,28 +204,28 @@
     "faqTitle": "Questions sur la collaboration",
     "faq": [
       {
-        "q": "Comment puis-je payer ?",
+        "q": "Comment puis-je payer ?",
         "a": "Les services à prix fixe se paient en ligne avec PayPal. Les projets plus importants sont facturés par étapes dans le portail client et se règlent avec PayPal ou par carte."
       },
       {
-        "q": "À qui appartiennent le code et les données ?",
+        "q": "À qui appartiennent le code et les données ?",
         "a": "À vous. Après le dernier paiement, le code, les comptes et la documentation vous appartiennent."
       },
       {
-        "q": "Que se passe-t-il après l'audit ?",
+        "q": "Que se passe-t-il après l'audit ?",
         "a": "Vous recevez un plan que vous pouvez réaliser avec moi, avec votre équipe ou avec un autre prestataire. Rien ne vous oblige à continuer."
       },
       {
-        "q": "Travaillez-vous avec de petites entreprises ?",
+        "q": "Travaillez-vous avec de petites entreprises ?",
         "a": "Oui. L'audit montre si l'automatisation est rentable à votre taille avant que vous ne dépensiez davantage."
       },
       {
-        "q": "Comment puis-je suivre le projet ?",
+        "q": "Comment puis-je suivre le projet ?",
         "a": "Chaque client dispose d'un portail qui réunit les tâches, les messages, les fichiers et les factures."
       },
       {
-        "q": "Une seule personne, n'est-ce pas un risque ?",
-        "a": "La documentation et la formation de votre personnel font partie de chaque projet, et le travail vit dans un portail client où vous voyez chaque tâche et chaque fichier. Si je suis un jour indisponible, votre système continue de tourner, et un autre développeur peut le reprendre à partir de la documentation."
+        "q": "Une seule personne, n'est-ce pas un risque ?",
+        "a": "La documentation et la formation de votre personnel font partie de chaque projet, et le travail est suivi dans le portail client, où vous voyez chaque tâche et chaque fichier. Si je suis un jour indisponible, votre système continue de tourner, et un autre développeur peut le reprendre à partir de la documentation."
       }
     ]
   },
@@ -233,7 +234,7 @@
     "sub": "Pause ou résiliation à tout moment. Sans engagement.",
     "perMonth": "par mois",
     "cta": "Démarrer avec ce forfait",
-    "rule": "Une demande est un résultat précis qui prend jusqu'à deux jours ouvrés : une étape d'automatisation, une intégration, un rapport ou une page. Un travail plus important est découpé en demandes ou chiffré comme projet à prix fixe.",
+    "rule": "Une demande est un résultat précis qui prend jusqu'à deux jours ouvrés : une étape d'automatisation, une intégration, un rapport ou une page. Un travail plus important est découpé en demandes ou chiffré comme projet à prix fixe.",
     "items": {
       "care": {
         "name": "Care",
@@ -269,7 +270,7 @@
   },
   "work": {
     "h1": "Projets et études de cas",
-    "sub": "Mes produits, des sites de clients et des systèmes d'IA. Filtrez par type de projet, et regardez le statut : un prototype, je l'appelle un prototype.",
+    "sub": "Mes produits, des sites de clients et des systèmes d'IA. Filtrez par type de projet, et regardez le statut : un prototype, je l'appelle un prototype.",
     "all": "Tous",
     "visit": "Visiter le site",
     "view": "Lire l'étude de cas",
@@ -296,12 +297,12 @@
   },
   "projects": {
     "accountant-ai": {
-      "d": "Plateforme IA qui automatise la tenue de la comptabilité des entreprises en Biélorussie : pièces justificatives, opérations bancaires, rapports et impôts.",
+      "d": "Plateforme IA qui automatise la tenue de la comptabilité des entreprises en Biélorussie : pièces justificatives, opérations bancaires, rapports et impôts.",
       "scope": "Conception du produit, développement, intégrations IA, gestion d'équipe, tests et infrastructure serveur.",
       "market": "Biélorussie"
     },
     "vernu": {
-      "d": "Suit le retour des documents comptables signés : délais, relances automatiques des partenaires commerciaux, traitement des scans et rapprochement des documents.",
+      "d": "Suit le retour des documents comptables signés : délais, relances automatiques des partenaires commerciaux, traitement des scans et rapprochement des documents.",
       "scope": "Développement du produit, interfaces client, automatisation et intégrations.",
       "market": "Biélorussie"
     },
@@ -311,7 +312,7 @@
       "market": "Biélorussie et Union économique eurasiatique"
     },
     "master-wang": {
-      "d": "Applications d'apprentissage du chinois : préparation aux examens HSK et YCT et à l'admission dans les universités chinoises, en versions régionale et internationale.",
+      "d": "Applications d'apprentissage du chinois : préparation aux examens HSK et YCT et à l'admission dans les universités chinoises, en versions régionale et internationale.",
       "scope": "Développement du produit, interfaces, style visuel, promotion et localisation.",
       "market": "Biélorussie, Russie et international"
     },
@@ -321,7 +322,7 @@
       "market": "International"
     },
     "kadroved": {
-      "d": "Assistant IA pour le droit du travail et l'administration du personnel en Biélorussie : réponses fondées sur la réglementation, calculateurs et génération de documents.",
+      "d": "Assistant IA pour le droit du travail et l'administration du personnel en Biélorussie : réponses fondées sur la réglementation, calculateurs et génération de documents.",
       "scope": "Application web, RAG sur la réglementation, calculateurs, génération de documents, bot Telegram et panneau d'administration.",
       "market": "Biélorussie"
     },
@@ -346,22 +347,22 @@
       "market": "Biélorussie et Russie"
     },
     "edstone-design-studio": {
-      "d": "Outil IA de conception de plans de travail de cuisine : le visiteur envoie une photo de sa cuisine et la voit avec les matériaux du catalogue de l'entreprise.",
+      "d": "Outil IA de conception de plans de travail de cuisine : le visiteur envoie une photo de sa cuisine et la voit avec les matériaux du catalogue de l'entreprise.",
       "scope": "Interface d'envoi de photos, génération de designs par IA, comparaison des options, sauvegarde des résultats, export PDF, formulaires de demande, intégration e-mail et déploiement."
     },
     "reviewbooster": {
       "d": "Plateforme qui collecte les avis clients, gère la réputation de l'entreprise et rédige des projets de réponse avec l'IA."
     },
     "edstone-inc": {
-      "d": "Entreprise de plans de travail : publicité et projets numériques, dont le studio de design IA.",
+      "d": "Entreprise de plans de travail : publicité et projets numériques, dont le studio de design IA.",
       "scope": "Google Ads, Meta Ads, marketing en ligne et solutions numériques."
     },
     "greeklife": {
-      "d": "Boutique Shopify : travail sur la conversion, la personnalisation et le marketing par e-mail.",
+      "d": "Boutique Shopify : travail sur la conversion, la personnalisation et le marketing par e-mail.",
       "scope": "Optimisation des conversions, personnalisation, offres groupées et ventes additionnelles, UX, marketing par e-mail et automatisation des contenus."
     },
     "grumpy-dad-co": {
-      "d": "Boutique WooCommerce : publicité, statistiques et assistance technique.",
+      "d": "Boutique WooCommerce : publicité, statistiques et assistance technique.",
       "scope": "Google Ads, optimisation des conversions, statistiques, migration, assistance technique et optimisation du site."
     },
     "completesoft": {
@@ -383,11 +384,11 @@
   },
   "products": {
     "h1": "Produits que je crée et gère",
-    "sub": "Mes propres SaaS, applications et entreprises. C'est mon terrain d'essai : chaque méthode que je propose aux clients doit d'abord survivre ici."
+    "sub": "Mes propres SaaS, applications et entreprises. C'est mon terrain d'essai : chaque méthode que je propose aux clients doit d'abord survivre ici."
   },
   "blog": {
     "h1": "Articles sur l'IA, l'automatisation et le SaaS",
-    "sub": "Notes pratiques tirées du développement de mes produits et des systèmes de mes clients : les méthodes, les chiffres, et ce que chaque méthode ne sait pas faire.",
+    "sub": "Notes pratiques tirées du développement de mes produits et des systèmes de mes clients : les méthodes, les chiffres, et ce que chaque méthode ne sait pas faire.",
     "read": "Lire l'article",
     "back": "Voir tous les articles",
     "watch": "Regarder la vidéo"
@@ -395,7 +396,7 @@
   "lab": {
     "h1": "Outils et démos IA à essayer",
     "sub": "Des outils qui fonctionnent, pas des captures d'écran. Calculez ce que rapporte l'automatisation, puis essayez de piéger les agents de démonstration.",
-    "index": "Instruments",
+    "index": "Outils",
     "roi": {
       "title": "Calculateur de rentabilité de l'automatisation",
       "sub": "Déplacez les curseurs ou saisissez vos chiffres. Le graphique se redessine au fur et à mesure.",
@@ -418,7 +419,7 @@
         "Équipe commerciale",
         "Back-office"
       ],
-      "chart": "Graphique du point mort : les économies s'accumulent mois après mois face au coût unique de réalisation",
+      "chart": "Graphique du point mort : les économies s'accumulent mois après mois face au coût unique de réalisation",
       "saving": "Économisé jusqu'ici",
       "build": "Coût de réalisation",
       "beyond": "rentabilisé au-delà de ce graphique",
@@ -427,7 +428,7 @@
     },
     "leaks": {
       "name": "Où passent les heures",
-      "d": "Dix endroits où les petites équipes perdent du temps à la main. Cochez ceux que vous reconnaissez : vous obtenez un chiffre approximatif et le service qui règle le problème. Pas d'IA ici, juste de l'arithmétique.",
+      "d": "Dix endroits où les petites équipes perdent du temps en tâches manuelles. Cochez ceux que vous reconnaissez : vous obtenez un chiffre approximatif et le service qui règle le problème. Pas d'IA ici, juste de l'arithmétique.",
       "tasks": [
         "Recopier des données d'e-mails ou de formulaires dans le CRM",
         "Refaire le même rapport chaque semaine",
@@ -435,7 +436,7 @@
         "Répondre encore et encore aux mêmes questions de clients",
         "Lire des documents pour en extraire quelques champs",
         "Échanger des e-mails pour fixer l'heure d'un rendez-vous",
-        "Les nouveaux leads attendent des heures une première réponse",
+        "De nouveaux prospects qui attendent des heures une première réponse",
         "Des relances qui dépendent de la mémoire de quelqu'un",
         "Mettre à jour le CRM après chaque appel",
         "Deviner quelle publicité a amené le client"
@@ -446,10 +447,10 @@
       "note": "Fourchettes typiques d'une petite équipe, pas une mesure. Un audit remplace l'estimation par vos chiffres.",
       "fit": "Ce qui convient",
       "why": {
-        "consult": "Une seule fuite. Une heure d'appel suffit pour décider si elle vaut la peine d'être automatisée.",
-        "audit": "Des fuites des deux côtés de l'entreprise. Classez-les par retour avant de construire quoi que ce soit.",
-        "automation": "Surtout de la paperasse entre systèmes : le genre de processus qu'un sprint automatise de bout en bout.",
-        "growth": "Surtout des leads et des relances : le commercial a besoin d'un seul système relié."
+        "consult": "Une seule fuite. Une heure d'appel suffit pour décider si quelque chose ici mérite d'être automatisé.",
+        "audit": "Des fuites côté paperasse comme côté commercial. Classez-les par rentabilité avant de construire quoi que ce soit.",
+        "automation": "Surtout de la paperasse entre systèmes : le genre de processus qu'un sprint automatise de bout en bout.",
+        "growth": "Surtout des prospects et des relances : le commercial a besoin d'un seul système où tout est relié."
       },
       "cta": "En parler",
       "toCalc": "Envoyer les heures au calculateur"
@@ -458,7 +459,7 @@
       "audit": {
         "name": "Générateur de plan d'automatisation",
         "d": "Décrivez un processus en quelques phrases. L'IA rédige un plan d'automatisation qui suit les six étapes du Kosyrau Framework.",
-        "placeholder": "Exemple : deux gestionnaires recopient à la main les commandes des e-mails dans le CRM, environ trois heures par jour.",
+        "placeholder": "Exemple : deux gestionnaires recopient à la main les commandes des e-mails dans le CRM, environ trois heures par jour.",
         "run": "Générer le plan",
         "examples": [
           "Les factures sont saisies à la main en comptabilité, une quarantaine par semaine.",
@@ -468,12 +469,12 @@
       },
       "agent": {
         "name": "Démo d'agent commercial",
-        "d": "Discutez avec l'agent IA d'une entreprise de nettoyage fictive. Il répond aux questions, consulte les tarifs et l'agenda, et enregistre le prospect. Chaque appel d'outil s'affiche en direct : vous voyez bien que ce n'est pas de la magie.",
-        "placeholder": "Écrivez comme un client : demandez un prix ou une visite",
+        "d": "Discutez avec l'agent IA d'une entreprise de nettoyage fictive. Il répond aux questions, consulte les tarifs et l'agenda, et enregistre le prospect. Chaque appel d'outil s'affiche en direct : vous voyez bien que ce n'est pas de la magie.",
+        "placeholder": "Écrivez comme un client : demandez un prix ou une visite",
         "run": "Envoyer le message",
         "examples": [
-          "Combien pour un appartement de trois pièces ?",
-          "Quelqu'un peut-il venir samedi matin ?",
+          "Combien pour un appartement de trois pièces ?",
+          "Quelqu'un peut-il venir samedi matin ?",
           "Nous avons besoin d'un ménage de bureau chaque semaine."
         ]
       },
@@ -485,15 +486,15 @@
         "samples": [
           {
             "label": "Facture",
-            "text": "FACTURE N° 2024-118\nDate : 14 mars 2024\nVendeur : Northwind Supplies LLC\nAcheteur : Harbor Cafe Inc.\nArticles : Café en grains 12 kg x $18.50 ; Gobelets en carton 2,000 pcs x $0.04\nSous-total : $302.00\nTaxe 7% : $21.14\nTotal à payer : $323.14\nÉchéance de paiement : 28 mars 2024"
+            "text": "FACTURE N° 2024-118\nDate : 14 mars 2024\nVendeur : Northwind Supplies LLC\nAcheteur : Harbor Cafe Inc.\nArticles : Café en grains 12 kg x $18.50 ; Gobelets en carton 2 000 pcs x $0.04\nSous-total : $302.00\nTaxe 7 % : $21.14\nTotal à payer : $323.14\nÉchéance de paiement : 28 mars 2024"
           },
           {
             "label": "E-mail de commande",
-            "text": "De : Dana Whitfield <dana@harborcafe.example>\nObjet : Commande pour la semaine prochaine\n\nBonjour, merci d'envoyer 20 kg du mélange maison et 3,000 gobelets en carton à Harbor Cafe d'ici le mardi 2 avril. Facturez-nous comme d'habitude, bon de commande HC-0412. Si les gobelets sont en rupture, envoyez des couvercles à la place et appelez-moi lundi.\nMerci, Dana"
+            "text": "De : Dana Whitfield <dana@harborcafe.example>\nObjet : Commande pour la semaine prochaine\n\nBonjour, merci d'envoyer 20 kg du mélange maison et 3 000 gobelets en carton à Harbor Cafe d'ici le mardi 2 avril. Facturez-nous comme d'habitude, bon de commande HC-0412. Si les gobelets sont en rupture, envoyez des couvercles à la place et appelez-moi lundi.\nMerci, Dana"
           },
           {
             "label": "Clause de contrat",
-            "text": "CONTRAT DE PRESTATION (extrait)\n4.1 Le Prestataire remet le rapport mensuel au plus tard le 5e jour ouvré de chaque mois.\n4.2 Les honoraires s'élèvent à USD 2,400 par mois, payables dans les 15 jours suivant la date de facture.\n4.3 Chaque partie peut résilier le présent contrat moyennant un préavis écrit de 30 jours.\n4.4 Tout retard de paiement porte intérêt à 0.5% par semaine."
+            "text": "CONTRAT DE PRESTATION (extrait)\n4.1 Le Prestataire remet le rapport mensuel au plus tard le 5e jour ouvré de chaque mois.\n4.2 Les honoraires s'élèvent à USD 2 400 par mois, payables dans les 15 jours suivant la date de facture.\n4.3 Chaque partie peut résilier le présent contrat moyennant un préavis écrit de 30 jours.\n4.4 Tout retard de paiement porte intérêt à 0,5 % par semaine."
           }
         ]
       }
@@ -519,10 +520,10 @@
   },
   "about": {
     "h1": "À propos de Vitali Kosyrau",
-    "lead": "Je suis entrepreneur et développeur. Je dirige une entreprise de certification, je crée mes propres produits IA et j'aide d'autres entreprises à confier leur routine aux machines.",
+    "lead": "Je suis entrepreneur et développeur. Je dirige une entreprise de certification, je crée mes propres produits IA et j'aide d'autres entreprises à confier leurs tâches répétitives aux machines.",
     "story": [
       "Mes propres entreprises sont mon terrain d'essai. Chez BelCert, le centre de certification que je dirige, l'IA prépare les documents, et je m'en sers moi-même. Accountant AI, Vernu et КадроВед AI appliquent la même approche à la comptabilité, au retour des documents et à l'administration du personnel.",
-      "Je lance aussi des produits en dehors du domaine administratif : Dotwatt, une application macOS native, et Master Wang, un projet commun d'applications d'apprentissage du chinois.",
+      "Je lance aussi des produits en dehors du domaine administratif : Dotwatt, une application macOS native, et Master Wang, un projet commun d'applications d'apprentissage du chinois.",
       "Pour mes clients, je crée des sites et des applications web, je configure la publicité et les statistiques, et j'automatise le marketing et la communication. Parmi eux, des entreprises aux États-Unis, au Canada et en Biélorussie.",
       "Je m'occupe moi-même de la stratégie, du code et du lancement. La personne à qui vous parlez est celle qui construit votre système."
     ],
@@ -561,7 +562,7 @@
     "portal": "Portail client",
     "trademarks": "Les noms de produits et les logos sont des marques de leurs propriétaires respectifs.",
     "tagline": "Less manual work. More intelligent business.",
-    "art": "Les gravures sont récentes : dessinées par l'IA à la manière des années 1850, puis mises en mouvement à la main.",
+    "art": "Les gravures sont récentes : dessinées par l'IA à la manière des années 1850, puis mises en mouvement à la main.",
     "motionOff": "Mettre l'animation en pause",
     "motionOn": "Relancer l'animation"
   },

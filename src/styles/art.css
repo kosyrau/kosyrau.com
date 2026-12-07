@@ -10,8 +10,22 @@
 [data-theme='dark'] { --print-ink: var(--bg); --print-body: #7286b2; --print-lit: 1; }
 /* --i the print's lines, --p its paper, --lit what gives light */
 .art { --i: var(--print-ink, var(--ink, currentColor)); --p: var(--print-body, var(--paper, var(--bg))); --lit: var(--ink, currentColor); --ease: cubic-bezier(0.45, 0, 0.55, 1); position: relative; margin: 0; overflow: hidden; container-type: inline-size; }
-.art > picture { display: block; }
-.art > picture img { display: block; width: 100%; height: auto; filter: url(#print); }
+:is(.art, .lens) > picture { display: block; }
+:is(.art, .lens) > picture img { display: block; width: 100%; height: auto; filter: url(#print); }
+
+/* The glass (a print with Art's lens): a round window onto the other half of the day. Its layer repeats the
+   print and its details in the other theme's colours, which are literal here: one theme cannot be read from
+   inside the other. Art.astro moves it (--lx --ly, its radius --lr). */
+:root { --alt-bg: #0a0d14; --alt-ink: #0a0d14; --alt-body: #7286b2; --alt-lit: 1; --alt-shine: #e9edf3; }
+[data-theme='dark'] { --alt-bg: #e6dbc7; --alt-ink: #062b8a; --alt-body: #e6dbc7; --alt-lit: 0; --alt-shine: #062b8a; }
+.alt.flood-ink { flood-color: var(--alt-ink); }
+.alt.flood-body, .alt.flood-paper { flood-color: var(--alt-body); }
+.alt.flood-body { flood-opacity: var(--alt-lit); }
+.lens { --i: var(--alt-ink); --p: var(--alt-body); --lit: var(--alt-shine); position: absolute; inset: 0; pointer-events: none; background: var(--alt-bg); clip-path: circle(var(--lr, 0px) at var(--lx, 0px) var(--ly, 0px)); }
+.lens > picture img { filter: url(#print-alt); }
+/* its rim, with the four marks of a surveyor's glass */
+.rim { position: absolute; left: var(--lx, 0px); top: var(--ly, 0px); width: calc(var(--lr, 0px) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; border: 1.5px solid var(--ink); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 14%, transparent); background: linear-gradient(var(--alt-shine) 0 0) 50% 0 / 1.5px 9px, linear-gradient(var(--alt-shine) 0 0) 50% 100% / 1.5px 9px, linear-gradient(var(--alt-shine) 0 0) 0 50% / 9px 1.5px, linear-gradient(var(--alt-shine) 0 0) 100% 50% / 9px 1.5px; background-repeat: no-repeat; }
+.art[data-lens] { touch-action: pan-y; }
 
 /* Living details: what happens in each print (src/data/art.ts). Placed in % of the picture
    (--x --y --w), moved in cqw (1cqw = 1% of its width), so they scale with it. Only transforms and
@@ -20,8 +34,10 @@
 /* a cut-out keeps a body of paper, so a sail hides what it passes over */
 .life img { display: block; width: 100%; height: auto; filter: url(#print-solid); }
 .art:not([data-live]) .life, .art:not([data-live]) .life * { animation-play-state: paused !important; }
-/* day and night: the light theme is the day (gulls, glints), the dark one the night (stars, lamps) */
-:root:not([data-theme='dark']) .life-night, [data-theme='dark'] .life-day { display: none; }
+/* day and night: the light theme is the day (gulls, glints), the dark one the night (stars, lamps);
+   under the glass it is the other way round */
+:root:not([data-theme='dark']) :is(.life-night:not(.lens *), .lens .life-day), [data-theme='dark'] :is(.life-day:not(.lens *), .lens .life-night) { display: none; }
+.lens .life img, .lens .gull { filter: url(#print-solid-alt); }
 
 /* a flock crosses the sky, then stays away for a while; each gull rides the air a little on its own */
 .life-flock { aspect-ratio: 2; animation: life-cross var(--t, 44s) linear infinite; }
@@ -52,6 +68,7 @@
 .life-puff { opacity: 0; transform-origin: 50% 100%; animation: life-puff var(--t, 7s) cubic-bezier(0.25, 0.4, 0.35, 1) infinite; animation-delay: var(--d, 0s); }
 .life-puff::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, var(--p) 62%, transparent); }
 .life-puff img { position: relative; filter: url(#print); }
+.lens .life-puff img { filter: url(#print-alt); }
 @keyframes life-puff { 0% { opacity: 0; translate: 0 0; scale: 0.3; rotate: -8deg; } 14% { opacity: 1; } 60% { opacity: 0.7; } 100% { opacity: 0; translate: var(--dx, -3cqw) var(--dy, -9cqw); scale: 1.7; rotate: 10deg; } }
 /* fog passes over the picture: paper, not ink, so it hides what is behind it */
 .life-fog { aspect-ratio: 2.4; background: radial-gradient(closest-side, var(--p) 25%, transparent); animation: life-fog var(--t, 38s) var(--ease) infinite alternate; animation-delay: var(--d, 0s); }

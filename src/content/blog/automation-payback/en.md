@@ -5,7 +5,7 @@ date: 2026-12-06
 tags: [Automation, ROI]
 ---
 
-Most automation projects are approved on a feeling. A better way takes four numbers and five minutes.
+Most automation projects are approved on gut feeling. A better way takes four numbers and five minutes.
 
 ## The four numbers
 

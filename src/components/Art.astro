@@ -12,14 +12,16 @@ interface Props {
   eager?: boolean;
   sizes?: string;
   class?: string;
+  /** a glass over the print that shows the other half of the day: where it rests, "x,y" in % of the picture */
+  lens?: string;
 }
 const prints = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', { eager: true });
-const { name, alt = '', eager = false, sizes = '(min-width: 1536px) 1536px, 100vw', class: cls } = Astro.props;
+const { name, alt = '', eager = false, sizes = '(min-width: 1536px) 1536px, 100vw', class: cls, lens } = Astro.props;
 const print = prints[`../assets/art/${name}.webp`];
 if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
 ---
 
-<figure class:list={['art', cls]}>
+<figure class:list={['art', cls]} data-lens={lens}>
   <Picture
     src={print.default}
     alt={alt}
@@ -31,6 +33,18 @@ if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
     fetchpriority={eager ? 'high' : undefined}
   />
   <Fragment set:html={life[name] ?? ''} />
+  {
+    lens && (
+      <>
+        {/* the same print and details once more (the same file, so nothing more is fetched), cut to the glass */}
+        <div class="lens" aria-hidden="true">
+          <Picture src={print.default} alt="" formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1536]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+          <Fragment set:html={(life[name] ?? '').replaceAll('wire-', 'lens-wire-')} />
+        </div>
+        <span class="rim" aria-hidden="true" />
+      </>
+    )
+  }
 </figure>
 
 <script>
@@ -45,4 +59,43 @@ if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
       a.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
   });
+
+  // The glass: it rests at its place, follows the pointer over the picture with a little weight, and never
+  // rides over what stands on the print above it (the home page's headline and lead).
+  for (const a of document.querySelectorAll<HTMLElement>('.art[data-lens]')) {
+    const [px, py] = a.dataset.lens!.split(',').map(Number);
+    const over = [...(a.previousElementSibling?.children ?? [])];
+    const size = () => Math.min(160, Math.max(64, a.clientWidth * 0.105));
+    let x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, raf = 0;
+    const step = () => {
+      // standing still (reduced motion, or motion paused in the footer) the glass does not glide: it is simply there
+      const k = document.documentElement.hasAttribute('data-still') ? 1 : 0.16;
+      (x += (tx - x) * k), (y += (ty - y) * k), (r += (tr - r) * k);
+      a.style.setProperty('--lx', `${x.toFixed(1)}px`);
+      a.style.setProperty('--ly', `${y.toFixed(1)}px`);
+      a.style.setProperty('--lr', `${r.toFixed(1)}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => (raf ||= requestAnimationFrame(step));
+    const rest = () => {
+      (tx = (px / 100) * a.clientWidth), (ty = (py / 100) * a.clientHeight), (tr = size() * 0.55);
+      go();
+    };
+    const look = (e: PointerEvent) => {
+      const box = a.getBoundingClientRect(), rad = size();
+      // the lowest edge of what stands above the print where the glass would be
+      const top = Math.max(0, ...over.map((o) => o.getBoundingClientRect()).filter((o) => e.clientX + rad > o.left && e.clientX - rad < o.right).map((o) => o.bottom - box.top));
+      if (e.clientY - box.top < top) return rest();
+      (tx = e.clientX - box.left), (ty = Math.max(e.clientY - box.top, top + rad)), (tr = rad);
+      go();
+    };
+    a.addEventListener('pointermove', look);
+    a.addEventListener('pointerdown', look);
+    // a finger leaves the glass where it put it; a mouse takes it back to its place
+    a.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && rest());
+    new ResizeObserver(() => {
+      rest();
+      if (!r) (x = tx), (y = ty), (r = tr); // the first time it is simply there
+    }).observe(a);
+  }
 </script>

@@ -14,6 +14,7 @@
     "contact": "Contact",
     "cta": "Book a call",
     "menu": "Menu",
+    "skip": "Skip to content",
     "language": "Language",
     "theme": "Switch between day and night",
     "day": "Day",
@@ -24,7 +25,7 @@
     "sub": "I find where a company loses its hours, then build the AI agent, tool or app that takes that work over. Every method runs in my own companies before it reaches yours.",
     "cta2": "Try the tools first",
     "facts": [
-      "10 own products and businesses",
+      "10 products and businesses of my own",
       "18 client websites",
       "Clients in the US, Canada and Belarus"
     ],
@@ -35,7 +36,7 @@
     "why": [
       {
         "t": "Tested on myself first",
-        "d": "I run a certification centre and ship my own SaaS. If a method fails, it fails in my company, on my money. You get the version that survived."
+        "d": "I run a certification centre and ship my own SaaS. If a method fails, it fails in my company, at my expense. You get the version that survived."
       },
       {
         "t": "One person, no hand-offs",
@@ -54,7 +55,7 @@
     "workSub": "My own products next to client projects. Same hands, same standards.",
     "workAll": "See all projects",
     "frameworkTitle": "The Kosyrau Framework",
-    "frameworkSub": "Six steps from the first conversation to a system that scales. The first three happen before a single line of code.",
+    "frameworkSub": "Six steps from the first conversation to a system that scales. The first three happen before a single line of code is written.",
     "labTitle": "Try the tools before the call",
     "labSub": "A payback calculator and demo AI agents, running live on this site. Enter your own numbers: if automation doesn't pay off for you, the calculator says so. No sign-up.",
     "labCta": "Open the Lab",
@@ -83,7 +84,7 @@
     },
     "automate": {
       "name": "Automate",
-      "d": "Your team retypes documents and answers the same emails again and again. AI agents and integrations take that part, and your people get their afternoons back.",
+      "d": "Your team retypes documents and answers the same emails again and again. AI agents and integrations take over that part, and your people get their afternoons back.",
       "items": [
         "AI agents and assistants",
         "Document processing",
@@ -131,7 +132,7 @@
     }
   ],
   "services": {
-    "h1": "AI and automation services with fixed prices",
+    "h1": "AI and automation services at fixed prices",
     "sub": "Start small: an audit first, then one system at a time. Every service maps to steps of the framework, and every price is agreed before work begins. No hourly meter runs in the background.",
     "from": "from",
     "buy": "Buy with PayPal",
@@ -156,7 +157,7 @@
         "for": "For companies that want to know where automation pays off first.",
         "d": "I map your processes, find where time and money are lost, and design a 60–90 day automation plan with an estimated return for each step. Carry it out with me, with your own team or with someone else.",
         "includes": [
-          "Process map and loss points",
+          "Process map with the leaks marked",
           "Automation plan for 60–90 days",
           "Estimated cost and payback per step",
           "Review call with your team"
@@ -204,7 +205,7 @@
     "faq": [
       {
         "q": "How do I pay?",
-        "a": "Fixed-price services are paid online with PayPal. Larger projects are invoiced in stages through the client portal, payable with PayPal or a card."
+        "a": "Fixed-price services are paid for online with PayPal. Larger projects are invoiced in stages through the client portal, payable by PayPal or card."
       },
       {
         "q": "Who owns the code and the data?",
@@ -224,7 +225,7 @@
       },
       {
         "q": "Isn't one person a risk?",
-        "a": "Documentation and staff training are part of every project, and the work lives in a client portal where you see each task and file. If I am ever unavailable, your system keeps running and another developer can pick it up from the documentation."
+        "a": "Documentation and staff training are part of every project, and the work lives in the client portal, where you see each task and file. If I am ever unavailable, your system keeps running and another developer can pick it up from the documentation."
       }
     ]
   },
@@ -233,7 +234,7 @@
     "sub": "Pause or cancel anytime. No contract.",
     "perMonth": "per month",
     "cta": "Start this plan",
-    "rule": "A request is one clear result that takes up to two working days: an automation step, an integration, a report or a page. Larger work is split into requests or quoted as a fixed-price build.",
+    "rule": "A request is one clear result that takes up to two business days: an automation step, an integration, a report or a page. Larger work is split into requests or quoted as a fixed-price build.",
     "items": {
       "care": {
         "name": "Care",
@@ -249,7 +250,7 @@
         "name": "Flow",
         "for": "For teams with a steady stream of automation and product tasks.",
         "includes": [
-          "One request in work at a time",
+          "One request in progress at a time",
           "Unlimited requests in the queue",
           "Most requests done in 2–3 business days",
           "Request board and files in the client portal"
@@ -259,7 +260,7 @@
         "name": "Partner",
         "for": "For companies that want a technology lead without hiring one.",
         "includes": [
-          "Two requests in work at a time",
+          "Two requests in progress at a time",
           "Weekly call and quarterly roadmap",
           "Measurement and reports on every system",
           "Same-day response on business days"
@@ -269,17 +270,17 @@
   },
   "work": {
     "h1": "Projects and case studies",
-    "sub": "Own products, client websites and AI systems. Filter by the kind of work, and mind the status: I label prototypes as prototypes.",
+    "sub": "My own products, client websites and AI systems. Filter by the kind of work, and mind the status: I label prototypes as prototypes.",
     "all": "All",
     "visit": "Visit the site",
-    "view": "Read the case",
+    "view": "Read the case study",
     "role": "Role",
     "scope": "Scope of work",
     "category": "Category",
     "market": "Market",
     "status": "Status",
     "kinds": {
-      "own": "Own product",
+      "own": "My own product",
       "joint": "Joint product",
       "client": "Client project",
       "worked": "Project I worked on"
@@ -306,12 +307,12 @@
       "market": "Belarus"
     },
     "belcert": {
-      "d": "Certification centre for product certification and declaration, with document preparation automated by AI.",
+      "d": "Centre for product certification and declaration, with document preparation automated by AI.",
       "scope": "Running the business, developing the website, automating document preparation and introducing AI.",
       "market": "Belarus and the EAEU"
     },
     "master-wang": {
-      "d": "Learning apps for Chinese: preparation for HSK, YCT and admission to Chinese universities, in regional and international versions.",
+      "d": "Apps for learning Chinese: preparation for HSK, YCT and admission to Chinese universities, in regional and international versions.",
       "scope": "Product development, interfaces, visual style, promotion and localisation.",
       "market": "Belarus, Russia and international"
     },
@@ -341,12 +342,12 @@
       "market": "Belarus"
     },
     "berezka": {
-      "d": "Prototype of a service for shopping in Polish online stores with delivery to Belarus and Russia.",
-      "scope": "Interface and structure of the store and brand catalogue.",
+      "d": "Prototype of a service for shopping in Polish online shops with delivery to Belarus and Russia.",
+      "scope": "Interface and structure of the shop and brand catalogue.",
       "market": "Belarus and Russia"
     },
     "edstone-design-studio": {
-      "d": "AI designer for kitchen countertops: a visitor uploads a photo of their kitchen and sees it with materials from the company catalogue.",
+      "d": "AI designer for kitchen countertops: a visitor uploads a photo of their kitchen and sees it with materials from the company's catalogue.",
       "scope": "Photo upload interface, AI design generation, comparison of options, saved results, PDF export, lead forms, email integration and deployment."
     },
     "reviewbooster": {
@@ -383,7 +384,7 @@
   },
   "products": {
     "h1": "Products I build and run",
-    "sub": "SaaS, apps and businesses of my own. This is my test ground: every method I offer to clients has to survive here first."
+    "sub": "SaaS, apps and businesses of my own. This is my testing ground: every method I offer to clients has to survive here first."
   },
   "blog": {
     "h1": "Articles on AI, automation and SaaS",
@@ -395,7 +396,7 @@
   "lab": {
     "h1": "AI tools and demos to try",
     "sub": "Working tools, not screenshots. Work out what automation returns, then try to confuse the demo agents.",
-    "index": "Instruments",
+    "index": "Tools",
     "roi": {
       "title": "Automation payback calculator",
       "sub": "Move the sliders or type your numbers. The chart redraws as you go.",
@@ -422,12 +423,12 @@
       "saving": "Saved so far",
       "build": "Cost to build",
       "beyond": "pays back beyond this chart",
-      "tick": "Since you opened this page, the part of this work a machine could do has cost {sum}. Counted at a 40-hour week.",
+      "tick": "Since you opened this page, the part of this work a machine could do has cost {sum}. Based on a 40-hour week.",
       "day": "Each working day of waiting costs {sum}."
     },
     "leaks": {
       "name": "Where the hours go",
-      "d": "Ten places where small teams lose time by hand. Tick the ones you recognise and get a rough number and the service that fixes it. No AI here, just arithmetic.",
+      "d": "Ten places where small teams lose time to manual work. Tick the ones you recognise and get a rough number and the service that fixes them. No AI here, just arithmetic.",
       "tasks": [
         "Copying data from email or forms into the CRM",
         "Rebuilding the same report every week",
@@ -435,7 +436,7 @@
         "Answering the same customer questions again and again",
         "Reading documents to pull out a few fields",
         "Emailing back and forth to agree a meeting time",
-        "New leads wait hours for a first reply",
+        "New leads waiting hours for a first reply",
         "Follow-ups that depend on somebody remembering",
         "Updating the CRM after every call",
         "Guessing which ad brought the customer"
@@ -447,7 +448,7 @@
       "fit": "What fits",
       "why": {
         "consult": "One leak. An hour on a call is enough to decide whether it is worth automating.",
-        "audit": "Leaks on both sides of the company. Rank them by return before building anything.",
+        "audit": "Leaks on both the paperwork side and the sales side. Rank them by return before building anything.",
         "automation": "Mostly paperwork between systems: the kind of process one sprint automates end to end.",
         "growth": "Mostly leads and follow-ups: the sales side needs one joined-up system."
       },
@@ -519,11 +520,11 @@
   },
   "about": {
     "h1": "About Vitali Kosyrau",
-    "lead": "I'm an entrepreneur and developer. I run a certification business, build my own AI products and help other companies hand their routine to machines.",
+    "lead": "I'm an entrepreneur and developer. I run a certification business, build my own AI products and help other companies hand their routine work to machines.",
     "story": [
-      "My own companies are my test ground. At BelCert, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
-      "I also ship products outside the back office: Dotwatt, a native macOS app, and Master Wang, a joint project of learning apps for Chinese.",
-      "For clients I build websites and web apps, set up advertising and analytics, and automate marketing and communications. They include businesses in the United States, Canada and Belarus.",
+      "My own companies are my testing ground. At BelCert, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
+      "I also ship products outside the back office: Dotwatt, a native macOS app, and Master Wang, a joint project of apps for learning Chinese.",
+      "For clients I build websites and web apps, set up advertising and analytics, and automate marketing and communications. My clients include businesses in the United States, Canada and Belarus.",
       "I do the strategy, the code and the launch myself. The person you talk to is the person who builds your system."
     ],
     "stackTitle": "Tools I work with",
@@ -559,7 +560,7 @@
   "footer": {
     "rights": "All rights reserved.",
     "portal": "Client portal",
-    "trademarks": "Product names and logos are trademarks of their owners.",
+    "trademarks": "Product names and logos are trademarks of their respective owners.",
     "tagline": "Less manual work. More intelligent business.",
     "art": "The engravings are new: drawn by AI in the manner of the 1850s, then set in motion by hand.",
     "motionOff": "Pause motion",

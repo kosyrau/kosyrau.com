@@ -14,6 +14,7 @@
     "contact": "Kontakt",
     "cta": "Gespräch buchen",
     "menu": "Menü",
+    "skip": "Zum Inhalt springen",
     "language": "Sprache",
     "theme": "Zwischen Tag und Nacht wechseln",
     "day": "Tag",
@@ -107,7 +108,7 @@
   "framework": [
     {
       "name": "Discover",
-      "d": "Ich lerne, wie Ihr Unternehmen wirklich läuft. Nicht, wie es im Organigramm steht."
+      "d": "Ich schaue mir an, wie Ihr Unternehmen wirklich läuft. Nicht, wie es im Organigramm steht."
     },
     {
       "name": "Identify",
@@ -156,7 +157,7 @@
         "for": "Für Unternehmen, die wissen wollen, wo sich Automatisierung zuerst rechnet.",
         "d": "Ich erfasse Ihre Prozesse, finde heraus, wo Zeit und Geld verloren gehen, und entwerfe einen Automatisierungsplan für 60–90 Tage, mit geschätztem Ertrag für jeden Schritt. Umsetzen können Sie ihn mit mir, mit Ihrem eigenen Team oder mit jemand anderem.",
         "includes": [
-          "Übersicht der Prozesse und Verluste",
+          "Prozessübersicht mit markierten Lecks",
           "Automatisierungsplan für 60–90 Tage",
           "Geschätzte Kosten und Amortisation pro Schritt",
           "Besprechung der Ergebnisse mit Ihrem Team"
@@ -229,11 +230,11 @@
     ]
   },
   "plans": {
-    "title": "Monatspläne für laufende Arbeit",
-    "sub": "Jederzeit pausieren oder kündigen. Kein Vertrag.",
+    "title": "Monatspakete für laufende Arbeit",
+    "sub": "Jederzeit pausieren oder kündigen. Keine Vertragsbindung.",
     "perMonth": "pro Monat",
-    "cta": "Mit diesem Plan starten",
-    "rule": "Eine Anfrage ist ein klares Ergebnis, das bis zu zwei Arbeitstage braucht: ein Automatisierungsschritt, eine Integration, ein Bericht oder eine Seite. Größere Aufgaben werden in Anfragen aufgeteilt oder als Festpreisprojekt angeboten.",
+    "cta": "Dieses Paket wählen",
+    "rule": "Eine Anfrage ist ein klares Ergebnis, das bis zu zwei Werktage braucht: ein Automatisierungsschritt, eine Integration, ein Bericht oder eine Seite. Größere Aufgaben werden in Anfragen aufgeteilt oder als Festpreisprojekt angeboten.",
     "items": {
       "care": {
         "name": "Care",
@@ -306,7 +307,7 @@
       "market": "Belarus"
     },
     "belcert": {
-      "d": "Zertifizierungsstelle für die Zertifizierung und Deklaration von Produkten. Die Unterlagen werden mit KI automatisch vorbereitet.",
+      "d": "Zentrum für die Zertifizierung und Deklaration von Produkten. Die Unterlagen werden mit KI automatisch vorbereitet.",
       "scope": "Leitung des Unternehmens, Entwicklung der Website, Automatisierung der Dokumentenerstellung und Einführung von KI.",
       "market": "Belarus und EAWU"
     },
@@ -366,7 +367,7 @@
     },
     "completesoft": {
       "d": "WordPress-Entwicklung und Serveradministration.",
-      "scope": "WordPress, Servereinrichtung, HestiaCP, SSH und MU-plugins."
+      "scope": "WordPress, Servereinrichtung, HestiaCP, SSH und MU-Plugins."
     },
     "mural-artist": {
       "d": "Website für Wandmalerei mit Leistungen, Portfolio und Terminbuchung.",
@@ -383,7 +384,7 @@
   },
   "products": {
     "h1": "Produkte, die ich baue und betreibe",
-    "sub": "Eigene SaaS, Apps und Unternehmen. Das ist mein Testgelände: Jede Methode, die ich Kunden anbiete, muss zuerst hier überleben."
+    "sub": "Eigene SaaS-Produkte, Apps und Unternehmen. Das ist mein Testgelände: Jede Methode, die ich Kunden anbiete, muss zuerst hier überleben."
   },
   "blog": {
     "h1": "Artikel über KI, Automatisierung und SaaS",
@@ -395,7 +396,7 @@
   "lab": {
     "h1": "KI-Tools und Demos zum Testen",
     "sub": "Funktionierende Tools, keine Screenshots. Rechnen Sie aus, was Automatisierung einbringt, und versuchen Sie dann, die Demo-Agenten aus dem Konzept zu bringen.",
-    "index": "Instrumente",
+    "index": "Tools",
     "roi": {
       "title": "Amortisationsrechner für Automatisierung",
       "sub": "Schieben Sie die Regler oder tippen Sie Ihre Zahlen ein. Das Diagramm zeichnet sich dabei neu.",
@@ -418,16 +419,16 @@
         "Vertrieb",
         "Backoffice"
       ],
-      "chart": "Break-even-Diagramm: Die Ersparnis wächst Monat für Monat gegen die einmaligen Baukosten",
+      "chart": "Break-even-Diagramm: Die Ersparnis summiert sich Monat für Monat, dagegen stehen die einmaligen Umsetzungskosten",
       "saving": "Bisher gespart",
-      "build": "Baukosten",
+      "build": "Umsetzungskosten",
       "beyond": "rechnet sich erst jenseits dieses Diagramms",
       "tick": "Seit Sie diese Seite geöffnet haben, hat der Teil dieser Arbeit, den eine Maschine erledigen könnte, {sum} gekostet. Gerechnet mit einer 40-Stunden-Woche.",
-      "day": "Jeder Arbeitstag des Wartens kostet {sum}."
+      "day": "Jeder Arbeitstag, den Sie warten, kostet {sum}."
     },
     "leaks": {
       "name": "Wo die Stunden bleiben",
-      "d": "Zehn Stellen, an denen kleine Teams Zeit von Hand verlieren. Kreuzen Sie an, was Sie wiedererkennen, und Sie erhalten eine grobe Zahl und die Leistung, die es behebt. Keine KI, nur Arithmetik.",
+      "d": "Zehn Stellen, an denen kleine Teams Zeit mit Handarbeit verlieren. Kreuzen Sie an, was Sie wiedererkennen, und Sie erhalten eine grobe Zahl und die Leistung, die es behebt. Keine KI, nur Arithmetik.",
       "tasks": [
         "Daten aus E-Mails oder Formularen ins CRM kopieren",
         "Jede Woche denselben Bericht neu bauen",
@@ -435,7 +436,7 @@
         "Immer wieder dieselben Kundenfragen beantworten",
         "Dokumente lesen, um ein paar Felder herauszuziehen",
         "E-Mail-Pingpong, um einen Termin zu finden",
-        "Neue Leads warten stundenlang auf die erste Antwort",
+        "Neue Anfragen, die stundenlang auf die erste Antwort warten",
         "Nachfassen, das davon abhängt, dass jemand daran denkt",
         "Das CRM nach jedem Anruf nachpflegen",
         "Raten, welche Anzeige den Kunden gebracht hat"
@@ -446,10 +447,10 @@
       "note": "Typische Spannen für ein kleines Team, keine Messung. Ein Audit ersetzt die Schätzung durch Ihre Zahlen.",
       "fit": "Was passt",
       "why": {
-        "consult": "Ein einzelnes Leck. Eine Stunde im Gespräch reicht, um zu entscheiden, ob sich die Automatisierung lohnt.",
-        "audit": "Lecks auf beiden Seiten des Unternehmens. Erst nach Ertrag ordnen, dann bauen.",
+        "consult": "Ein einzelnes Leck. Eine Stunde im Gespräch reicht, um zu entscheiden, ob sich hier eine Automatisierung lohnt.",
+        "audit": "Lecks im Papierkram und im Vertrieb. Erst nach Ertrag ordnen, dann bauen.",
         "automation": "Vor allem Papierkram zwischen Systemen: die Art Prozess, die ein Sprint von Anfang bis Ende automatisiert.",
-        "growth": "Vor allem Leads und Nachfassen: Der Vertrieb braucht ein System aus einem Guss."
+        "growth": "Vor allem Anfragen und Nachfassen: Der Vertrieb braucht ein System aus einem Guss."
       },
       "cta": "Darüber sprechen",
       "toCalc": "Stunden in den Rechner übernehmen"
@@ -485,15 +486,15 @@
         "samples": [
           {
             "label": "Rechnung",
-            "text": "RECHNUNG Nr. 2024-118\nDatum: 14. März 2024\nVerkäufer: Northwind Supplies LLC\nKäufer: Harbor Cafe Inc.\nPositionen: Kaffeebohnen 12 kg x $18.50; Pappbecher 2,000 Stk. x $0.04\nZwischensumme: $302.00\nSteuer 7%: $21.14\nGesamtbetrag: $323.14\nZahlbar bis: 28. März 2024"
+            "text": "RECHNUNG Nr. 2024-118\nDatum: 14. März 2024\nVerkäufer: Northwind Supplies LLC\nKäufer: Harbor Cafe Inc.\nPositionen: Kaffeebohnen 12 kg x $18.50; Pappbecher 2000 Stk. x $0.04\nZwischensumme: $302.00\nSteuer 7%: $21.14\nGesamtbetrag: $323.14\nZahlbar bis: 28. März 2024"
           },
           {
             "label": "Bestell-E-Mail",
-            "text": "Von: Dana Whitfield <dana@harborcafe.example>\nBetreff: Bestellung für nächste Woche\n\nHallo, bitte schicken Sie 20 kg der Hausmischung und 3,000 Pappbecher bis Dienstag, 2. April, an Harbor Cafe. Rechnung wie üblich, Bestellnummer HC-0412. Falls die Becher nicht lieferbar sind, schicken Sie stattdessen Deckel und rufen Sie mich am Montag an.\nDanke, Dana"
+            "text": "Von: Dana Whitfield <dana@harborcafe.example>\nBetreff: Bestellung für nächste Woche\n\nHallo, bitte schicken Sie 20 kg der Hausmischung und 3000 Pappbecher bis Dienstag, 2. April, an Harbor Cafe. Rechnung wie üblich, Bestellnummer HC-0412. Falls die Becher nicht lieferbar sind, schicken Sie stattdessen Deckel und rufen Sie mich am Montag an.\nDanke, Dana"
           },
           {
             "label": "Vertragsklausel",
-            "text": "DIENSTLEISTUNGSVERTRAG (Auszug)\n4.1 Der Auftragnehmer liefert den Monatsbericht spätestens am 5. Werktag jedes Monats.\n4.2 Die Vergütung beträgt USD 2,400 pro Monat, zahlbar innerhalb von 15 Tagen ab Rechnungsdatum.\n4.3 Jede Partei kann diesen Vertrag mit einer Frist von 30 Tagen schriftlich kündigen.\n4.4 Bei Zahlungsverzug fallen Zinsen von 0.5% pro Woche an."
+            "text": "DIENSTLEISTUNGSVERTRAG (Auszug)\n4.1 Der Auftragnehmer liefert den Monatsbericht spätestens am 5. Werktag jedes Monats.\n4.2 Die Vergütung beträgt USD 2400 pro Monat, zahlbar innerhalb von 15 Tagen ab Rechnungsdatum.\n4.3 Jede Partei kann diesen Vertrag mit einer Frist von 30 Tagen schriftlich kündigen.\n4.4 Bei Zahlungsverzug fallen Zinsen von 0,5% pro Woche an."
           }
         ]
       }
@@ -519,7 +520,7 @@
   },
   "about": {
     "h1": "Über Vitali Kosyrau",
-    "lead": "Ich bin Unternehmer und Entwickler. Ich leite ein Zertifizierungsunternehmen, baue eigene KI-Produkte und helfe anderen Unternehmen, ihre Routine an Maschinen abzugeben.",
+    "lead": "Ich bin Unternehmer und Entwickler. Ich leite ein Zertifizierungsunternehmen, baue eigene KI-Produkte und helfe anderen Unternehmen, ihre Routinearbeit an Maschinen abzugeben.",
     "story": [
       "Meine eigenen Unternehmen sind mein Testgelände. Bei BelCert, einer Zertifizierungsstelle, die ich leite, bereitet KI die Unterlagen vor, und ich nutze sie selbst. Accountant AI, Vernu und КадроВед AI übertragen denselben Ansatz auf Buchhaltung, Dokumentenrücklauf und Personalverwaltung.",
       "Ich entwickle auch Produkte außerhalb des Backoffice: Dotwatt, eine native macOS-App, und Master Wang, ein gemeinsames Projekt mit Lern-Apps für Chinesisch.",
@@ -568,6 +569,6 @@
   "notFound": {
     "h1": "Hier fehlt die Brücke",
     "sub": "Diese Seite gibt es nicht, oder noch nicht. Der Rest der Strecke ist frei.",
-    "back": "Zur Startseite gehen"
+    "back": "Zur Startseite"
   }
 }
