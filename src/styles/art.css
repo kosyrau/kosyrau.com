@@ -109,10 +109,6 @@
 .life-pebble { width: var(--w, 0.34cqw); aspect-ratio: 1; border-radius: 40%; background: var(--i); opacity: 0; animation: life-pebble var(--t, 7s) infinite; animation-delay: var(--d, 0s); }
 @keyframes life-pebble { 0%, 62% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); } 64%, 95% { opacity: 1; } 100% { opacity: 0; translate: var(--dx, 1cqw) 26cqw; rotate: 240deg; } }
 
-/* messages run along a wire: dot, dot, dash (the path comes from wire() in art.ts) */
-.life-stage { inset: 0; width: 100%; height: 100%; overflow: visible; }
-.life-wire { fill: none; stroke: var(--lit); stroke-width: var(--sw, 4.5); stroke-linecap: round; stroke-dasharray: 0.01 2.2 0.01 2.2 2.6 92.98; animation: life-wire var(--t, 8s) linear infinite; animation-delay: var(--d, 0s); }
-@keyframes life-wire { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 /* the shuttle is thrown along the race from one box (--ax, --ay) to the other (--bx, --by) and back; at rest it lies where it was drawn */
 .life-shuttle { animation: life-throw var(--t, 3.4s) cubic-bezier(0.7, 0, 0.3, 1) infinite; }
 @keyframes life-throw { 0%, 8%, 92%, 100% { translate: var(--ax) var(--ay); } 42%, 58% { translate: var(--bx) var(--by); } }
@@ -142,5 +138,5 @@
   /* the flock rests in the sky with its wings level; what only makes sense moving is left out */
   .life-flock { translate: calc(var(--dx) * 0.3) 0; }
   .gull b:nth-child(2) { opacity: 1; }
-  .life-stage, .life-flow { display: none; }
+  .life-flow { display: none; }
 }

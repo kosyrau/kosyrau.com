@@ -399,7 +399,6 @@ a.pill:hover { color: var(--text); border-color: var(--ink); }
 .close p { color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 30rem; margin-block: 24px 30px; }
 /* the print comes up under the slogan only where the sky beside the balloon is wide enough to keep the text clear */
 .close .art { margin-top: 8px; }
-@media (max-width: 760px) { .close .art { width: 170%; margin-left: -62%; } }
 @media (min-width: 1100px) { .close .art { margin-top: clamp(-240px, -15vw, -40px); } }
 
 /* footer: the links, then an engraver's globe rising from the bottom edge, with the cities and countries marked */
