@@ -13,7 +13,34 @@ const at = (x: number, y: number, w?: number): Vars => ({ x: `${x}%`, y: `${y}%`
 const el = (cls: string, v: Vars, inner = '') => `<span class="life ${cls}" style="${css(v)}">${inner}</span>`;
 // pixel sizes of the cut-outs, so the browser knows each one's shape before it loads
 const sizes: Record<string, string> = { balloon: 'width="291" height="437"', puff: 'width="120" height="148"', sail: 'width="160" height="151"', shuttle: 'width="181" height="33"', fall: 'width="49" height="55"' };
-const pic = (img: string) => `<img src="/art/life/${img}.webp" alt="" ${sizes[img]} loading="lazy" decoding="async">`;
+const pic = (img: string, size = sizes[img]) => `<img src="/art/life/${img}.webp" alt="" ${size} loading="lazy" decoding="async">`;
+
+/** A part of the machine that moves: a patch of the print (`node scripts/art.mjs <print> public/art/life/<img>.webp
+ *  --patch x,y,w,h`), laid over its own place. Its box and outline are in pixels of the 1536 x 1024 print. */
+type Box = [x: number, y: number, w: number, h: number];
+const place = ([x, y, w]: Box) => at(x / 15.36, y / 10.24, w / 15.36);
+const outline = ([bx, by, bw, bh]: Box, pts: Pt[]) => `polygon(${pts.map(([x, y]) => `${(((x - bx) / bw) * 100).toFixed(1)}% ${(((y - by) / bh) * 100).toFixed(1)}%`).join(',')})`;
+const part = (img: string, box: Box) => pic(img, `width="${box[2]}" height="${box[3]}"`);
+
+/** A wheel turns: the patch cut to the wheel's face, an ellipse [cx, cy, rx, ry, tilt in degrees], and spun as the
+ *  circle it is, seen at that angle, on its hub [hx, hy] (the middle of the face unless given). t = seconds a turn;
+ *  negative turns it anticlockwise. */
+const wheel = (img: string, box: Box, [cx, cy, rx, ry, tilt, hx = cx, hy = cy]: number[], t: number, v: Vars = {}) => {
+  const r = (tilt * Math.PI) / 180, rim = Array.from({ length: 40 }, (_, i): Pt => {
+    const a = (i / 40) * Math.PI * 2, [ex, ey] = [rx * Math.cos(a), ry * Math.sin(a)];
+    return [cx + ex * Math.cos(r) - ey * Math.sin(r), cy + ex * Math.sin(r) + ey * Math.cos(r)];
+  });
+  const [bx, by, bw, bh] = box;
+  return el('life-wheel', { ...place(box), clip: outline(box, rim), ox: `${(((hx - bx) / bw) * 100).toFixed(1)}%`, oy: `${(((hy - by) / bh) * 100).toFixed(1)}%`, k: +(rx / ry).toFixed(3), tilt: `${tilt}deg`, t: `${Math.abs(t)}s`, dir: t < 0 ? 'reverse' : 'normal', ...v }, part(img, box));
+};
+
+/** a patch that is nudged by (dx, dy) cqw and back, on the beat of `kind` (a keyframes rule in art.css) */
+/** what runs along a band (punched cards, paper tape): the patch slides (dx, dy) cqw a cycle inside the band's outline,
+ *  as flow() does with water */
+const band = (img: string, box: Box, dx: number, dy: number, pts: Pt[], t: number, across = false) =>
+  el('life-flow life-band', { ...place(box), dx: `${dx}cqw`, dy: `${dy}cqw`, t: `${t}s`, clip: outline(box, pts), ...(across ? { fade: '90deg' } : {}) }, part(img, box) + part(img, box));
+
+const nudge = (img: string, box: Box, kind: string, v: Vars) => el(`life-nudge life-${kind}`, { ...place(box), ...v }, part(img, box));
 /** water that flows: a patch of the print itself (`node scripts/art.mjs <print> <out> --patch`, which prints its place),
  *  laid over where it was cut and slid dx/dy cqw along the stream, inside `clip` (% of the patch) */
 const flow = (img: string, x: number, y: number, w: number, dx: number, dy: number, clip: Pt[], t = 1.5) =>
@@ -82,16 +109,35 @@ export const life: Record<string, string> = {
   // the engine steams and dust hangs in the light of the windows
   workshop: steam(74.4, 24.3, 5, -4, -6, 5, 7.5) + dots('motes', scatter(26, [8, 30, 96, 62], 8), 15),
   // the shuttle (the drawn one, lifted out of the print) is thrown along the race to one box and back to the other
-  loom: el('life-shuttle', { ...at(53.78, 66.31, 11.78), ax: '-13.98cqw', ay: '0.28cqw', bx: '9.82cqw', by: '-0.26cqw', t: '3.4s' }, pic('shuttle')) + dots('motes', scatter(22, [4, 42, 96, 70], 9), 17),
+  // the loom weaves: the gears turn, the cards run down to the loom and up into it, one card a throw; the shuttle is thrown
+  // from box to box and after each throw the batten beats the thread home
+  loom:
+    wheel('loom-gear', [216, 568, 126, 254], [278, 694, 58, 122, -4], 48) +
+    wheel('loom-pinion', [219, 815, 80, 124], [259, 877, 38, 60, 0], -24) +
+    band('loom-cards-in', [384, 290, 166, 190], 0.29, 0.66, [[386, 293], [463, 293], [478, 322], [495, 380], [512, 425], [530, 452], [548, 470], [470, 478], [452, 458], [430, 410], [405, 352]], 1.1) +
+    band('loom-cards-up', [553, 196, 197, 282], 0.29, -0.66, [[555, 475], [640, 475], [652, 448], [676, 400], [700, 350], [728, 300], [745, 240], [748, 198], [690, 198], [655, 262], [628, 322], [600, 390], [572, 440]], 1.1) +
+    nudge('loom-batten', [598, 640, 572, 76], 'beat', { dy: '0.22cqw', t: '3.4s' }) +
+    el('life-shuttle', { ...at(53.78, 66.31, 11.78), ax: '-13.98cqw', ay: '0.28cqw', bx: '9.82cqw', by: '-0.26cqw', t: '3.4s' }, pic('shuttle')) +
+    dots('motes', scatter(22, [4, 42, 96, 70], 9), 17),
   // the engine calculates: a glint steps down each column of number wheels, one column after another
   engine:
+    // a column of figure wheels turns a tooth, then the next one to its left takes the carry
+    ([[1102, 1180, 412, 640], [1045, 1088, 412, 640], [952, 995, 425, 622], [872, 911, 420, 636], [792, 834, 425, 626], [708, 750, 430, 636], [636, 670, 440, 640]] as const)
+      .map(([x0, x1, y0, y1], i) => nudge('engine-wheels', [625, 405, 565, 240], 'click', { clip: outline([625, 405, 565, 240], [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]), dx: '0.29cqw', t: '3.2s', d: `${(i * 0.42).toFixed(2)}s` }))
+      .join('') +
     [43.2, 48.4, 53.6, 58.9, 64.2].map((x, i) => el('life-tick', { ...at(x - 1.8, 39.6, 3.6), dy: '15.2cqw', t: '3.2s', d: `${-0.4 * (4 - i)}s` })).join('') +
     el('life-tick', { ...at(68.6, 39.6, 7.6), dy: '15.2cqw', t: '6.4s' }) +
     dots('motes', scatter(16, [3, 26, 36, 60], 10), 16),
   // the lamp burns; at night it lights the desk
   desk: el('life-glow life-night', { ...at(36.4, 46, 34), t: '3.4s' }) + el('life-flame', at(36.4, 50.2, 1.1)),
-  // gulls pass the open window; the lamp burns
+  // a message comes in: the operator's key taps it out, the register's wheel turns and the tape runs out of it onto the
+  // desk; gulls pass the open window; the lamp burns
   telegraph:
+    wheel('telegraph-wheel', [180, 558, 128, 166], [244, 640, 60, 79, 0, 237, 645], 14) +
+    band('telegraph-tape', [425, 650, 140, 190], 0.13, 0.48, [[432, 656], [500, 656], [530, 690], [552, 740], [560, 800], [556, 836], [490, 832], [505, 790], [495, 740], [465, 690]], 0.9) +
+    band('telegraph-tape-desk', [280, 826, 284, 96], -0.5, 0.11, [[285, 890], [330, 880], [400, 862], [470, 842], [520, 830], [556, 836], [560, 858], [520, 874], [470, 892], [400, 910], [330, 918], [285, 918]], 0.9, true) +
+    // the key's lever rocks on its trunnion: dot, dot, dash
+    nudge('telegraph-key', [1036, 708, 162, 128], 'key', { clip: outline([1036, 708, 162, 128], [[1045, 786], [1120, 786], [1121, 745], [1129, 723], [1160, 714], [1190, 724], [1195, 750], [1184, 776], [1192, 792], [1192, 828], [1140, 832], [1090, 824], [1045, 824]]), ox: '10%', oy: '78%', t: '4.2s' }) +
     el('life-window life-day', { ...at(66, 27, 29), h: '30%' }, flock({ ...at(-45, 14, 36), dx: '52cqw', dy: '-1.5cqw', t: '32s' }, [[0, 30, 15], [42, 5, 17], [76, 40, 13]], '')) +
     el('life-glow life-night', { ...at(8, 40, 30), t: '3s' }) +
     el('life-flame', at(8, 41.6, 0.9)),
