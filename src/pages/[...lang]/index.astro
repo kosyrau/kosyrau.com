@@ -110,13 +110,15 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <h2>{t.home.frameworkTitle}</h2>
-        <p>{t.home.frameworkSub}</p>
-      </div>
+  {/* how it works: a line runs from the first words through the six steps, each lights as the line reaches it,
+      and the last row's lines lead to the end of the sentence; drawn by the script below as the page scrolls */}
+  <section class="how">
+    <div class="wrap how-in">
+      <svg class="how-wire" aria-hidden="true"><path class="how-track" /><path class="how-ink" /><circle class="how-nib" r="4" /></svg>
+      <p class="eyebrow">{t.home.howTitle}</p>
+      <h2 class="how-from"><span>{t.home.howFrom}</span></h2>
       <Framework lang={lang} />
+      <p class="how-to"><span>{t.home.howTo}</span></p>
     </div>
   </section>
 
@@ -171,6 +173,101 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   <Close lang={lang} />
 </Base>
 
+<script>
+  // How it works: one route through the section, rebuilt whenever the layout changes. The route turns at right
+  // angles with rounded corners and runs from the end of the first words to each step's centre (behind the cards,
+  // so it shows only between them); after the last row every card sends a line down to the closing words.
+  // As the page scrolls, the ink follows a reading line at 62% of the window.
+  const sec = document.querySelector<HTMLElement>('.how');
+  if (sec) {
+    const box = sec.querySelector<HTMLElement>('.how-in')!;
+    const svg = box.querySelector<SVGSVGElement>('.how-wire')!;
+    const track = svg.querySelector<SVGPathElement>('.how-track')!;
+    const ink = svg.querySelector<SVGPathElement>('.how-ink')!;
+    const nib = svg.querySelector<SVGCircleElement>('.how-nib')!;
+    const cards = [...box.querySelectorAll<HTMLElement>('.steps li')];
+    const from = box.querySelector<HTMLElement>('.how-from span')!;
+    const to = box.querySelector<HTMLElement>('.how-to span')!;
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    type P = [number, number];
+    // a polyline with rounded corners
+    const round = (pts: P[], r = 16) => {
+      let d = `M${pts[0]}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [a, p, b] = [pts[i - 1], pts[i], pts[i + 1]];
+        const la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+        const k = Math.min(r, la / 2, lb / 2);
+        if (!la || !lb) continue;
+        d += `L${p[0] + ((a[0] - p[0]) * k) / la},${p[1] + ((a[1] - p[1]) * k) / la}Q${p} ${p[0] + ((b[0] - p[0]) * k) / lb},${p[1] + ((b[1] - p[1]) * k) / lb}`;
+      }
+      return d + `L${pts[pts.length - 1]}`;
+    };
+    // down to the middle of the gap below, across, down to the target
+    const step = (a: P, b: P, gap: number): P[] => [[a[0], gap], [b[0], gap], b];
+    let geo: { y0: number; y1: number; y2: number; len: number; lit: number[]; drops: SVGPathElement[]; dl: number[] } | null = null;
+
+    const build = () => {
+      const o = box.getBoundingClientRect();
+      const rect = (el: Element) => { const r = el.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
+      const rs = cards.map(rect);
+      const c = rs.map((r): P => [(r.l + r.r) / 2, (r.t + r.b) / 2]);
+      // the last line of the first words, and where it ends
+      const lines = from.getClientRects(), last = lines[lines.length - 1];
+      const s: P = [Math.min(last.right - o.left + 12, o.width - 30), last.top - o.top + last.height * 0.6];
+      // a short run on from the words, then down
+      const run: P = [s[0] + 24, s[1]];
+      const pts: P[] = [s, run, ...step(run, c[0], (rect(from).b + rs[0].t) / 2)];
+      for (let i = 1; i < c.length; i++) {
+        if (Math.abs(c[i][1] - c[i - 1][1]) < 4) pts.push(c[i]);
+        else pts.push(...step(c[i - 1], c[i], (rs[i - 1].b + rs[i].t) / 2));
+      }
+      const d = round(pts);
+      const end = rect(to);
+      const lastRow = rs.map((r, i) => i).filter((i) => Math.abs(rs[i].t - rs[rs.length - 1].t) < 4);
+      const gap = (rs[rs.length - 1].b + end.t) / 2, target: P = [(end.l + end.r) / 2, end.t - 10];
+      const dd = lastRow.map((i) => round([c[i], ...step(c[i], target, gap)]));
+      ink.setAttribute('d', d);
+      track.setAttribute('d', [d, ...dd].join(''));
+      svg.querySelectorAll('.how-drop').forEach((p) => p.remove());
+      const drops = dd.map((x) => { const p = ink.cloneNode() as SVGPathElement; p.setAttribute('class', 'how-ink how-drop'); p.setAttribute('d', x); svg.insertBefore(p, nib); return p; });
+      const len = ink.getTotalLength();
+      // how much ink each card waits for: where the route first enters it
+      const lit: number[] = [];
+      let at = 0;
+      rs.forEach((r) => {
+        while (at < len) { const q = ink.getPointAtLength(at); if (q.x >= r.l && q.x <= r.r && q.y >= r.t && q.y <= r.b) break; at += 3; }
+        lit.push(at);
+      });
+      geo = { y0: s[1], y1: c[c.length - 1][1], y2: target[1], len, lit, drops, dl: drops.map((p) => p.getTotalLength()) };
+      draw();
+    };
+
+    const draw = () => {
+      if (!geo) return;
+      const y = (still() ? Infinity : innerHeight * 0.62) - box.getBoundingClientRect().top;
+      const clamp = (v: number) => Math.min(1, Math.max(0, v));
+      const p = clamp((y - geo.y0) / (geo.y1 - geo.y0)), q = clamp((y - geo.y1) / (geo.y2 - geo.y1));
+      const L = p * geo.len;
+      ink.style.strokeDasharray = `${L} ${geo.len}`;
+      geo.drops.forEach((d, i) => (d.style.strokeDasharray = `${q * geo!.dl[i]} ${geo!.dl[i]}`));
+      // the nib rides the tip of the ink, then the tip of the lines down to the closing words
+      const tip = q > 0 ? geo.drops[geo.drops.length - 1].getPointAtLength(q * geo.dl[geo.dl.length - 1]) : ink.getPointAtLength(L);
+      nib.setAttribute('cx', String(tip.x));
+      nib.setAttribute('cy', String(tip.y));
+      nib.style.opacity = p > 0 ? '1' : '0';
+      cards.forEach((el, i) => el.toggleAttribute('data-lit', L >= geo!.lit[i]));
+      sec.style.setProperty('--q', String(q));
+    };
+
+    sec.toggleAttribute('data-live', true);
+    // one frame per burst of events
+    const later = (f: () => void) => { let raf = 0; return () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(f); }; };
+    new ResizeObserver(later(build)).observe(box);
+    document.fonts.ready.then(build);
+    addEventListener('scroll', later(draw), { passive: true });
+  }
+</script>
+
 <style is:global>
   /* hero: the headline and its lead stand in the sky of the surveyor's valley (the top 36% of that print is
      empty paper), where the gulls cross behind the words */
@@ -218,6 +315,27 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     .chapter:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .chapter:nth-of-type(even) .chapter-text { order: 2; }
   }
+
+  /* how it works: the steps as cards on the paper, a hairline track between them and the ink that follows it */
+  .how-in { position: relative; }
+  .how-wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+  .how-track { stroke: var(--line-2); stroke-width: 1; }
+  .how-ink { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .how-nib { fill: var(--accent); stroke: none; }
+  .how-from { max-width: 18ch; margin-bottom: clamp(64px, 8vw, 120px); }
+  .how .steps { gap: 56px 28px; grid-template-columns: 1fr; }
+  .how .steps li { z-index: 1; padding: 22px 24px 26px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg); transition: border-color 0.5s var(--out), background-color 0.5s var(--out), translate 0.5s var(--out); }
+  .how .steps li > * { transition: opacity 0.5s var(--out); }
+  .how .steps .icon { right: 20px; top: 18px; }
+  .how .steps h3 { margin-top: clamp(24px, 2.6vw, 40px); }
+  .how-to { margin-top: clamp(72px, 9vw, 128px); text-align: center; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+  /* while the line is drawn: a step waits pale until the ink reaches it, the sentence ends as the last lines arrive */
+  .how[data-live] .steps li:not([data-lit]) { border-color: var(--line); translate: 0 6px; }
+  .how[data-live] .steps li:not([data-lit]) > *, .how[data-live] .steps li:not([data-lit])::before { opacity: 0.32; }
+  .how[data-live] .steps li[data-lit] { background: var(--surface); border-color: var(--accent); }
+  .how[data-live] .how-to { opacity: calc(0.16 + 0.84 * var(--q, 0)); }
+  @media (min-width: 640px) { .how .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .how .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 36px; } }
 
   .why h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: clamp(20px, 3vw, 44px); }
   .work h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
