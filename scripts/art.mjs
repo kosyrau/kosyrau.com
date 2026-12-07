@@ -9,7 +9,7 @@
 //   node scripts/art.mjs <in> <out.webp> --line [--width 1600] [--contrast 1.6] [--blank x,y,w,h] [--around] [--close 6]
 //   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60]
 //   node scripts/art.mjs <in> <out.webp> --cut [--box x,y,w,h] [--width 200]
-//   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h
+//   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h [--quality 82]
 //   node scripts/art.mjs --test
 //
 // --cells   dots across the picture   --dot  size of one dot cell in pixels (out width = cells * dot)
@@ -128,7 +128,9 @@ if (process.argv.includes('--test')) {
   console.log('art.mjs: ok');
 } else if (box('patch')) {
   const [src, out] = process.argv.slice(2), [left, top, width, height] = box('patch'), m = await sharp(src).metadata(), pc = (v, of) => ((v / of) * 100).toFixed(3);
-  await sharp(src).extract({ left, top, width, height }).webp({ lossless: true, effort: 6 }).toFile(out);
+  // --quality: a part that moves (a wheel, a band) can be lossy, the page shows the print itself as lossy AVIF anyway
+  const q = arg('quality', 0);
+  await sharp(src).extract({ left, top, width, height }).webp(q ? { quality: q, alphaQuality: 90, effort: 6 } : { lossless: true, effort: 6 }).toFile(out);
   console.log(`${out}: ${width}x${height}, patch; left ${pc(left, m.width)}% top ${pc(top, m.height)}% width ${pc(width, m.width)}% of the picture`);
 } else {
   const [src, out] = process.argv.slice(2);

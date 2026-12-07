@@ -101,10 +101,14 @@
 /* water flows: a patch of the print lies over its own place, twice. Each copy slides down the stream (--dx --dy)
    and fades in and out as it goes, half a cycle apart, so the drawn strokes run and never jump back.
    Clipped to the stream and faded at both ends, where the still print takes over. */
-.life-flow { clip-path: var(--clip); -webkit-mask: linear-gradient(transparent 6%, #000 30% 78%, transparent 96%); mask: linear-gradient(transparent 6%, #000 30% 78%, transparent 96%); }
+.life-flow { clip-path: var(--clip); -webkit-mask: linear-gradient(var(--fade, 180deg), transparent 6%, #000 30% 78%, transparent 96%); mask: linear-gradient(var(--fade, 180deg), transparent 6%, #000 30% 78%, transparent 96%); }
 .life-flow img { animation: life-flow var(--t, 1.5s) linear infinite; }
 .life-flow img + img { position: absolute; inset: 0; animation-delay: calc(var(--t, 1.5s) / -2); }
 @keyframes life-flow { 0% { opacity: 0; translate: calc(var(--dx) / -2) calc(var(--dy) / -2); } 50% { opacity: 1; } 100% { opacity: 0; translate: calc(var(--dx) / 2) calc(var(--dy) / 2); } }
+/* a band (cards, tape) is drawn, not shaded water: each copy runs alone for most of its way and they cross over only
+   briefly, so its holes do not blur */
+.life-band img { animation-name: life-band; }
+@keyframes life-band { 0% { opacity: 0; translate: calc(var(--dx) / -2) calc(var(--dy) / -2); } 15%, 50% { opacity: 1; } 65%, 100% { opacity: 0; } 100% { translate: calc(var(--dx) / 2) calc(var(--dy) / 2); } }
 /* a stone works loose, then drops into the gorge */
 .life-pebble { width: var(--w, 0.34cqw); aspect-ratio: 1; border-radius: 40%; background: var(--i); opacity: 0; animation: life-pebble var(--t, 7s) infinite; animation-delay: var(--d, 0s); }
 @keyframes life-pebble { 0%, 62% { opacity: 0; translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); } 64%, 95% { opacity: 1; } 100% { opacity: 0; translate: var(--dx, 1cqw) 26cqw; rotate: 240deg; } }
@@ -112,6 +116,26 @@
 /* the shuttle is thrown along the race from one box (--ax, --ay) to the other (--bx, --by) and back; at rest it lies where it was drawn */
 .life-shuttle { animation: life-throw var(--t, 3.4s) cubic-bezier(0.7, 0, 0.3, 1) infinite; }
 @keyframes life-throw { 0%, 8%, 92%, 100% { translate: var(--ax) var(--ay); } 42%, 58% { translate: var(--bx) var(--by); } }
+/* a wheel turns on its axle: the patch is cut to the wheel's face (--clip) and spun as a circle seen at an angle
+   (squashed to --k of its height, its axis tilted by --tilt), so the spokes keep to the drawn ellipse */
+.life-wheel { clip-path: var(--clip); }
+.life-wheel img { transform-origin: var(--ox) var(--oy); animation: life-wheel var(--t, 40s) linear infinite var(--dir, normal); }
+@keyframes life-wheel {
+  from { transform: rotate(var(--tilt)) scale(var(--k), 1) rotate(0turn) scale(calc(1 / var(--k)), 1) rotate(calc(-1 * var(--tilt))); }
+  to { transform: rotate(var(--tilt)) scale(var(--k), 1) rotate(1turn) scale(calc(1 / var(--k)), 1) rotate(calc(-1 * var(--tilt))); }
+}
+/* a part of a machine knocked by (--dx, --dy) and back, on its machine's beat */
+.life-nudge img { animation: none var(--t, 3.4s) infinite; animation-delay: var(--d, 0s); }
+/* the loom's batten beats the weft home just after the shuttle lands in each box (life-throw: 42% and 92%) */
+.life-beat img { animation-name: life-beat; }
+@keyframes life-beat { 0%, 43%, 52%, 93%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 1, 1); } 46%, 96% { translate: var(--dx, 0) var(--dy, 0); animation-timing-function: cubic-bezier(0, 0, 0.4, 1); } }
+/* a column of the engine's figure wheels turns by one tooth (--dx): the teeth repeat, so it never has to turn back */
+.life-nudge { clip-path: var(--clip, none); }
+.life-click img { animation-name: life-click; }
+@keyframes life-click { 0% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1.4); } 9%, 100% { translate: var(--dx) 0; } }
+/* a telegraph key: its lever dips on its trunnion (--ox --oy) for a dot, a dot and a dash, then rests */
+.life-key img { animation-name: life-key; transform-origin: var(--ox) var(--oy); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes life-key { 0%, 5%, 8%, 13%, 16%, 29%, 100% { rotate: 0deg; } 1.5%, 3.5%, 9.5%, 11.5%, 17.5%, 27.5% { rotate: 1.6deg; } }
 /* a calculating engine: a glint steps down a column of number wheels, one wheel at a time */
 .life-tick { height: var(--h, 0.9cqw); background: radial-gradient(closest-side, var(--p) 35%, transparent); animation: life-tick var(--t, 3.2s) steps(8, end) infinite; animation-delay: var(--d, 0s); }
 @keyframes life-tick { from { translate: 0 0; } to { translate: 0 var(--dy, 15cqw); } }

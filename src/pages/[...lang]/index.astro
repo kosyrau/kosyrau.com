@@ -6,16 +6,23 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
 import Close from '../../components/Close.astro';
-import { langPaths, langFrom, useT, href } from '../../i18n';
-import { featured, shot } from '../../data/projects';
+import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { featured, shot, projects } from '../../data/projects';
+import { services } from '../../data/services';
 import { site } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const cta = site.bookingUrl || href(lang, '/contact');
-// each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph
-const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph']] as const;
+// each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph;
+// its service on the price list, and three projects of that kind that have a case page
+const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automation'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
+  k,
+  art,
+  svc: services.find((s) => s.id === svc)!,
+  cases: projects.filter((p) => p.pillar === k && p.detailed).sort((a, b) => +!!b.featured - +!!a.featured).slice(0, 3),
+}));
 ---
 
 <Base lang={lang} path="/">
@@ -49,7 +56,7 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
         <h2>{t.home.pillarsTitle}</h2>
         <p>{t.home.pillarsSub}</p>
       </div>
-      {pillars.map(([k, art], i) => (
+      {pillars.map(({ k, art, svc, cases }, i) => (
         <article class="chapter">
           <div class="chapter-text">
             <span class="num">0{i + 1}</span>
@@ -57,7 +64,19 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
             <p class="chapter-hook">{t.pillars[k].hook}</p>
             <p class="chapter-d">{t.pillars[k].d}</p>
             <ul class="ticks">{t.pillars[k].items.map((it) => <li>{it}</li>)}</ul>
-            <a class="link" href={href(lang, '/services')}>{t.home.pillarCta}</a>
+            <dl class="plate">
+              <div>
+                <dt><a href={href(lang, '/services') + `#${svc.id}`}>{t.services.items[svc.id].name}</a></dt>
+                <dd>{svc.from && `${t.services.from} `}{money(lang, svc.price)} · {t.services.items[svc.id].duration}</dd>
+              </div>
+              {cases.length > 0 && (
+                <div>
+                  <dt>{t.home.workTitle}</dt>
+                  <dd>{cases.map((p) => <a href={href(lang, `/work/${p.slug}`)}>{p.name}</a>)}</dd>
+                </div>
+              )}
+            </dl>
+            <a class="link" href={href(lang, '/services') + `#${svc.id}`}>{t.home.pillarCta}</a>
           </div>
           <Art name={art} sizes="(min-width: 900px) 60vw, 100vw" class="chapter-art" />
         </article>
@@ -186,7 +205,14 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
   .chapter-name { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 0.9; letter-spacing: -0.06em; margin-block: 10px clamp(18px, 2vw, 28px); }
   .chapter-hook { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 30rem; text-wrap: pretty; }
   .chapter-d { color: var(--muted); margin-top: 14px; max-width: 30rem; }
-  .chapter .ticks { margin-block: 14px 26px; }
+  .chapter .ticks { margin-block: 14px 22px; }
+  /* the service and the work behind it, set like the caption under a plate */
+  .plate { max-width: 30rem; margin-bottom: 26px; border-top: 1px solid var(--line-2); font-size: 0.9375rem; }
+  .plate > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 16px; padding-block: 10px; border-bottom: 1px solid var(--line-2); }
+  .plate dt { color: var(--muted); }
+  .plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; }
+  .plate a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  @media (max-width: 420px) { .plate > div { grid-template-columns: 1fr; } }
   @media (min-width: 900px) {
     .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .chapter:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
