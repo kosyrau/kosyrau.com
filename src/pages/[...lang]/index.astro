@@ -32,7 +32,7 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
         </div>
       </div>
     </div>
-    <Art name="surveyor" eager sizes="(min-width: 900px) 100vw, 170vw" class="hero-art" />
+    <Art name="surveyor" eager sizes="100vw" class="hero-art" />
     <ul class="wrap facts">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
   </section>
 
@@ -160,13 +160,12 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
   .display { font-size: clamp(2.6rem, min(7.4vw, 340vw / var(--n)), 7.25rem); line-height: 0.95; letter-spacing: -0.05em; }
   .hero-foot { display: grid; gap: 24px; margin-top: clamp(24px, 3vw, 44px); }
   .hero-foot .lead { margin: 0; }
-  .hero-art { width: 170%; margin: -28vw 0 0 -62%; }
+  .hero-art { margin-top: -24vw; }
   .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
   /* a client's words: larger than a card's text, in the ink of the page */
   .quote { margin: 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (min-width: 900px) {
     .hero-foot { width: 46%; margin-left: auto; }
-    .hero-art { width: 100%; margin: -24vw 0 0; }
   }
 
   /* three lines that take ink as they come up the page */
@@ -181,7 +180,7 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
     }
   }
 
-  /* chapters: a kind of work and its machine, the print running off the page's edge */
+  /* chapters: a kind of work and its machine, the whole print beside it */
   .chapters { padding-top: 0; }
   .chapter { display: grid; gap: 28px clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(36px, 5vw, 80px); border-top: 1px solid var(--line-2); }
   .chapter-name { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 0.9; letter-spacing: -0.06em; margin-block: 10px clamp(18px, 2vw, 28px); }
@@ -190,10 +189,8 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
   .chapter .ticks { margin-block: 14px 26px; }
   @media (min-width: 900px) {
     .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-    .chapter-art { margin-right: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
     .chapter:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .chapter:nth-of-type(even) .chapter-text { order: 2; }
-    .chapter:nth-of-type(even) .chapter-art { margin-right: 0; margin-left: calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
   }
 
   .why h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: clamp(20px, 3vw, 44px); }

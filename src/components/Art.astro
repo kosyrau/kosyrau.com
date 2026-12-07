@@ -41,7 +41,7 @@ if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
         {/* the same print and details once more (the same file, so nothing more is fetched), cut to the glass */}
         <div class="lens" aria-hidden="true">
           <Picture src={print.default} alt="" formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1536]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
-          <Fragment set:html={(life[name] ?? '').replaceAll('wire-', 'lens-wire-')} />
+          <Fragment set:html={life[name] ?? ''} />
         </div>
         <span class="rim" aria-hidden="true" />
       </>
