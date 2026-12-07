@@ -4,7 +4,12 @@ import assert from 'node:assert/strict';
 import { roi, horizon, leaks, type Leak } from './roi.ts';
 import { allow } from './limit.ts';
 import { createOrder, captureOrder, type PayPalCfg } from './paypal.ts';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createStore, day } from './db.ts';
+import { onTelegram, onMail, reply } from './inbox.ts';
 import { issue, valid, same } from './auth.ts';
 
 const cfg: PayPalCfg = { clientId: 'id', secret: 'secret', env: 'sandbox' };
@@ -105,42 +110,69 @@ test('captureOrder accepts only a completed capture for the exact price', async 
   assert.equal(calls.length, 0, 'malformed id never reaches PayPal');
 });
 
-test('crm keeps one contact per email, logs stage moves and sets tasks', () => {
+const sent: string[] = [];
+/** stands in for the letter / Telegram / webhook sender of the rules */
+const send = async (r: { action: string; arg: string }, l: { name: string }) => {
+  if (r.arg === 'fail') throw new Error('no connection');
+  sent.push(`${r.action}:${r.arg}:${l.name}`);
+  return `sent ${r.action}`;
+};
+
+test('crm keeps one contact per email, logs stage moves and filters deals', async () => {
   const crm = createStore(':memory:');
   const first = crm.addLead({ name: 'Ann', email: 'Ann@Example.com', message: 'Need an audit', service: 'audit', source: 'form' });
   crm.addLead({ name: 'Ann Lee', email: 'ann@example.com', company: 'Acme', source: 'payment', status: 'won', amount: 950 });
-  crm.addLead({ name: 'Боб', phone: '+1 555 0100', source: 'manual' });
-  crm.addLead({ name: 'Cy', source: 'manual' });
+  const bobDeal = crm.addLead({ name: 'Боб', phone: '+1 555 0100', source: 'manual' });
+  crm.addLead({ name: 'Cy', source: 'manual', status: 'no-such-stage' });
+  await crm.runRules(send);
 
   assert.equal(crm.clients().length, 3, 'same email in another case is one contact; no email is always a new one');
   const ann = crm.clients().find((c) => c.email === 'ann@example.com')!;
   assert.deepEqual([ann.name, ann.company, ann.leads, ann.paid], ['Ann Lee', 'Acme', 2, 950]);
   assert.equal(crm.leads({ q: 'боб' }).length, 1, 'search ignores case in Cyrillic too');
   assert.equal(crm.leads({ client: ann.id }).length, 2);
+  assert.equal(crm.leads({ status: 'new' }).length, 3, 'an unknown stage falls back to the first one');
 
-  // a new deal gets the stage's automatic task, due tomorrow
-  assert.deepEqual(crm.tasks(first).map((t) => [t.text, t.due]), [['Связаться с клиентом', day(1)]]);
+  // a new deal gets the first stage's task from the default rule, due tomorrow
+  assert.deepEqual(crm.tasks(first).map((t) => [t.text, t.due, t.kind]), [['Связаться с клиентом', day(1), 'todo']]);
   assert.equal(crm.lead(first)!.next_due, day(1));
   assert.equal(crm.dueCount(), 0);
 
-  crm.updateLead(first, { amount: 3500, tags: 'vip' });
+  crm.updateLead(first, { amount: 3500, tags: 'vip,  retail ,', extra: { 1: 'Berlin' } });
+  assert.equal(crm.lead(first)!.tags, 'vip, retail');
+  assert.deepEqual([crm.leads({ tag: 'retail' }).length, crm.leads({ tag: 'ret' }).length, crm.leads({ q: 'berlin' }).length], [1, 0, 1], 'a tag matches whole; custom fields are searched');
+  assert.deepEqual(crm.tags(), ['retail', 'vip']);
   assert.equal(crm.move(first, 'proposal'), 'new');
   assert.equal(crm.move(first, 'proposal'), undefined, 'moving to the same stage changes nothing');
-  crm.note(first, 'sent quote');
-  crm.addTask(first, 'Call back', day(-1));
+  assert.equal(crm.move(first, 'nowhere'), undefined, 'an unknown stage changes nothing');
+  await crm.runRules(send);
+  crm.say(first, 'note', 'sent quote');
+  crm.addTask(first, 'Call back', day(-1), 'call', '15:30');
   assert.equal(crm.dueCount(), 1, 'the overdue task');
   assert.equal(crm.lead(first)!.next_due, day(-1));
-  crm.doneTask(crm.tasks(first).find((t) => t.text === 'Call back')!.id);
-  assert.deepEqual(crm.events(first).map((e) => [e.kind, e.text]), [['task', 'Call back'], ['note', 'sent quote'], ['status', 'new>proposal'], ['created', 'form']]);
+  assert.deepEqual([crm.leads({ task: 'late' }).length, crm.leads({ task: 'none' }).length, crm.leads({ source: 'manual' }).length], [1, 0, 2]);
+  crm.doneTask(crm.tasks(first).find((t) => t.text === 'Call back')!.id, 'agreed');
+  assert.deepEqual(crm.events(first).map((e) => [e.kind, e.text]), [['task', 'Call back — agreed'], ['note', 'sent quote'], ['status', 'Новая заявка → Предложение'], ['created', 'form']]);
   assert.equal(crm.tasks(first).length, 2, 'tasks of the new and proposal stages stay open');
 
-  crm.setStageTask('won', '', 0);
   crm.move(first, 'won');
   assert.ok(crm.lead(first)!.closed_at);
-  assert.equal(crm.tasks(first).length, 2, 'a stage without a rule adds no task');
+  assert.equal(crm.tasks(bobDeal).length, 1);
+  crm.move(bobDeal, 'lost', 'too expensive');
+  assert.equal(crm.tasks(bobDeal).length, 0, 'a lost deal leaves no open tasks');
+  assert.deepEqual([crm.lead(bobDeal)!.lost_reason, crm.lostReasons(), crm.events(bobDeal)[0].text], ['too expensive', ['too expensive'], 'Новая заявка → Отказ · too expensive']);
+  crm.move(bobDeal, 'new');
+  assert.equal(crm.lead(bobDeal)!.lost_reason, '', 'a reopened deal forgets why it was lost');
+  crm.move(bobDeal, 'lost');
+
   const stats = crm.stats();
-  assert.deepEqual([stats.count, stats.sum.won, stats.total], [{ new: 2, contacted: 0, proposal: 0, won: 2, lost: 0 }, 4450, 4]);
-  assert.deepEqual({ ...crm.report().sources.find((r) => r.source === 'form') }, { source: 'form', n: 1, won: 1, sum: 3500 });
+  assert.deepEqual([stats.count, stats.sum.won, stats.total], [{ new: 1, contacted: 0, proposal: 0, won: 2, lost: 1 }, 4450, 4]);
+  const report = crm.report();
+  assert.deepEqual({ ...report.kpi, cycle: 0 }, { created: 4, won: 2, lost: 1, sum: 4450, cycle: 0 });
+  assert.deepEqual(report.reached.map((s) => [s.key, s.n]), [['new', 4], ['contacted', 2], ['proposal', 2], ['won', 2]], 'a deal dragged past a stage counts as having passed it');
+  assert.deepEqual({ ...report.sources.find((r) => r.source === 'form') }, { source: 'form', n: 1, won: 1, sum: 3500 });
+  assert.deepEqual(report.lost.map((r) => ({ ...r })), [{ reason: '', n: 1 }]);
+  assert.equal(crm.report('2999-01-01').kpi.created, 0, 'nothing after a future date');
 
   assert.equal(crm.updateClient(crm.lead(first)!.client_id, { name: 'Ann', email: 'ann@example.com', phone: '', company: '' }), true);
   const bob = crm.clients().find((c) => c.name === 'Боб')!;
@@ -149,6 +181,115 @@ test('crm keeps one contact per email, logs stage moves and sets tasks', () => {
   crm.deleteLead(first);
   assert.equal(crm.lead(first), undefined);
   assert.equal(crm.events(first).length, 0, 'the feed goes with the deal');
+});
+
+test('crm rules run once per stay in a stage, on entry or after idle days', async () => {
+  const crm = createStore(':memory:');
+  for (const r of crm.rules()) crm.deleteRule(r.id);
+  const old = crm.addLead({ name: 'Old', source: 'manual' });
+  crm.addRule({ stage: 'new', days: 0, action: 'mail', arg: '1', due: 1 });
+  crm.addRule({ stage: 'new', days: 3, action: 'move', arg: 'contacted', due: 1 });
+  crm.addRule({ stage: 'contacted', days: 0, action: 'tag', arg: 'auto', due: 1 });
+  crm.addRule({ stage: 'contacted', days: 0, action: 'hook', arg: 'fail', due: 1 });
+  sent.length = 0;
+  await crm.runRules(send);
+  assert.deepEqual(sent, [], 'a new rule does not write to deals that are already in the stage');
+
+  const fresh = crm.addLead({ name: 'New', source: 'form' });
+  await crm.runRules(send);
+  await crm.runRules(send);
+  assert.deepEqual(sent, ['mail:1:New'], 'the entry rule ran once');
+  assert.equal(crm.lead(fresh)!.status, 'new', 'three idle days have not passed');
+
+  await crm.runRules(send, new Date(Date.now() + 4 * 86_400_000));
+  const l = crm.lead(fresh)!;
+  assert.deepEqual([l.status, l.tags, crm.lead(old)!.status], ['contacted', 'auto', 'new'], 'the idle rule moved the deal and the next stage ran its rules');
+  assert.deepEqual(crm.events(fresh).filter((e) => e.kind === 'auto').map((e) => e.text), ['Правило не выполнено: no connection', 'sent mail'], 'the feed says what automation did and what failed');
+
+  crm.move(fresh, 'new');
+  await crm.runRules(send);
+  assert.deepEqual(sent, ['mail:1:New', 'mail:1:New'], 'a deal that comes back to the stage gets its rules again');
+
+  crm.addStage('Счёт');
+  const added = crm.stages().find((s) => s.name === 'Счёт')!;
+  crm.shiftStage(added.key, -1);
+  assert.deepEqual(crm.stages().map((s) => s.name), ['Новая заявка', 'В работе', 'Счёт', 'Предложение', 'Сделка', 'Отказ']);
+  assert.deepEqual([crm.deleteStage('won'), crm.deleteStage('new'), crm.deleteStage('contacted')], [false, false, true], 'closing stages and stages with deals stay');
+  assert.equal(crm.rules().length, 1, 'rules of a deleted stage and moves into it are gone');
+});
+
+test('crm upgrades a database of the first release without losing data', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'crm-')), 'crm.db');
+  const v1 = new DatabaseSync(file);
+  v1.exec(`
+    CREATE TABLE clients (id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', company TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
+    CREATE TABLE leads (id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, closed_at TEXT,
+      source TEXT NOT NULL, service TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', amount REAL NOT NULL DEFAULT 0, tags TEXT NOT NULL DEFAULT '');
+    CREATE INDEX leads_status ON leads(status, created_at);
+    CREATE TABLE events (id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, at TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL DEFAULT '');
+    CREATE INDEX events_lead ON events(lead_id, id);
+    CREATE TABLE tasks (id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, due TEXT NOT NULL, text TEXT NOT NULL, done_at TEXT);
+    CREATE INDEX tasks_open ON tasks(done_at, due);
+    CREATE TABLE stage_tasks (status TEXT PRIMARY KEY, text TEXT NOT NULL, days INTEGER NOT NULL);
+    INSERT INTO stage_tasks VALUES ('new', '', 1), ('contacted', 'Send the quote', 2), ('proposal', 'Remind', 3);
+    INSERT INTO clients VALUES (1, 'ann@example.com', 'Ann', '', 'Acme', '2026-12-01T10:00:00.000Z');
+    INSERT INTO leads VALUES (1, 1, '2026-12-01T10:00:00.000Z', '2026-12-02T10:00:00.000Z', NULL, 'form', 'audit', 'en', 'Hello', 'contacted', 500, 'vip');
+    INSERT INTO events VALUES (1, 1, '2026-12-01T10:00:00.000Z', 'created', 'form'), (2, 1, '2026-12-02T10:00:00.000Z', 'status', 'new>contacted');
+    INSERT INTO tasks VALUES (1, 1, '2026-12-04', 'Send the quote', NULL);
+  `);
+  v1.close();
+
+  for (const pass of ['upgrade', 'reopen']) {
+    const crm = createStore(file);
+    await crm.runRules(send);
+    const l = crm.lead(1)!;
+    assert.deepEqual([l.name, l.status, l.amount, l.tags, l.extra, l.unread, l.stage_at], ['Ann', 'contacted', 500, 'vip', '{}', 0, '2026-12-02T10:00:00.000Z'], pass);
+    assert.deepEqual(crm.tasks(1).map((t) => [t.text, t.kind, t.time]), [['Send the quote', 'todo', '']], 'the stage task is not added a second time');
+    assert.deepEqual(crm.rules().map((r) => [r.stage, r.action, r.arg, r.due]), [['contacted', 'task', 'Send the quote', 2], ['proposal', 'task', 'Remind', 3]], 'a blank stage task was off and stays off');
+    assert.equal(crm.events(1).length, 2);
+  }
+  const old = new DatabaseSync(`${file}.v0.bak`);
+  assert.equal((old.prepare('SELECT COUNT(*) AS n FROM stage_tasks').get() as { n: number }).n, 3, 'the data as it was is kept next to the file');
+  old.close();
+});
+
+test('incoming Telegram messages and letters find their deal', () => {
+  const crm = createStore(':memory:');
+  const sign = (id: number) => `sig${id}`;
+  const say = (chat: string, text: string, lang = 'en') => onTelegram(crm, { chat, name: 'Ann', text, lang }, sign);
+  const won = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'payment', status: 'won' });
+  const open = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
+  const client = crm.lead(open)!.client_id;
+
+  // the owner binds the notice chat with the one-time code
+  crm.setKv('tg_code', 'abc');
+  assert.equal(say('7', '/start owner-wrong').reply, 'Hi! Write your question here and Vitali will reply in this chat.');
+  assert.match(say('7', '/start owner-abc').reply!, /уведомления CRM/);
+  assert.deepEqual([crm.kv('tg_owner'), crm.kv('tg_code')], ['7', '']);
+  assert.equal(say('7', 'hello').lead, undefined, 'the owner writing to the bot is not a client');
+
+  // a contact opens their link; a forged one is just a greeting
+  assert.equal(say('42', `/start c${client}-forged`).lead, undefined);
+  assert.deepEqual(say('42', `/start c${client}-sig${client}`, 'ru'), { reply: 'Готово. Сообщения от Виталия будут приходить сюда, отвечать можно здесь же.', alert: 'Ann подключил Telegram', lead: open });
+  assert.equal(say('42', 'Is Friday ok?').lead, open, 'the open deal, not the won one');
+  assert.deepEqual([crm.lead(open)!.unread, crm.unreadCount(), crm.events(open)[0].kind], [1, 1, 'tg_in']);
+  crm.say(open, 'tg_out', 'Yes');
+  assert.equal(crm.lead(open)!.unread, 0, 'an answer clears the unread mark');
+
+  // an unknown sender becomes a deal with the chat bound
+  const stranger = say('99', 'Need a site');
+  assert.deepEqual([crm.lead(stranger.lead!)!.source, crm.lead(stranger.lead!)!.tg, crm.lead(stranger.lead!)!.message], ['telegram', '99', 'Need a site']);
+  assert.equal(say('99', 'And a CRM').lead, stranger.lead, 'their next message goes to the same deal');
+
+  // letters: a known sender's reply without the quoted letter; unknown senders are ignored
+  assert.equal(onMail(crm, { from: 'ANN@example.com', subject: 'Re: Quote', text: 'Looks good.\n\nOn Mon, Dec 7, 2026 at 10:00 AM Vitali <v@kosyrau.com>\nwrote:\n> Here is the quote' }), open);
+  assert.deepEqual([crm.events(open)[0].kind, crm.events(open)[0].subject, crm.events(open)[0].text], ['mail_in', 'Re: Quote', 'Looks good.']);
+  assert.equal(onMail(crm, { from: 'spam@example.com', subject: 'Hi', text: 'Buy' }), undefined);
+  crm.move(open, 'lost');
+  assert.equal(crm.dealOf('email', 'ann@example.com'), open, 'with no open deal: the latest one');
+  assert.equal(won < open, true);
+  assert.equal(reply('Да, подходит\n\nпн, 7 дек. 2026 г. в 10:00, Vitali <v@kosyrau.com>:\n> Привет'), 'Да, подходит');
+  assert.equal(reply('> only a quote'), '> only a quote', 'nothing above the quote: keep the text');
 });
 
 test('crm session tokens expire and cannot be forged', () => {

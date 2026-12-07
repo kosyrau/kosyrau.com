@@ -1,60 +1,111 @@
 ---
-// Analytics: the funnel by stage, win rate, where deals come from and what was won each month.
+// Analytics for a period: the result, how far deals get in the pipeline, where they wait, where they come from and why they are lost.
 import Crm from '../../layouts/Crm.astro';
-import { STATUSES } from '../../lib/db';
-import { store, statusLabel, sourceLabel, usd } from '../../lib/crm';
+import { store, sourceLabel, usd, since } from '../../lib/crm';
 
 export const prerender = false;
 
-const stats = store.stats();
-const { sources, months } = store.report();
-const max = Math.max(1, ...STATUSES.map((s) => stats.count[s]));
-const closed = stats.count.won + stats.count.lost;
-const month = new Intl.DateTimeFormat('ru', { month: 'long', year: 'numeric' });
+const PERIODS = [[7, '7 дней'], [30, '30 дней'], [90, '90 дней'], [365, 'Год'], [0, 'Всё время']] as const;
+const days = PERIODS.find(([d]) => d === Number(Astro.url.searchParams.get('days')))?.[0] ?? 0;
+const r = store.report(since(days));
+const closed = r.kpi.won + r.kpi.lost;
+const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : '—');
+const width = (part: number, whole: number) => `width:${whole ? (part / whole) * 100 : 0}%`;
+const top = r.reached[0]?.n ?? 0;
+const slowest = Math.max(0, ...r.stageDays.map((s) => s.days));
+const months = r.months.toReversed();
+const best = Math.max(1, ...months.map((m) => m.sum));
+const month = new Intl.DateTimeFormat('ru', { month: 'short' });
+const short = new Intl.NumberFormat('ru', { notation: 'compact', maximumFractionDigits: 1 });
+const span = (d: number) => (d * 24 < 1 ? 'меньше часа' : d < 1 ? `${Math.round(d * 24)} ч` : `${Math.round(d)} дн.`);
+// in the pipeline's order, not the database's
+const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage === s.key).map((x) => ({ ...x, name: s.name })));
 ---
 
 <Crm title="Аналитика">
-  <div class="crm-head"><h1>Аналитика</h1></div>
-  <div class="grid cols-3" style="margin-bottom:24px">
-    <div class="card"><span class="muted">Выиграно</span><span class="kpi">{usd.format(stats.sum.won)}</span><span class="muted">Сделок: {stats.count.won}</span></div>
-    <div class="card"><span class="muted">Доля выигранных</span><span class="kpi">{closed ? `${Math.round((stats.count.won / closed) * 100)}%` : '—'}</span><span class="muted">Из закрытых: {closed}</span></div>
-    <div class="card"><span class="muted">Средний чек</span><span class="kpi">{stats.count.won ? usd.format(stats.sum.won / stats.count.won) : '—'}</span><span class="muted">По выигранным сделкам</span></div>
+  <div class="crm-head">
+    <h1>Аналитика</h1>
+    <span class="seg">{PERIODS.map(([d, label]) => <a href={d ? `/crm/stats?days=${d}` : '/crm/stats'} aria-current={d === days ? 'page' : undefined}>{label}</a>)}</span>
+  </div>
+  <div class="kpis">
+    <div class="card"><span class="muted">Новых сделок</span><span class="kpi">{r.kpi.created}</span><span class="due">Создано за период</span></div>
+    <div class="card"><span class="muted">Выиграно</span><span class="kpi">{usd.format(r.kpi.sum)}</span><span class="due">Сделок: {r.kpi.won}</span></div>
+    <div class="card"><span class="muted">Доля выигранных</span><span class="kpi">{pct(r.kpi.won, closed)}</span><span class="due">Из закрытых: {closed}</span></div>
+    <div class="card"><span class="muted">Средний чек</span><span class="kpi">{r.kpi.won ? usd.format(r.kpi.sum / r.kpi.won) : '—'}</span><span class="due">По выигранным</span></div>
+    <div class="card"><span class="muted">Цикл сделки</span><span class="kpi">{r.kpi.cycle === null ? '—' : span(r.kpi.cycle)}</span><span class="due">От заявки до выигрыша</span></div>
   </div>
 
   <div class="grid cols-2">
-    <div class="card">
-      <h2>Воронка</h2>
-      <div class="bars">
-        {STATUSES.map((s) => (
-          <div class="bar" data-status={s}>
-            <span>{statusLabel[s]}</span>
-            <i style={`width:${(stats.count[s] / max) * 100}%`}></i>
-            <span>{stats.count[s]} · {usd.format(stats.sum[s])}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-    <div class="grid" style="align-content:start">
+    <div class="grid">
       <div class="card">
-        <h2>Источники</h2>
-        {sources.length === 0 && <p class="muted">Данных пока нет.</p>}
+        <h2>Как далеко доходят сделки</h2>
+        <p class="note">Сколько сделок, созданных за период, дошло до каждого этапа, и доля от всех.</p>
         <div class="bars">
-          {sources.map((r) => (
-            <div class="bar" style="grid-template-columns:minmax(0,1fr) auto">
-              <span>{sourceLabel[r.source] ?? r.source}</span>
-              <span>сделок {r.n} · выиграно {r.won} · {usd.format(r.sum)}</span>
+          {r.reached.map((s) => (
+            <div class="bar" title={`${s.name}: ${s.n} из ${top}`}>
+              <span>{s.name}</span>
+              <i style={width(s.n, top)}></i>
+              <span>{s.n} · {pct(s.n, top)}</span>
             </div>
           ))}
         </div>
       </div>
       <div class="card">
-        <h2>Выиграно по месяцам</h2>
-        {months.length === 0 && <p class="muted">Выигранных сделок пока нет.</p>}
+        <h2>Сколько сделка стоит в этапе</h2>
+        <p class="note">Среднее время в рабочих этапах: где сделки ждут дольше всего.</p>
+        {r.stageDays.length === 0 && <p class="muted">Данных пока нет.</p>}
         <div class="bars">
-          {months.map((r) => (
-            <div class="bar" style="grid-template-columns:minmax(0,1fr) auto">
-              <span>{month.format(new Date(`${r.month}-15`))}</span>
-              <span>сделок {r.n} · {usd.format(r.sum)}</span>
+          {waits.map((s) => (
+            <div class="bar" title={`${s.name}: в среднем ${s.days.toFixed(1)} дн.`}>
+              <span>{s.name}</span>
+              <i style={width(s.days, slowest)}></i>
+              <span>{span(s.days)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Причины отказа</h2>
+        {r.lost.length === 0 && <p class="muted">Отказов за период нет.</p>}
+        <div class="bars">
+          {r.lost.map((x) => (
+            <div class="bar" data-status="lost" title={`${x.reason || 'Причина не указана'}: ${x.n}`}>
+              <span>{x.reason || 'Не указана'}</span>
+              <i style={width(x.n, r.kpi.lost)}></i>
+              <span>{x.n} · {pct(x.n, r.kpi.lost)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Выиграно по месяцам, USD</h2>
+        {months.length === 0 ? (
+          <p class="muted">Выигранных сделок пока нет.</p>
+        ) : (
+          <div class="cols-chart" role="img" aria-label={`Выиграно по месяцам: ${months.map((m) => `${m.month} — ${usd.format(m.sum)}`).join(', ')}`}>
+            {months.map((m) => (
+              <div title={`${m.month}: ${usd.format(m.sum)}, сделок ${m.n}`}>
+                <b>{short.format(m.sum)}</b>
+                <i style={`height:${(m.sum / best) * 100}%`}></i>
+                <span>{month.format(new Date(`${m.month}-15`))}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div class="card">
+        <h2>Источники</h2>
+        <p class="note">Откуда пришли сделки за период и какая доля стала оплатой.</p>
+        {r.sources.length === 0 && <p class="muted">Данных пока нет.</p>}
+        <div class="bars">
+          {r.sources.map((x) => (
+            <div class="bar wide" title={`${sourceLabel[x.source] ?? x.source}: сделок ${x.n}, выиграно ${x.won}, ${usd.format(x.sum)}`}>
+              <span>{sourceLabel[x.source] ?? x.source}</span>
+              <i style={width(x.n, r.kpi.created)}></i>
+              <span>{x.n} · выиграно {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
             </div>
           ))}
         </div>

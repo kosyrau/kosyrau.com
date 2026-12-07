@@ -1,8 +1,9 @@
 ---
-// Deal card: stage, budget, contact, tasks and the feed of everything that happened.
+// Deal card: the stage bar, fields and contact, tasks, and the feed with notes, letters and Telegram messages.
 import Crm from '../../../layouts/Crm.astro';
-import { STATUSES, isStatus, isDay, day } from '../../../lib/db';
-import { store, statusLabel, sourceLabel, serviceName, due, move } from '../../../lib/crm';
+import Lost from '../../../components/crm/Lost.astro';
+import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, type Event } from '../../../lib/db';
+import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill } from '../../../lib/crm';
 import { str } from '../../../lib/http';
 import { site } from '../../../data/site';
 
@@ -11,8 +12,11 @@ export const prerender = false;
 const id = Number(Astro.params.id);
 let lead = store.lead(id);
 if (!lead) return Astro.redirect('/crm');
+const fields = store.fields();
 
 let error = '';
+// what was typed into the composer when sending failed: a long letter must not be lost
+let draft = { ch: 'note', subject: '', text: '' };
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   const act = f.get('do');
@@ -20,120 +24,214 @@ if (Astro.request.method === 'POST') {
     store.deleteLead(id);
     return Astro.redirect('/crm');
   }
-  if (act === 'note') {
-    const text = str(f.get('text'), 10_000);
-    if (text) store.note(id, text);
+  if (act === 'move') await move(id, str(f.get('status'), 40), str(f.get('reason'), 200));
+  else if (act === 'say') {
+    draft = { ch: str(f.get('ch'), 4), subject: str(f.get('subject'), 300), text: str(f.get('text'), 10_000) };
+    try {
+      if (!draft.text) error = 'Напишите текст.';
+      else if (draft.ch === 'mail' && !draft.subject) error = 'Письму нужна тема.';
+      else if (draft.ch === 'mail') await mailTo(lead, draft.subject, draft.text);
+      else if (draft.ch === 'tg') await tgTo(lead, draft.text);
+      else store.say(id, 'note', draft.text);
+    } catch (err) {
+      error = `Не отправлено: ${err instanceof Error ? err.message : String(err)}`;
+    }
   } else if (act === 'task') {
     const text = str(f.get('text'), 300);
-    const date = f.get('due');
-    if (text && isDay(date)) store.addTask(id, text, date);
+    const [date, kind, time] = [f.get('due'), f.get('kind'), f.get('time')];
+    if (text && isDay(date)) store.addTask(id, text, date, isTaskKind(kind) ? kind : 'todo', isTime(time) ? time : '');
     else error = 'Задаче нужны текст и дата.';
   } else if (act === 'done') {
-    store.doneTask(Number(f.get('task')));
+    store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
   } else if (act === 'save') {
     const name = str(f.get('name'), 120);
     const email = str(f.get('email'), 200);
     if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) error = 'Нужно имя; email, если указан, должен быть корректным.';
     else if (!store.updateClient(lead.client_id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200) })) error = 'Этот email уже записан у другого контакта.';
     else {
-      store.updateLead(id, { amount: Math.max(0, Number(f.get('amount')) || 0), tags: str(f.get('tags'), 200) });
-      const status = f.get('status');
-      if (isStatus(status)) move(id, status);
+      store.updateLead(id, {
+        amount: Math.max(0, Number(f.get('amount')) || 0),
+        tags: str(f.get('tags'), 200),
+        // values of deleted fields are kept: only the fields on the form are rewritten
+        extra: { ...JSON.parse(lead.extra), ...Object.fromEntries(fields.map((x) => [x.id, str(f.get(`f${x.id}`), 500)])) },
+      });
     }
   }
   if (!error) return Astro.redirect(`/crm/lead/${id}`);
   lead = store.lead(id)!;
 }
+store.seen(id);
 
+const stages = store.stages();
+const stage = stageNames();
+const at = stages.findIndex((s) => s.key === lead.status);
+const extra: Record<string, string> = JSON.parse(lead.extra);
 const tasks = store.tasks(id);
 const events = store.events(id);
+const templates = store.templates();
+const link = tgLink(lead.client_id);
+const mailOff = !channels.mail ? 'почта не подключена (Настройки → Каналы)' : !lead.email || lead.email.endsWith('.invalid') ? 'у контакта нет email' : '';
+const tgOff = !channels.tg ? 'бот не подключён (Настройки → Каналы)' : !lead.tg ? 'клиент ещё не писал боту' : '';
 const date = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeStyle: 'short' });
 const when = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const eventText = (e: (typeof events)[number]) => {
+const bubble: Partial<Record<Event['kind'], [dir: string, label: string]>> = {
+  note: ['note', 'Заметка'],
+  mail_out: ['out', 'Письмо клиенту'],
+  mail_in: ['in', `Письмо · ${lead.name}`],
+  tg_out: ['out', 'Telegram'],
+  tg_in: ['in', `Telegram · ${lead.name}`],
+};
+const line = (e: Event) => {
   if (e.kind === 'created') return `Сделка создана · ${sourceLabel[e.text] ?? e.text}`;
   if (e.kind === 'task') return `Задача выполнена: ${e.text}`;
-  const [from, to] = e.text.split('>');
-  return `Этап: ${isStatus(from) ? statusLabel[from] : from} → ${isStatus(to) ? statusLabel[to] : to}`;
+  if (e.kind === 'auto') return e.text;
+  // the first release wrote stage keys ("new>proposal"), now the feed keeps the names as they were
+  return `Этап: ${e.text.includes('>') ? e.text.split('>').map((k) => stage[k] ?? k).join(' → ') : e.text}`;
 };
 ---
 
 <Crm title={lead.name}>
-  <p style="margin-bottom:16px"><a class="muted" href="/crm">← Воронка</a></p>
-  <div class="grid cols-2">
-    <div class="grid" style="align-content:start">
+  <p><a class="muted" href="/crm">← Воронка</a></p>
+  <div class="crm-head" style="margin:8px 0 0">
+    <h1>{lead.name}{lead.company && <span class="muted"> · {lead.company}</span>}</h1>
+    <span class="chips">{lead.service && <span class="chip">{serviceName(lead.service)}</span>}{tagsOf(lead.tags).map((t) => <span class="chip">{t}</span>)}</span>
+  </div>
+  <form method="post" class="steps" aria-label="Этап сделки">
+    <input type="hidden" name="do" value="move" />
+    {stages.map((s, i) => (
+      <button name="status" value={s.key} title={s.name} data-on={(lead.status === 'lost' ? s.key === 'lost' : i <= at) ? '' : undefined} aria-current={s.key === lead.status ? 'step' : undefined}>{s.name}</button>
+    ))}
+  </form>
+  {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
+
+  <div class="deal-grid">
+    <div class="grid">
       <form method="post" class="card form">
         <input type="hidden" name="do" value="save" />
-        <h1 style="font-size:1.5rem">{lead.name}</h1>
         <div class="pair">
-          <label>Этап
-            <select name="status">{STATUSES.map((s) => <option value={s} selected={s === lead.status}>{statusLabel[s]}</option>)}</select>
-          </label>
           <label>Бюджет, USD<input type="number" name="amount" min="0" step="1" value={lead.amount} /></label>
+          <label>Теги через запятую<input name="tags" maxlength="200" value={lead.tags} /></label>
         </div>
-        <label>Теги через запятую<input name="tags" maxlength="200" value={lead.tags} /></label>
+        {fields.map((x) => (
+          <label>{x.name}
+            {x.kind === 'list' ? (
+              <select name={`f${x.id}`}>
+                <option value="">—</option>
+                {[...new Set([...tagsOf(x.options), ...(extra[x.id] ? [extra[x.id]] : [])])].map((o) => <option selected={extra[x.id] === o}>{o}</option>)}
+              </select>
+            ) : (
+              <input name={`f${x.id}`} type={x.kind} step={x.kind === 'number' ? 'any' : undefined} maxlength="500" value={extra[x.id]} />
+            )}
+          </label>
+        ))}
+        <h3>Контакт</h3>
         <label>Имя<input name="name" maxlength="120" value={lead.name} required /></label>
         <div class="pair">
           <label>Email<input name="email" type="email" maxlength="200" value={lead.email} /></label>
           <label>Телефон или мессенджер<input name="phone" maxlength="40" value={lead.phone} /></label>
         </div>
         <label>Компания<input name="company" maxlength="200" value={lead.company} /></label>
-        <div class="row">
-          <button class="btn" type="submit">Сохранить изменения</button>
-          {lead.email && <a class="btn btn-ghost" href={`mailto:${lead.email}`}>Написать на email</a>}
-        </div>
-        {error && <p class="status" data-state="err" role="alert">{error}</p>}
+        <div class="row"><button class="btn btn-s" type="submit">Сохранить</button><a class="note" href="/crm/setup">Настроить поля</a></div>
         <p class="note">
-          Получена {date.format(new Date(lead.created_at))} · {sourceLabel[lead.source] ?? lead.source}{lead.lang && ` · ${lead.lang.toUpperCase()}`}{lead.service && ` · ${serviceName(lead.service)}`}.{' '}
+          Получена {date.format(new Date(lead.created_at))} · {sourceLabel[lead.source] ?? lead.source}{lead.lang && ` · ${lead.lang.toUpperCase()}`}.{' '}
+          {lead.lost_reason && <>Причина отказа: {lead.lost_reason}. </>}
           <a href={`/crm/list?client=${lead.client_id}`}>Все сделки контакта</a>.
           {site.portalUrl && <> Проект и приглашение клиента — в <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>.</>}
         </p>
       </form>
       {lead.message && <div class="card"><h2>Сообщение клиента</h2><p style="white-space:pre-wrap;color:var(--text)">{lead.message}</p></div>}
+      {link && !lead.tg && (
+        <div class="card">
+          <h2>Telegram клиента</h2>
+          <p class="note">Отправьте клиенту эту ссылку. Когда он откроет её и нажмёт «Start», его чат привяжется к сделке и писать можно будет отсюда.</p>
+          <input readonly value={link} aria-label="Ссылка для клиента" onfocus="this.select()" />
+        </div>
+      )}
       <form method="post" onsubmit="return confirm('Удалить сделку вместе с лентой и задачами? Восстановить будет нельзя.')">
         <input type="hidden" name="do" value="delete" />
-        <button class="btn btn-ghost btn-s" type="submit">Удалить сделку</button>
+        <button class="x" type="submit">Удалить сделку</button>
       </form>
     </div>
 
-    <div class="grid" style="align-content:start">
+    <div class="grid">
       <div class="card">
         <h2>Задачи</h2>
         {tasks.length === 0 && <p class="due" data-state="none">Нет задач: сделка может потеряться.</p>}
         {tasks.map((t) => {
-          const d = due(t.due);
+          const d = due(t.due, t.time);
           return (
             <form method="post" class="task">
               <input type="hidden" name="do" value="done" />
               <input type="hidden" name="task" value={t.id} />
-              <span>{t.text}<br /><span class="due" data-state={d.state}>{d.text}</span></span>
+              <span><span class="chip">{taskLabel[t.kind]}</span> {t.text}<br /><span class="due" data-state={d.state}>{d.text}</span></span>
+              <input name="result" maxlength="300" placeholder="Результат" aria-label="Результат задачи" />
               <button class="btn btn-ghost btn-s" type="submit">Готово</button>
             </form>
           );
         })}
-        <form method="post" class="inline" style="margin-top:14px">
+        <form method="post" class="inline" style="margin-top:12px">
           <input type="hidden" name="do" value="task" />
+          <select name="kind" aria-label="Тип задачи">{TASK_KINDS.map((k) => <option value={k}>{taskLabel[k]}</option>)}</select>
           <input name="text" maxlength="300" placeholder="Что сделать" aria-label="Текст задачи" required />
           <input type="date" name="due" value={day(1)} min={day()} aria-label="Срок" required />
-          <button class="btn btn-s" type="submit">Добавить задачу</button>
+          <input type="time" name="time" aria-label="Время" />
+          <button class="btn btn-s" type="submit">Добавить</button>
         </form>
       </div>
 
       <div class="card">
         <h2>Лента</h2>
-        <form method="post" class="inline">
-          <input type="hidden" name="do" value="note" />
-          <textarea name="text" rows="2" maxlength="10000" placeholder="Заметка: о чём договорились, что ответил клиент" aria-label="Заметка" required></textarea>
-          <button class="btn btn-s" type="submit" style="align-self:flex-end">Добавить заметку</button>
+        <form method="post" class="composer">
+          <input type="hidden" name="do" value="say" />
+          <div class="tabs" role="radiogroup" aria-label="Что добавить в ленту">
+            <label><input type="radio" name="ch" value="note" checked={draft.ch === 'note'} />Заметка</label>
+            <label title={mailOff && `Недоступно: ${mailOff}`}><input type="radio" name="ch" value="mail" checked={draft.ch === 'mail'} disabled={!!mailOff} />Email</label>
+            <label title={tgOff && `Недоступно: ${tgOff}`}><input type="radio" name="ch" value="tg" checked={draft.ch === 'tg'} disabled={!!tgOff} />Telegram</label>
+          </div>
+          {templates.length > 0 && (
+            <select id="tpl" data-for="mail tg" aria-label="Шаблон сообщения">
+              <option value="">Вставить шаблон…</option>
+              {templates.map((t) => <option data-subject={fill(t.subject, lead)} data-body={fill(t.body, lead)}>{t.name}</option>)}
+            </select>
+          )}
+          <input name="subject" data-for="mail" maxlength="300" placeholder="Тема письма" aria-label="Тема письма" value={draft.subject} />
+          <textarea name="text" rows="3" maxlength="10000" placeholder="О чём договорились, что ответил клиент — или текст сообщения клиенту" aria-label="Текст" required>{draft.text}</textarea>
+          <div class="row">
+            <button class="btn btn-s" type="submit"><span data-for="note">Добавить заметку</span><span data-for="mail">Отправить письмо</span><span data-for="tg">Отправить в Telegram</span></button>
+            {(mailOff || tgOff) && <span class="note">{[mailOff && `Email: ${mailOff}`, tgOff && `Telegram: ${tgOff}`].filter(Boolean).join(' · ')}</span>}
+          </div>
         </form>
-        <ul class="feed" style="margin-top:8px">
-          {events.map((e) => (
-            <li>
-              <time datetime={e.at}>{when.format(new Date(e.at))}</time>
-              {e.kind === 'note' ? <span class="note">{e.text}</span> : <span class="muted">{eventText(e)}</span>}
-            </li>
-          ))}
-        </ul>
+        <div class="feed">
+          {events.map((e) => {
+            const b = bubble[e.kind];
+            return b ? (
+              <div class="msg" data-dir={b[0]}><small><span>{b[1]}</span><time datetime={e.at}>{when.format(new Date(e.at))}</time></small>{e.subject && <b>{e.subject}</b>}<p>{e.text}</p></div>
+            ) : (
+              <p class="sys"><time datetime={e.at}>{when.format(new Date(e.at))}</time>{line(e)}</p>
+            );
+          })}
+        </div>
       </div>
     </div>
   </div>
+  <Lost />
 </Crm>
+
+<script>
+  // the lost stage asks for a reason first
+  const lost = document.querySelector<HTMLDialogElement>('#lost')!;
+  document.querySelector('.steps [value=lost]:not([aria-current])')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    lost.showModal();
+  });
+  // a template fills the subject and the text, ready to edit before sending
+  const tpl = document.querySelector<HTMLSelectElement>('#tpl');
+  tpl?.addEventListener('change', () => {
+    const o = tpl.selectedOptions[0];
+    const form = tpl.form!;
+    if (!o.dataset.body) return;
+    (form.elements.namedItem('subject') as HTMLInputElement).value = o.dataset.subject ?? '';
+    (form.elements.namedItem('text') as HTMLTextAreaElement).value = o.dataset.body;
+    tpl.value = '';
+  });
+</script>

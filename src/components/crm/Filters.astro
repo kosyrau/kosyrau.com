@@ -1,0 +1,48 @@
+---
+// The deal filters of the board and the list. Every change reloads the page with the filter in its address.
+import { store, sourceLabel } from '../../lib/crm';
+
+interface Props {
+  /** address parameters the filters must keep, e.g. the list's stage */
+  keep?: Record<string, string | number | undefined>;
+}
+const { keep = {} } = Astro.props;
+const p = Astro.url.searchParams;
+const kept = Object.entries(keep).filter(([, v]) => v);
+const active = ['q', 'source', 'tag', 'task', 'days', 'unread'].some((k) => p.get(k));
+const on = (name: string) => (p.get(name) ? '' : undefined);
+const tasks = { none: 'Без задач', late: 'Задача просрочена', today: 'Задача на сегодня' };
+const periods = { 7: 'Созданы за 7 дней', 30: 'Созданы за 30 дней', 90: 'Созданы за 90 дней' };
+---
+
+<form method="get" class="fbar" role="search">
+  {kept.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
+  <input type="search" name="q" value={p.get('q')} placeholder="Поиск: имя, компания, тег, поле" aria-label="Поиск по сделкам" />
+  <select name="source" aria-label="Источник" data-on={on('source')}>
+    <option value="">Все источники</option>
+    {store.sources().map((s) => <option value={s} selected={p.get('source') === s}>{sourceLabel[s] ?? s}</option>)}
+  </select>
+  <select name="tag" aria-label="Тег" data-on={on('tag')}>
+    <option value="">Все теги</option>
+    {store.tags().map((t) => <option selected={p.get('tag') === t}>{t}</option>)}
+  </select>
+  <select name="task" aria-label="Задачи" data-on={on('task')}>
+    <option value="">Любые задачи</option>
+    {Object.entries(tasks).map(([k, v]) => <option value={k} selected={p.get('task') === k}>{v}</option>)}
+  </select>
+  <select name="days" aria-label="Период" data-on={on('days')}>
+    <option value="">За всё время</option>
+    {Object.entries(periods).map(([k, v]) => <option value={k} selected={p.get('days') === k}>{v}</option>)}
+  </select>
+  <label class="check"><input type="checkbox" name="unread" checked={p.has('unread')} />Ждут ответа</label>
+  {active && <a class="x" href={`${Astro.url.pathname}${kept.length ? `?${new URLSearchParams(kept.map(([k, v]) => [k, String(v)]))}` : ''}`}>Сбросить</a>}
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.fbar')!;
+  form.addEventListener('change', () => form.requestSubmit());
+  // empty filters stay out of the address
+  form.addEventListener('submit', () => {
+    for (const el of form.elements as unknown as HTMLInputElement[]) if (!el.value) el.disabled = true;
+  });
+</script>

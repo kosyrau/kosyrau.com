@@ -1,44 +1,210 @@
-// The one CRM store of the running server, plus what the pages and API routes share.
-import { CRM_DB_PATH, LEAD_WEBHOOK_URL } from 'astro:env/server';
-import { createStore, day, type Status } from './db';
-import { postWebhook } from './http';
+// The one CRM store of the running server, plus what the pages and API routes share: labels, channels and automation.
+import { createHmac, randomUUID } from 'node:crypto';
+import { CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, IMAP_HOST } from 'astro:env/server';
+import { createStore, day, type Filter, type Lead, type Rule, type Task, type Field } from './db';
+import { postWebhook, str } from './http';
+import { sendMail, fetchMail, type MailCfg } from './mail';
+import { onMail, onTelegram } from './inbox';
+import { site } from '../data/site';
 import en from '../i18n/en.json';
 
 export const store = createStore(CRM_DB_PATH);
 
-export const statusLabel: Record<Status, string> = {
-  new: 'Новая заявка',
-  contacted: 'В работе',
-  proposal: 'Предложение',
-  won: 'Сделка',
-  lost: 'Отказ',
+export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную', telegram: 'Telegram' };
+export const taskLabel: Record<Task['kind'], string> = { todo: 'Дело', call: 'Звонок', meet: 'Встреча', mail: 'Письмо' };
+export const fieldLabel: Record<Field['kind'], string> = { text: 'Текст', number: 'Число', date: 'Дата', list: 'Список' };
+export const actionLabel: Record<Rule['action'], string> = {
+  task: 'Поставить задачу',
+  mail: 'Отправить письмо по шаблону',
+  tg: 'Написать в Telegram по шаблону',
+  tag: 'Добавить тег',
+  move: 'Перенести в этап',
+  hook: 'Вызвать вебхук',
+  alert: 'Уведомить меня в Telegram',
 };
-export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную' };
+/** stage key → its name, for a page that prints many */
+export const stageNames = () => Object.fromEntries(store.stages().map((s) => [s.key, s.name]));
 const names: Record<string, { name: string } | undefined> = { ...en.services.items, ...en.plans.items };
 /** a one-off service or a subscription plan (a plan shows as «Подписка …») */
 export const serviceName = (id: string) => (Object.hasOwn(en.plans.items, id) ? `Подписка ${names[id]!.name}` : (names[id]?.name ?? id));
 export const usd = new Intl.NumberFormat('ru', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-export const hasWebhook = !!LEAD_WEBHOOK_URL;
+/** whole days since a moment */
+export const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86_400_000));
+/** the moment `days` ago as the store's `since`; '' (all time) for 0 */
+export const since = (days: number) => (days > 0 ? new Date(Date.now() - days * 86_400_000).toISOString() : '');
 
 const shortDay = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short' });
 /** How a task's due date reads on a card. A deal in work without a task is the thing to notice. */
-export const due = (d: string | null): { text: string; state: 'none' | 'late' | 'today' | 'later' } => {
+export const due = (d: string | null, time = ''): { text: string; state: 'none' | 'late' | 'today' | 'later' } => {
   if (!d) return { text: 'Нет задач', state: 'none' };
   const date = shortDay.format(new Date(`${d}T12:00`));
+  const at = time && ` · ${time}`;
   if (d < day()) return { text: `Просрочено · ${date}`, state: 'late' };
-  if (d === day()) return { text: 'Сегодня', state: 'today' };
-  return { text: d === day(1) ? 'Завтра' : date, state: 'later' };
+  if (d === day()) return { text: `Сегодня${at}`, state: 'today' };
+  return { text: `${d === day(1) ? 'Завтра' : date}${at}`, state: 'later' };
 };
 
-/** Optional automation hook (Zapier / Make / n8n): new request, payment, deal won → e.g. invite the client to Kitchen.co. */
+/** The deal filters of the board and the list, read from the page address. */
+export function filterOf(p: URLSearchParams): Filter {
+  const task = p.get('task');
+  return {
+    q: str(p.get('q'), 100) || undefined,
+    source: str(p.get('source'), 40) || undefined,
+    tag: str(p.get('tag'), 200) || undefined,
+    task: task === 'none' || task === 'late' || task === 'today' ? task : undefined,
+    since: since(Number(p.get('days')) || 0) || undefined,
+    unread: p.has('unread') || undefined,
+  };
+}
+
+/** {name}, {company}, {service}, {amount} in a template → the deal's values */
+export const fill = (text: string, l: Lead) =>
+  text.replace(/\{(name|company|service|amount)\}/g, (_, k: string) => (k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : l[k as 'name' | 'company']));
+
+// ── channels ───────────────────────────────────────────────────────────────
+const mail: MailCfg | undefined = MAIL_USER && MAIL_PASS ? { user: MAIL_USER, pass: MAIL_PASS, smtp: SMTP_HOST, imap: IMAP_HOST, from: MAIL_FROM || `${site.name} <${MAIL_USER}>` } : undefined;
+export const channels = { mail: !!mail, tg: !!TELEGRAM_BOT_TOKEN, hook: !!LEAD_WEBHOOK_URL };
+
+async function tg(method: string, body: object) {
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10_000),
+  });
+  const data = (await res.json()) as { ok: boolean; result?: { username?: string }; description?: string };
+  if (!data.ok) throw new Error(data.description ?? `Telegram ${res.status}`);
+  return data.result;
+}
+const hmac = (what: string) => createHmac('sha256', TELEGRAM_BOT_TOKEN ?? '').update(what).digest('hex');
+/** the header Telegram must send with every update: only Telegram and this server know it */
+export const tgSecret = () => hmac('webhook');
+const tgSign = (client: number) => hmac(`c${client}`).slice(0, 16);
+/** A contact's personal link to the bot: opening it binds their chat to the contact. '' until the bot is connected. */
+export const tgLink = (client: number) => (store.kv('tg_bot') ? `https://t.me/${store.kv('tg_bot')}?start=c${client}-${tgSign(client)}` : '');
+/** The owner's one-time link that makes a chat the place for CRM notices. */
+export function tgOwnerLink() {
+  if (!store.kv('tg_code')) store.setKv('tg_code', randomUUID().replaceAll('-', ''));
+  return `https://t.me/${store.kv('tg_bot')}?start=owner-${store.kv('tg_code')}`;
+}
+/** Points the bot at this site: Telegram will POST every message to /api/tg. */
+export async function tgConnect(origin: string) {
+  const me = await tg('getMe', {});
+  await tg('setWebhook', { url: `${origin}/api/tg`, secret_token: tgSecret(), allowed_updates: ['message'] });
+  store.setKv('tg_bot', me?.username ?? '');
+}
+
+/** A notice to the owner's Telegram chat, with a link into the CRM. false when the bot or the chat is not set up, or Telegram refused. */
+export async function alertOwner(text: string, path = '') {
+  const chat = store.kv('tg_owner');
+  if (!TELEGRAM_BOT_TOKEN || !chat) return false;
+  try {
+    await tg('sendMessage', { chat_id: chat, text: `${text.slice(0, 3500)}${path && `\n${import.meta.env.SITE}${path}`}`, link_preview_options: { is_disabled: true } });
+    return true;
+  } catch (err) {
+    console.error('[telegram] notice not sent:', String(err));
+    return false;
+  }
+}
+
+/** A letter to the deal's contact, kept in the feed. Throws with a reason the owner can read. */
+export async function mailTo(l: Lead, subject: string, text: string) {
+  if (!mail) throw new Error('почта не подключена');
+  if (!l.email || l.email.endsWith('.invalid')) throw new Error('у контакта нет email');
+  await sendMail(mail, l.email, subject, text);
+  store.say(l.id, 'mail_out', text, subject);
+}
+/** A Telegram message to the deal's contact, kept in the feed. */
+export async function tgTo(l: Lead, text: string) {
+  if (!TELEGRAM_BOT_TOKEN) throw new Error('Telegram-бот не подключён');
+  if (!l.tg) throw new Error('клиент ещё не писал боту');
+  await tg('sendMessage', { chat_id: l.tg, text });
+  store.say(l.id, 'tg_out', text);
+}
+
+type TgUpdate = { message?: { chat?: { id: number; type: string }; from?: { first_name?: string; last_name?: string; username?: string; language_code?: string }; text?: string; caption?: string } };
+/** One update from Telegram's webhook: into the deal's feed, an answer to the sender, a notice to the owner. */
+export async function telegramUpdate(u: TgUpdate) {
+  const m = u.message;
+  if (!m?.chat || m.chat.type !== 'private') return;
+  const text = m.text ?? m.caption;
+  const lang = m.from?.language_code;
+  const name = [m.from?.first_name, m.from?.last_name].filter(Boolean).join(' ') || m.from?.username || 'Telegram';
+  const r = onTelegram(store, { chat: String(m.chat.id), name, lang, text: text ?? '[файл без текста: бот его не сохранил]' }, tgSign);
+  // the bot keeps text only: a file must not vanish silently
+  const reply = text === undefined && r.lead ? (lang?.startsWith('ru') ? 'Здесь я читаю только текст. Файл, пожалуйста, пришлите письмом.' : 'I can only read text here. Please send the file by email.') : r.reply;
+  // first what must happen even if the answer to the sender fails
+  void runRules();
+  if (r.alert) void alertOwner(r.alert, r.lead ? `/crm/lead/${r.lead}` : '');
+  if (reply) await tg('sendMessage', { chat_id: m.chat.id, text: reply });
+}
+
+// ── automation ─────────────────────────────────────────────────────────────
+/** Optional outgoing hook (Zapier / Make / n8n): new request, payment, deal won → e.g. invite the client to Kitchen.co. */
 export const notify = (payload: Record<string, unknown>) => {
   if (LEAD_WEBHOOK_URL) postWebhook(LEAD_WEBHOOK_URL, payload).then((ok) => ok || console.error('[webhook] not delivered:', payload.type));
 };
 
-/** Moves a deal to a stage; a won deal lets the automation invite the client to Kitchen.co. */
-export const move = (id: number, status: Status) => {
-  const from = store.move(id, status);
-  if (!from || status !== 'won') return;
+/** what a rule does outside the CRM; the returned line goes to the deal's feed */
+async function send(r: Rule, l: Lead) {
+  if (r.action === 'mail' || r.action === 'tg') {
+    const t = store.templates().find((x) => x.id === Number(r.arg));
+    if (!t) throw new Error('шаблон удалён');
+    if (r.action === 'mail') await mailTo(l, fill(t.subject, l), fill(t.body, l));
+    else await tgTo(l, fill(t.body, l));
+    return `Автоматизация: отправлен шаблон «${t.name}»`;
+  }
+  if (r.action === 'hook') {
+    const { id, name, email, phone, company, service, status, amount, tags } = l;
+    if (!(await postWebhook(r.arg, { type: 'rule', id, name, email, phone, company, service, status, amount, tags }))) throw new Error('вебхук не ответил');
+    return 'Автоматизация: вызван вебхук';
+  }
+  if (!(await alertOwner(`${fill(r.arg, l)} · ${l.name}`, `/crm/lead/${l.id}`))) throw new Error('чат для уведомлений не подключён');
+  return 'Автоматизация: уведомление отправлено';
+}
+/** Runs the rules that are due. Never throws: a visitor's form must not fail because a letter did not go out. */
+export const runRules = () => store.runRules(send).catch((err) => console.error('[rules]', String(err)));
+
+/** Moves a deal to a stage and runs that stage's rules; a won deal lets the outgoing hook invite the client to Kitchen.co. */
+export async function move(id: number, status: string, reason = '') {
+  if (!store.move(id, status, reason)) return;
   const l = store.lead(id)!;
-  notify({ type: 'client_won', name: l.name, email: l.email, company: l.company, service: l.service });
-};
+  if (status === 'won') notify({ type: 'client_won', name: l.name, email: l.email, company: l.company, service: l.service });
+  await runRules();
+}
+
+/** A deal that came from outside the CRM (site form, payment): the first stage's rules run and the owner hears about it. */
+export function arrived(id: number, what: string) {
+  const l = store.lead(id)!;
+  void runRules();
+  void alertOwner(`${what} · ${[l.name, l.company].filter(Boolean).join(', ')}${l.message && `\n${l.message}`}`, `/crm/lead/${id}`);
+}
+
+async function pullMail() {
+  if (!mail) return;
+  try {
+    const { cursor, letters } = await fetchMail(mail, store.kv('imap'), (from) => !!store.dealOf('email', from));
+    for (const m of letters) {
+      const lead = onMail(store, m);
+      if (lead) void alertOwner(`Письмо · ${store.lead(lead)!.name}: ${m.subject}`, `/crm/lead/${lead}`);
+    }
+    store.setKv('imap', cursor);
+  } catch (err) {
+    console.error('[mail] inbox not read:', String(err));
+  }
+}
+/** once a day after 9:00: how many tasks wait today */
+function digest() {
+  const today = day();
+  if (new Date().getHours() < 9 || store.kv('digest') === today) return;
+  store.setKv('digest', today);
+  const n = store.dueCount();
+  if (n) void alertOwner(`Задач на сегодня и просроченных: ${n}`, '/crm/tasks');
+}
+
+// shortcut: the timers start with the first server-rendered request after a restart (static pages do not load this module);
+// move them to a worker process if idle rules and the inbox must run while nobody opens /crm, /api or /checkout.
+const g = globalThis as { crmTimers?: NodeJS.Timeout[] };
+g.crmTimers?.forEach(clearInterval); // dev: a reloaded module must not leave the old timers running
+g.crmTimers = [setInterval(() => (void runRules(), digest()), 600_000), setInterval(pullMail, 120_000)];
+g.crmTimers.forEach((t) => t.unref());

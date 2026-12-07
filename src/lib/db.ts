@@ -1,25 +1,46 @@
-// CRM storage: contacts, deals, each deal's feed and tasks in one SQLite file (built into Node, no dependency).
-// shortcut: the schema is created once and has no migrations, add them before changing a column on a database with real data.
+// CRM storage in one SQLite file (built into Node, no dependency): contacts, deals, each deal's feed and tasks,
+// and the owner's setup — pipeline stages, custom fields, message templates and automation rules.
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export const STATUSES = ['new', 'contacted', 'proposal', 'won', 'lost'] as const;
-export type Status = (typeof STATUSES)[number];
-export const isStatus = (v: unknown): v is Status => STATUSES.includes(v as Status);
-export const isClosed = (s: Status) => s === 'won' || s === 'lost';
+/** The two closing stages are fixed; the stages before them are the owner's. */
+export const isClosed = (s: string) => s === 'won' || s === 'lost';
+const oneOf = <T extends string>(list: readonly T[]) => (v: unknown): v is T => list.includes(v as T);
+export const TASK_KINDS = ['todo', 'call', 'meet', 'mail'] as const;
+export const FIELD_KINDS = ['text', 'number', 'date', 'list'] as const;
+export const ACTIONS = ['task', 'mail', 'tg', 'tag', 'move', 'hook', 'alert'] as const;
+export const isTaskKind = oneOf(TASK_KINDS);
+export const isFieldKind = oneOf(FIELD_KINDS);
+export const isAction = oneOf(ACTIONS);
 
+export type Stage = { key: string; name: string; pos: number };
 export type Lead = {
   id: number; client_id: number; created_at: string; updated_at: string; closed_at: string | null;
   source: string; service: string; lang: string; message: string;
-  status: Status; amount: number; tags: string;
+  status: string; amount: number; tags: string; lost_reason: string;
+  /** custom field values as JSON: { [field id]: value } */
+  extra: string;
+  /** 1 while the client's last message has not been opened */
+  unread: number;
   name: string; email: string | null; phone: string; company: string;
+  /** the contact's Telegram chat, null until they write to the bot */
+  tg: string | null;
   /** due date of the nearest open task, null when the deal has none */
   next_due: string | null;
+  /** when the deal entered its current stage */
+  stage_at: string;
 };
-export type Client = { id: number; name: string; email: string | null; phone: string; company: string; created_at: string; leads: number; paid: number; last_at: string };
-export type Event = { id: number; lead_id: number; at: string; kind: 'created' | 'note' | 'status' | 'task'; text: string };
-export type Task = { id: number; lead_id: number; due: string; text: string; done_at: string | null; name: string; company: string };
+export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; created_at: string; leads: number; paid: number; last_at: string };
+export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'auto';
+export type Event = { id: number; lead_id: number; at: string; kind: EventKind; subject: string; text: string };
+export type Task = { id: number; lead_id: number; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
+export type Field = { id: number; name: string; kind: (typeof FIELD_KINDS)[number]; options: string };
+export type Template = { id: number; name: string; subject: string; body: string };
+/** In `stage`, after `days` without activity (0 = on entry), do `action` with `arg`; `due` is the new task's deadline in days. */
+export type Rule = { id: number; stage: string; days: number; action: (typeof ACTIONS)[number]; arg: string; due: number };
+export type Filter = { status?: string; client?: number; q?: string; source?: string; tag?: string; task?: 'none' | 'late' | 'today'; since?: string; unread?: boolean };
+export type Store = ReturnType<typeof createStore>;
 
 /** Local calendar date as YYYY-MM-DD; the server's TZ variable decides what "today" is. */
 export const day = (offset = 0, from = new Date()) => {
@@ -27,144 +48,329 @@ export const day = (offset = 0, from = new Date()) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 export const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+export const isTime = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+export const tagsOf = (tags: string) => tags.split(',').map((t) => t.trim()).filter(Boolean);
+
+// Each entry runs once, in order; PRAGMA user_version counts the ones applied. Never edit a released entry: add the next one.
+const MIGRATIONS = [
+  // 1: the first release (IF NOT EXISTS: its databases were created before versions were counted)
+  `CREATE TABLE IF NOT EXISTS clients (
+     id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', company TEXT NOT NULL DEFAULT '',
+     created_at TEXT NOT NULL
+   );
+   CREATE TABLE IF NOT EXISTS leads (
+     id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
+     created_at TEXT NOT NULL, updated_at TEXT NOT NULL, closed_at TEXT,
+     source TEXT NOT NULL, service TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '',
+     message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', amount REAL NOT NULL DEFAULT 0, tags TEXT NOT NULL DEFAULT ''
+   );
+   CREATE INDEX IF NOT EXISTS leads_status ON leads(status, created_at);
+   CREATE TABLE IF NOT EXISTS events (
+     id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, at TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL DEFAULT ''
+   );
+   CREATE INDEX IF NOT EXISTS events_lead ON events(lead_id, id);
+   CREATE TABLE IF NOT EXISTS tasks (
+     id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, due TEXT NOT NULL, text TEXT NOT NULL, done_at TEXT
+   );
+   CREATE INDEX IF NOT EXISTS tasks_open ON tasks(done_at, due);
+   CREATE TABLE IF NOT EXISTS stage_tasks (status TEXT PRIMARY KEY, text TEXT NOT NULL, days INTEGER NOT NULL);
+   INSERT OR IGNORE INTO stage_tasks VALUES ('new', 'Связаться с клиентом', 1), ('contacted', 'Отправить предложение', 2), ('proposal', 'Напомнить о предложении', 3)`,
+  // 2: the owner's stages and fields, messages in the feed, templates, rules instead of one task per stage, stage history
+  `CREATE TABLE stages (key TEXT PRIMARY KEY, name TEXT NOT NULL, pos INTEGER NOT NULL);
+   INSERT INTO stages VALUES ('new', 'Новая заявка', 1), ('contacted', 'В работе', 2), ('proposal', 'Предложение', 3), ('won', 'Сделка', 1000), ('lost', 'Отказ', 1001);
+   ALTER TABLE leads ADD COLUMN lost_reason TEXT NOT NULL DEFAULT '';
+   ALTER TABLE leads ADD COLUMN extra TEXT NOT NULL DEFAULT '{}';
+   ALTER TABLE leads ADD COLUMN unread INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE clients ADD COLUMN tg TEXT;
+   CREATE UNIQUE INDEX clients_tg ON clients(tg) WHERE tg IS NOT NULL;
+   ALTER TABLE events ADD COLUMN subject TEXT NOT NULL DEFAULT '';
+   ALTER TABLE tasks ADD COLUMN kind TEXT NOT NULL DEFAULT 'todo';
+   ALTER TABLE tasks ADD COLUMN time TEXT NOT NULL DEFAULT '';
+   CREATE TABLE fields (id INTEGER PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, options TEXT NOT NULL DEFAULT '');
+   CREATE TABLE templates (id INTEGER PRIMARY KEY, name TEXT NOT NULL, subject TEXT NOT NULL DEFAULT '', body TEXT NOT NULL);
+   CREATE TABLE stage_log (id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, stage TEXT NOT NULL, at TEXT NOT NULL, left_at TEXT);
+   CREATE INDEX stage_log_lead ON stage_log(lead_id, left_at);
+   INSERT INTO stage_log (lead_id, stage, at) SELECT id, status, updated_at FROM leads;
+   CREATE TABLE rules (id INTEGER PRIMARY KEY, stage TEXT NOT NULL, days INTEGER NOT NULL DEFAULT 0, action TEXT NOT NULL, arg TEXT NOT NULL DEFAULT '', due INTEGER NOT NULL DEFAULT 1);
+   INSERT INTO rules (stage, action, arg, due) SELECT status, 'task', text, days FROM stage_tasks WHERE text != '';
+   DROP TABLE stage_tasks;
+   CREATE TABLE rule_runs (rule_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE, log_id INTEGER NOT NULL REFERENCES stage_log(id) ON DELETE CASCADE, PRIMARY KEY (rule_id, log_id));
+   INSERT INTO rule_runs SELECT r.id, g.id FROM rules r JOIN stage_log g ON g.stage = r.stage;
+   CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+];
 
 export function createStore(path: string) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
-  db.exec(`
-    PRAGMA journal_mode = WAL;
-    PRAGMA foreign_keys = ON;
-    CREATE TABLE IF NOT EXISTS clients (
-      id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', company TEXT NOT NULL DEFAULT '',
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS leads (
-      id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
-      created_at TEXT NOT NULL, updated_at TEXT NOT NULL, closed_at TEXT,
-      source TEXT NOT NULL, service TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '',
-      message TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'new', amount REAL NOT NULL DEFAULT 0, tags TEXT NOT NULL DEFAULT ''
-    );
-    CREATE INDEX IF NOT EXISTS leads_status ON leads(status, created_at);
-    CREATE TABLE IF NOT EXISTS events (
-      id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, at TEXT NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL DEFAULT ''
-    );
-    CREATE INDEX IF NOT EXISTS events_lead ON events(lead_id, id);
-    CREATE TABLE IF NOT EXISTS tasks (
-      id INTEGER PRIMARY KEY, lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE, due TEXT NOT NULL, text TEXT NOT NULL, done_at TEXT
-    );
-    CREATE INDEX IF NOT EXISTS tasks_open ON tasks(done_at, due);
-    -- automation: the task a deal gets when it enters a stage (empty text = off)
-    CREATE TABLE IF NOT EXISTS stage_tasks (status TEXT PRIMARY KEY, text TEXT NOT NULL, days INTEGER NOT NULL);
-    INSERT OR IGNORE INTO stage_tasks VALUES ('new', 'Связаться с клиентом', 1), ('contacted', 'Отправить предложение', 2), ('proposal', 'Напомнить о предложении', 3);
-  `);
-  const select = `SELECT l.*, c.name, c.email, c.phone, c.company,
-    (SELECT MIN(due) FROM tasks t WHERE t.lead_id = l.id AND t.done_at IS NULL) AS next_due
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON');
+  const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+  // the way back if an upgrade goes wrong: the data as it was, kept next to the file before the schema changes
+  const backup = `${path}.v${version}.bak`;
+  if (version < MIGRATIONS.length && path !== ':memory:' && !existsSync(backup) && db.prepare('SELECT 1 FROM sqlite_master LIMIT 1').get())
+    db.exec(`VACUUM INTO '${backup.replaceAll("'", "''")}'`);
+  MIGRATIONS.slice(version).forEach((sql, i) => {
+    db.exec('BEGIN');
+    try {
+      db.exec(`${sql}; PRAGMA user_version = ${version + i + 1}; COMMIT`);
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+  });
+
+  type P = string | number | null;
+  const one = <T>(sql: string, ...p: P[]) => db.prepare(sql).get(...p) as T | undefined;
+  const all = <T>(sql: string, ...p: P[]) => db.prepare(sql).all(...p) as T[];
+  const run = (sql: string, ...p: P[]) => db.prepare(sql).run(...p);
+
+  const select = `SELECT l.*, c.name, c.email, c.phone, c.company, c.tg,
+    (SELECT MIN(due) FROM tasks t WHERE t.lead_id = l.id AND t.done_at IS NULL) AS next_due,
+    (SELECT at FROM stage_log g WHERE g.lead_id = l.id AND g.left_at IS NULL) AS stage_at
     FROM leads l JOIN clients c ON c.id = l.client_id`;
   const now = () => new Date().toISOString();
-  const log = (lead: number, kind: Event['kind'], text = '') => void db.prepare(`INSERT INTO events (lead_id, at, kind, text) VALUES (?, ?, ?, ?)`).run(lead, now(), kind, text);
-  const touch = (lead: number) => void db.prepare(`UPDATE leads SET updated_at = ? WHERE id = ?`).run(now(), lead);
-  const autoTask = (lead: number, status: Status) => {
-    const rule = db.prepare(`SELECT text, days FROM stage_tasks WHERE status = ? AND text != ''`).get(status) as { text: string; days: number } | undefined;
-    if (rule) db.prepare(`INSERT INTO tasks (lead_id, due, text) VALUES (?, ?, ?)`).run(lead, day(rule.days), rule.text);
+  const log = (lead: number, kind: EventKind, text = '', subject = '') => void run(`INSERT INTO events (lead_id, at, kind, text, subject) VALUES (?, ?, ?, ?, ?)`, lead, now(), kind, text, subject);
+  const touch = (lead: number) => void run(`UPDATE leads SET updated_at = ? WHERE id = ?`, now(), lead);
+  const stages = () => all<Stage>(`SELECT * FROM stages ORDER BY pos`);
+  const lead = (id: number) => one<Lead>(`${select} WHERE l.id = ?`, id);
+  const addTask = (lead: number, text: string, due: string, kind: Task['kind'] = 'todo', time = '') =>
+    void run(`INSERT INTO tasks (lead_id, due, text, kind, time) VALUES (?, ?, ?, ?, ?)`, lead, due, text, kind, time);
+
+  /** Moves a deal to a stage and logs it in the feed. Returns the previous stage, or undefined when nothing changed. */
+  const move = (id: number, status: string, reason = '') => {
+    const from = one<{ status: string }>(`SELECT status FROM leads WHERE id = ?`, id)?.status;
+    const names = Object.fromEntries(stages().map((s) => [s.key, s.name]));
+    if (!from || from === status || !names[status]) return;
+    const at = now();
+    run(`UPDATE leads SET status = ?, updated_at = ?, closed_at = ?, lost_reason = ? WHERE id = ?`, status, at, isClosed(status) ? at : null, status === 'lost' ? reason : '', id);
+    run(`UPDATE stage_log SET left_at = ? WHERE lead_id = ? AND left_at IS NULL`, at, id);
+    run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
+    // a lost deal has nothing left to do: its open tasks must not stay in "overdue" forever
+    if (status === 'lost') run(`UPDATE tasks SET done_at = ? WHERE lead_id = ? AND done_at IS NULL`, at, id);
+    log(id, 'status', `${names[from] ?? from} → ${names[status]}${status === 'lost' && reason ? ` · ${reason}` : ''}`);
+    return from;
   };
 
   return {
-    /** A request from the site, a PayPal payment or a manual entry. One contact per email; without an email it is always a new contact. */
-    addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: Status; amount?: number }) {
+    /** A request from the site, a PayPal payment, a Telegram chat or a manual entry. One contact per email; without an email it is always a new contact. */
+    addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string }) {
       const at = now();
-      const status = input.status ?? 'new';
-      const client = db
-        .prepare(
-          `INSERT INTO clients (email, name, phone, company, created_at) VALUES (?, ?, ?, ?, ?)
-           ON CONFLICT(email) DO UPDATE SET name = excluded.name,
-             phone = CASE WHEN excluded.phone != '' THEN excluded.phone ELSE clients.phone END,
-             company = CASE WHEN excluded.company != '' THEN excluded.company ELSE clients.company END
-           RETURNING id`,
-        )
-        .get(input.email?.trim().toLowerCase() || null, input.name, input.phone ?? '', input.company ?? '', at) as { id: number };
-      const lead = db
-        .prepare(`INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`)
-        .get(client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0) as { id: number };
-      log(lead.id, 'created', input.source);
-      autoTask(lead.id, status);
-      return lead.id;
+      const list = stages();
+      const status = list.some((s) => s.key === input.status) ? input.status! : list[0].key;
+      const client = one<{ id: number }>(
+        `INSERT INTO clients (email, name, phone, company, tg, created_at) VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(email) DO UPDATE SET name = excluded.name,
+           phone = CASE WHEN excluded.phone != '' THEN excluded.phone ELSE clients.phone END,
+           company = CASE WHEN excluded.company != '' THEN excluded.company ELSE clients.company END
+         RETURNING id`,
+        input.email?.trim().toLowerCase() || null, input.name, input.phone ?? '', input.company ?? '', input.tg ?? null, at,
+      )!;
+      const { id } = one<{ id: number }>(
+        `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+        client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0,
+      )!;
+      run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
+      log(id, 'created', input.source);
+      return id;
     },
-    leads(filter: { status?: Status; client?: number; q?: string } = {}) {
-      const where = [filter.status && 'l.status = :status', filter.client && 'l.client_id = :client'].filter(Boolean).join(' AND ');
+    leads(f: Filter = {}) {
+      const where: string[] = [];
       const params: Record<string, string | number> = {};
-      if (filter.status) params.status = filter.status;
-      if (filter.client) params.client = filter.client;
-      const rows = db.prepare(`${select} ${where ? `WHERE ${where}` : ''} ORDER BY l.created_at DESC LIMIT 2000`).all(params) as Lead[];
-      // shortcut: search scans the latest 2000 deals in memory (SQLite LIKE ignores case only for Latin letters), move to FTS5 beyond that
-      const q = filter.q?.trim().toLowerCase();
-      return q ? rows.filter((l) => [l.name, l.email, l.phone, l.company, l.message, l.tags].join(' ').toLowerCase().includes(q)) : rows;
+      for (const [key, column] of [['status', 'l.status ='], ['client', 'l.client_id ='], ['source', 'l.source ='], ['since', 'l.created_at >=']] as const) {
+        if (!f[key]) continue;
+        where.push(`${column} :${key}`);
+        params[key] = f[key]!;
+      }
+      if (f.unread) where.push('l.unread = 1');
+      const rows = db.prepare(`${select} ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY l.created_at DESC LIMIT 2000`).all(params) as Lead[];
+      // shortcut: search, tag and task filters scan the latest 2000 deals in memory (SQLite LIKE ignores case only for Latin letters), move to FTS5 beyond that
+      const q = f.q?.trim().toLowerCase();
+      const today = day();
+      return rows.filter(
+        (l) =>
+          (!q || [l.name, l.email, l.phone, l.company, l.message, l.tags, l.lost_reason, ...Object.values(JSON.parse(l.extra))].join(' ').toLowerCase().includes(q)) &&
+          (!f.tag || tagsOf(l.tags).includes(f.tag)) &&
+          (!f.task || (!isClosed(l.status) && (f.task === 'none' ? !l.next_due : f.task === 'late' ? !!l.next_due && l.next_due < today : l.next_due === today))),
+      );
     },
-    lead: (id: number) => db.prepare(`${select} WHERE l.id = ?`).get(id) as Lead | undefined,
-    /** Moves a deal to a stage, logs it in the feed and adds the stage's automatic task. Returns the previous stage, or undefined when nothing changed. */
-    move(id: number, status: Status) {
-      const row = db.prepare(`SELECT status FROM leads WHERE id = ?`).get(id) as { status: Status } | undefined;
-      if (!row || row.status === status) return;
-      const at = now();
-      db.prepare(`UPDATE leads SET status = ?, updated_at = ?, closed_at = ? WHERE id = ?`).run(status, at, isClosed(status) ? at : null, id);
-      log(id, 'status', `${row.status}>${status}`);
-      autoTask(id, status);
-      return row.status;
-    },
-    updateLead(id: number, patch: { amount: number; tags: string }) {
-      db.prepare(`UPDATE leads SET amount = ?, tags = ?, updated_at = ? WHERE id = ?`).run(patch.amount, patch.tags, now(), id);
+    lead,
+    move,
+    updateLead(id: number, patch: { amount: number; tags: string; extra: Record<string, string> }) {
+      run(`UPDATE leads SET amount = ?, tags = ?, extra = ?, updated_at = ? WHERE id = ?`, patch.amount, tagsOf(patch.tags).join(', '), JSON.stringify(patch.extra), now(), id);
     },
     /** false when the email already belongs to another contact */
     updateClient(id: number, patch: { name: string; email?: string; phone: string; company: string }) {
       try {
-        db.prepare(`UPDATE clients SET name = ?, email = ?, phone = ?, company = ? WHERE id = ?`).run(patch.name, patch.email?.trim().toLowerCase() || null, patch.phone, patch.company, id);
+        run(`UPDATE clients SET name = ?, email = ?, phone = ?, company = ? WHERE id = ?`, patch.name, patch.email?.trim().toLowerCase() || null, patch.phone, patch.company, id);
         return true;
       } catch {
         return false;
       }
     },
-    deleteLead: (id: number) => void db.prepare(`DELETE FROM leads WHERE id = ?`).run(id),
-    note(lead: number, text: string) {
-      log(lead, 'note', text);
-      touch(lead);
+    deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
+    /** the deal was opened: the client's message is read */
+    seen: (id: number) => void run(`UPDATE leads SET unread = 0 WHERE id = ?`, id),
+    unreadCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE unread = 1`)!.n,
+    /** values the filters offer */
+    tags: () => [...new Set(all<{ tags: string }>(`SELECT DISTINCT tags FROM leads WHERE tags != ''`).flatMap((r) => tagsOf(r.tags)))].sort(),
+    sources: () => all<{ source: string }>(`SELECT DISTINCT source FROM leads ORDER BY source`).map((r) => r.source),
+    lostReasons: () => all<{ r: string }>(`SELECT DISTINCT lost_reason AS r FROM leads WHERE lost_reason != '' ORDER BY r`).map((x) => x.r),
+
+    /** A note, a letter or a Telegram message in the deal's feed. An incoming one marks the deal unread, an outgoing one clears the mark. */
+    say(lead: number, kind: Exclude<EventKind, 'created' | 'status' | 'task'>, text: string, subject = '') {
+      log(lead, kind, text, subject);
+      run(`UPDATE leads SET updated_at = ?, unread = COALESCE(?, unread) WHERE id = ?`, now(), kind.endsWith('_in') ? 1 : kind.endsWith('_out') ? 0 : null, lead);
     },
     /** the deal's feed, newest first */
-    events: (lead: number) => db.prepare(`SELECT * FROM events WHERE lead_id = ? ORDER BY id DESC`).all(lead) as Event[],
-    addTask: (lead: number, text: string, due: string) => void db.prepare(`INSERT INTO tasks (lead_id, due, text) VALUES (?, ?, ?)`).run(lead, due, text),
-    doneTask(id: number) {
-      const t = db.prepare(`UPDATE tasks SET done_at = ? WHERE id = ? AND done_at IS NULL RETURNING lead_id, text`).get(now(), id) as { lead_id: number; text: string } | undefined;
-      if (t) log(t.lead_id, 'task', t.text);
+    events: (lead: number) => all<Event>(`SELECT * FROM events WHERE lead_id = ? ORDER BY id DESC`, lead),
+    /** The deal an incoming message belongs to: the contact's open deal, else their latest one. */
+    dealOf: (by: 'email' | 'tg', value: string) =>
+      one<{ id: number }>(`SELECT l.id FROM leads l JOIN clients c ON c.id = l.client_id WHERE c.${by} = ? ORDER BY l.status IN ('won', 'lost'), l.id DESC LIMIT 1`, value.trim().toLowerCase())?.id,
+    /** Binds a Telegram chat to a contact (a chat belongs to one contact). false when there is no such contact. */
+    linkTg(client: number, chat: string) {
+      run(`UPDATE clients SET tg = NULL WHERE tg = ?`, chat);
+      return run(`UPDATE clients SET tg = ? WHERE id = ?`, chat, client).changes === 1;
     },
-    /** open tasks, nearest first: of one deal or of all */
+
+    addTask,
+    doneTask(id: number, result = '') {
+      const t = one<{ lead_id: number; text: string }>(`UPDATE tasks SET done_at = ? WHERE id = ? AND done_at IS NULL RETURNING lead_id, text`, now(), id);
+      if (!t) return;
+      log(t.lead_id, 'task', result ? `${t.text} — ${result}` : t.text);
+      touch(t.lead_id);
+    },
+    /** open tasks, nearest first (within a day: the timed ones, then the rest): of one deal or of all */
     tasks(lead?: number) {
       const sql = `SELECT t.*, c.name, c.company FROM tasks t JOIN leads l ON l.id = t.lead_id JOIN clients c ON c.id = l.client_id WHERE t.done_at IS NULL`;
-      return (lead ? db.prepare(`${sql} AND t.lead_id = ? ORDER BY t.due, t.id`).all(lead) : db.prepare(`${sql} ORDER BY t.due, t.id LIMIT 1000`).all()) as Task[];
+      const order = `ORDER BY t.due, t.time = '', t.time, t.id`;
+      return lead ? all<Task>(`${sql} AND t.lead_id = ? ${order}`, lead) : all<Task>(`${sql} ${order} LIMIT 1000`);
     },
     /** open tasks due today or earlier */
-    dueCount: () => (db.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE done_at IS NULL AND due <= ?`).get(day()) as { n: number }).n,
+    dueCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM tasks WHERE done_at IS NULL AND due <= ?`, day())!.n,
     clients: () =>
-      db
-        .prepare(
-          `SELECT c.*, COUNT(l.id) AS leads, COALESCE(SUM(CASE WHEN l.status = 'won' THEN l.amount END), 0) AS paid, COALESCE(MAX(l.created_at), c.created_at) AS last_at
-           FROM clients c LEFT JOIN leads l ON l.client_id = c.id GROUP BY c.id ORDER BY last_at DESC LIMIT 2000`,
-        )
-        .all() as Client[],
-    /** deals and money per stage */
+      all<Client>(
+        `SELECT c.*, COUNT(l.id) AS leads, COALESCE(SUM(CASE WHEN l.status = 'won' THEN l.amount END), 0) AS paid, COALESCE(MAX(l.created_at), c.created_at) AS last_at
+         FROM clients c LEFT JOIN leads l ON l.client_id = c.id GROUP BY c.id ORDER BY last_at DESC LIMIT 2000`,
+      ),
+
+    stages,
+    addStage(name: string) {
+      const last = one<{ p: number | null }>(`SELECT MAX(pos) AS p FROM stages WHERE pos < 1000`)!.p ?? 0;
+      run(`INSERT INTO stages VALUES (?, ?, ?)`, `s${Date.now().toString(36)}`, name, last + 1);
+    },
+    renameStage: (key: string, name: string) => void run(`UPDATE stages SET name = ? WHERE key = ?`, name, key),
+    /** Swaps an open stage with its neighbour: -1 is towards the start of the pipeline, 1 towards the end. */
+    shiftStage(key: string, dir: -1 | 1) {
+      const open = stages().filter((s) => !isClosed(s.key));
+      const i = open.findIndex((s) => s.key === key);
+      const other = open[i + dir];
+      if (i < 0 || !other) return;
+      run(`UPDATE stages SET pos = ? WHERE key = ?`, other.pos, key);
+      run(`UPDATE stages SET pos = ? WHERE key = ?`, open[i].pos, other.key);
+    },
+    /** false for a closing stage, the last open stage and a stage that still holds deals */
+    deleteStage(key: string) {
+      if (isClosed(key) || stages().length <= 3 || one(`SELECT 1 FROM leads WHERE status = ?`, key)) return false;
+      run(`DELETE FROM rules WHERE stage = ? OR (action = 'move' AND arg = ?)`, key, key);
+      return run(`DELETE FROM stages WHERE key = ?`, key).changes === 1;
+    },
+
+    fields: () => all<Field>(`SELECT * FROM fields ORDER BY id`),
+    addField: (name: string, kind: Field['kind'], options = '') => void run(`INSERT INTO fields (name, kind, options) VALUES (?, ?, ?)`, name, kind, tagsOf(options).join(', ')),
+    /** the values stay in the deals and show again if a field with the same id is ever restored from a backup */
+    deleteField: (id: number) => void run(`DELETE FROM fields WHERE id = ?`, id),
+
+    templates: () => all<Template>(`SELECT * FROM templates ORDER BY name`),
+    saveTemplate(t: Omit<Template, 'id'> & { id?: number }) {
+      if (t.id) run(`UPDATE templates SET name = ?, subject = ?, body = ? WHERE id = ?`, t.name, t.subject, t.body, t.id);
+      else run(`INSERT INTO templates (name, subject, body) VALUES (?, ?, ?)`, t.name, t.subject, t.body);
+    },
+    /** the rules that send this template go with it */
+    deleteTemplate(id: number) {
+      run(`DELETE FROM rules WHERE action IN ('mail', 'tg') AND arg = ?`, String(id));
+      run(`DELETE FROM templates WHERE id = ?`, id);
+    },
+
+    rules: () => all<Rule>(`SELECT * FROM rules ORDER BY id`),
+    /** A new rule works for deals that enter the stage after it: a rule must not write to everyone who is already there. */
+    addRule(r: Omit<Rule, 'id'>) {
+      const { id } = one<{ id: number }>(`INSERT INTO rules (stage, days, action, arg, due) VALUES (?, ?, ?, ?, ?) RETURNING id`, r.stage, r.days, r.action, r.arg, r.due)!;
+      run(`INSERT INTO rule_runs SELECT ?, id FROM stage_log WHERE stage = ? AND left_at IS NULL`, id, r.stage);
+    },
+    deleteRule: (id: number) => void run(`DELETE FROM rules WHERE id = ?`, id),
+    /**
+     * Runs every rule that is due, once per stay of a deal in a stage. Tasks, tags and moves happen here;
+     * `send` does what leaves the CRM (letter, Telegram, webhook, notice to the owner) and returns a line for the feed.
+     */
+    async runRules(send: (rule: Rule, lead: Lead) => Promise<string>, at?: Date) {
+      // a move makes the next stage's rules due, so look again; the cap stops rules that move a deal in a circle
+      for (let pass = 0; pass < 10; pass++) {
+        const due = all<Rule & { lead_id: number; log_id: number }>(
+          `SELECT r.*, l.id AS lead_id, g.id AS log_id FROM rules r
+           JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
+           WHERE (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
+             AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id)
+           ORDER BY r.id`,
+          (at ?? new Date()).toISOString(),
+        );
+        if (!due.length) return;
+        for (const r of due) {
+          // claimed before it runs: a rule that fails is reported in the feed, not repeated every ten minutes
+          if (run(`INSERT OR IGNORE INTO rule_runs VALUES (?, ?)`, r.id, r.log_id).changes !== 1) continue;
+          try {
+            if (r.action === 'task') addTask(r.lead_id, r.arg, day(r.due));
+            else if (r.action === 'move') move(r.lead_id, r.arg);
+            else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(r.lead_id)!.tags), r.arg])].join(', '), r.lead_id);
+            else log(r.lead_id, 'auto', await send(r, lead(r.lead_id)!));
+          } catch (err) {
+            log(r.lead_id, 'auto', `Правило не выполнено: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+      }
+    },
+
+    /** small settings the CRM keeps for itself: the owner's Telegram chat, the last letter read */
+    kv: (k: string) => one<{ v: string }>(`SELECT v FROM kv WHERE k = ?`, k)?.v,
+    setKv: (k: string, v: string) => void run(`INSERT INTO kv VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`, k, v),
+
+    /** deals and money per stage, as the board stands now */
     stats() {
-      const rows = db.prepare(`SELECT status, COUNT(*) AS n, SUM(amount) AS sum FROM leads GROUP BY status`).all() as { status: Status; n: number; sum: number }[];
-      const of = (key: 'n' | 'sum') => Object.fromEntries(STATUSES.map((s) => [s, rows.find((r) => r.status === s)?.[key] ?? 0])) as Record<Status, number>;
+      const rows = all<{ status: string; n: number; sum: number }>(`SELECT status, COUNT(*) AS n, SUM(amount) AS sum FROM leads GROUP BY status`);
+      const of = (key: 'n' | 'sum') => Object.fromEntries(stages().map((s) => [s.key, rows.find((r) => r.status === s.key)?.[key] ?? 0]));
       return { count: of('n'), sum: of('sum'), total: rows.reduce((a, r) => a + r.n, 0) };
     },
-    /** where deals come from and what was won each month */
-    report: () => ({
-      sources: db
-        .prepare(`SELECT source, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum FROM leads GROUP BY source ORDER BY n DESC`)
-        .all() as { source: string; n: number; won: number; sum: number }[],
-      months: db
-        .prepare(`SELECT substr(closed_at, 1, 7) AS month, COUNT(*) AS n, SUM(amount) AS sum FROM leads WHERE status = 'won' GROUP BY month ORDER BY month DESC LIMIT 12`)
-        .all() as { month: string; n: number; sum: number }[],
-    }),
-    stageTasks: () => db.prepare(`SELECT * FROM stage_tasks`).all() as { status: Status; text: string; days: number }[],
-    setStageTask: (status: Status, text: string, days: number) =>
-      void db.prepare(`INSERT INTO stage_tasks VALUES (?, ?, ?) ON CONFLICT(status) DO UPDATE SET text = excluded.text, days = excluded.days`).run(status, text, days),
+    /** Analytics since a moment (ISO string; '' = all time): deals count by when they were created, wins and losses by when they closed. */
+    report(since = '') {
+      const tops = all<{ top: number; n: number }>(
+        `SELECT top, COUNT(*) AS n FROM (
+           SELECT MAX(s.pos) AS top FROM stage_log g JOIN stages s ON s.key = g.stage JOIN leads l ON l.id = g.lead_id
+           WHERE g.stage != 'lost' AND l.created_at >= ? GROUP BY g.lead_id
+         ) GROUP BY top`,
+        since,
+      );
+      return {
+        kpi: one<{ created: number; won: number; lost: number; sum: number; cycle: number | null }>(
+          `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1) AS created,
+             COALESCE(SUM(status = 'won'), 0) AS won, COALESCE(SUM(status = 'lost'), 0) AS lost,
+             COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum,
+             AVG(CASE WHEN status = 'won' THEN julianday(closed_at) - julianday(created_at) END) AS cycle
+           FROM leads WHERE closed_at >= ?1`,
+          since,
+        )!,
+        /** how many deals got as far as each stage (a deal dragged past a stage counts as having passed it) */
+        reached: stages().filter((s) => s.key !== 'lost').map((s) => ({ ...s, n: tops.reduce((a, t) => a + (t.top >= s.pos ? t.n : 0), 0) })),
+        /** average days a deal stays in an open stage, the current stays included */
+        stageDays: all<{ stage: string; days: number }>(
+          `SELECT stage, AVG(julianday(COALESCE(left_at, ?)) - julianday(at)) AS days FROM stage_log WHERE at >= ? AND stage NOT IN ('won', 'lost') GROUP BY stage`,
+          now(), since,
+        ),
+        sources: all<{ source: string; n: number; won: number; sum: number }>(
+          `SELECT source, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum FROM leads WHERE created_at >= ? GROUP BY source ORDER BY n DESC`,
+          since,
+        ),
+        lost: all<{ reason: string; n: number }>(`SELECT lost_reason AS reason, COUNT(*) AS n FROM leads WHERE status = 'lost' AND closed_at >= ? GROUP BY reason ORDER BY n DESC`, since),
+        /** the last twelve months that had a win, whatever the period */
+        months: all<{ month: string; n: number; sum: number }>(`SELECT substr(closed_at, 1, 7) AS month, COUNT(*) AS n, SUM(amount) AS sum FROM leads WHERE status = 'won' GROUP BY month ORDER BY month DESC LIMIT 12`),
+      };
+    },
   };
 }

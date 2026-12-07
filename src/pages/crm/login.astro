@@ -16,7 +16,7 @@ if (Astro.request.method === 'POST') {
   if (!allow(`login:${Astro.clientAddress}`, 10)) error = 'Слишком много попыток. Попробуйте через час.';
   else if (same(String(form.get('password') ?? ''), CRM_PASSWORD!)) {
     Astro.cookies.set('crm', issue(CRM_PASSWORD!), { path: '/crm', httpOnly: true, sameSite: 'lax', secure: import.meta.env.PROD, maxAge: 7 * 24 * 3600 });
-    return Astro.redirect('/crm');
+    return Astro.redirect('/crm/desk');
   } else error = 'Неверный пароль.';
 }
 ---

@@ -48,6 +48,13 @@ export default defineConfig({
       LEAD_WEBHOOK_URL: secret(),
       CRM_PASSWORD: secret(),
       CRM_DB_PATH: envField.string({ context: 'server', access: 'secret', default: './data/crm.db' }),
+      // CRM channels: the owner's mailbox (SMTP out, IMAP in) and a Telegram bot
+      MAIL_USER: secret(),
+      MAIL_PASS: secret(),
+      MAIL_FROM: secret(),
+      SMTP_HOST: envField.string({ context: 'server', access: 'secret', default: 'smtp.gmail.com' }),
+      IMAP_HOST: envField.string({ context: 'server', access: 'secret', default: 'imap.gmail.com' }),
+      TELEGRAM_BOT_TOKEN: secret(),
     },
   },
 });

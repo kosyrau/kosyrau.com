@@ -4,7 +4,7 @@ import { PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_ENV } from 'astro:env/server';
 import { buyable } from '../../../data/services';
 import { allow } from '../../../lib/limit';
 import { json, readJson, str } from '../../../lib/http';
-import { store, notify } from '../../../lib/crm';
+import { store, notify, arrived } from '../../../lib/crm';
 import { captureOrder } from '../../../lib/paypal';
 
 export const prerender = false;
@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     if (!result.ok) return json(402, { ok: false });
     // The money is already taken and recorded by PayPal; a CRM hiccup must not turn that into an error page.
     try {
-      store.addLead({
+      const id = store.addLead({
         name: result.payerName || result.payerEmail || 'PayPal buyer',
         email: result.payerEmail ?? `order-${orderId}@paypal.invalid`,
         message: `Paid online. PayPal order ${orderId}, capture ${result.captureId} (${result.captureStatus}).`,
@@ -27,6 +27,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         status: 'won',
         amount: Number(result.amount),
       });
+      arrived(id, `Оплата PayPal ${result.amount} USD`);
     } catch (err) {
       console.error('[paypal] paid but not saved to CRM:', String(err), orderId);
     }

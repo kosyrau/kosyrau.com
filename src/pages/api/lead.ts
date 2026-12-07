@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { allow } from '../../lib/limit';
 import { json, readJson, str } from '../../lib/http';
-import { store, notify } from '../../lib/crm';
+import { store, notify, arrived } from '../../lib/crm';
 
 export const prerender = false;
 
@@ -27,6 +27,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     const id = store.addLead({ ...lead, source: 'form' });
     notify({ type: 'lead', id, ...lead });
+    arrived(id, 'Новая заявка с сайта');
     return json(200);
   } catch (err) {
     console.error('[lead] not saved:', String(err), JSON.stringify(lead));

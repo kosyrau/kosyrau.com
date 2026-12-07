@@ -1,0 +1,83 @@
+---
+// Desk: what needs the owner today — tasks, clients waiting for an answer, new requests, deals going cold.
+import Crm from '../../layouts/Crm.astro';
+import { day, isClosed, type Lead } from '../../lib/db';
+import { store, due, usd, taskLabel, daysSince, stageNames } from '../../lib/crm';
+import { str } from '../../lib/http';
+
+export const prerender = false;
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
+  return Astro.redirect('/crm/desk');
+}
+
+const COLD_DAYS = 7;
+const today = day();
+const tasks = store.tasks().filter((t) => t.due <= today);
+const stage = stageNames();
+const first = store.stages()[0];
+const open = store.leads().filter((l) => !isClosed(l.status));
+const waiting = open.filter((l) => l.unread);
+const fresh = open.filter((l) => l.status === first.key && !l.unread);
+const cold = open.filter((l) => daysSince(l.updated_at) >= COLD_DAYS && !l.unread && l.status !== first.key);
+const noTask = open.filter((l) => !l.next_due);
+const now = new Date();
+const month = store.report(new Date(now.getFullYear(), now.getMonth(), 1).toISOString()).kpi;
+const hello = now.getHours() < 12 ? 'Доброе утро' : now.getHours() < 18 ? 'Добрый день' : 'Добрый вечер';
+const dateLine = new Intl.DateTimeFormat('ru', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+const lists: { title: string; hint: string; items: Lead[] }[] = [
+  { title: 'Ждут ответа', hint: 'Клиент написал, а вы ещё не открывали сделку', items: waiting },
+  { title: first.name, hint: 'Заявки, с которыми ещё не начали работать', items: fresh },
+  { title: 'Остывают', hint: `Сделки без движения ${COLD_DAYS} дней и больше`, items: cold },
+].filter((l) => l.items.length);
+---
+
+<Crm title="Рабочий стол">
+  <div class="crm-head"><h1>{hello}</h1><span class="muted">{dateLine}</span></div>
+  <div class="kpis">
+    <a class="card" href="/crm/tasks"><span class="muted">Задач на сегодня</span><span class="kpi">{tasks.length}</span><span class="due" data-state={tasks.some((t) => t.due < today) ? 'late' : 'later'}>Просрочено: {tasks.filter((t) => t.due < today).length}</span></a>
+    <a class="card" href="/crm?unread=on"><span class="muted">Ждут ответа</span><span class="kpi">{waiting.length}</span><span class="due">Сообщения клиентов</span></a>
+    <a class="card" href={`/crm/list?status=${first.key}`}><span class="muted">{first.name}</span><span class="kpi">{open.filter((l) => l.status === first.key).length}</span><span class="due">Ещё не в работе</span></a>
+    <a class="card" href="/crm/list?task=none"><span class="muted">Сделки без задач</span><span class="kpi">{noTask.length}</span><span class="due" data-state={noTask.length ? 'late' : 'later'}>Могут потеряться</span></a>
+    <a class="card" href="/crm"><span class="muted">В работе</span><span class="kpi">{usd.format(open.reduce((a, l) => a + l.amount, 0))}</span><span class="due">Сделок: {open.length}</span></a>
+    <a class="card" href="/crm/stats?days=30"><span class="muted">Выиграно в этом месяце</span><span class="kpi">{usd.format(month.sum)}</span><span class="due">Сделок: {month.won}</span></a>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>Сделать сегодня</h2>
+      {tasks.length === 0 && <p class="muted">На сегодня задач нет.</p>}
+      {tasks.map((t) => {
+        const d = due(t.due, t.time);
+        return (
+          <form method="post" class="task">
+            <input type="hidden" name="task" value={t.id} />
+            <span><span class="chip">{taskLabel[t.kind]}</span> {t.text} · <a href={`/crm/lead/${t.lead_id}`}>{t.name}</a><br /><span class="due" data-state={d.state}>{d.text}</span></span>
+            <input name="result" maxlength="300" placeholder="Результат" aria-label="Результат задачи" />
+            <button class="btn btn-ghost btn-s" type="submit">Готово</button>
+          </form>
+        );
+      })}
+    </div>
+    <div class="grid">
+      {lists.length === 0 && <p class="card muted">Новых заявок и сообщений нет, сделки в движении.</p>}
+      {lists.map((list) => (
+        <div class="card">
+          <h2>{list.title} · {list.items.length}</h2>
+          <p class="note">{list.hint}</p>
+          <div class="lines">
+            {list.items.slice(0, 8).map((l) => (
+              <a href={`/crm/lead/${l.id}`} style="color:inherit;text-decoration:none">
+                <span><b>{l.name}</b>{l.company && <span class="muted"> · {l.company}</span>}</span>
+                <span class="chip">{stage[l.status]}</span>
+                <span class="mono-s muted">{l.amount > 0 && usd.format(l.amount)} · {daysSince(l.updated_at)} дн.</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Crm>

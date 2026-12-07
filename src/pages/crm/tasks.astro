@@ -2,12 +2,14 @@
 // Every open task across deals: overdue first, then today, then later.
 import Crm from '../../layouts/Crm.astro';
 import { day } from '../../lib/db';
-import { store, due } from '../../lib/crm';
+import { store, due, taskLabel } from '../../lib/crm';
+import { str } from '../../lib/http';
 
 export const prerender = false;
 
 if (Astro.request.method === 'POST') {
-  store.doneTask(Number((await Astro.request.formData()).get('task')));
+  const f = await Astro.request.formData();
+  store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
   return Astro.redirect('/crm/tasks');
 }
 
@@ -22,19 +24,20 @@ const groups = [
 
 <Crm title="Задачи">
   <div class="crm-head"><h1>Задачи</h1><span class="muted">Открытых: {tasks.length}</span></div>
-  {groups.length === 0 && <p class="card muted">Открытых задач нет. Задачи создаются в карточке сделки и автоматически при смене этапа.</p>}
+  {groups.length === 0 && <p class="card muted">Открытых задач нет. Задачи создаются в карточке сделки и правилами автоматизации.</p>}
   {groups.map((g) => (
-    <section style="padding:0;border:0;margin-bottom:28px">
-      <h2 style="margin-bottom:10px">{g.title} · {g.items.length}</h2>
+    <section style="margin-bottom:24px">
+      <h2 style="margin-bottom:8px">{g.title} · {g.items.length}</h2>
       <div class="table">
         {g.items.map((t) => {
-          const d = due(t.due);
+          const d = due(t.due, t.time);
           return (
-            <form method="post" class="card" style="grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) auto">
+            <form method="post" class="card" style="grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr) 170px auto">
               <input type="hidden" name="task" value={t.id} />
               <span class="due" data-state={d.state}>{d.text}</span>
-              <span>{t.text}</span>
-              <a class="link" href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && ` · ${t.company}`}</a>
+              <span><span class="chip">{taskLabel[t.kind]}</span> {t.text}</span>
+              <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && ` · ${t.company}`}</a>
+              <input name="result" maxlength="300" placeholder="Результат" aria-label="Результат задачи" />
               <button class="btn btn-ghost btn-s" type="submit">Готово</button>
             </form>
           );

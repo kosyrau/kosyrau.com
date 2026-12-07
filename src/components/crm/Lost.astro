@@ -1,0 +1,20 @@
+---
+// "Why was the deal lost": asked when a deal goes to the lost stage, on the board and in the deal card.
+import { store } from '../../lib/crm';
+---
+
+<dialog class="card" id="lost">
+  <form method="post" class="form">
+    <input type="hidden" name="do" value="move" />
+    <input type="hidden" name="status" value="lost" />
+    <input type="hidden" name="id" />
+    <h2>Причина отказа</h2>
+    <label>Почему сделка не состоялась<input name="reason" maxlength="200" list="reasons" placeholder="Дорого, выбрали другого, перестал отвечать" autofocus /></label>
+    <datalist id="reasons">{store.lostReasons().map((r) => <option value={r} />)}</datalist>
+    <p class="note">Причины собираются в аналитике: видно, где теряются сделки.</p>
+    <div class="row">
+      <button class="btn btn-s" type="submit">Перенести в отказ</button>
+      <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Отмена</button>
+    </div>
+  </form>
+</dialog>

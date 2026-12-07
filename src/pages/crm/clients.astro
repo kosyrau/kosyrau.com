@@ -24,10 +24,10 @@ const date = new Intl.DateTimeFormat('ru', { dateStyle: 'medium' });
       {clients.map((c) => (
         <a class="card" href={`/crm/list?client=${c.id}`} style="grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) 100px 90px 110px">
           <span><b>{c.name}</b>{c.company && <span class="muted"> · {c.company}</span>}</span>
-          <span class="muted">{[c.email, c.phone].filter(Boolean).join(' · ')}</span>
+          <span class="muted">{[c.email, c.phone, c.tg && 'Telegram'].filter(Boolean).join(' · ')}</span>
           <span class="muted">Сделок: {c.leads}</span>
           <span>{c.paid > 0 && usd.format(c.paid)}</span>
-          <span class="tag">{date.format(new Date(c.last_at))}</span>
+          <span class="mono-s muted">{date.format(new Date(c.last_at))}</span>
         </a>
       ))}
     </div>
