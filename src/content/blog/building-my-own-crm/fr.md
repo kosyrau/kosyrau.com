@@ -64,7 +64,7 @@ Il y a ensuite la partie que personne ne cite comme une fonction. Tout CRM sur u
 
 ## Ce qu'un CRM loué fait toujours mieux
 
-Des produits comme HubSpot, Pipedrive et Zoho CRM ont eu de nombreuses années et de nombreux ingénieurs. Un système construit pour un seul site ne rivalise pas avec cela, et je ne prétendrais pas le contraire.
+Des produits comme HubSpot, Pipedrive et Zoho CRM ont derrière eux des années de développement et des équipes entières d'ingénieurs. Un système construit pour un seul site ne rivalise pas avec cela, et je ne prétendrais pas le contraire.
 
 Un CRM loué arrivé à maturité a de l'avance dans ces domaines :
 
@@ -86,7 +86,7 @@ Sur le seul abonnement, construire fait économiser 160 $ − 140 $ = 20 $ pa
 
 Ajoutez maintenant l'adéquation. Supposons que le CRM loué ne reçoive pas les commandes de la boutique de l'entreprise : chaque commercial passe alors 2 heures par semaine à les recopier, pour un coût de 30 $ de l'heure. Supposons que 70 % de cette recopie disparaisse dans un système construit autour de la boutique. Avec la formule de [comment calculer la rentabilité d'une automatisation](/fr/blog/automation-payback) :
 
-- Heures gagnées : 4 × 2 × 4,33 × 0,7 = 24,2 heures par mois.
+- Heures gagnées : 4 × 2 × 4,33 × 0,7 = 24,248 heures par mois.
 - Économie : 24,248 × 30 $ = 727 $ par mois.
 - Gain total du sur-mesure : 727 $ + 20 $ = 747 $ par mois.
 - Délai de rentabilité : 7 000 $ ÷ 747 $ = 9,4 mois.
@@ -101,7 +101,7 @@ Voilà la comparaison qui compte. Le vrai rival d'un CRM sur mesure, c'est un CR
 
 L'exemple traite l'entretien comme 2 heures tranquilles par mois. Le vrai entretien arrive par à-coups : rien pendant un trimestre, puis une semaine entière le jour où un prestataire de paiement change son interface.
 
-Il traite aussi le prix de réalisation comme définitif. Une première version à prix fixe n'est honnête que sur la première version, et c'est la deuxième année qu'arrivent les demandes.
+Il traite aussi le prix de réalisation comme définitif. Un prix fixe n'engage que sur la première version, et c'est la deuxième année qu'arrivent les demandes.
 
 Il laisse de côté le fait que le savoir tient à une seule personne. Si une seule personne a construit le système et qu'elle n'est pas disponible, l'entreprise se retrouve coincée avec un logiciel que personne d'autre ne comprend. La documentation et une passation propre réduisent ce risque sans le supprimer.
 
@@ -111,7 +111,7 @@ En sens inverse, il laisse de côté ce que la location coûte au-delà de la fa
 
 ## Une règle pour construire le vôtre
 
-J'y vois un cas étroit de la question plus large traitée dans [logiciel sur mesure ou abonnement de plus](/fr/blog/build-or-buy-software). Pour un CRM, la règle est stricte.
+J'y vois un cas particulier de la question plus large traitée dans [logiciel sur mesure ou abonnement de plus](/fr/blog/build-or-buy-software). Pour un CRM, la règle est stricte.
 
 Ne construisez le vôtre que si ces cinq conditions sont réunies :
 

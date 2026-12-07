@@ -1,6 +1,6 @@
 ---
-title: "Suivi des documents signés : en finir avec les relances"
-description: "Mettez en place un registre des documents envoyés pour signature : échéances, relances automatiques, rapprochement des scans et rapport hebdomadaire des retards."
+title: "Suivi des documents signés : ne plus courir après les papiers"
+description: "Créez un registre des documents envoyés pour signature : échéances, relances automatiques, rapprochement des scans et rapport hebdomadaire des retards."
 date: 2026-08-13
 tags: [Documents, Opérations]
 keywords: ["suivi des documents signés", "retour des documents signés", "relance documents non signés", "relance automatique des clients", "suivi des pièces comptables"]
@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Gravure d'un berger comptant ses moutons à la porte d'un enclos de pierre"
 ---
 
-Factures, actes et contrats partent à la signature, et une partie ne revient jamais. Personne ne s'en aperçoit avant la clôture de la période, et là un comptable passe des jours au téléphone. Cet article décrit un système qui remplace la plupart de ces appels : un registre, des échéances, des relances, un rapprochement et un seul rapport.
+Factures, procès-verbaux de réception et contrats partent à la signature, et une partie ne revient jamais. Personne ne s'en aperçoit avant la clôture de la période, et là un comptable passe des jours au téléphone. Cet article décrit un système qui remplace la plupart de ces appels : un registre, des échéances, des relances, un rapprochement et un seul rapport.
 
 ## Où se perdent les documents signés
 
@@ -16,7 +16,7 @@ Le parcours est toujours le même. Un document est créé dans le logiciel compt
 
 De votre côté, personne n'est responsable de la question « qu'est-ce qui n'est pas encore revenu ». Le logiciel comptable sait que le document a été émis. Il ne sait pas si un exemplaire signé est revenu. Cette information est dispersée entre un classeur papier, une boîte mail et la mémoire d'un comptable.
 
-Les documents concernés sont ceux que les deux parties doivent signer : les contrats et leurs annexes, les bons de livraison, les relevés de rapprochement et les actes. Un acte est un court document que les deux parties signent pour confirmer qu'un travail a été fait. Il est courant en Biélorussie et dans les pays voisins.
+Les documents concernés sont ceux que les deux parties doivent signer : les contrats et leurs annexes, les bons de livraison, les relevés de rapprochement et les procès-verbaux de réception. Un procès-verbal de réception est un court document que les deux parties signent pour confirmer qu'un travail a été fait. Il est courant en Biélorussie et dans les pays voisins.
 
 C'est le problème à l'origine de [Vernu](/fr/work/vernu), mon produit B2B pour les entreprises de Biélorussie, actuellement en développement. Il suit le retour des documents comptables signés, avec des échéances, des relances automatiques aux tiers, le traitement des scans et le rapprochement des documents. La méthode ci-dessous ne dépend d'aucun produit, et vous pouvez la démarrer dans un tableur.
 
@@ -27,7 +27,7 @@ Le centre du système est une liste unique, avec une ligne par document envoyé 
 | Champ | Ce qu'il contient | À quoi il sert |
 |---|---|---|
 | Tiers | Nom de la société et e-mail d'un contact | À qui adresser la relance |
-| Document | Type, numéro, date et montant | Ce à quoi on rapproche le scan retourné |
+| Document | Type, numéro, date et montant | Ce avec quoi on rapproche le scan retourné |
 | Envoi | Date et canal : e-mail, poste ou coursier | Le moment où le délai commence à courir |
 | Retour attendu | Date d'envoi plus le nombre de jours convenu | Le moment où le document passe en retard |
 | Statut | Envoyé, relancé, scan reçu, original reçu, problème | Où il en est aujourd'hui |
@@ -44,7 +44,7 @@ Et la liste des statuts reste courte. Cinq suffisent. Si vous avez besoin de l'o
 
 ## Échéances et relances
 
-Un document sans date d'échéance n'est jamais en retard, donc chaque ligne en reçoit une. Choisissez un délai standard pour chaque type de document, par exemple 10 jours pour un acte envoyé par e-mail et 20 jours pour des originaux envoyés par la poste. Il est utile d'inscrire ce délai dans vos contrats, pour que la relance renvoie à quelque chose que les deux parties ont accepté.
+Un document sans date d'échéance n'est jamais en retard, donc chaque ligne en reçoit une. Choisissez un délai standard pour chaque type de document, par exemple 10 jours pour un procès-verbal envoyé par e-mail et 20 jours pour des originaux envoyés par la poste. Il est utile d'inscrire ce délai dans vos contrats, pour que la relance renvoie à quelque chose que les deux parties ont accepté.
 
 Fixez ensuite une échelle de relances. Voici celle par laquelle je commencerais :
 
@@ -77,7 +77,7 @@ La version automatisée compte cinq étapes.
 2. **Lire.** L'IA lit chaque page et renvoie le type de document, son numéro, sa date, le tiers et le montant. Elle signale aussi si la zone de signature est remplie. J'ai décrit la technique dans [Traitement de documents par IA](/fr/blog/ai-document-processing).
 3. **Rapprocher.** Le système cherche la ligne qui porte le même numéro, la même date et le même tiers, et se sert du montant comme contrôle.
 4. **Clore ou transmettre.** Si tout concorde, la ligne est close et le scan y est joint. Si quelque chose cloche, le scan part chez une personne avec une note qui dit ce qui cloche.
-5. **Archiver.** Le fichier est nommé selon une règle et relié à la ligne, si bien que « montrez-moi l'acte signé » prend quelques secondes.
+5. **Archiver.** Le fichier est nommé selon une règle et relié à la ligne, si bien que « montrez-moi le procès-verbal signé » prend quelques secondes.
 
 L'idée de rapprocher deux moitiés est très ancienne. Pendant des siècles, l'Échiquier anglais a consigné les dettes sur un bâton à encoches, fendu en deux, dont chaque partie recevait une moitié. Comme le dit la [description du Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co60506/tally-sticks-medieval-exchequer-tallies), la dette était réglée quand les moitiés « concordaient ». La ligne du registre et le scan retourné sont ces deux mêmes moitiés.
 
@@ -140,7 +140,7 @@ Et là où les deux parties peuvent utiliser l'échange électronique de documen
 
 - **Moins de 50 documents par mois, une seule personne :** un tableur avec les sept champs et une revue de 20 minutes chaque semaine. Pas d'automatisation.
 - **De 50 à 200 par mois :** gardez le tableur comme registre et automatisez les relances. C'est la partie la moins chère à construire et la plus utile.
-- **Plus de 200 par mois, ou plus d'une personne qui relance :** un système complet avec saisies automatiques dans le registre, relances et rapprochement des scans. Vérifiez-le d'abord avec la formule de rentabilité. Moins d'un an, c'est un bon candidat.
+- **Plus de 200 par mois, ou plus d'une personne qui relance :** un système complet avec saisies automatiques dans le registre, relances et rapprochement des scans. Vérifiez-le d'abord avec la formule de rentabilité. Rentabilisé en moins d'un an, c'est un bon candidat.
 - **Si les documents manquants ne sont découverts qu'à la clôture de la période :** commencez par le registre, quel que soit le volume. On ne peut pas corriger ce qu'on ne peut pas lister.
 
 ## Questions fréquentes

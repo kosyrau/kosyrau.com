@@ -1,6 +1,6 @@
 ---
 title: "Recepcionista con IA para un negocio local: cuándo se paga solo"
-description: "Calcule cuánto le cuestan las llamadas perdidas a un negocio local, qué puede asumir un agente de voz con IA en la línea telefónica y cuándo basta algo más simple."
+description: "Calcule cuánto le cuestan las llamadas perdidas a un negocio local, qué puede asumir un agente de voz con IA en el teléfono y cuándo basta algo más simple."
 date: 2026-04-27
 tags: [Agentes de IA, ROI]
 keywords: ["recepcionista con IA", "recepcionista virtual", "agente de voz con IA para pymes", "atención telefónica con IA", "costo de las llamadas perdidas", "ROI de un agente de voz", "mensaje automático por llamada perdida"]
@@ -14,7 +14,7 @@ Un teléfono que suena sin que nadie conteste es la forma más silenciosa en que
 
 Un agente de voz es un software que atiende una llamada telefónica y habla. Por dentro, tres piezas trabajan en bucle. Una convierte en texto lo que dice quien llama, y un modelo de lenguaje, el mismo tipo de IA que hay detrás de los asistentes de chat, decide qué decir y qué hacer. Una tercera pieza vuelve a convertir la respuesta en voz.
 
-El agente solo es tan útil como los sistemas a los que puede llegar. Conectado a su calendario, reserva una visita. Conectado a su CRM, el sistema donde usted guarda clientes y oportunidades, anota quién llamó y por qué. Sin ninguna conexión, es un contestador automático educado.
+La utilidad del agente depende de los sistemas a los que puede acceder. Conectado a su calendario, reserva una visita. Conectado a su CRM, el sistema donde usted guarda clientes y oportunidades, anota quién llamó y por qué. Sin ninguna conexión, es un contestador automático educado.
 
 Si los términos todavía le resultan borrosos, tengo un artículo aparte sobre [si a un proceso le conviene un chatbot, un agente o una automatización simple](/es/blog/chatbot-agent-or-automation).
 
@@ -42,7 +42,7 @@ Algunas llamadas nunca deberían llegar al guion del agente.
 
 **Emoción.** Quien llama con agua cayendo del techo oye la calma de una máquina como indiferencia. Pase cuanto antes a una persona las llamadas urgentes y las de gente alterada.
 
-**Malas líneas.** El viento, el tráfico o el altavoz del teléfono en una furgoneta dañan el reconocimiento de voz, y el síntoma es un nombre o una dirección equivocados en el registro. Repetir los datos en voz alta y confirmarlos por mensaje de texto atrapa la mayor parte, aunque no todo.
+**Malas líneas.** El viento, el tráfico o el altavoz del teléfono en una camioneta dañan el reconocimiento de voz, y el síntoma es un nombre o una dirección equivocados en el registro. Repetir los datos en voz alta y confirmarlos por mensaje de texto atrapa la mayor parte, aunque no todo.
 
 **Precios que dependen de ver el trabajo.** Un modelo de lenguaje puede afirmar algo falso con voz segura. El diseño seguro le da al agente una lista escrita de lo que puede decir sobre precios, zonas y horarios, y una frase fija para todo lo demás: “Le pediré a la oficina que se lo confirme”.
 
@@ -96,7 +96,7 @@ Diga a quienes llaman que están hablando con una IA en la primera frase. “Le 
 
 En algunos lugares esto es un asunto legal además de una cortesía. El Reglamento de IA de la UE incluye una norma de transparencia: las personas [deben ser informadas de que están interactuando con una máquina](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), y la Comisión Europea señala agosto de 2026 como la fecha en que esas normas entran en vigor.
 
-![Grabado de una bandeja de plata con un abanico de tarjetas de visita en blanco](./3.webp)
+![Grabado de una bandeja de plata con un abanico de tarjetas de presentación en blanco](./3.webp)
 
 La grabación tiene sus propias normas, y un agente de voz casi siempre graba o transcribe la llamada. En Estados Unidos, la ley federal permite grabar una llamada cuando una de las partes está de acuerdo, mientras que algunos estados, California entre ellos, exigen [el consentimiento de todas las partes](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=632.&lawCode=PEN). Un simple “esta llamada se graba” al principio es la respuesta habitual.
 
@@ -109,8 +109,8 @@ No soy abogado, y estas normas cambian según el país y el estado. Compruebe la
 Un agente de voz se prueba como se forma a un recepcionista nuevo: con llamadas de práctica, antes de que lo oiga el público.
 
 1. Escriba 25 llamadas de prueba a partir de notas de llamadas reales: 10 corrientes, 5 poco habituales, 5 con mala línea y 5 que hay que derivar, como una queja o “quiero hablar con una persona”.
-2. Haga las llamadas con 2 colegas, desde un teléfono móvil, desde un automóvil y con el altavoz.
-3. Puntúe cada llamada en tres puntos: terminó en el registro correcto, todo lo que dijo el agente era verdad y se ofreció una persona cuando se pidió.
+2. Haga las llamadas con 2 colegas, desde un teléfono celular, desde un automóvil y con el altavoz.
+3. Puntúe cada llamada según tres criterios: terminó en el registro correcto, todo lo que dijo el agente era verdad y se ofreció una persona cuando se pidió.
 4. Corrija las instrucciones y repita. Yo no lo pondría en marcha mientras una sola llamada de las 25 contenga un precio o una promesa inventados.
 5. Póngalo en marcha solo por las noches y para las llamadas que desbordan las líneas, y lea cada transcripción durante las primeras 2 semanas.
 
@@ -122,7 +122,7 @@ Un agente de voz es una de cuatro formas de dejar de perder a quienes llaman, y 
 
 | Opción | Qué recibe quien llama | Encaja cuando |
 | --- | --- | --- |
-| Mensaje de texto tras una llamada perdida | Un mensaje automático en menos de un minuto | Poco volumen, llamadas desde teléfonos móviles |
+| Mensaje de texto tras una llamada perdida | Un mensaje automático en menos de un minuto | Poco volumen, llamadas desde teléfonos celulares |
 | Cola de devolución de llamadas | Una persona que devuelve la llamada antes de una hora prometida | Las llamadas necesitan a una persona de todos modos |
 | Servicio de atención telefónica con personas | Una persona que toma un mensaje o reserva | Llamadas emotivas o complejas |
 | Agente de voz | Una respuesta inmediata y una reserva | Muchas llamadas rutinarias |
@@ -137,7 +137,7 @@ Una cola de devolución de llamadas es más una regla que una herramienta: cada 
 
 La fórmula cuenta un trabajo por cada persona recuperada. Un cliente nuevo que vuelve durante años vale más, así que la cifra es un mínimo. Tampoco cuenta el alivio en la oficina cuando el teléfono interrumpe menos el trabajo pagado.
 
-Por el otro lado, deja fuera tres costos. A algunas personas no les gustan las máquinas y cuelgan. Una respuesta equivocada dada en nombre de su empresa cuesta una confianza que ninguna hoja de cálculo muestra. Y el agente necesita un responsable: los precios, los horarios y los servicios cambian, y alguien tiene que actualizar las instrucciones esa misma semana.
+Por otro lado, deja fuera tres costos. A algunas personas no les gustan las máquinas y cuelgan. Una respuesta equivocada dada en nombre de su empresa cuesta una confianza que ninguna hoja de cálculo muestra. Y el agente necesita un responsable: los precios, los horarios y los servicios cambian, y alguien tiene que actualizar las instrucciones esa misma semana.
 
 ## Una regla de decisión
 
@@ -149,7 +149,7 @@ Vale la pena construir un agente de voz cuando se cumple todo esto:
 - Una persona con nombre recibe las llamadas derivadas y lee las transcripciones.
 - El plazo de recuperación sigue por debajo de un año cuando usted reduce a la mitad su dato más optimista.
 
-Si el registro muestra más o menos una llamada perdida al día o menos, o si la mayoría de las llamadas son quejas y consultas, empiece con un mensaje de texto automático y una regla de devolución de llamadas.
+Si el registro muestra una llamada perdida al día o menos, o si la mayoría de las llamadas son quejas y consultas, empiece con un mensaje de texto automático y una regla de devolución de llamadas.
 
 ## Preguntas frecuentes
 

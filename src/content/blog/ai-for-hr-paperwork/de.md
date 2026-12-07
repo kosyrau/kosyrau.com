@@ -12,7 +12,7 @@ Der Papierkram im Personalwesen ist Routine und zugleich reguliert: dieselben Ve
 
 ## Ein guter Kandidat mit einem juristischen Haken
 
-Die meisten HR-Dokumente sind gleich aufgebaut. Es gibt eine Vorlage, einen Satz Fakten über eine Person und eine Regel aus dem Arbeitsrecht oder aus einer internen Richtlinie. Ein Arbeitsvertrag, eine Urlaubsanordnung, eine Mitteilung über geänderte Arbeitsbedingungen: Jedes davon ist ein Formular, gefüllt mit Namen, Datumsangaben, Beträgen und ein oder zwei Klauseln, die nach einer Regel gewählt werden.
+Die meisten HR-Dokumente sind gleich aufgebaut. Es gibt eine Vorlage, einen Satz Fakten über eine Person und eine Regel aus dem Arbeitsrecht oder aus einer internen Richtlinie. Ein Arbeitsvertrag, eine Urlaubsgenehmigung, eine Mitteilung über geänderte Arbeitsbedingungen: Jedes davon ist ein Formular, gefüllt mit Namen, Datumsangaben, Beträgen und ein oder zwei Klauseln, die nach einer Regel gewählt werden.
 
 Das macht die Arbeit zu einem guten Kandidaten für die Automatisierung. Sie fällt häufig an, sie folgt Regeln, und die Eingaben liegen schon in einem HR-System oder in einer Tabelle.
 
@@ -52,7 +52,7 @@ Bei keinem der drei geht es um Stil. KI-Entwürfe lesen sich meist gut, und das 
 
 Eine Prüfung, die davon abhängt, dass jemand an sie denkt, fällt in einer vollen Woche aus. Bauen Sie sie in den Ablauf ein, sodass ein Dokument ohne sie nicht endgültig werden kann.
 
-1. **Sortieren Sie Dokumente nach Risiko.** Eine Arbeitsbescheinigung und eine Entlassungsanordnung brauchen nicht dieselbe Aufmerksamkeit. Geben Sie jeder Dokumentart eine Prüfstufe, wie in der Tabelle unten.
+1. **Sortieren Sie Dokumente nach Risiko.** Eine Arbeitsbescheinigung und eine Kündigung brauchen nicht dieselbe Aufmerksamkeit. Geben Sie jeder Dokumentart eine Prüfstufe, wie in der Tabelle unten.
 2. **Zeigen Sie die Quellen neben dem Entwurf.** Der Prüfer sieht die verwendeten Fakten, die Vorlage und den zitierten Artikel mit Datum, alles auf einem Bildschirm.
 3. **Schreiben Sie für jede Dokumentart eine kurze Checkliste.** Drei bis fünf Zeilen, die die zu vergleichenden Felder nennen, etwa den Beginn gegen den Antrag.
 4. **Halten Sie die Freigabe fest.** Ein Name und eine Uhrzeit auf jedem Dokument. Ein Entwurf ohne beides bleibt ein Entwurf.
@@ -62,10 +62,10 @@ Eine Prüfung, die davon abhängt, dass jemand an sie denkt, fällt in einer vol
 | Dokument | Was die KI vorbereitet | Was ein Mensch prüft | Prüfstufe |
 |---|---|---|---|
 | Arbeitsbescheinigung | Den vollständigen Text aus den HR-Daten | Name, Position, Datumsangaben | Kurzer Blick |
-| Urlaubsanordnung | Die Anordnung, mit der Zahl der Tage aus dem Rechner | Datumsangaben gegen den Antrag, verbleibende Tage | Kurzer Blick |
+| Urlaubsgenehmigung | Die Genehmigung, mit der Zahl der Tage aus dem Rechner | Datumsangaben gegen den Antrag, verbleibende Tage | Kurzer Blick |
 | Arbeitsvertrag | Einen Entwurf aus der Vorlage mit passenden Klauseln | Vertragsart, Vergütung, Beginn, besondere Bedingungen | Vollständig lesen |
 | Mitteilung über geänderte Bedingungen | Einen Entwurf mit berechneter Ankündigungsfrist | Den Grund, das Übergabedatum, die Frist | Vollständig lesen |
-| Entlassungs- oder Disziplinaranordnung | Einen Entwurf und die zitierten Artikel | Alles, mit einem Anwalt, wenn der Fall strittig ist | Vollständig lesen und eine zweite Person |
+| Kündigung oder Abmahnung | Einen Entwurf und die zitierten Artikel | Alles, mit einem Anwalt, wenn der Fall strittig ist | Vollständig lesen und eine zweite Person |
 
 Die Tabelle ist ein Beispiel, und die richtigen Stufen hängen von Ihrem Land und Ihrem Unternehmen ab. Das Prinzip gilt überall: Je mehr ein Fehler kostet, desto mehr vom Dokument liest ein Mensch.
 
@@ -79,7 +79,7 @@ Legen Sie die Prüfung dorthin, wo das HR-Team ohnehin arbeitet. Landen Entwürf
 
 Nehmen Sie ein Unternehmen mit 2 Personalsachbearbeitern. Jeder verbringt 10 Stunden pro Woche mit Routinedokumenten, ihre Zeit kostet 30 $ pro Stunde, und ein Probelauf mit echten Dokumenten zeigt, dass ein System 60 Prozent der Arbeit vorbereiten kann. Die Formel stammt aus [So berechnen Sie die Amortisation einer Automatisierung](/de/blog/automation-payback).
 
-- Gesparte Stunden: 2 × 10 × 4,33 × 0,6 = 52 Stunden im Monat.
+- Gesparte Stunden: 2 × 10 × 4,33 × 0,6 = 51,96 Stunden im Monat.
 - Ersparnis: 51,96 × 30 $ = 1.559 $ im Monat.
 - Laufende Kosten für KI-Nutzung, Hosting und Aktualisierung der Sammlung: 150 $ im Monat, es bleiben 1.409 $.
 - Ein System für 6.000 $ macht sich in 6.000 $ ÷ 1.409 $ = 4,3 Monaten bezahlt.
@@ -118,7 +118,7 @@ Automatisieren Sie HR-Dokumente, wenn all das zutrifft:
 
 Warten Sie, wenn es nur um eine Handvoll Dokumente im Monat geht, wenn es noch keine Vorlagen gibt oder wenn die Arbeit überwiegend aus Streitfällen und Ausnahmen besteht. Im zweiten Fall bringen Sie zuerst die Vorlagen in Ordnung. Das allein verhindert Fehler, ganz ohne KI.
 
-Wenn Sie dann anfangen, beginnen Sie mit der niedrigsten Prüfstufe: Bescheinigungen und Urlaubsanordnungen. Sie fallen häufig an, das Risiko ist klein, und das Team lernt, wie sich der Prüfschritt anfühlt, bevor je ein Vertrag hindurchgeht.
+Wenn Sie dann anfangen, beginnen Sie mit der niedrigsten Prüfstufe: Bescheinigungen und Urlaubsgenehmigungen. Sie fallen häufig an, das Risiko ist klein, und das Team lernt, wie sich der Prüfschritt anfühlt, bevor je ein Vertrag hindurchgeht.
 
 ## Häufige Fragen
 

@@ -54,7 +54,7 @@ La première réponse est un accusé de réception, envoyé en quelques minutes,
 
 Les relances sont le moins cher des 3. Une règle surveille les affaires sans activité depuis un nombre de jours défini et crée une tâche pour leur responsable. Le CRM de ce site a la version la plus simple d'une telle règle : quand une affaire entre dans une étape, une tâche apparaît. La personne décide toujours quoi écrire et à quel moment un lead est mort.
 
-Un préalable se trouve sous les 3 : un endroit unique où vivent les affaires. Si les demandes sont dispersées entre 2 boîtes de réception, un tableur et le téléphone de quelqu'un, choisissez d'abord cet endroit. Un CRM simple suffit.
+Les 3 reposent sur un préalable : un endroit unique où vivent les affaires. Si les demandes sont dispersées entre 2 boîtes de réception, un tableur et le téléphone de quelqu'un, choisissez d'abord cet endroit. Un CRM simple suffit.
 
 ## L'argent : rendez-vous, devis et factures
 
@@ -151,4 +151,4 @@ Le travail qui dépend du jugement, de la confiance ou d'une relation : une con
 
 L'essentiel de la liste ne demande que des règles : quand ceci arrive, faire cela. L'IA mérite sa place là où ce qui entre est du texte désordonné, comme les documents, les e-mails et les appels. Prenez l'outil le plus simple chaque fois qu'il fait le travail.
 
-Entrez vos propres chiffres pour le premier candidat dans le [calculateur de rentabilité](/fr/lab#roi) et voyez de quel côté d'un an il tombe.
+Entrez vos propres chiffres pour le premier candidat dans le [calculateur de rentabilité](/fr/lab#roi) et voyez s'il passe sous la barre d'un an.

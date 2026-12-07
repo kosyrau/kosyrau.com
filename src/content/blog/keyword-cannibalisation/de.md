@@ -1,6 +1,6 @@
 ---
 title: "Keyword-Kannibalisierung finden und beheben"
-description: "Finden Sie in der Google Search Console eigene Seiten, die um dieselbe Suchanfrage konkurrieren, wählen Sie die Seite, die gewinnen soll, und beheben Sie den Rest."
+description: "Finden Sie in der Google Search Console eigene Seiten, die um dieselbe Suchanfrage konkurrieren, wählen Sie die Gewinnerseite und beheben Sie den Rest."
 date: 2026-09-13
 tags: [SEO, Websites]
 keywords: ["Keyword-Kannibalisierung", "Keyword-Kannibalismus", "Keyword-Kannibalisierung beheben", "Kannibalisierung in der Search Console finden", "mehrere Seiten ranken für dasselbe Keyword"]
@@ -14,7 +14,7 @@ Wenn zwei Seiten Ihrer Website dieselbe Suche beantworten, muss Google sich für
 
 Keyword-Kannibalisierung heißt, dass mehrere Seiten einer Website um dieselbe Suchanfrage konkurrieren. Stellen Sie sich einen Müller vor, der direkt hinter seine Windmühle eine zweite baut. Beide teilen sich jetzt einen Wind, und jede dreht sich langsamer, als es eine einzelne Mühle täte.
 
-Das Wort, auf das es ankommt, ist „konkurrieren“. Zwei Seiten können dasselbe Keyword enthalten und in Frieden leben. Eine Kategorieseite für Küchenarbeitsplatten und ein Ratgeber zur Reinigung einer Quarzarbeitsplatte teilen sich einen Begriff, aber die Suchenden wollen Verschiedenes. Dieses Wollen hat einen Namen, Suchintention: das, was die Person erledigen will. Kannibalisierung sind zwei Seiten mit einer Intention.
+Das Wort, auf das es ankommt, ist „konkurrieren“. Zwei Seiten können dasselbe Keyword enthalten und in Frieden leben. Eine Kategorieseite für Küchenarbeitsplatten und ein Ratgeber zur Reinigung einer Quarzarbeitsplatte teilen sich einen Begriff, aber die Suchenden wollen Verschiedenes. Dieses Wollen hat einen Namen, Suchintention: das, was die Person erledigen will. Kannibalisierung bedeutet: zwei Seiten, eine Intention.
 
 Es ist auch kein Problem, wenn zwei Ihrer Seiten bei einer Suchanfrage auf Position 1 und 2 stehen. Das ist ein guter Tag. Lassen Sie es so.
 
@@ -32,7 +32,7 @@ Kannibalisierung ist eine Nebenwirkung einer Website, die wächst. Niemand plant
 
 ![Stich von zwei gleichen Messingkompassen nebeneinander, deren Nadeln in verschiedene Richtungen zeigen](./1.webp)
 
-Die üblichen Quellen sind wenige. Ein Blog behandelt dasselbe Thema dreimal in drei Jahren. Leistungsseiten unterscheiden sich nur durch den Namen einer Stadt. Jede Farbe oder Größe eines Produkts bekommt eine eigene Seite. Schlagwort- und Kategoriearchive listen dieselben Beiträge auf. Ein alter Ratgeber und seine aktualisierte Fassung sind beide noch online.
+Die üblichen Ursachen sind überschaubar. Ein Blog behandelt dasselbe Thema dreimal in drei Jahren. Leistungsseiten unterscheiden sich nur durch den Namen einer Stadt. Jede Farbe oder Größe eines Produkts bekommt eine eigene Seite. Schlagwort- und Kategoriearchive listen dieselben Beiträge auf. Ein alter Ratgeber und seine aktualisierte Fassung sind beide noch online.
 
 KI-Schreibwerkzeuge beschleunigen all das, denn der zehnte Artikel zu einem Thema ist jetzt in Minuten geschrieben.
 
@@ -79,15 +79,15 @@ Wählen Sie die Gewinnerseite nach vier Kriterien, in dieser Reihenfolge:
 3. Die Links von anderen Websites. Ein zweites Mal sind sie schwer zu verdienen.
 4. Der Wert jeder Seite für das Geschäft.
 
-Widersprechen sich das erste und das letzte, gewinnt die Intention. Sie bringen keine Leistungsseite dorthin, wo die Leute lesen wollen. Stellen Sie den Ratgeber dorthin und lassen Sie ihn auf die Leistungsseite verlinken.
+Widersprechen sich das erste und das letzte, gewinnt die Intention. Eine Leistungsseite bringen Sie dort nicht nach oben, wo die Leute lesen wollen. Stellen Sie den Ratgeber dorthin und lassen Sie ihn auf die Leistungsseite verlinken.
 
 ## Die vier Korrekturen
 
-**Zusammenführen und weiterleiten.** Das ist für zwei Seiten mit derselben Intention. Übernehmen Sie die besten Teile der schwächeren Seite in die Gewinnerseite und richten Sie dann eine dauerhafte Weiterleitung, bekannt als 301, von der alten URL auf die Gewinnerseite ein. Google [wertet eine dauerhafte Weiterleitung](https://developers.google.com/search/docs/crawling-indexing/301-redirects) als Signal dafür, dass das Ziel die Seite ist, die in den Ergebnissen erscheinen soll. Löschen Sie die schwächere Seite nicht einfach, denn ihre Besucher und Links würden auf einer Fehlerseite landen.
+**Zusammenführen und weiterleiten.** Das ist die Lösung für zwei Seiten mit derselben Intention. Übernehmen Sie die besten Teile der schwächeren Seite in die Gewinnerseite und richten Sie dann eine dauerhafte Weiterleitung, bekannt als 301, von der alten URL auf die Gewinnerseite ein. Google [wertet eine dauerhafte Weiterleitung](https://developers.google.com/search/docs/crawling-indexing/301-redirects) als Signal dafür, dass das Ziel die Seite ist, die in den Ergebnissen erscheinen soll. Löschen Sie die schwächere Seite nicht einfach, denn ihre Besucher und Links würden auf einer Fehlerseite landen.
 
-**Neu ausrichten.** Das ist für eine Seite, die es wert ist, behalten zu werden, aber auf die falsche Suchanfrage abgedriftet ist. Schreiben Sie Titel, Überschriften und Einstieg für eine andere, genauere Suchanfrage um und nehmen Sie den umkämpften Begriff aus dem Titel.
+**Neu ausrichten.** Das ist die Lösung für eine Seite, die es wert ist, behalten zu werden, aber auf die falsche Suchanfrage abgedriftet ist. Schreiben Sie Titel, Überschriften und Einstieg für eine andere, genauere Suchanfrage um und nehmen Sie den umkämpften Begriff aus dem Titel.
 
-**Canonical-Tag.** Das ist für Beinahe-Kopien, die für Besucher beide bleiben müssen: ein Produkt in zwei Farben, eine Druckversion, eine gefilterte Liste. Das Tag ist eine Zeile im Code der Seite, die die bevorzugte URL nennt. Googles [Anleitung zu kanonischen URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) nennt Weiterleitungen und das Canonical-Tag starke Signale und einen Sitemap-Eintrag ein schwaches. Ein Signal ist kein Befehl, und das Tag passt nur zu Seiten, die nahezu identisch sind. Zwischen zwei verschiedenen Artikeln entscheidet es nichts.
+**Canonical-Tag.** Das ist die Lösung für Beinahe-Kopien, die für Besucher beide bleiben müssen: ein Produkt in zwei Farben, eine Druckversion, eine gefilterte Liste. Das Tag ist eine Zeile im Code der Seite, die die bevorzugte URL nennt. Googles [Anleitung zu kanonischen URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) nennt Weiterleitungen und das Canonical-Tag starke Signale und einen Sitemap-Eintrag ein schwaches. Ein Signal ist kein Befehl, und das Tag passt nur zu Seiten, die nahezu identisch sind. Zwischen zwei verschiedenen Artikeln entscheidet es nichts.
 
 ![Stich von zwei Tauen, die zu einem einzigen dickeren Tau gespleißt sind, daneben ein Marlspieker](./3.webp)
 

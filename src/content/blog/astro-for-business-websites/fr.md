@@ -105,7 +105,7 @@ Un tableau de bord avec des données en direct, un éditeur en ligne, un systèm
 
 ![Gravure d'un marteau arrache-clou posé à côté de trois vis sur un établi](./4.webp)
 
-Le CRM de ce site en est la partie la plus proche d'une application. Il est petit, donc il vit dans le même projet. Si ce genre d'écran était le produit principal, je choisirais autrement.
+Le CRM est la partie de ce site la plus proche d'une application. Il est petit, donc il vit dans le même projet. Si ce genre d'écran était le produit principal, je choisirais autrement.
 
 Astro convient mal aussi quand les personnes comptent plus que les pages. Si vos rédacteurs connaissent WordPress et publient tous les jours, ou si votre boutique dépend d'une douzaine d'extensions toutes prêtes, une migration coûterait plus qu'elle ne rapporte. Je travaille aussi avec WordPress, Shopify et WooCommerce, et je ne déplacerais pas une boutique qui marche pour un score de vitesse.
 

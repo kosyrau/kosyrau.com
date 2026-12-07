@@ -52,7 +52,7 @@ Pase los mismos casos por dos modelos de un mismo proveedor: el más grande y un
 
 La calidad va primero, porque una respuesta rápida, barata y equivocada tiene su propio costo. Alguien tiene que encontrarla y corregirla. Póngale precio a un error, en minutos del tiempo de una persona multiplicados por el costo por hora, y la comparación se vuelve aritmética.
 
-La velocidad importa cuando hay una persona esperando: un cliente en un chat, un empleado que rellena un formulario. Para el trabajo que se hace en segundo plano, 2 segundos o 20 dan lo mismo.
+La velocidad importa cuando hay una persona esperando: un cliente en un chat, un empleado que llena un formulario. Para el trabajo que se hace en segundo plano, 2 segundos o 20 dan lo mismo.
 
 El costo por tarea es el más pequeño de los tres números y el que más preocupa a la gente. Multiplíquelo por el volumen mensual antes de formarse una opinión. A $0.02 por documento, 2,000 documentos cuestan $40 al mes, y 2,000,000 cuestan $40,000.
 

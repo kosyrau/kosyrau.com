@@ -12,9 +12,9 @@ Angebote für „eine Website“ reichen von einem Baukasten für 20 $ im Monat 
 
 ## Die sechs Dinge, die den Preis bestimmen
 
-Ein Website-Angebot ist eine Zählung von Arbeit. Diese 6 Dinge entscheiden, wie viel Arbeit es ist.
+Ein Website-Angebot ist im Kern eine Aufstellung von Arbeit. Diese 6 Dinge entscheiden, wie viel Arbeit es ist.
 
-1. **Seiten und Vorlagen.** Die Zahl der Seiten zählt weniger als die Zahl der verschiedenen Layouts. 40 Blogartikel teilen sich eine Vorlage. Eine Startseite, eine Leistungsseite, eine Preisseite und eine Buchungsseite sind 4 Stücke Designarbeit.
+1. **Seiten und Vorlagen.** Die Zahl der Seiten zählt weniger als die Zahl der verschiedenen Layouts. 40 Blogartikel teilen sich eine Vorlage. Eine Startseite, eine Leistungsseite, eine Preisseite und eine Buchungsseite sind 4 eigene Designaufgaben.
 2. **Inhalt.** Jemand muss die Texte schreiben und die Fotos machen. Es ist der erste Posten, nach dem ich in jedem Angebot suche, weil er sich am leichtesten weglassen lässt.
 3. **Design.** Eine fertige Vorlage, eine an Ihre Marke angepasste Vorlage oder ein von Grund auf gezeichnetes Design. Jede Stufe nach oben kostet spürbar mehr als die davor.
 4. **Integrationen.** Ein Formular, das eine E-Mail schickt, ist einfach. Ein Formular, das einen Deal in Ihrem CRM anlegt, einen Kalendertermin bucht, eine Anzahlung annimmt und den Lead an Ihre Werbekonten meldet, sind 4 Integrationen, und jede muss getestet werden.
@@ -40,7 +40,7 @@ Zur Einordnung: Mein eigener Festpreis für eine Website, die mit Anzeigen, Anal
 
 ![Stich von drei hölzernen Modellhäusern in aufsteigender Größe, in einer Reihe aufgestellt](./1.webp)
 
-Die letzte Zeile der Tabelle ist eine andere Art von Sache. Sobald eine Website Nutzerkonten und eigene Logik hat, ist sie Software, und sie wird kalkuliert wie Software.
+Die letzte Zeile der Tabelle gehört in eine andere Kategorie. Sobald eine Website Nutzerkonten und eigene Logik hat, ist sie Software, und sie wird kalkuliert wie Software.
 
 ## Laufende Kosten nach dem Start
 
@@ -66,7 +66,7 @@ Der Bau ist eine einmalige Zahlung. Diese Kosten kommen jeden Monat oder jedes J
 
 Die 3 Wege unterscheiden sich weniger in der Qualität als darin, wer die Arbeit macht und wer das Risiko trägt.
 
-Ein **Baukasten** ist das richtige Werkzeug, wenn die Website einfach ist und Sie die Stunden haben. Die Kosten in Geld sind niedrig. Der eigentliche Preis ist Ihre Zeit, und die Decke ist erreicht, wenn Sie eine Integration brauchen, die der Baukasten nicht anbietet.
+Ein **Baukasten** ist das richtige Werkzeug, wenn die Website einfach ist und Sie die Stunden haben. Die Kosten in Geld sind niedrig. Der eigentliche Preis ist Ihre Zeit, und an die Grenze stoßen Sie, wenn Sie eine Integration brauchen, die der Baukasten nicht anbietet.
 
 Ein **Freelancer** gibt Ihnen einen Menschen, der gestaltet, baut und Ihre Nachrichten beantwortet. Die Kosten sind moderat, und die Kommunikation ist direkt. Das Risiko ist die Abhängigkeit von dieser einen Person, also achten Sie darauf, dass jedes Konto auf Ihren Namen registriert ist.
 
@@ -86,7 +86,7 @@ Andere Arbeit kostet, was sie immer gekostet hat. Jemand muss entscheiden, was d
 
 Die Übersetzung ist ein gutes Beispiel für diese Trennung. Ein Entwurf in 4 Sprachen dauert Minuten. Eine rechtliche oder technische Seite braucht weiterhin einen Leser, der die Sprache als Muttersprache spricht, weil ein flüssig formulierter Fehler schwerer zu entdecken ist als ein holpriger.
 
-Die Wirkung auf Angebote ist eine Verschiebung der Anteile. Das Bauen von Seiten ist ein kleinerer Teil des Preises als früher, und Denken, Anbinden und Pflegen ist ein größerer. Einfache Websites sind billiger geworden. Websites, die im Unternehmen eine Aufgabe erledigen, sind nicht viel billiger geworden, weil ihre Kosten nie in der Tipparbeit lagen.
+Die Wirkung auf Angebote ist eine Verschiebung der Anteile. Das Bauen von Seiten ist ein kleinerer Teil des Preises als früher, und Denken, Anbinden und Pflegen sind ein größerer. Einfache Websites sind billiger geworden. Websites, die im Unternehmen eine Aufgabe erledigen, sind nicht viel billiger geworden, weil ihre Kosten nie in der Tipparbeit lagen.
 
 Wenn die Website Fragen beantworten soll, ist ein Chat, der aus Ihrer Preisliste antwortet, ein kleiner [KI-Agent](/de/blog/ai-agents-for-small-business). Planen Sie ihn ein wie jede andere Integration.
 
@@ -109,7 +109,7 @@ Zwei Dinge fallen auf. Der Baukasten-Weg ist nicht kostenlos: 6.600 $ seiner 7.5
 
 ![Stich eines Zollstocks, eines Anschlagwinkels und eines Stechzirkels auf einem gerollten Plan](./4.webp)
 
-Der Vergleich, der zählt, ist der mit dem, was die Website einbringt. Sagen wir, sie bringt 2 zusätzliche Aufträge im Monat mit je 400 $ Gewinn, das sind 800 $ im Monat. Auf dem Freelancer-Weg liegen die laufenden Kosten bei 20 $ + 100 $ = 120 $ im Monat, also bleiben von der Website 680 $.
+Der Vergleich, der zählt, ist der mit dem, was die Website einbringt. Sagen wir, sie bringt 2 zusätzliche Aufträge im Monat mit je 400 $ Gewinn, das sind 800 $ im Monat. Auf dem Freelancer-Weg liegen die laufenden Kosten bei 20 $ + 100 $ = 120 $ im Monat, also bringt die Website netto 680 $ ein.
 
 Der Bau für 5.000 $ ist in 5.000 $ ÷ 680 $ = 7,4 Monaten zurückverdient. Es ist dieselbe [Amortisationsrechnung](/de/blog/automation-payback), die ich für Automatisierung verwende.
 

@@ -1,6 +1,6 @@
 ---
 title: "L'IA en comptabilité : ce qu'on confie, ce qu'on garde"
-description: "Quelles tâches comptables confier à l'IA, lesquelles laisser à une personne, comment marche une file de vérification et que contrôler avant de se fier à un produit."
+description: "Quelles tâches comptables confier à l'IA, lesquelles laisser à l'humain, comment marche une file de vérification et que contrôler avant de se fier à un produit."
 date: 2026-06-28
 tags: [Documents, Automatisation]
 keywords: ["IA en comptabilité", "comptabilité automatisée par IA", "automatisation de la comptabilité", "saisie comptable automatique", "traitement des factures par IA", "rapprochement bancaire automatique"]
@@ -16,7 +16,7 @@ La semaine d'un comptable contient 2 sortes de travail très différentes.
 
 La première, c'est la recopie. Une facture fournisseur arrive, et quelqu'un reporte le fournisseur, la date, les montants et la taxe dans le logiciel de comptabilité. Un paiement apparaît sur le relevé bancaire, et quelqu'un retrouve la facture qu'il règle. La réponse existe déjà sur la page, et le travail consiste à la déplacer.
 
-La seconde, c'est le jugement : un ordinateur portable est-il une charge ou une immobilisation, un paiement se rattache-t-il à cet exercice, une dépense est-elle seulement déductible. Ici, la réponse n'est pas sur la page. Elle vient des règles, de l'expérience et, au bout du compte, d'une personne qui signe.
+La seconde, c'est le jugement : un ordinateur portable est-il une charge ou une immobilisation, un paiement se rattache-t-il à cet exercice, une dépense est-elle même déductible. Ici, la réponse n'est pas sur la page. Elle vient des règles, de l'expérience et, au bout du compte, d'une personne qui signe.
 
 Un comptoir du XIXe siècle connaissait le même partage. Des commis recopiaient des écritures toute la journée, et un chef comptable répondait des livres. L'IA change celui qui recopie. Elle ne change pas celui qui répond.
 

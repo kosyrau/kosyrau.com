@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Grabado de un cúter de vela que entra en un puerto pequeño con un timonel al timón"
 ---
 
-Google Ads ahora fija las pujas, elige con qué búsquedas emparejar los anuncios y arma los anuncios, en gran parte por su cuenta. A una empresa de servicios locales eso le deja una lista corta de cosas que solo usted puede aportar y una lista corta de cosas que debe seguir vigilando. Este artículo da las dos listas y una rutina semanal que lleva 20 minutos.
+Google Ads ahora fija las pujas, elige con qué búsquedas emparejar los anuncios y arma los anuncios, en gran parte por su cuenta. Para una empresa de servicios locales, eso deja una lista corta de cosas que solo usted puede aportar y una lista corta de cosas que debe seguir vigilando. Este artículo da las dos listas y una rutina semanal que lleva 20 minutos.
 
 ## El reparto del trabajo
 
@@ -16,7 +16,7 @@ Piense en un velero. El viento es el que empuja, y nadie a bordo puede remar má
 
 En Google Ads el viento es la automatización. En cada búsqueda, el sistema estima qué probabilidad hay de que esa persona se convierta en cliente y fija una puja acorde. Google lo llama Smart Bidding. Ninguna persona puede hacer eso a mano en miles de subastas.
 
-El sistema no sabe nada de su negocio más allá de lo que usted le cuenta. No sabe qué consultas acabaron en trabajos pagados, a qué códigos postales llegan sus furgonetas, ni que una llamada por una reparación vale una fracción de una instalación. Eso es el timón.
+El sistema no sabe nada de su negocio más allá de lo que usted le cuenta. No sabe qué consultas acabaron en trabajos pagados, a qué códigos postales llegan sus camionetas, ni que una llamada por una reparación vale una fracción de una instalación. Eso es el timón.
 
 | Déjelo al sistema | Consérvelo en sus manos |
 |---|---|
@@ -25,7 +25,7 @@ El sistema no sabe nada de su negocio más allá de lo que usted le cuenta. No s
 | Combinar títulos y descripciones | Presupuestos por servicio |
 | Mover el gasto entre horas y dispositivos | Páginas de destino, llamadas y qué cuenta como lead |
 
-Gestiono Google Ads para negocios de clientes, entre ellos [EdStone Inc.](/es/work/edstone-inc), una empresa de encimeras, y [Grumpy Dad Co.](/es/work/grumpy-dad-co), una tienda online. El reparto de abajo es como veo cualquier cuenta, sea cual sea su tamaño.
+Gestiono Google Ads para negocios de clientes, entre ellos [EdStone Inc.](/es/work/edstone-inc), una empresa de cubiertas, y [Grumpy Dad Co.](/es/work/grumpy-dad-co), una tienda online. El reparto de abajo es como veo cualquier cuenta, sea cual sea su tamaño.
 
 ## Los tipos de campaña en palabras sencillas
 
@@ -69,7 +69,7 @@ Montar eso significa unir el formulario, el CRM y la cuenta de anuncios. Describ
 
 Cinco cosas se quedan con usted, porque el sistema o no puede saberlas o no tiene motivo para ocuparse de ellas.
 
-**Términos de búsqueda y negativas.** El [informe de términos de búsqueda](https://support.google.com/google-ads/answer/2472708) muestra lo que la gente escribió de verdad antes de que apareciera su anuncio. Añada los irrelevantes como palabras clave negativas: empleo, formación, hágalo usted mismo, gratis, localidades donde usted no trabaja. Para un plomero la lista pronto incluye cursos, sueldos y guías para hacerlo uno mismo. Google omite los términos con muy poca actividad, así que el informe es una muestra y no la lista completa.
+**Términos de búsqueda y negativas.** El [informe de términos de búsqueda](https://support.google.com/google-ads/answer/2472708) muestra lo que la gente escribió de verdad antes de que apareciera su anuncio. Añada los irrelevantes como palabras clave negativas: empleo, capacitación, hágalo usted mismo, gratis, localidades donde usted no trabaja. Para un plomero la lista pronto incluye cursos, sueldos y guías para hacerlo uno mismo. Google omite los términos con muy poca actividad, así que el informe es una muestra y no la lista completa.
 
 La misma costumbre vale para Performance Max. También acepta palabras clave negativas, aunque solo se aplican a sus anuncios en Búsqueda y Shopping.
 
@@ -135,7 +135,7 @@ No puede mostrárselo todo. Algunos términos de búsqueda quedan ocultos, y Per
 
 No puede arreglar lo que pasa después del clic. Si el teléfono suena y nadie contesta, o la respuesta tarda un día, una puja mejor solo compra más consultas perdidas. De esa parte trata [la velocidad de respuesta a un lead](/es/blog/speed-to-lead).
 
-No puede elegir su oferta. Si los competidores dan presupuesto el mismo día y usted lo da en una semana, ningún ajuste compensa la diferencia.
+No puede elegir su oferta. Si los competidores cotizan el mismo día y usted cotiza en una semana, ningún ajuste compensa la diferencia.
 
 Y los ingresos no son ganancia. Si conoce su margen por trabajo, envíe eso como valor. Las políticas de Google, los nombres de las funciones y los ajustes por defecto también cambian a menudo, así que consulte las páginas de ayuda actuales antes de confiar en cualquier ajuste nombrado aquí.
 
@@ -145,9 +145,9 @@ Entregue la puja al sistema cuando las conversiones sean reales, tengan valor y 
 
 Mantenga los términos de búsqueda, las ubicaciones, los presupuestos, las páginas de destino y las llamadas en su lista semanal mientras la cuenta esté activa.
 
-Lleve la cuenta usted mismo si puede darle 20 minutos a la semana. Busque ayuda para el trabajo que se hace una sola vez: el seguimiento de conversiones, la importación desde el CRM y las páginas de destino.
+Gestione la cuenta usted mismo si puede darle 20 minutos a la semana. Busque ayuda para el trabajo que se hace una sola vez: el seguimiento de conversiones, la importación desde el CRM y las páginas de destino.
 
-Si hereda una cuenta, empiece por los términos de búsqueda de los últimos 90 días. Muestran en 10 minutos qué ha estado comprando el dinero.
+Si hereda una cuenta, empiece por los términos de búsqueda de los últimos 90 días. Muestran en 10 minutos en qué se ha estado yendo el dinero.
 
 ## Preguntas frecuentes
 

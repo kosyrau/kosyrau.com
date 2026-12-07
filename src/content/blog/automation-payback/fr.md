@@ -33,7 +33,7 @@ Délai de rentabilité = coût de réalisation ÷ économie par mois.
 
 Trois gestionnaires passent chacun 10 heures par semaine à recopier des commandes des e-mails dans un CRM. Leur temps coûte 25 $ de l'heure, et la tâche est automatisable à 70 %.
 
-- Heures gagnées : 3 × 10 × 4,33 × 0,7 = 91 heures par mois.
+- Heures gagnées : 3 × 10 × 4,33 × 0,7 = 90,93 heures par mois.
 - Économie : 90,93 × 25 $ = 2 273 $ par mois.
 - Un système à 6 000 $ est rentabilisé en 2,6 mois.
 

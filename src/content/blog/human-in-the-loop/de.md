@@ -1,6 +1,6 @@
 ---
 title: "Die 60-80-Prozent-Regel: was beim Menschen bleibt"
-description: "Planen Sie den menschlichen Teil einer Automatisierung: wer prüft, wie die Übergabe läuft, wie viele Stunden bleiben und warum 100 Prozent mehr kosten als sparen."
+description: "Der menschliche Teil der Automatisierung: wer prüft, wie die Übergabe läuft, wie viele Stunden bleiben und warum das Ziel 100 % mehr kostet, als es spart."
 date: 2026-04-19
 tags: [Automatisierung, KI-Agenten]
 keywords: ["Human in the Loop", "Human-in-the-Loop Automatisierung", "wie viel lässt sich automatisieren", "KI Prüfung durch Menschen", "Konfidenzschwelle", "Sonderfälle in der Automatisierung"]
@@ -37,7 +37,7 @@ Vier Arten von Arbeit bleiben oben liegen, und es sind verschiedene Aufgaben.
 
 Die vierte Zeile ist die, die in den meisten Plänen fehlt. Eine Automatisierung ist eine kleine Maschine, um die sich jemand kümmern muss. Ohne einen Verantwortlichen gerät sie aus dem Takt mit dem Geschäft um sie herum.
 
-Ich leite ein Zertifizierungszentrum, [BelCert](/de/work/belcert). Dort bereitet KI die Dokumente vor, und ich nutze sie selbst. Für Arbeit dieser Art ist meine Regel einfach: Die Maschine bereitet vor, und ein Mensch steht für das Ergebnis ein.
+Ich leite ein Zertifizierungszentrum, [BelCert](/de/work/belcert). Dort bereitet KI die Dokumente vor, und ich arbeite selbst damit. Für Arbeit dieser Art ist meine Regel einfach: Die Maschine bereitet vor, und ein Mensch steht für das Ergebnis ein.
 
 ## Konfidenzschwellen
 

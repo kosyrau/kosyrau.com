@@ -69,7 +69,7 @@ Shopify ist also schneller bei den hundert üblichen Änderungen, und WooCommerc
 
 Der Checkout von Shopify wird von Shopify gehostet und sieht in jedem Shop fast gleich aus. Diese Gleichförmigkeit ist ein Vorteil: Er ist schnell, er wird für Sie gepflegt, und Käufer kennen ihn schon. Die Grenze ist die Anpassung. In der Entwicklerdokumentation von Shopify steht, dass [Checkout-Erweiterungen für die Schritte Kontaktdaten, Versand und Zahlung](https://shopify.dev/docs/api/checkout-ui-extensions) nur im Plus-Tarif verfügbar sind.
 
-Der Checkout von WooCommerce ist eine Seite auf Ihrer eigenen Website. Sie können jedes Feld hinzufügen, entfernen oder umstellen und jeden Zahlungsanbieter anbinden, für den es eine Erweiterung gibt. Ihnen gehört auch jedes Problem darauf. Ein Plugin-Konflikt auf der Checkout-Seite ist Ihr verlorener Verkauf, und sonst passt niemand auf.
+Der Checkout von WooCommerce ist eine Seite auf Ihrer eigenen Website. Sie können jedes Feld hinzufügen, entfernen oder umstellen und jeden Zahlungsanbieter anbinden, für den es eine Erweiterung gibt. Dafür gehört Ihnen auch jedes Problem auf dieser Seite. Ein Plugin-Konflikt auf der Checkout-Seite ist Ihr verlorener Verkauf, und sonst passt niemand auf.
 
 ![Stich einer Ladentheke mit einer Messingwaage und einem mit Schnur verschnürten Paket](./2.webp)
 
@@ -113,11 +113,11 @@ Ein Shop lässt sich in beide Richtungen umziehen, und es kostet immer mehr als 
 
 Produkte, Kunden und frühere Bestellungen ziehen gut um, per Dateiexport oder mit einem Migrations-Tool. Der Rest wird von Hand neu aufgebaut: das Theme, die Zusatzfunktionen und ihre Einstellungen, die E-Mail-Flows, das Tracking, die Steuer- und Versandregeln.
 
-Auch die Adressen ändern sich. Der [Migrationsleitfaden](https://help.shopify.com/en/manual/migrating-to-shopify) von Shopify warnt, dass sich die Linkstruktur wahrscheinlich von der Ihrer alten Plattform unterscheidet, und sagt Ihnen, dass Sie vorab Weiterleitungen einrichten sollen. Eine Weiterleitung schickt einen Besucher und Google von der alten Adresse zur neuen. Fehlen sie, verlieren Sie die Besucher aus der Suche, die sich diese Seiten verdient haben.
+Auch die Adressen ändern sich. Der [Migrationsleitfaden](https://help.shopify.com/en/manual/migrating-to-shopify) von Shopify warnt, dass sich die Linkstruktur wahrscheinlich von der Ihrer alten Plattform unterscheidet, und sagt Ihnen, dass Sie vorab Weiterleitungen einrichten sollen. Eine Weiterleitung schickt einen Besucher und Google von der alten Adresse zur neuen. Fehlen sie, verlieren Sie den Suchverkehr, den sich diese Seiten erarbeitet haben.
 
 ![Stich eines von Pferden gezogenen Möbelwagens, beladen mit Kisten, Stühlen und einem Kleiderschrank](./4.webp)
 
-Kundenkonten sind der andere wunde Punkt. Passwörter werden verschlüsselt gespeichert, sie ziehen also in der Regel nicht von einer Plattform zur anderen um, und Kunden müssen neue vergeben. Planen Sie die E-Mail ein, die das erklärt.
+Kundenkonten sind der andere wunde Punkt. Passwörter werden verschlüsselt gespeichert, sie ziehen also in der Regel nicht von einer Plattform zur anderen um, und Kunden müssen neue festlegen. Planen Sie die E-Mail ein, die das erklärt.
 
 ## Ein Beispiel mit erfundenen Zahlen
 
@@ -138,7 +138,7 @@ Nehmen Sie einen Shop, der 30.000 $ im Monat mit 500 Bestellungen umsetzt, alle 
 - Pflege: angenommen 3 Stunden im Monat zu 60 $ pro Stunde. 180 $ × 12 = 2.160 $.
 - Summe: 720 $ + 594 $ + 12.240 $ + 2.160 $ = 15.714 $.
 
-Der Unterschied beträgt 1.626 $ im Jahr bei einem Umsatz von 360.000 $, weniger als die Hälfte von 1 Prozent. Die Kartengebühren machen 87 Prozent der Shopify-Summe aus und 78 Prozent der WooCommerce-Summe.
+Der Unterschied beträgt 1.626 $ im Jahr bei einem Umsatz von 360.000 $, weniger als ein halbes Prozent. Die Kartengebühren machen 87 Prozent der Shopify-Summe aus und 78 Prozent der WooCommerce-Summe.
 
 Zwei Dinge verschieben das Ergebnis. Könnte derselbe Shop den eigenen Zahlungsdienst von Shopify nicht nutzen, kämen durch die Gebühr von 2 Prozent bei Basic 30.000 $ × 0,02 × 12 = 7.200 $ im Jahr dazu, und WooCommerce würde klar gewinnen. Bräuchte der WooCommerce-Shop 10 Stunden Pflege im Monat statt 3, stünden in dieser Zeile 7.200 $, und Shopify würde mit ähnlichem Abstand gewinnen.
 

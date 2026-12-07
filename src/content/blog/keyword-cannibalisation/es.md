@@ -14,7 +14,7 @@ Cuando dos páginas de su sitio responden a la misma búsqueda, Google tiene que
 
 La canibalización de palabras clave significa que varias páginas de un mismo sitio compiten por la misma consulta de búsqueda. Imagine a un molinero que construye un segundo molino de viento justo detrás del primero. Ahora los dos comparten un solo viento, y cada uno gira más despacio de lo que giraría un molino solo.
 
-La palabra que importa es “compiten”. Dos páginas pueden contener la misma palabra clave y vivir en paz. Una página de categoría de encimeras de cocina y una guía para limpiar una encimera de cuarzo comparten una frase, pero quienes buscan quieren cosas distintas. Ese querer tiene nombre, intención de búsqueda: lo que la persona intenta resolver. La canibalización son dos páginas con una sola intención.
+La palabra que importa es “compiten”. Dos páginas pueden contener la misma palabra clave y vivir en paz. Una página de categoría de cubiertas de cocina y una guía para limpiar una cubierta de cuarzo comparten una frase, pero quienes buscan quieren cosas distintas. Ese querer tiene un nombre, la intención de búsqueda: lo que la persona intenta resolver. La canibalización son dos páginas con una sola intención.
 
 Tampoco es un problema que dos de sus páginas ocupen las posiciones 1 y 2 para una consulta. Eso es un buen día. Déjelo como está.
 
@@ -74,7 +74,7 @@ Los umbrales son míos y son aproximados. Úselos para ordenar la lista, no para
 
 Elija la ganadora con cuatro criterios, en este orden:
 
-1. El encaje con lo que quiere quien busca. Haga usted mismo la búsqueda. Si la primera página de resultados son todo guías, a una página de producto le costará entrar ahí, y lo contrario también es cierto.
+1. El encaje con lo que quiere quien busca. Haga usted mismo la búsqueda. Si en la primera página de resultados todo son guías, a una página de producto le costará entrar ahí, y lo contrario también es cierto.
 2. Los clics que cada página ya recibe para la consulta.
 3. Los enlaces desde otros sitios. Son difíciles de ganar una segunda vez.
 4. El valor de cada página para el negocio.
@@ -97,19 +97,19 @@ La mayoría de las reparaciones combina dos de estos, normalmente una fusión y 
 
 ## Un ejemplo con un sitio inventado
 
-Un instalador de suelos inventado tiene tres páginas que aparecen para “precio de suelo de madera de ingeniería”. Estos son 3 meses de datos de Search Console para esa consulta.
+Un instalador de pisos inventado tiene tres páginas que aparecen para “precio de piso de madera de ingeniería”. Estos son 3 meses de datos de Search Console para esa consulta.
 
 | Página | Impresiones | Clics | Posición media |
 |---|---|---|---|
-| /blog/precio-suelo-madera-ingenieria | 1,900 | 38 | 11.2 |
-| /blog/cuanto-cuesta-suelo-de-ingenieria | 1,400 | 21 | 13.5 |
-| /servicios/suelo-madera-ingenieria | 700 | 6 | 18.4 |
+| /blog/precio-piso-madera-ingenieria | 1,900 | 38 | 11.2 |
+| /blog/cuanto-cuesta-piso-de-ingenieria | 1,400 | 21 | 13.5 |
+| /servicios/piso-madera-ingenieria | 700 | 6 | 18.4 |
 
 En conjunto son 4,000 impresiones y 65 clics, así que 65 ÷ 4,000 = 1.6% de las impresiones se convierte en una visita. Por fecha, los dos artículos del blog se turnan. La página del servicio, en 18.4, nunca fue una candidata real para esta consulta.
 
 La primera página de resultados de esta consulta está llena de guías de precios, así que gana una guía. El primer artículo tiene más clics y, en esta historia, los únicos enlaces desde otros sitios. El segundo artículo se fusiona con él y su URL recibe una redirección 301.
 
-La página del servicio se queda, porque vende. Se reorienta a “instalación de suelo de madera de ingeniería” más la ciudad, la palabra “precio” sale de su título, y enlaza a la guía con el texto de anclaje “precio de suelo de madera de ingeniería”. La guía enlaza de vuelta a la página del servicio.
+La página del servicio se queda, porque vende. Se reorienta a “instalación de piso de madera de ingeniería” más la ciudad, la palabra “precio” sale de su título, y enlaza a la guía con el texto de anclaje “precio de piso de madera de ingeniería”. La guía enlaza de vuelta a la página del servicio.
 
 El éxito, 2 meses después y todavía inventado, se vería así: una sola página con 3,600 impresiones, una posición media de 7.5 y 126 clics, que es 126 ÷ 3,600 = 3.5%. Son menos impresiones, porque dos resultados pasaron a ser uno, y más o menos el doble de clics.
 
@@ -119,7 +119,7 @@ El fracaso se vería como una sola página en la posición 11, igual que antes. 
 
 Search Console deja algunas consultas fuera del informe para proteger la privacidad de los usuarios, y una posición es un promedio. Una página mostrada en 11.2 estuvo a veces en la 6 y a veces en la 20.
 
-Alternarse no siempre es un daño. Los resultados cambian según el lugar y el dispositivo, y que una segunda página aparezca de vez en cuando es normal. En una consulta con 50 impresiones al mes, cualquier patrón es ruido.
+Que se alternen no siempre es malo. Los resultados cambian según el lugar y el dispositivo, y que una segunda página aparezca de vez en cuando es normal. En una consulta con 50 impresiones al mes, cualquier patrón es ruido.
 
 Una fusión es difícil de deshacer, y nadie puede prometer en qué posición quedará la página fusionada. Es posible una caída mientras Google vuelve a procesar el cambio.
 
@@ -133,7 +133,7 @@ La regla es una consulta principal, una página. Antes de que alguien escriba un
 
 ![Grabado de un mueble de botica con cajoncitos, uno de ellos abierto](./4.webp)
 
-En un sitio con blog yo empezaría el mapa antes del segundo artículo, no después del cincuenta. Lleva minutos por página, y es la única herramienta de las de aquí que funciona antes de que exista el problema. También sirve de guía para quien escriba a continuación, sea persona o máquina.
+En un sitio con blog yo empezaría el mapa antes del segundo artículo, no después del artículo número cincuenta. Lleva minutos por página, y es la única de estas herramientas que funciona antes de que exista el problema. También sirve de guía para quien escriba a continuación, sea persona o máquina.
 
 ## Una regla para saber cuándo actuar
 

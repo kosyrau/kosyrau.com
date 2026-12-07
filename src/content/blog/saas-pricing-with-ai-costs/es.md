@@ -12,9 +12,9 @@ Al software clásico casi no le cuesta nada atender a un usuario más, y por eso
 
 Construyo productos SaaS de IA propios: [Accountant AI](/es/work/accountant-ai), [КадроВед AI](/es/work/kadroved), que es un asistente de recursos humanos, y [SubmitPilot](/es/work/submitpilot). El método que sigue es el que uso para resolver esta cuestión.
 
-## Por qué falla la tarifa plana
+## Por qué falla la tarifa fija
 
-Una tarifa plana es una apuesta: que atender a cualquier cliente cuesta más o menos lo mismo. Con el software clásico la apuesta es segura. Un cliente que entra 50 veces al día usa un poco más de tiempo de servidor que uno que entra dos, y la diferencia es tan pequeña que no se ve.
+Una tarifa fija es una apuesta a que atender a cualquier cliente cuesta más o menos lo mismo. Con el software clásico la apuesta es segura. Un cliente que entra 50 veces al día usa un poco más de tiempo de servidor que uno que entra dos, y la diferencia es tan pequeña que no se ve.
 
 Con la IA la diferencia aparece en la factura. Cada pregunta, cada documento generado y cada archivo procesado es una llamada de pago a un modelo. Un cliente que usa el producto 10 veces más cuesta unas 10 veces más.
 
@@ -40,7 +40,7 @@ Así que no estime a partir del prompt que escribió. Registre los tokens de cad
 
 ![Grabado de un montón de carbón sobre una báscula de plataforma de hierro con una pesa corrediza](./1.webp)
 
-Después tome dos cifras al mes. La primera es la del cliente típico, el que queda en la mitad de la lista. La segunda es la del cliente intensivo, el que usa más que 95 de cada 100. Un promedio solo esconde justamente a los clientes que rompen el plan.
+Después tome dos cifras al mes. La primera es la del cliente típico, el que queda en la mitad de la lista. La segunda es la del cliente intensivo, el que usa más que 95 de cada 100. Un promedio, por sí solo, esconde justamente a los clientes que rompen el plan.
 
 ## Cuatro modelos de precios
 
@@ -71,7 +71,7 @@ Mis reglas de trabajo para esa comprobación:
 
 1. Para el cliente típico de un plan, el costo de IA se mantiene por debajo del 25% del precio del plan.
 2. Para un cliente que usa todo lo que el plan incluye, se mantiene por debajo del 50%.
-3. Ningún cliente puede costar más de lo que paga. Todo plan tiene un límite, o un precio medido por encima de él.
+3. Ningún cliente puede costar más de lo que paga. Todo plan tiene un límite, o un precio por consumo por encima de él.
 4. La prueba gratuita tiene un tope en unidades. Nunca es “ilimitada durante 14 días”.
 
 Los porcentajes son mis reglas prácticas, y no hay ningún estándar del sector detrás de ellos. El espacio que dejan es para todo lo demás que cuesta un producto: hosting, soporte, comisiones de pago y el mes en que un prompt se vuelve más pesado de lo previsto. Repasé esas partidas en [el costo real de la automatización con IA](/es/blog/ai-automation-costs).
@@ -84,7 +84,7 @@ Un límite protege el margen solo si el producto sabe qué hacer cuando un clien
 
 Hay tres opciones honestas. La primera es un corte total hasta el siguiente periodo, con un botón para comprar más. La segunda es un excedente de pago a un precio publicado por unidad. La tercera es un aterrizaje suave: el producto sigue funcionando con un modelo más pequeño y más barato, o más despacio, hasta que el periodo se reinicia.
 
-Lo que no funciona es una línea vaga de “uso razonable” sin ningún número detrás. El cliente no puede planificar con ella, y usted acaba haciéndola cumplir por correo.
+Lo que no funciona es una cláusula vaga de “uso razonable” sin ningún número detrás. El cliente no puede planificar con ella, y usted acaba haciéndola cumplir por correo.
 
 Añada un segundo límite, técnico: un tope de solicitudes por minuto para cada cuenta. No tiene nada que ver con los precios. Impide que un script, un error o un acceso robado gasten el presupuesto de un mes en una hora.
 

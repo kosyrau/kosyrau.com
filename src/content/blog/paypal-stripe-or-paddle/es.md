@@ -8,13 +8,13 @@ cover: ./cover.webp
 coverAlt: "Grabado de una aduana en un muelle de piedra junto a un velero amarrado"
 ---
 
-Elegir un proveedor de pagos parece una comparación de comisiones, y las comisiones resultan ser la parte menor. La parte mayor es quién pasa a ser el vendedor legal, porque eso decide quién se registra para el impuesto sobre las ventas y el IVA en otros países. Este artículo le da los dos modelos, las comisiones publicadas de tres proveedores conocidos, un ejemplo resuelto y una tabla de decisión.
+Elegir un proveedor de pagos parece una comparación de comisiones, y las comisiones resultan ser la parte menor. La parte mayor es quién pasa a ser el vendedor legal, porque eso decide quién se registra para el impuesto sobre las ventas y el IVA en otros países. Este artículo le presenta los dos modelos, las comisiones publicadas de tres proveedores conocidos, un ejemplo resuelto y una tabla de decisión.
 
 ## Dos tipos de proveedor
 
 Un procesador de pagos mueve dinero. Su empresa vende el producto, el procesador cobra la tarjeta y le transfiere el dinero, menos una comisión. Usted es el vendedor que figura en el recibo, y todas las obligaciones de un vendedor siguen siendo suyas: impuestos, facturas, reembolsos y disputas.
 
-Un comerciante registrado (merchant of record) es un revendedor. Legalmente, le compra el producto y se lo vende al cliente en el mismo segundo. Su nombre figura en el recibo, cobra el impuesto, lo declara y lo paga, y responde ante el banco cuando un comprador disputa el cargo.
+Un comerciante registrado (merchant of record) es un revendedor. Legalmente, le compra el producto y se lo vende al cliente en el mismo segundo. En el recibo figura el nombre del revendedor, que cobra el impuesto, lo declara y lo paga, y responde ante el banco cuando un comprador disputa el cargo.
 
 Una comparación sencilla ayuda. Un procesador es un terminal de tarjetas en su propio mostrador. Un comerciante registrado es una tienda por departamentos que pone el producto de usted en su estantería, lo cobra en su propia caja y le envía lo recaudado.
 
@@ -49,13 +49,13 @@ Estas son las tarifas publicadas para Estados Unidos en el momento de escribir e
 
 Las cifras vienen de la [página de precios de Stripe](https://stripe.com/pricing), las [comisiones de PayPal para comercios](https://www.paypal.com/us/business/paypal-business-fees) y la [página de precios de Paddle](https://www.paddle.com/pricing). Managed Payments de Stripe cuesta un 3.5% por transacción exitosa, además de la comisión de pago normal.
 
-Dos cosas de esta tabla importan más que el porcentaje del titular.
+Dos cosas de esta tabla importan más que el porcentaje anunciado.
 
 La primera es la parte fija. En una venta de $5, la comisión de Stripe es el 2.9% de $5 más 30¢, unos 45¢, o el 9% del precio. PayPal Checkout sale por unos 66¢, o el 13%, y Paddle por 75¢, o el 15%.
 
 La página de precios de Paddle invita a quienes venden productos de menos de $10 a pedir un precio aparte. Los productos baratos son sensibles a la parte fija, los caros al porcentaje.
 
-La segunda es lo que hay que sumar. La tarifa del titular de un procesador cubre solo el pago con tarjeta, y las suscripciones, el cálculo de impuestos y las tarjetas extranjeras añaden una línea cada uno.
+La segunda es lo que hay que sumar. La tarifa anunciada de un procesador cubre solo el pago con tarjeta, y las suscripciones, el cálculo de impuestos y las tarjetas extranjeras añaden una línea cada uno.
 
 ## Países, liquidaciones y monedas
 
@@ -71,7 +71,7 @@ La moneda es el costo silencioso. Si un comprador paga en euros y su cuenta se l
 
 Una suscripción es más que un cobro repetido. Las tarjetas caducan y fallan, los clientes suben de plan a mitad de mes, y alguien tiene que reintentar los pagos fallidos y enviar los recordatorios. Ese proceso de reintentos se llama dunning. Los tres proveedores pueden gestionar suscripciones, y se diferencian en cuánto de eso tiene que montar usted mismo.
 
-La página de pago es la parte que ve su cliente. La fuerza de PayPal es el botón que la gente ya conoce: un comprador con cuenta de PayPal paga sin teclear un número de tarjeta. La fuerza de Stripe es el control, porque el formulario de pago puede estar dentro de su propia página y tener su mismo aspecto. Con un comerciante registrado, la página de pago y el recibo llevan el nombre del proveedor junto al suyo, y el proveedor responde las preguntas de facturación de los compradores.
+La página de pago es la parte que ve su cliente. El punto fuerte de PayPal es el botón que la gente ya conoce: un comprador con cuenta de PayPal paga sin teclear un número de tarjeta. El de Stripe es el control, porque el formulario de pago puede estar dentro de su propia página y tener su mismo aspecto. Con un comerciante registrado, la página de pago y el recibo llevan el nombre del proveedor junto al suyo, y el proveedor responde las preguntas de facturación de los compradores.
 
 Hay un límite que decide la elección para muchas pequeñas empresas. Los comerciantes registrados están hechos para software y bienes digitales. La [política de uso aceptable](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle) de Paddle excluye los productos físicos y los servicios prestados por personas, como la consultoría, y Managed Payments de Stripe exige igualmente un producto digital totalmente automatizado. Si vende un servicio, necesita un procesador.
 
@@ -99,7 +99,7 @@ Ahora cambie un supuesto. Digamos que 120 de los 300 compradores pagan con tarje
 
 120 × $0.75 = $90, y el total de Stripe sube a $549. La diferencia se reduce a $51 al mes.
 
-Así que la comparación rara vez es 2.9% contra 5%. En este ejemplo es $549 contra $600, y por los $51 otro presenta su IVA. Si los 300 compradores vivieran en su propio país, donde usted ya declara impuestos, esos mismos $141 le comprarían muy poco.
+Así que la comparación rara vez es 2.9% contra 5%. En este ejemplo es $549 contra $600, y a cambio de esos $51 otro presenta sus declaraciones de IVA. Si los 300 compradores vivieran en su propio país, donde usted ya declara impuestos, esos mismos $141 le comprarían muy poco.
 
 ## Lo que la comparación deja fuera
 
@@ -107,7 +107,7 @@ Los precios cambian, y varían según el país y el volumen. Tome cada cifra de 
 
 El ejemplo no cuenta los reembolsos, los pagos fallidos ni el costo de construir la integración, que en un producto pequeño puede superar un año de diferencias de comisión. Sobre ese lado de la cuenta escribí en [construir o comprar](/es/blog/build-or-buy-software).
 
-Un comerciante registrado no se hace cargo de su propia contabilidad. Usted sigue declarando sus ingresos y pagando los impuestos de su empresa. Lo que le quita es el impuesto sobre las ventas y el IVA que cada venta debe al país del comprador.
+Un comerciante registrado no le lleva a usted la contabilidad. Usted sigue declarando sus ingresos y pagando los impuestos de su empresa. Lo que le quita es el impuesto sobre las ventas y el IVA que cada venta debe al país del comprador.
 
 Cambiar más adelante es posible y nunca sale gratis. Las suscripciones activas están atadas a las tarjetas guardadas en un proveedor, y moverlas es un proyecto aparte. Elija pensando en los próximos dos o tres años.
 
@@ -126,7 +126,7 @@ Si le corresponden dos filas, que gane la de los impuestos. Una diferencia de co
 
 ![Grabado de una diligencia de correos con cuatro caballos que lleva baúles por un camino rural](./4.webp)
 
-En un producto por suscripción, decida el precio antes que el proveedor. De eso hablé en [cómo poner precio a un SaaS cuando la IA es el mayor costo](/es/blog/saas-pricing-with-ai-costs), y la comisión de pago es una línea más del mismo cálculo.
+En un producto por suscripción, decida el precio antes de elegir el proveedor. De eso hablé en [cómo poner precio a un SaaS cuando la IA es el mayor costo](/es/blog/saas-pricing-with-ai-costs), y la comisión de pago es una línea más del mismo cálculo.
 
 ## Cómo cobro yo
 

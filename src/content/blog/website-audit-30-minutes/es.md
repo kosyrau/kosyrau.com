@@ -5,16 +5,16 @@ date: 2026-10-14
 tags: [Sitios web, Marketing]
 keywords: ["auditoría de sitio web", "cómo auditar una página web", "revisión rápida de un sitio web", "comprobar Core Web Vitals", "auditoría de conversión", "checklist web para pymes"]
 cover: ./cover.webp
-coverAlt: "Grabado de la fachada de una tienda en una calle comercial, con un gran escaparate y un toldo"
+coverAlt: "Grabado de la fachada de una tienda en una calle comercial, con una gran vitrina y un toldo"
 ---
 
-Antes de proponer cualquier trabajo en un sitio web, paso 30 minutos mirándolo como lo harían un cliente y un buscador. La revisión son ocho comprobaciones en un orden fijo, y ninguna necesita acceso al panel de administración del sitio. Aquí va cada comprobación, cómo se ve un aprobado y cómo ordenar lo que encuentre.
+Antes de proponer cualquier trabajo en un sitio web, paso 30 minutos mirándolo como lo harían un cliente y un buscador. La revisión son ocho comprobaciones en un orden fijo, y ninguna necesita acceso al panel de administración del sitio. Aquí va cada comprobación, qué hace falta para aprobarla y cómo ordenar lo que encuentre.
 
 ## Las ocho comprobaciones
 
 El orden sigue el camino de un visitante: llegar, entender, esperar, actuar, quedar registrado, recibir respuesta. Los problemas al principio del camino cuestan más, porque todos los pasos posteriores dependen de ellos.
 
-| # | Comprobación | Minutos | Cómo se ve un aprobado |
+| # | Comprobación | Minutos | Qué hace falta para aprobar |
 |---|---|---|---|
 | 1 | Primera pantalla | 3 | Un desconocido puede decir qué se vende, a quién y qué hacer después, sin desplazarse |
 | 2 | Velocidad | 4 | Los Core Web Vitals tienen calificación buena con visitantes reales |
@@ -33,7 +33,7 @@ Abra la página de inicio en una ventana privada del navegador, mírela 5 segund
 
 Una primera pantalla aprueba cuando tiene cuatro cosas:
 
-- Un titular que nombra el producto o servicio con las palabras del cliente. “Encimeras de cocina, medidas e instaladas en una semana” me dice más que “Excelencia en cada detalle”.
+- Un titular que nombra el producto o servicio con las palabras del cliente. “Cubiertas de cocina, medidas e instaladas en una semana” me dice más que “Excelencia en cada detalle”.
 - La zona que se atiende, si el negocio es local.
 - Un solo botón principal, con un verbo.
 - Un número de teléfono en la cabecera, si los clientes suelen llamar.
@@ -54,7 +54,7 @@ Cada una se juzga en el percentil 75, lo que significa que 3 de cada 4 visitas t
 
 ![Grabado de un reloj de bolsillo de latón abierto, con una esfera sencilla de marcas, sobre una cadena enrollada](./1.webp)
 
-Cuando una página suspende, la causa suele verse en el mismo informe: una fotografía de varios megabytes en lo alto de la página, una pila de scripts de chat, ventanas emergentes y seguimiento, o fuentes cargadas desde cuatro sitios. Apunto la causa y sigo.
+Cuando una página reprueba, la causa suele verse en el mismo informe: una fotografía de varios megabytes en lo alto de la página, una pila de scripts de chat, ventanas emergentes y seguimiento, o fuentes cargadas desde cuatro sitios. Apunto la causa y sigo.
 
 Después tomo un teléfono de verdad. Una ventana de escritorio estrechada no muestra con qué tropieza un pulgar. Además, Google [indexa la versión móvil](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) de un sitio, así que lo que falta en el teléfono falta para la búsqueda.
 
@@ -64,7 +64,7 @@ En el teléfono compruebo que el menú se abre y se cierra, que el texto se lee 
 
 Con permiso del dueño, envío una consulta de prueba y la marco claramente como prueba. Después observo qué pasa.
 
-En el sitio, miro cuántos campos pide el formulario, qué dice cuando dejo uno vacío y qué muestra la pantalla después de pulsar el botón. Un formulario que se vacía sin una palabra deja al cliente dudando de si debe enviarlo otra vez.
+En el sitio, miro cuántos campos pide el formulario, qué dice cuando dejo uno vacío y qué muestra la pantalla después de presionar el botón. Un formulario que se vacía sin una palabra deja al cliente dudando de si debe enviarlo otra vez.
 
 Después del sitio, sigo el mensaje. Debe producir un correo de confirmación para el cliente y un aviso para la empresa. Las preguntas son sencillas: a qué bandeja llegó, si cayó en spam y cuánto pasó hasta que lo vio una persona.
 
@@ -78,7 +78,7 @@ La última pregunta es qué lleva consigo el lead. Si la consulta llega sin la p
 
 Sin medición, toda decisión posterior es una conjetura. Esta comprobación tiene cuatro partes.
 
-1. **La analítica está instalada una sola vez.** Dos copias de la misma etiqueta cuentan cada visita dos veces, y los informes se ven mejor de lo que el negocio se siente.
+1. **La analítica está instalada una sola vez.** Dos copias de la misma etiqueta cuentan cada visita dos veces, y los informes dan una imagen mejor que la que el negocio percibe.
 2. **Las conversiones están definidas.** Una conversión es la acción que usted quiere: un formulario enviado, un toque en el enlace de llamada, una compra. Si la analítica solo cuenta páginas vistas, no puede distinguir una página buena de una concurrida.
 3. **Las plataformas de anuncios reciben la conversión.** Si no, el sistema de anuncios optimiza para clics. La configuración del lado de Meta está en [el seguimiento de Meta Ads](/es/blog/meta-ads-tracking).
 4. **El banner de consentimiento hace lo que dice.** Hago clic en “rechazar” y miro si las etiquetas se detienen de verdad.
@@ -91,7 +91,7 @@ En el consentimiento, el detalle importa si tiene visitantes de Europa. El [modo
 
 Cuatro cosas caben en 4 minutos.
 
-Primero, escribo en Google `site:` seguido del dominio. El resultado es una lista aproximada de las páginas que Google tiene en su índice. Es aproximada por diseño: la propia [nota de Google sobre el operador](https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site) dice que puede no devolver todas las páginas indexadas. Busco sorpresas, como 5 páginas donde debería haber 50, o páginas de prueba que nunca debieron ser públicas.
+Primero, escribo en Google `site:` seguido del dominio. El resultado es una lista aproximada de las páginas que Google tiene en su índice. Es aproximada a propósito: la propia [nota de Google sobre el operador](https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site) dice que puede no devolver todas las páginas indexadas. Busco sorpresas, como 5 páginas donde debería haber 50, o páginas de prueba que nunca debieron ser públicas.
 
 Segundo, los títulos. Cada página necesita su propio título que describa la página, y las [directrices de Google sobre los enlaces de título](https://developers.google.com/search/docs/appearance/title-link) advierten contra los vagos, como “Inicio”. Un sitio donde todas las páginas se llaman solo con el nombre de la empresa no se ha preparado para la búsqueda.
 
@@ -123,7 +123,7 @@ Solo el primer problema tiene hoy un número. 6 consultas perdidas ÷ 3 = 2 trab
 
 ![Grabado de un tablero de terciopelo con una fila de medallas de premio colgadas de cintas](./4.webp)
 
-Los otros dos también cuestan dinero, pero nadie puede decir cuánto, y ese es el argumento para dejar la medición en segundo lugar. Cuando las conversiones se cuentan, la página lenta también recibe un número, y los $1,000 también.
+Los otros dos también cuestan dinero, pero nadie puede decir cuánto, y ese es el argumento para que la medición vaya justo en segundo lugar. Cuando las conversiones se cuentan, la página lenta también recibe un número, y los $1,000 también.
 
 ## Lo que 30 minutos no pueden mostrar
 
@@ -154,11 +154,11 @@ Si fallan 2 o 3 comprobaciones, repare el sitio que tiene. Si falla la mayoría 
 
 ### ¿Cómo compruebo la velocidad de mi sitio web?
 
-Pegue su dirección en PageSpeed Insights y lea los datos de campo de arriba, en la pestaña de móvil. Muestra cómo rindió la página para visitantes reales durante los 28 días anteriores.
+Pegue su dirección en PageSpeed Insights y lea los datos de campo de arriba, en la pestaña de dispositivos móviles. Muestra cómo rindió la página para visitantes reales durante los 28 días anteriores.
 
 ### ¿Qué son los Core Web Vitals?
 
-Son tres mediciones de Google sobre cómo siente una página un visitante: con qué rapidez aparece el contenido principal, con qué rapidez reacciona la página y cuánto se mueve mientras carga. En el momento de escribir esto, los umbrales buenos son 2.5 segundos, 200 milisegundos y 0.1.
+Son tres mediciones de Google sobre cómo percibe un visitante una página: con qué rapidez aparece el contenido principal, con qué rapidez reacciona la página y cuánto se mueve mientras carga. En el momento de escribir esto, los umbrales buenos son 2.5 segundos, 200 milisegundos y 0.1.
 
 ### ¿Cómo sé si Google ha indexado mi sitio?
 

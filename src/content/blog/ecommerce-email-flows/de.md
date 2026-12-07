@@ -55,7 +55,7 @@ Lassen Sie Rabatte aus der ersten E-Mail heraus. Ein Shop, der auf jeden stehen 
 
 Der Stöberabbruch-Flow geht an einen bekannten Abonnenten, der sich eine Produktseite angesehen und nichts in den Warenkorb gelegt hat. Die Kaufabsicht ist schwächer als bei einem Warenkorb, deshalb besteht der Flow aus einer einzigen E-Mail, verschickt ein paar Stunden bis einen Tag später, mit dem Produkt und 2 oder 3 ähnlichen.
 
-Setzen Sie eine Obergrenze. Niemand sollte mehr als eine dieser E-Mails pro Woche bekommen, und wer schon im Warenkorb-Flow ist, bekommt sie gar nicht. Schlecht geschrieben ist das die E-Mail, bei der ein Shop wirkt, als liefe er den Leuten hinterher.
+Setzen Sie eine Obergrenze. Niemand sollte mehr als eine dieser E-Mails pro Woche bekommen, und wer schon im Warenkorb-Flow ist, bekommt sie gar nicht. Schlecht geschrieben ist das die E-Mail, bei der ein Shop wirkt, als würde er die Leute verfolgen.
 
 ![Stich eines Weidenkorbs mit eingewickelten Päckchen, der auf einer Ladentheke steht](./2.webp)
 
@@ -113,7 +113,7 @@ Ein Shop hat 400 Bestellungen im Monat mit einem durchschnittlichen Bestellwert 
 
 Das sind 68 Bestellungen und 68 × 60 $ = 4.080 $, die der E-Mail zugerechnet werden. Die Bewertungsanfrage fehlt in der Tabelle, weil sie in Bewertungen gemessen wird, nicht in Umsatz.
 
-Jetzt die Kontrollgruppe. Angenommen, sie zeigt, dass 5 Prozent der Menschen, die einen Warenkorb stehen lassen, ganz ohne E-Mail zurückkommen und kaufen, und die Quote des Flows selbst liegt bei 24 ÷ 300 = 8 %. Der Flow bringt 3 Punkte zusätzlich: 300 × 0,03 = 9 Bestellungen oder 540 $, nicht 1.440 $.
+Jetzt die Kontrollgruppe. Angenommen, sie zeigt, dass 5 Prozent der Menschen, die einen Warenkorb stehen lassen, ganz ohne E-Mail zurückkommen und kaufen, und die Quote des Flows selbst liegt bei 24 ÷ 300 = 8 %. Der Flow bringt 3 Prozentpunkte zusätzlich: 300 × 0,03 = 9 Bestellungen oder 540 $, nicht 1.440 $.
 
 Er lohnt sich trotzdem, denn der Flow wird einmal geschrieben und läuft jeden Tag. Aber ein Plan, der auf 1.440 $ aufbaut, läge fast um den Faktor 3 daneben.
 
@@ -125,7 +125,7 @@ KI hilft beim Entwerfen. Die sechs Flows ergeben zusammen etwa ein Dutzend E-Mai
 
 Sie schadet, wenn sie Fakten nennen darf. Bitten Sie ein Modell um eine E-Mail nach dem Kauf, und es erfindet womöglich eine Lieferzeit, einen Pflegehinweis oder eine Rückgabefrist, die sich gut liest und falsch ist. Preise, Lagerbestand, Liefertermine und Bedingungen müssen als Felder in der Vorlage aus den Daten des Shops kommen, nie aus generiertem Text.
 
-Sie schadet auch der Stimme. Wenn jede E-Mail im selben glatten, fröhlichen Ton herauskommt, hören die Kunden auf zu lesen. Meine Regel: KI entwirft, ein Mensch überarbeitet jede Vorlage und gibt sie einmal frei, und nichts wird im Moment des Versands ohne Prüfung generiert.
+Sie schadet auch der Markenstimme. Wenn jede E-Mail im selben glatten, fröhlichen Ton herauskommt, hören die Kunden auf zu lesen. Meine Regel: KI entwirft, ein Mensch überarbeitet jede Vorlage und gibt sie einmal frei, und nichts wird im Moment des Versands ohne Prüfung generiert.
 
 ## Was die Flows nicht können
 

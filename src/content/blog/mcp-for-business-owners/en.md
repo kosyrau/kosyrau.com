@@ -131,7 +131,7 @@ Take a company with 3 systems, a CRM, a calendar and document storage, and 2 ass
 
 Now the payback, using the formula from [how to calculate the payback of automation](/blog/automation-payback). Two sales managers each spend 4 hours a week collecting facts from the CRM before calls and for the weekly report. Their time costs $35 an hour, and an assistant with read access takes over 60% of that work.
 
-- Hours saved: 2 × 4 × 4.33 × 0.6 = 20.8 hours a month.
+- Hours saved: 2 × 4 × 4.33 × 0.6 = 20.78 hours a month.
 - Money saved: 20.78 × $35 = $727 a month.
 - Minus $40 a month for AI usage: $687.
 - A $3,500 setup pays back in 3,500 ÷ 687 = 5.1 months.

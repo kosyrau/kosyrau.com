@@ -1,6 +1,6 @@
 ---
-title: "Vibe Coding für Gründer: was KI liefern kann und wo es bricht"
-description: "Was KI-Coding-Tools für Gründer ohne technischen Hintergrund bauen können, wo das Ergebnis bricht und was Sie prüfen sollten, bevor Kunden es nutzen."
+title: "Vibe Coding für Gründer: was KI liefern kann und wo es hakt"
+description: "Was KI-Coding-Tools für Gründer ohne technischen Hintergrund bauen können, wo das Ergebnis versagt und was Sie prüfen sollten, bevor Kunden es nutzen."
 date: 2026-02-01
 tags: [Entwicklung, KI]
 keywords: ["Vibe Coding", "KI-Coding-Tools für Gründer", "App mit KI erstellen", "Vibe Coding Sicherheitsrisiken", "MVP mit KI bauen", "Gründen ohne Programmierkenntnisse"]
@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Stich einer Werfthelling mit halb beplanktem Rumpf und einem kleinen fertigen Ruderboot"
 ---
 
-Sie können eine App heute in einfachen Worten beschreiben und haben am Abend funktionierende Software. Für Gründer ohne technischen Hintergrund ändert das, was sich testen lässt, bevor jemand eingestellt wird, und es kommt eine neue Art hinzu, sich die Finger zu verbrennen. Dieser Artikel sortiert, wofür mit KI gebaute Software taugt, wo sie bricht und was Sie prüfen sollten, bevor ein Kunde sie anfasst.
+Sie können eine App heute in einfachen Worten beschreiben und haben am Abend funktionierende Software. Für Gründer ohne technischen Hintergrund ändert das, was sich testen lässt, bevor jemand eingestellt wird, und es kommt eine neue Art hinzu, sich die Finger zu verbrennen. Dieser Artikel sortiert, wofür mit KI gebaute Software taugt, wo sie versagt und was Sie prüfen sollten, bevor ein Kunde sie anfasst.
 
 ## Was der Begriff bedeutet
 
@@ -21,7 +21,7 @@ Seitdem hat sich der Begriff gedehnt, und heute meint man damit 2 verschiedene D
 
 Der Unterschied ist hier wichtig. Das Risiko, das ich beschreibe, entsteht dadurch, dass niemand den Code liest. Es entsteht nicht dadurch, dass eine KI ihn geschrieben hat.
 
-Die Tools gehören zu 2 Familien. App-Baukästen laufen im Browser: Sie tippen eine Beschreibung ein, und sie erzeugen eine funktionierende App, hosten sie und zeigen sie Ihnen. Coding-Assistenten sitzen im Editor eines Programmierers und schreiben oder ändern Code auf Anfrage. Ein Gründer ohne technischen Hintergrund beginnt meist mit der ersten Familie.
+Die Tools gehören zu 2 Familien. App-Baukästen laufen im Browser: Sie tippen eine Beschreibung ein, und der Baukasten erzeugt eine funktionierende App, hostet sie und zeigt sie Ihnen. Coding-Assistenten sitzen im Editor eines Programmierers und schreiben oder ändern Code auf Anfrage. Ein Gründer ohne technischen Hintergrund beginnt meist mit der ersten Familie.
 
 ## Was es gut liefert
 
@@ -45,7 +45,7 @@ Einen Vergleich finde ich nützlich: der Gartenschuppen und das Haus. Einen Schu
 
 Eine Prüfung, bevor Sie auch nur ein internes Tool bauen: Vielleicht erledigt eine vorhandene Plattform die Aufgabe schon. Daten zwischen 2 Apps zu bewegen ist Arbeit für ein Automatisierungstool, und 3 davon habe ich in [n8n, Make oder Zapier](/de/blog/n8n-vs-make-vs-zapier) verglichen.
 
-## Die fünf Stellen, an denen es bricht
+## Die fünf Stellen, an denen es hakt
 
 **Sicherheit.** Code kann funktionieren und gleichzeitig unsicher sein, und eine Demo prüft nur das Erste. Veracode hat Code getestet, den mehr als 100 Sprachmodelle geschrieben hatten, und in 45 Prozent der Tests eine riskante Sicherheitslücke gefunden. Neuere und größere Modelle schnitten nicht besser ab ([Veracodes Bericht zur Sicherheit von KI-generiertem Code](https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/)).
 

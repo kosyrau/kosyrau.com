@@ -29,7 +29,7 @@ Los pasos importan por separado porque fallan por separado. Cuando un sistema �
 
 ### Captura y clasificación
 
-Los documentos llegan por correo, a través de una página de carga, desde un escáner o como una foto hecha con el teléfono. Capturar significa reunirlos todos en una sola cola, con un registro de dónde vino cada uno y cuándo.
+Los documentos llegan por correo, a través de una página de carga, desde un escáner o como una foto tomada con el teléfono. Capturar significa reunirlos todos en una sola cola, con un registro de dónde vino cada uno y cuándo.
 
 Hay dos tipos de PDF, y la diferencia decide mucho. Un PDF generado por un programa de contabilidad contiene texto real que un programa puede leer directamente. Un escaneo es una imagen de una página. Para leer una imagen, el sistema usa OCR, reconocimiento óptico de caracteres: un software que convierte una imagen de texto en texto.
 
@@ -89,7 +89,7 @@ Los documentos están en el centro de varios de mis propios proyectos. En [BelCe
 
 | Problema | Qué ocurre | Qué ayuda |
 | --- | --- | --- |
-| Escritura a mano | Confianza baja, dígitos confundidos | Formularios rellenados con teclado donde dependa de usted, revisión para el resto |
+| Escritura a mano | Confianza baja, dígitos confundidos | Formularios llenados con teclado donde dependa de usted, revisión para el resto |
 | Sellos y firmas sobre el texto | El texto de debajo se pierde o se lee mal | Reglas de validación, revisión de los campos afectados |
 | Tablas | Las celdas combinadas y las tablas que siguen en la página siguiente rompen las filas | Comparar la suma de las líneas con el total |
 | Malos escaneos | Inclinación, sombras, baja resolución | Ajustes del escáner; rechazar el archivo y pedirlo de nuevo |
@@ -105,14 +105,14 @@ Los diseños también cambian con el tiempo. Un proveedor cambia el diseño de s
 
 Uso la fórmula del artículo sobre [cómo calcular el retorno de la automatización](/es/blog/automation-payback). Tome una empresa donde 2 auxiliares contables dedican 12 horas a la semana cada uno a registrar facturas de proveedores. Su tiempo cuesta $28 la hora y el 70% de la tarea se puede automatizar.
 
-- Horas ahorradas: 2 × 12 × 4.33 × 0.7 = 72.7 horas al mes.
+- Horas ahorradas: 2 × 12 × 4.33 × 0.7 = 72.74 horas al mes.
 - Dinero ahorrado: 72.74 × $28 = $2,037 al mes.
 - Menos $90 al mes de procesamiento y hosting: $1,947.
 - Un sistema de $7,000 recupera su costo en 7,000 ÷ 1,947 = 3.6 meses.
 
 Ahora empeore los documentos. La mitad son notas de entrega escritas a mano, y solo el 40% de la tarea se puede automatizar.
 
-- Horas ahorradas: 2 × 12 × 4.33 × 0.4 = 41.6 horas al mes.
+- Horas ahorradas: 2 × 12 × 4.33 × 0.4 = 41.57 horas al mes.
 - Dinero ahorrado: 41.57 × $28 = $1,164, menos $90 son $1,074 al mes.
 - Plazo de recuperación: 7,000 ÷ 1,074 = 6.5 meses.
 

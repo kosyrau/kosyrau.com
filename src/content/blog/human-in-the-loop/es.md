@@ -12,7 +12,7 @@ Una automatización realista asume entre el 60 y el 80% de una tarea basada en r
 
 ## De dónde sale el 60-80%
 
-Cualquier tarea rutinaria es una mezcla de casos. La mayoría son limpios: el documento tiene todos los campos, el cliente es conocido, los importes cuadran. Una minoría no lo son: falta una página, el proveedor cambió su plantilla, dos reglas se contradicen.
+Cualquier tarea rutinaria es una mezcla de casos. La mayoría son limpios: el documento tiene todos los campos, el cliente es conocido, los importes cuadran. Una minoría no lo es: falta una página, el proveedor cambió su plantilla, dos reglas se contradicen.
 
 Los casos limpios son baratos de automatizar, porque una regla cubre miles de ellos. Los casos desordenados son caros, porque cada tipo necesita su propia regla, y hay muchos tipos, cada uno poco frecuente.
 
@@ -64,7 +64,7 @@ Muestre el original y el resultado uno al lado del otro: la factura escaneada a 
 
 Registre cada corrección y su motivo. Después de las horas ahorradas, ese registro es lo más valioso que produce la automatización. Le dice qué regla añadir a continuación y qué umbral mover.
 
-Póngale a la cola un responsable y un plazo. “Revisado en 4 horas laborables” es una regla. “Alguien lo mirará” es la forma en que las facturas se pagan tarde.
+Póngale a la cola un responsable y un plazo. “Revisado en 4 horas hábiles” es una regla. “Alguien lo mirará” es la forma en que las facturas se pagan tarde.
 
 Revise por lotes cuando el plazo lo permita. Despachar 20 casos de una sentada, dos veces al día, cuesta menos atención que 40 interrupciones sueltas.
 
@@ -78,7 +78,7 @@ Muestree más al principio y después de cada cambio: un tipo de documento nuevo
 
 ![Grabado de una lupa de joyero y unas pinzas junto a una bandejita con engranajes de reloj](./3.webp)
 
-El muestreo tiene un segundo uso. Las personas que solo ven los casos difíciles pierden el tacto para los corrientes. Lisanne Bainbridge lo describió en 1983 en un artículo titulado [Ironies of automation](https://doi.org/10.1016/0005-1098%2883%2990046-8): al operador le quedan las tareas que el diseñador no pudo automatizar, y practica menos las habilidades que esas tareas exigen. El muestreo regular mantiene al revisor en forma.
+El muestreo tiene un segundo uso. Las personas que solo ven los casos difíciles pierden la mano con los corrientes. Lisanne Bainbridge lo describió en 1983 en un artículo titulado [Ironies of automation](https://doi.org/10.1016/0005-1098%2883%2990046-8): al operador le quedan las tareas que el diseñador no pudo automatizar, y practica menos las habilidades que esas tareas exigen. El muestreo regular mantiene al revisor en forma.
 
 ## Escalamiento
 

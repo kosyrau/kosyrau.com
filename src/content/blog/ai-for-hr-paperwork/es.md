@@ -10,9 +10,9 @@ coverAlt: "Grabado de una oficina de registro con altas estanterías de casiller
 
 El papeleo de recursos humanos es repetitivo y está regulado a la vez: los mismos contratos, órdenes y notificaciones, cada uno con una fecha o una cláusula en la que equivocarse sale caro. La IA puede preparar la mayor parte, y una persona aún tiene que revisar tres cosas. Este artículo muestra cuáles son esas tres y cómo integrar la revisión en el proceso para que no dependa de la memoria de nadie.
 
-## Un buen candidato con un filo legal
+## Un buen candidato, con riesgo legal
 
-La mayoría de los documentos de recursos humanos se construyen igual. Hay una plantilla, un conjunto de datos sobre una persona y una regla del código laboral o de una política interna. Un contrato de trabajo, una orden de concesión de vacaciones, una notificación de cambio de las condiciones de trabajo: cada uno es un formulario que se rellena con nombres, fechas, importes y una o dos cláusulas elegidas según una regla.
+La mayoría de los documentos de recursos humanos se construyen igual. Hay una plantilla, un conjunto de datos sobre una persona y una regla del código laboral o de una política interna. Un contrato de trabajo, una orden de concesión de vacaciones, una notificación de cambio de las condiciones de trabajo: cada uno es un formulario que se llena con nombres, fechas, importes y una o dos cláusulas elegidas según una regla.
 
 Eso convierte este trabajo en un buen candidato para la automatización. Es frecuente, sigue reglas y los datos de entrada ya están en un sistema de recursos humanos o en una hoja de cálculo.
 
@@ -22,7 +22,7 @@ La salida es repartir el trabajo. La máquina prepara, y una persona revisa y fi
 
 ## Tres trabajos que la IA hace bien
 
-**Borradores a partir de una plantilla y de datos.** Con una plantilla y los datos del caso, un sistema de IA rellena el documento, elige la cláusula que corresponde y mantiene la misma redacción en cientos de archivos. Hace el copiado que de otro modo haría una persona a mano, y no se salta un campo un viernes por la tarde.
+**Borradores a partir de una plantilla y de datos.** Con una plantilla y los datos del caso, un sistema de IA llena el documento, elige la cláusula que corresponde y mantiene la misma redacción en cientos de archivos. Hace el copiado que de otro modo haría una persona a mano, y no se salta un campo un viernes por la tarde.
 
 **Respuestas con cita.** Un especialista de recursos humanos hace una pregunta con palabras sencillas: con cuánta antelación hay que avisar de un cambio de horario, o si corresponde cierto complemento. Un asistente bien construido primero busca en una biblioteca de normativa los pasajes que encajan, luego escribe la respuesta a partir de esos pasajes y muestra qué artículo usó. Este enfoque se llama RAG, generación aumentada por recuperación, y lo comparé con las alternativas en [RAG, fine-tuning o un prompt largo](/es/blog/rag-vs-fine-tuning).
 
@@ -79,7 +79,7 @@ Ponga la revisión donde el equipo de recursos humanos ya trabaja. Si los borrad
 
 Tome una empresa con 2 especialistas de recursos humanos. Cada uno dedica 10 horas a la semana a documentos rutinarios, su tiempo cuesta $30 la hora, y una prueba con documentos reales muestra que un sistema puede preparar el 60% del trabajo. La fórmula es la de [cómo calcular el retorno de la automatización](/es/blog/automation-payback).
 
-- Horas ahorradas: 2 × 10 × 4.33 × 0.6 = 52 horas al mes.
+- Horas ahorradas: 2 × 10 × 4.33 × 0.6 = 51.96 horas al mes.
 - Dinero ahorrado: 51.96 × $30 = $1,559 al mes.
 - Costos de funcionamiento por uso de IA, hosting y actualizaciones de la biblioteca: $150 al mes, con lo que quedan $1,409.
 - Un sistema de $6,000 recupera su costo en $6,000 ÷ $1,409 = 4.3 meses.
@@ -96,7 +96,7 @@ No es un abogado, y lo que produce no es asesoramiento legal. Este artículo tam
 
 No puede saber lo que nadie le dijo. Un acuerdo verbal, un conflicto detrás de un despido, una promesa hecha en una entrevista: nada de eso está en los datos, y todo puede importar.
 
-Se ocupa del camino habitual. Las plantillas cubren los casos que se repiten. Una disputa, un contrato poco habitual o una situación que la política nunca previó pertenecen a una persona desde el primer paso, como argumenté en [procesos que yo no automatizaría](/es/blog/processes-not-to-automate).
+Se ocupa del camino habitual. Las plantillas cubren los casos que se repiten. Una disputa, un contrato poco habitual o una situación que la política nunca previó corresponden a una persona desde el primer paso, como argumenté en [procesos que yo no automatizaría](/es/blog/processes-not-to-automate).
 
 ![Grabado de una lupa de latón sobre una pila de carpetas encuadernadas y cerradas](./4.webp)
 
@@ -132,7 +132,7 @@ No. Se queda con el copiado y el primer borrador. El especialista conserva el cr
 
 ### ¿Cómo sé que la respuesta se basa en la ley vigente?
 
-Pida al sistema que muestre el artículo y la fecha de su redacción en cada respuesta. Después haga a una persona responsable de actualizar la biblioteca de normativa según un calendario. Trate una respuesta que no puede mostrar su fuente como una pista para seguir investigando.
+Pida al sistema que muestre el artículo y la fecha de su redacción en cada respuesta. Después designe a una persona responsable de actualizar la biblioteca de normativa según un calendario. Trate una respuesta que no puede mostrar su fuente como una pista para seguir investigando.
 
 ### ¿Es seguro dar datos de los empleados a una herramienta de IA?
 

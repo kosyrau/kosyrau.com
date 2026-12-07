@@ -120,7 +120,7 @@ Günstiger ist es nicht vom ersten Tag an. Die Entwicklung startet mit 19.200 $ 
 
 ![Stich einer Sanduhr neben drei Münzstapeln von ansteigender Höhe](./4.webp)
 
-Jetzt streichen Sie die Nebenarbeit. Würde das Abo zum Prozess passen, läge die Summe fürs Kaufen bei 37.800 $ gegenüber 31.800 $. Ein Unterschied von 6.000 $ über drei Jahre bezahlt nicht das Risiko, eigene Software zu besitzen, und ich würde kaufen.
+Jetzt streichen Sie die Nebenarbeit. Würde das Abo zum Prozess passen, läge die Summe fürs Kaufen bei 37.800 $ gegenüber 31.800 $. Ein Unterschied von 6.000 $ über drei Jahre wiegt das Risiko eigener Software nicht auf, und ich würde kaufen.
 
 Dann verkleinern Sie das Unternehmen. Mit 5 Nutzern, ohne Wachstum und ohne Nebenarbeit kostet das Abo 5 × 60 $ × 36 + 5.400 $ = 16.200 $, etwa die Hälfte der Entwicklung.
 
@@ -144,7 +144,7 @@ Bauen Sie, wenn der Prozess Teil dessen ist, womit Sie Ihr Geld verdienen, die s
 
 Dazwischen kaufen Sie das Abo und bauen nur das fehlende Teil.
 
-Unabhängig von der Punktzahl würde ich kein Unternehmen für den internen Gebrauch eine eigene Buchhaltung, ein eigenes Zahlungssystem, einen eigenen E-Mail-Versand oder eine eigene Lohnabrechnung bauen lassen. Die Regeln dahinter ändern sich ständig, ein Fehler ist teuer, und diese Arbeit gehört in ein Produktunternehmen.
+Unabhängig von der Punktzahl würde ich keinem Unternehmen raten, für den internen Gebrauch eine eigene Buchhaltung, ein eigenes Zahlungssystem, einen eigenen E-Mail-Versand oder eine eigene Lohnabrechnung zu bauen. Die Regeln dahinter ändern sich ständig, ein Fehler ist teuer, und diese Arbeit gehört in ein Produktunternehmen.
 
 ## Häufige Fragen
 

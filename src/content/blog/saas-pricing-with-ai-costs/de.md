@@ -51,7 +51,7 @@ Nehmen Sie dann zwei Zahlen pro Monat. Die erste ist der typische Kunde, der in 
 | Credits | Der Kunde kauft ein Paket; jede Aktion verbraucht einen Teil | Sehr unterschiedlich teuren Aktionen | Credits muss man erklären, und ungenutzte führen zu Streit |
 | Tarife mit Limit | Ein fester Preis enthält eine feste Menge; mehr kostet extra | Den meisten Geschäftsprodukten | Das Limit muss aus echten Daten kommen |
 
-Preise pro Nutzer lassen sich am leichtesten verkaufen, weil ein Käufer zwei Zahlen multiplizieren kann und sein Budget hat. Sie halten nur, solange die KI-Kosten pro Nutzer klein sind neben dem Preis.
+Preise pro Nutzer lassen sich am leichtesten verkaufen, weil ein Käufer zwei Zahlen multiplizieren kann und damit sein Budget hat. Sie halten nur, solange die KI-Kosten pro Nutzer klein sind neben dem Preis.
 
 Reine Abrechnung nach Verbrauch ist bei den Kosten am ehrlichsten und am schwersten zu kaufen. Wer ein Tool freigibt, will wissen, was es nächsten Monat kostet.
 
@@ -76,7 +76,7 @@ Meine Arbeitsregeln für diese Prüfung:
 
 Die Prozentsätze sind meine Faustregeln, und kein Branchenstandard steht dahinter. Der Spielraum, den sie lassen, ist für alles andere da, was ein Produkt kostet: Hosting, Support, Zahlungsgebühren und den Monat, in dem ein Prompt schwerer wird als geplant. Diese Posten bin ich in [Was KI-Automatisierung wirklich kostet](/de/blog/ai-automation-costs) durchgegangen.
 
-Bevor Sie einen Preis anheben, sehen Sie sich die Kostenseite an. Schicken Sie einfache Anfragen an ein kleineres Modell. Kürzen Sie, was Sie an jeden Aufruf anhängen. Nutzen Sie die Rabatte der Anbieter für Arbeit, die warten kann: Zum Zeitpunkt des Schreibens führen OpenAI, Anthropic und Google die Stapelverarbeitung jeweils zum halben Preis und wiederholte Eingabe, die aus einem Cache gelesen wird, zu einem Bruchteil des normalen Tarifs.
+Bevor Sie einen Preis anheben, sehen Sie sich die Kostenseite an. Schicken Sie einfache Anfragen an ein kleineres Modell. Kürzen Sie, was Sie an jeden Aufruf anhängen. Nutzen Sie die Rabatte der Anbieter für Arbeit, die warten kann: Zum Zeitpunkt des Schreibens führen OpenAI, Anthropic und Google in ihren Preislisten jeweils die Stapelverarbeitung zum halben Preis und wiederholte Eingabe, die aus einem Cache gelesen wird, zu einem Bruchteil des normalen Tarifs.
 
 ## Limits, Fair Use und die Verbrauchsanzeige
 
@@ -97,7 +97,7 @@ Zeigen Sie den Kunden dann, wo sie stehen:
 - ein Verbrauchsprotokoll mit Datum, Aktion und verbrauchten Einheiten;
 - das Datum, an dem der Zähler zurückgesetzt wird, und der Preis für mehr, direkt neben der Anzeige.
 
-Eine sichtbare Anzeige macht aus dem Limit eine Entscheidung, die der Kunde im Voraus trifft, statt einer Überraschung. Sie sollte auch weniger Supportnachrichten bedeuten, die mit „Warum geht es nicht weiter“ beginnen.
+Eine sichtbare Anzeige macht aus dem Limit statt einer Überraschung eine Entscheidung, die der Kunde im Voraus trifft. Sie sollte auch weniger Supportnachrichten bedeuten, die mit „Warum geht es nicht weiter“ beginnen.
 
 ## Ein Beispiel mit erfundenen Zahlen
 

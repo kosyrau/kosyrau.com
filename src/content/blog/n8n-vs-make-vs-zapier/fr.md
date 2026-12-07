@@ -82,7 +82,7 @@ Le coût le plus élevé ne figure sur aucune grille tarifaire. C'est la personn
 
 Zapier peut être confié à un responsable administratif. Make convient à quelqu'un des opérations qui a la fibre technique. n8n réclame une personne à l'aise avec les formats de données et les services web et, si vous l'hébergez vous-même, avec les serveurs.
 
-Avant de comparer les fonctions, je demande donc qui sera responsable du workflow dans un an. Un outil trop avancé d'un cran pour son responsable a tendance à être éteint à la première erreur qu'il renvoie.
+Avant de comparer les fonctions, je demande donc qui sera responsable du workflow dans un an. Un outil qui dépasse d'un cran le niveau de son responsable a tendance à être éteint à la première erreur qu'il renvoie.
 
 Trois habitudes réduisent le risque sur n'importe quelle plateforme. Nommez chaque workflow d'après ce qu'il fait. Gardez une description d'une page pour chacun. Et ouvrez chaque compte au nom de l'entreprise, pas à celui d'un prestataire.
 
@@ -106,7 +106,7 @@ Changeons ensuite le volume. À 14 000 leads par mois, le workflow Zapier deman
 
 ## Du code à la place des trois
 
-Les plateformes d'automatisation sont bonnes à la périphérie d'une entreprise : faire passer un lead d'un formulaire à un CRM, envoyer une notification, garder 2 listes synchronisées. J'arrête de les utiliser quand le workflow devient le cœur de l'activité.
+Les plateformes d'automatisation excellent à la périphérie d'une entreprise : faire passer un lead d'un formulaire à un CRM, envoyer une notification, garder 2 listes synchronisées. J'arrête de les utiliser quand le workflow devient le cœur de l'activité.
 
 Je passe au code dès que l'un de ces points est vrai.
 

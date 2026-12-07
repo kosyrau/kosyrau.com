@@ -3,12 +3,12 @@ title: "Lead magnet con IA: el cliente ve el resultado antes de comprar"
 description: "Planifique un visualizador con IA que muestra su producto sobre la foto del propio visitante: cómo se construye, cuánto cuesta por visitante y dónde encaja."
 date: 2026-09-05
 tags: [Marketing, IA]
-keywords: ["lead magnet con IA", "visualizador con IA para reformas", "generación de leads con IA", "visualizador de cocinas con IA", "simulador de cocinas con IA", "lead magnet interactivo"]
+keywords: ["lead magnet con IA", "visualizador con IA para remodelaciones", "generación de leads con IA", "visualizador de cocinas con IA", "simulador de cocinas con IA", "lead magnet interactivo"]
 cover: ./cover.webp
 coverAlt: "Grabado de una linterna mágica que proyecta una habitación amueblada sobre la pared de una sala de exposición"
 ---
 
-Algunos productos son difíciles de comprar porque son difíciles de imaginar: una encimera de piedra, un color de pared, un suelo nuevo. Una herramienta que muestra el producto sobre la foto del propio visitante quita esa duda, y el visitante deja sus datos de contacto para conservar el resultado. Este artículo explica cómo se construye una herramienta así, cuánto cuesta por visitante, cómo frenar el abuso y dónde encaja la idea.
+Algunos productos son difíciles de comprar porque son difíciles de imaginar: una cubierta de piedra, un color de pared, un piso nuevo. Una herramienta que muestra el producto sobre la foto del propio visitante quita esa duda, y el visitante deja sus datos de contacto para conservar el resultado. Este artículo explica cómo se construye una herramienta así, cuánto cuesta por visitante, cómo frenar el abuso y dónde encaja la idea.
 
 ## Por qué funciona una imagen personal
 
@@ -22,7 +22,7 @@ También cambia el lead. Un formulario que dice “contácteme” no le dice nad
 
 ## Cómo se construye la herramienta
 
-Construí una de estas para una empresa de encimeras: [EdStone Design Studio](/es/work/edstone-design-studio). Un visitante sube una foto de su cocina y la ve con materiales del catálogo de la empresa.
+Construí una de estas para una empresa de cubiertas: [EdStone Design Studio](/es/work/edstone-design-studio). Un visitante sube una foto de su cocina y la ve con materiales del catálogo de la empresa.
 
 El alcance de ese proyecto es un buen mapa de las piezas. Esto es lo que cada una tiene que hacer en cualquier herramienta de este tipo:
 
@@ -66,7 +66,7 @@ El formulario puede estar en tres sitios, y en cada uno se gana y se pierde algo
 
 Yo prefiero la fila del medio. Muestre un resultado sin pedir nada, y después pida los datos de contacto para guardar, comparar o exportar. Para entonces el visitante ha visto que funciona y tiene un motivo para seguir. Un formulario antes de la carga convierte la herramienta en un formulario con una promesa pegada.
 
-![Grabado de una bandeja de plata para tarjetas con unas pocas tarjetas de visita en blanco y un lápiz](./2.webp)
+![Grabado de una bandeja de plata para tarjetas con unas pocas tarjetas de presentación en blanco y un lápiz](./2.webp)
 
 Lo que pasa después del formulario importa igual. El lead debe llegar pronto a una persona, por las razones expuestas en [la velocidad de respuesta a un lead](/es/blog/speed-to-lead), y debe caer en el CRM con su origen registrado, como se describe en [el recorrido de un lead](/es/blog/lead-path-click-to-crm).
 
@@ -80,7 +80,7 @@ Tres cosas multiplican ese precio: el número de imágenes que hace cada visitan
 
 ## Un ejemplo con números inventados
 
-Tome una empresa de suelos. Todos los números de aquí son inventados.
+Tome una empresa de pisos. Todos los números de aquí son inventados.
 
 - 2,000 visitantes al mes llegan a la página y 500 de ellos prueban la herramienta.
 - Cada uno hace 4 imágenes en promedio, así que son 2,000 imágenes.
@@ -110,13 +110,13 @@ Sin límites, el ejemplo cambia rápido. Un programa automático que envía 100,
 - Reglas de archivo: solo imágenes, con un límite de tamaño.
 - Una comprobación del contenido de las cargas, para que la herramienta rechace las fotos que no son habitaciones.
 
-Aquí va un punto más. Una foto de la casa de alguien puede contar como dato personal. Diga qué guarda y durante cuánto tiempo, borre lo que no necesita, y compruebe las normas de privacidad que le aplican o consulte a un profesional.
+Aquí va un punto más. Una foto de la casa de alguien puede contar como dato personal. Diga qué guarda y durante cuánto tiempo, borre lo que no necesita, y compruebe las normas de privacidad que le corresponden o consulte a un profesional.
 
 ## Dónde encaja la idea
 
-La idea encaja cuando se cumplen cuatro cosas en el producto. Es visible. Se elige por su aspecto. Cuesta lo bastante como para dudar. Y acaba en el espacio del propio cliente. Las encimeras, la pintura, los suelos, el paisajismo y los muebles pasan todos la prueba.
+La idea encaja cuando se cumplen cuatro cosas en el producto. Es visible. Se elige por su aspecto. Cuesta lo bastante como para dudar. Y acaba en el espacio del propio cliente. Las cubiertas, la pintura, los pisos, el paisajismo y los muebles pasan todos la prueba.
 
-No son igual de fáciles. La pintura y los suelos son superficies grandes y planas, que es el caso más fácil. Las encimeras necesitan que el dibujo de la piedra se mantenga fiel. Los muebles tienen un problema de escala: un sofá que se ve bien en la imagen puede no caber en la habitación, así que la página debe decirlo. La imagen de un jardín muestra un ambiente, no un plan de plantación.
+No son igual de fáciles. La pintura y los pisos son superficies grandes y planas, que es el caso más fácil. Las cubiertas necesitan que el dibujo de la piedra se mantenga fiel. Los muebles tienen un problema de escala: un sofá que se ve bien en la imagen puede no caber en la habitación, así que la página debe decirlo. La imagen de un jardín muestra un ambiente, no un plan de plantación.
 
 ![Grabado de una escalera de pintor, una brocha y dos botes de pintura contra una pared a medio pintar](./4.webp)
 
@@ -126,7 +126,7 @@ El tráfico es la última prueba. La herramienta convierte visitantes y no los t
 
 ## Lo que la imagen no puede prometer
 
-La imagen no es una medición ni un presupuesto. No sabe nada del tamaño de la habitación ni del precio del trabajo, y alguien todavía tiene que ir, medir y poner precio.
+La imagen no es una medición ni una cotización. No sabe nada del tamaño de la habitación ni del precio del trabajo, y alguien todavía tiene que ir, medir y poner precio.
 
 Los colores cambian de una pantalla a otra, y los materiales naturales cambian de una pieza a otra. La página tiene que decirlo con claridad.
 

@@ -1,6 +1,6 @@
 ---
 title: "Choisir un modèle d'IA en entreprise : coût, vitesse et qualité"
-description: "Choisissez un modèle d'IA avec un jeu de test tiré de vos propres cas : mesurez la qualité, la vitesse et le coût par tâche, et voyez quand un petit modèle suffit."
+description: "Choisissez un modèle d'IA avec un jeu de test tiré de vos cas : mesurez la qualité, la vitesse et le coût par tâche, et voyez quand un petit modèle suffit."
 date: 2026-08-05
 tags: [IA, Outils]
 keywords: ["comment choisir un modèle d'IA", "comparatif LLM pour entreprise", "quel modèle d'IA choisir", "coût et qualité des modèles d'IA", "routage de modèles d'IA", "évaluer un modèle d'IA"]
@@ -34,7 +34,7 @@ Rassemblez ensuite 20 à 50 cas réels. Réels, c'est-à-dire tirés du travail 
 
 ![Gravure d'une série de poids gradués en laiton dans un coffret en bois à leur mesure](./1.webp)
 
-Pour chaque cas, notez la bonne réponse. C'est la partie ennuyeuse et la partie précieuse, et elle revient à quelqu'un qui connaît le métier. Le résultat est ce que les ingénieurs appellent un jeu d'évaluation, et il survivra à tous les modèles que vous choisirez grâce à lui.
+Pour chaque cas, notez la bonne réponse. C'est la partie fastidieuse, mais aussi la plus précieuse, et elle revient à quelqu'un qui connaît le métier. Le résultat est ce que les ingénieurs appellent un jeu d'évaluation, et il survivra à tous les modèles que vous choisirez grâce à lui.
 
 Enfin, décidez ce que « correct » veut dire avant de regarder le moindre résultat. Pour des champs extraits d'un document, chaque champ correspond exactement. Pour une catégorie, c'est la même catégorie. Pour une réponse rédigée, utilisez une courte liste de contrôle, jugée par une personne : elle répond à la question, elle n'invente rien, le ton est juste.
 
@@ -46,7 +46,7 @@ Faites passer les mêmes cas par deux modèles d'un même fournisseur : le plus
 
 | Chiffre | Comment le mesurer | Ce qu'il décide |
 |---|---|---|
-| Qualité | La part des cas de test corrects selon votre règle | Si le modèle peut faire le travail, tout simplement |
+| Qualité | La part des cas de test corrects selon votre règle | Si le modèle est capable ou non de faire le travail |
 | Vitesse | Les secondes entre la demande et la réponse complète, dans le cas habituel et dans le pire | Si une personne peut l'attendre |
 | Coût par tâche | Les tokens d'entrée et de sortie d'un cas type, multipliés par le tarif | Si votre volume reste abordable |
 
@@ -73,7 +73,7 @@ Il y a deux façons simples de router.
 1. **Par une règle vérifiable avant qu'un modèle ne tourne.** Le type de document, sa longueur, sa langue, le fait que ce soit un scan ou non. Les PDF propres vont au petit modèle et les scans au grand.
 2. **Par escalade.** Le petit modèle répond en premier. Un contrôle décide ensuite si la réponse est acceptable : tous les champs obligatoires sont présents, le total est égal à la somme des lignes. Les réponses qui échouent passent au grand modèle, et ce qui échoue là passe à une personne.
 
-Le routage ajoute une pièce mobile. Il y a deux jeux d'instructions à entretenir et deux modèles à tester après chaque changement. Il n'est rentable qu'à partir d'un certain volume, et l'exemple plus bas montre où se situe la limite.
+Le routage ajoute un rouage de plus. Il y a deux jeux d'instructions à entretenir et deux modèles à tester après chaque changement. Il n'est rentable qu'à partir d'un certain volume, et l'exemple plus bas montre où se situe la limite.
 
 ![Gravure d'un levier d'aiguillage ferroviaire dressé près de deux voies qui s'écartent](./3.webp)
 
@@ -85,7 +85,7 @@ Un modèle tient plus de l'abonnement que de l'achat, car le fournisseur le modi
 
 Quatre habitudes en font un événement de routine :
 
-1. Gardez la version exacte du modèle dans un seul réglage : en changer devient une modification, et non une fouille dans le code.
+1. Gardez la version exacte du modèle dans un seul réglage : en changer tient alors en une seule modification, et non en une fouille dans le code.
 2. Conservez le jeu de test et relancez-le à chaque changement de modèle ou d'instructions. Les 40 cas qui ont servi à choisir le modèle protègent désormais contre une baisse de qualité silencieuse.
 3. Inscrivez les dates de retrait du fournisseur dans un agenda, avec un rappel 2 mois avant.
 4. Gardez les instructions et les cas de test dans de simples fichiers qui ne dépendent d'aucun fournisseur : le modèle d'un deuxième fournisseur s'essaie alors en un après-midi.
@@ -116,7 +116,7 @@ Le petit modèle paraît 10 fois moins cher et se révèle 4,6 fois plus coûteu
 
 ![Gravure d'un boulier en bois dont les rangées de boules sont poussées d'un côté](./4.webp)
 
-Multipliez maintenant le volume par 100. À 200 000 factures par mois, la ligne du modèle s'élève à 4 000 $ si tout va au grand. Avec routage, elle est de 150 000 × 0,002 $ + 50 000 × 0,02 $ = 1 300 $. Une économie de 2 700 $ par mois justifie la pièce mobile supplémentaire.
+Multipliez maintenant le volume par 100. À 200 000 factures par mois, la ligne du modèle s'élève à 4 000 $ si tout va au grand. Avec routage, elle est de 150 000 × 0,002 $ + 50 000 × 0,02 $ = 1 300 $. Une économie de 2 700 $ par mois justifie ce rouage supplémentaire.
 
 La vitesse n'est jamais entrée dans la décision. Les factures sont traitées en arrière-plan, et personne ne les attend.
 

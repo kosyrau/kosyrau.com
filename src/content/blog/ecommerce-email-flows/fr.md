@@ -1,6 +1,6 @@
 ---
 title: "Petite boutique en ligne : six scénarios e-mail qui rapportent"
-description: "Mettez en place les six e-mails automatisés d'une petite boutique en ligne, réglez leurs délais, mesurez ce que rapporte chaque scénario et évitez le dossier spam."
+description: "Mettez en place les six e-mails automatisés d'une boutique en ligne, réglez leurs délais, mesurez ce que rapporte chaque scénario et évitez le dossier spam."
 date: 2026-08-21
 tags: [E-commerce, Marketing]
 keywords: ["e-mails automatisés e-commerce", "scénarios e-mail pour boutique en ligne", "e-mail de relance de panier abandonné", "série d'e-mails de bienvenue", "e-mail de reconquête client", "délivrabilité des e-mails"]

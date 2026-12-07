@@ -62,7 +62,7 @@ Das Formular kann an drei Stellen stehen, und jede ist ein anderer Kompromiss.
 |---|---|---|
 | Vor dem Upload | Nichts | Die wenigsten Nutzer, keine verschwendeten Kosten, das schwächste Erlebnis |
 | Nach dem ersten Ergebnis | Ein Bild, kostenlos | Mehr Nutzer, bekannte Kosten pro Versuch |
-| Erst bei Speichern, Vergleichen und PDF | Mehrere Bilder | Die meisten Nutzer, die höchsten Kosten, Leads, die am weitesten sind |
+| Erst bei Speichern, Vergleichen und PDF | Mehrere Bilder | Die meisten Nutzer, die höchsten Kosten, die am weitesten fortgeschrittenen Leads |
 
 Ich bevorzuge die mittlere Zeile. Zeigen Sie ein Ergebnis, ohne etwas zu verlangen, und fragen Sie dann nach den Kontaktdaten, wenn der Besucher speichern, vergleichen oder exportieren will. Bis dahin hat er gesehen, dass es funktioniert, und hat einen Grund weiterzumachen. Ein Formular vor dem Upload macht aus dem Werkzeug ein Formular mit angehängtem Versprechen.
 
@@ -110,7 +110,7 @@ Ohne Limits ändert sich das Beispiel schnell. Ein Skript, das 100.000 Anfragen 
 - Dateiregeln: nur Bilder, mit einer Größenbegrenzung.
 - Eine Inhaltsprüfung der Uploads, damit das Werkzeug Fotos ablehnt, die keine Räume zeigen.
 
-Ein weiterer Punkt gehört hierher. Ein Foto vom Zuhause eines Menschen kann als personenbezogenes Datum gelten. Sagen Sie, was Sie aufbewahren und wie lange, löschen Sie, was Sie nicht brauchen, und prüfen Sie die Datenschutzregeln, die für Sie gelten, oder lassen Sie sich fachlich beraten.
+Ein weiterer Punkt gehört hierher. Ein Foto vom Zuhause eines Menschen kann zu den personenbezogenen Daten zählen. Sagen Sie, was Sie aufbewahren und wie lange, löschen Sie, was Sie nicht brauchen, und prüfen Sie die Datenschutzregeln, die für Sie gelten, oder lassen Sie sich fachlich beraten.
 
 ## Wo die Idee passt
 

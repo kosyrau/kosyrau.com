@@ -1,6 +1,6 @@
 ---
 title: "Astro para sitios web de empresa: por qué este sitio carga rápido"
-description: "Cómo Astro genera las páginas de antemano y envía poco JavaScript, qué significa eso para la velocidad, la búsqueda y el hosting, y cuándo elegir otra herramienta."
+description: "Cómo Astro genera páginas de antemano y envía poco JavaScript, qué significa eso para la velocidad, la búsqueda y el hosting, y cuándo elegir otra herramienta."
 date: 2026-11-22
 tags: [Sitios web, Herramientas]
 keywords: ["framework Astro", "Astro para sitios web de empresa", "sitio web estático rápido", "Astro vs Next.js", "Core Web Vitals", "generador de sitios estáticos"]
@@ -48,7 +48,7 @@ Estas tres costumbres tienen consecuencias sencillas.
 | Qué llega primero | La página terminada | Una carcasa y un script que construye la página |
 | Qué recibe un rastreador | El texto completo en la primera respuesta | A menudo, una carcasa que necesita scripts para llenarse |
 | Qué tiene que hacer el hosting | Entregar archivos | Entregar archivos o ejecutar código en cada solicitud |
-| Dónde le cuesta | Pantallas que cambian con cada clic | Teléfonos lentos y conexiones débiles |
+| Dónde flojea | Pantallas que cambian con cada clic | Teléfonos lentos y conexiones débiles |
 
 **Velocidad.** Google mide las visitas reales con tres números llamados [Core Web Vitals](https://web.dev/articles/vitals). El contenido principal debe aparecer en un máximo de 2.5 segundos, la página debe responder a un toque en un máximo de 200 milisegundos y el diseño no debe dar saltos. Una página con poco JavaScript sale con ventaja en los dos primeros, porque el teléfono tiene menos que descargar y menos que ejecutar.
 
@@ -93,7 +93,7 @@ Tome un visitante con una conexión móvil débil de 1.6 megabits por segundo. D
 - Tipo aplicación: (250 + 900) ÷ 200 = 5.75 segundos de descarga.
 - Generada de antemano: (250 + 40) ÷ 200 = 1.45 segundos de descarga.
 
-La diferencia es de 4.3 segundos, y eso es antes de que el teléfono ejecute los 900 KB de código, lo que lleva más tiempo en un dispositivo barato. Frente a un objetivo de 2.5 segundos para el contenido principal, a la página generada de antemano le sobra margen. La página tipo aplicación ha fallado el objetivo antes de empezar a funcionar.
+La diferencia es de 4.3 segundos, y eso es antes de que el teléfono ejecute los 900 KB de código, lo que lleva más tiempo en un dispositivo barato. Frente a un objetivo de 2.5 segundos para el contenido principal, a la página generada de antemano le sobra margen. La página tipo aplicación ya ha incumplido el objetivo antes de empezar a funcionar.
 
 Las páginas reales varían, y un equipo cuidadoso puede hacer un sitio tipo aplicación mucho más ligero que este. El ejemplo muestra la dirección y el tamaño del efecto. Haga una prueba de velocidad con sus propias páginas antes de decidir nada.
 

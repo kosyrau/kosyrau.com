@@ -148,7 +148,7 @@ Behandeln Sie die Zahlen also als ersten Entwurf. Ersetzen Sie nach 3 Monaten ec
 
 Ziehen Sie die monatlichen laufenden Kosten von der Ersparnis ab, bevor Sie teilen. Liegt die Netto-Amortisationszeit unter einem Jahr, ist der Prozess ein guter Kandidat. Liegt sie über zwei Jahren, automatisieren Sie zuerst etwas anderes.
 
-Ich füge zwei eigene Prüfungen hinzu. Fressen die laufenden Kosten mehr als etwa ein Drittel der Bruttoersparnis, ist der Prozess zu klein oder die Konstruktion zu schwer. Und wenn sich niemand benennen lässt, der das System im Auge behält, bauen Sie es noch nicht.
+Ich füge zwei eigene Prüfungen hinzu. Fressen die laufenden Kosten mehr als etwa ein Drittel der Bruttoersparnis, ist der Prozess zu klein oder die Lösung zu aufwendig. Und wenn sich niemand benennen lässt, der das System im Auge behält, bauen Sie es noch nicht.
 
 ## Häufige Fragen
 

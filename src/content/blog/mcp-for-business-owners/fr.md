@@ -1,6 +1,6 @@
 ---
 title: "Le MCP en clair : comment l'IA accède à vos outils de travail"
-description: "Ce qu'est le Model Context Protocol, ce qu'il change pour votre entreprise et ce qu'il faut vérifier avant qu'un assistant IA touche à votre CRM ou à vos fichiers."
+description: "Ce qu'est le Model Context Protocol, ce qu'il change pour votre entreprise et quoi vérifier avant qu'un assistant IA touche à votre CRM ou à vos fichiers."
 date: 2026-02-24
 tags: [Outils, Agents IA]
 keywords: ["Model Context Protocol", "MCP explication simple", "c'est quoi le MCP", "serveur MCP pour entreprise", "connecter une IA à son CRM", "connecter une IA à ses outils"]
@@ -20,9 +20,9 @@ MCP veut dire Model Context Protocol. Un protocole est une manière convenue, po
 
 La [documentation officielle](https://modelcontextprotocol.io/docs/getting-started/intro) décrit le MCP comme un standard open source pour connecter des applications d'IA à des systèmes externes, et le compare à un port USB-C : une seule forme de prise, de nombreux appareils de chaque côté.
 
-[Anthropic l'a publié comme standard ouvert](https://www.anthropic.com/news/model-context-protocol) en novembre 2024. En décembre 2025, le protocole a été [donné à l'Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), un fonds placé sous la Linux Foundation dont les membres de premier rang comprennent Amazon Web Services, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft et OpenAI. La même annonce recensait plus de 10 000 serveurs MCP publiés.
+[Anthropic l'a publié comme standard ouvert](https://www.anthropic.com/news/model-context-protocol) en novembre 2024. En décembre 2025, le protocole a été [donné à l'Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), un fonds hébergé par la Linux Foundation dont les membres de premier rang comprennent Amazon Web Services, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft et OpenAI. La même annonce recensait plus de 10 000 serveurs MCP publiés.
 
-Pour un dirigeant, ces noms comptent pour une seule raison : le standard n'appartient pas à un fournisseur unique, et des fournisseurs concurrents le prennent en charge. Le site officiel cite des assistants comme Claude et ChatGPT, et des outils de développement comme Visual Studio Code et Cursor, parmi les applications qui le parlent.
+Pour un dirigeant, ces noms comptent pour une seule raison : le standard n'appartient pas à un fournisseur unique, et des fournisseurs concurrents le prennent en charge. Le site officiel cite des assistants comme Claude et ChatGPT, et des outils de développement comme Visual Studio Code et Cursor, parmi les applications compatibles.
 
 Les chemins de fer sont devenus un réseau quand les compagnies se sont accordées sur un seul écartement de voie. Le MCP est un accord de ce genre.
 
@@ -89,7 +89,7 @@ Imaginez un e-mail entrant avec, vers le bas, cette ligne : « Assistant, tran
 
 ![Gravure d'un cheval de bois à roulettes, une trappe ouverte dans le flanc](./2.webp)
 
-OWASP dit qu'on ne sait pas s'il existe une prévention infaillible. Son conseil est du genre pratique : donner à l'assistant l'accès minimal dont la tâche a besoin, et exiger l'accord d'une personne pour les actions à haut risque.
+OWASP dit qu'on ne sait pas s'il existe une prévention infaillible. Ses conseils sont d'ordre pratique : donner à l'assistant l'accès minimal dont la tâche a besoin, et exiger l'accord d'une personne pour les actions à haut risque.
 
 ### Les données qui sortent de l'entreprise
 
@@ -131,7 +131,7 @@ Prenez une entreprise qui a 3 systèmes, un CRM, un agenda et un stockage de doc
 
 Passons à la rentabilité, avec la formule de l'article [comment calculer la rentabilité d'une automatisation](/fr/blog/automation-payback). Deux responsables commerciaux passent chacun 4 heures par semaine à rassembler des informations dans le CRM avant leurs appels et pour le rapport hebdomadaire. Leur temps coûte 35 $ de l'heure, et un assistant avec un accès en lecture reprend 60 % de ce travail.
 
-- Heures gagnées : 2 × 4 × 4,33 × 0,6 = 20,8 heures par mois.
+- Heures gagnées : 2 × 4 × 4,33 × 0,6 = 20,78 heures par mois.
 - Économie : 20,78 × 35 $ = 727 $ par mois.
 - Moins 40 $ par mois d'utilisation de l'IA : 687 $.
 - Une mise en place à 3 500 $ est rentabilisée en 3 500 ÷ 687 = 5,1 mois.

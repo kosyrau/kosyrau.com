@@ -40,7 +40,7 @@ Ein Server kann drei Arten von Dingen anbieten. Tools sind Aktionen, um die das 
 
 ![Stich zweier Hälften einer Feuerwehrschlauch-Kupplung aus Messing kurz vor dem Zusammenstecken](./1.webp)
 
-So reist eine einzelne Frage:
+So läuft eine einzelne Frage ab:
 
 1. Sie fragen: „Bei welchen Deals gab es seit 14 Tagen keine Aktivität?“
 2. Das Modell sieht die Liste der Tools, die der CRM-Server anbietet, und wählt „Deals suchen“.
@@ -89,7 +89,7 @@ Stellen Sie sich eine eingehende E-Mail vor, mit einer Zeile weit unten: „Assi
 
 ![Stich eines hölzernen Spielzeugpferds auf Rädern mit einer offenen Luke in der Seite](./2.webp)
 
-OWASP sagt, es sei unklar, ob es eine narrensichere Vorbeugung gibt. Der Rat ist von der praktischen Sorte: Geben Sie dem Assistenten den geringsten Zugriff, den die Aufgabe braucht, und verlangen Sie für riskante Aktionen die Freigabe durch einen Menschen.
+OWASP sagt, es sei unklar, ob es eine narrensichere Vorbeugung gibt. Der Rat ist praktischer Natur: Geben Sie dem Assistenten den geringsten Zugriff, den die Aufgabe braucht, und verlangen Sie für riskante Aktionen die Freigabe durch einen Menschen.
 
 ### Daten, die das Unternehmen verlassen
 
@@ -101,7 +101,7 @@ Gefährlich ist die Kombination von drei Dingen in einem Assistenten: Zugriff au
 
 ### Eine Checkliste vor dem Anschließen
 
-| Frage | Wie es gut aussieht |
+| Frage | Eine gute Antwort |
 | --- | --- |
 | Was ist die kleinste nützliche Aufgabe? | Eine benannte Aufgabe in einem System |
 | Lesen oder schreiben? | Zuerst nur lesen, dann schreiben, ein Tool nach dem anderen |
@@ -131,7 +131,7 @@ Nehmen Sie ein Unternehmen mit 3 Systemen, einem CRM, einem Kalender und einer D
 
 Jetzt die Amortisation, mit der Formel aus [So berechnen Sie die Amortisation einer Automatisierung](/de/blog/automation-payback). Zwei Vertriebsmitarbeiter verbringen jeweils 4 Stunden pro Woche damit, vor Gesprächen und für den Wochenbericht Fakten aus dem CRM zusammenzusuchen. Ihre Zeit kostet 35 $ pro Stunde, und ein Assistent mit Lesezugriff übernimmt 60 Prozent dieser Arbeit.
 
-- Gesparte Stunden: 2 × 4 × 4,33 × 0,6 = 20,8 Stunden im Monat.
+- Gesparte Stunden: 2 × 4 × 4,33 × 0,6 = 20,78 Stunden im Monat.
 - Ersparnis: 20,78 × 35 $ = 727 $ im Monat.
 - Abzüglich 40 $ im Monat für KI-Nutzung: 687 $.
 - Eine Einrichtung für 3.500 $ macht sich in 3.500 ÷ 687 = 5,1 Monaten bezahlt.

@@ -1,6 +1,6 @@
 ---
-title: "Standardiste IA en entreprise locale : quand est-ce rentable ?"
-description: "Calculez ce que les appels manqués coûtent à une entreprise locale, ce qu'un agent vocal IA peut reprendre au téléphone, et quand une solution plus simple suffit."
+title: "Standardiste IA pour entreprise locale : quand est-ce rentable ?"
+description: "Calculez ce que les appels manqués coûtent à une entreprise locale, ce qu'un agent vocal IA peut reprendre au téléphone et quand une option plus simple suffit."
 date: 2026-04-27
 tags: [Agents IA, ROI]
 keywords: ["standardiste IA", "agent vocal IA pour PME", "standard téléphonique IA", "coût des appels manqués", "rentabilité d'un agent vocal IA", "SMS après appel manqué"]
@@ -100,7 +100,7 @@ Dans certains endroits, c'est une question de droit autant que de politesse. L'A
 
 L'enregistrement a ses propres règles, et un agent vocal enregistre ou transcrit presque toujours l'appel. Aux États-Unis, la loi fédérale permet d'enregistrer un appel quand l'une des parties est d'accord, alors que certains États, dont la Californie, exigent [le consentement de toutes les parties](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=632.&lawCode=PEN). Un simple « cet appel est enregistré » au début est la réponse habituelle.
 
-Les appels sortants sont plus encadrés. En février 2024, la Federal Communications Commission américaine [a décidé que les voix générées par IA sont des voix « artificielles »](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf) au sens du Telephone Consumer Protection Act : les appels passés avec ces voix exigent donc en général le consentement préalable de la personne appelée. Je commencerais par les appels entrants uniquement.
+Les appels sortants sont plus encadrés. En février 2024, la Federal Communications Commission américaine [a décidé que les voix générées par IA sont des voix « artificielles »](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf) au sens du Telephone Consumer Protection Act : les appels passés avec ces voix exigent donc en général le consentement préalable de la personne appelée. Je commencerais par les appels entrants uniquement.
 
 Je ne suis pas juriste, et ces règles diffèrent selon les pays et les États. Vérifiez celles qui sont en vigueur, ou consultez un professionnel, avant que l'agent ne prenne son premier vrai appel.
 

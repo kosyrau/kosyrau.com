@@ -31,9 +31,9 @@ Plazo de recuperación = costo de desarrollo ÷ dinero ahorrado al mes.
 
 ## Un ejemplo
 
-Tres gestores dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM. Su tiempo cuesta $25 la hora y el 70% de la tarea se puede automatizar.
+Tres ejecutivos dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM. Su tiempo cuesta $25 la hora y el 70% de la tarea se puede automatizar.
 
-- Horas ahorradas: 3 × 10 × 4.33 × 0.7 = 91 horas al mes.
+- Horas ahorradas: 3 × 10 × 4.33 × 0.7 = 90.93 horas al mes.
 - Dinero ahorrado: 90.93 × $25 = $2,273 al mes.
 - Un sistema de $6,000 recupera su costo en 2.6 meses.
 

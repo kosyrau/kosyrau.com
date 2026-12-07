@@ -1,6 +1,6 @@
 ---
 title: "Chatbot, agente de IA o automatización simple: cuál le conviene"
-description: "Tres preguntas y una tabla de decisión que le dicen si un proceso necesita un flujo de trabajo con reglas, un chatbot o un agente de IA, y cuánto cuesta cada uno."
+description: "Tres preguntas y una tabla de decisión para saber si un proceso necesita un flujo de trabajo con reglas, un chatbot o un agente de IA, y cuánto cuesta cada uno."
 date: 2026-03-19
 tags: [Agentes de IA, Automatización]
 keywords: ["chatbot o agente de IA", "diferencia entre chatbot y agente de IA", "agente de IA o automatización", "tipos de automatización con IA", "automatización con reglas o con IA", "cómo elegir automatización con IA"]
@@ -24,7 +24,7 @@ Las empresas que hacen los modelos trazan la misma línea. La guía de Anthropic
 
 ## Automatización simple: pasos fijos para reglas estables
 
-Un flujo de trabajo conecta sus herramientas y mueve datos entre ellas según reglas. Se envía un formulario, aparece una oportunidad en el CRM, se crea una tarea para un gestor, sale un correo de confirmación. Nada de eso necesita IA. Herramientas como n8n, Make y Zapier existen justamente para esto, y las comparo en [n8n, Make o Zapier: cómo elijo para cada tarea](/es/blog/n8n-vs-make-vs-zapier).
+Un flujo de trabajo conecta sus herramientas y mueve datos entre ellas según reglas. Se envía un formulario, aparece una oportunidad en el CRM, se crea una tarea para un ejecutivo, sale un correo de confirmación. Nada de eso necesita IA. Herramientas como n8n, Make y Zapier existen justamente para esto, y las comparo en [n8n, Make o Zapier: cómo elijo para cada tarea](/es/blog/n8n-vs-make-vs-zapier).
 
 La idea es más antigua que las computadoras. El telar de Jacquard de 1804 tejía su dibujo a partir de tarjetas perforadas, un paso fijo tras otro.
 
@@ -32,7 +32,7 @@ El CRM que hay detrás de este sitio tiene una regla del mismo tipo: cuando una 
 
 ![Grabado de una caja de música de latón abierta que muestra su cilindro de púas y su peine de acero](./1.webp)
 
-Un flujo de trabajo puede contener un paso de IA y seguir siendo un flujo de trabajo. Leer una factura en PDF con un modelo y escribir los números en una tabla es un paso fijo dentro de una secuencia fija. El modelo rellena los campos. No elige qué pasa después.
+Un flujo de trabajo puede contener un paso de IA y seguir siendo un flujo de trabajo. Leer una factura en PDF con un modelo y escribir los números en una tabla es un paso fijo dentro de una secuencia fija. El modelo llena los campos. No elige qué pasa después.
 
 Los flujos de trabajo encajan cuando la entrada llega con una forma conocida (un formulario, una fila de una hoja de cálculo, un aviso de pago) y las reglas caben en una página. Les cuesta cuando la entrada es texto libre o cuando a las reglas les sale una rama nueva cada semana.
 
@@ -40,7 +40,7 @@ Los flujos de trabajo encajan cuando la entrada llega con una forma conocida (un
 
 Un chatbot recibe una pregunta en lenguaje corriente y escribe una respuesta a partir del material que usted le dio: una lista de precios, políticas, descripciones de productos, normativa. El nombre técnico de “primero búscalo en mis documentos y después responde” es RAG, sigla en inglés de “generación aumentada por recuperación”.
 
-Dos de mis propios proyectos funcionan así. El consultor de IA de este sitio responde preguntas sobre los servicios, los precios y cómo se desarrolla un proyecto, y dice que para un presupuesto en firme sigo haciendo falta yo. КадроВед AI, un asistente de recursos humanos, responde preguntas de derecho laboral a partir del texto de la normativa.
+Dos de mis propios proyectos funcionan así. El consultor de IA de este sitio responde preguntas sobre los servicios, los precios y cómo se desarrolla un proyecto, y dice que para una cotización en firme sigo haciendo falta yo. КадроВед AI, un asistente de recursos humanos, responde preguntas de derecho laboral a partir del texto de la normativa.
 
 Un chatbot lee y escribe. No cambia nada en sus sistemas, y eso lo hace más seguro que un agente. No es inofensivo, porque una respuesta equivocada sigue siendo la respuesta de su empresa. En 2024, un tribunal canadiense ordenó a [Air Canada indemnizar a un cliente](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do) después de que el chatbot de su sitio web dijera que una tarifa por duelo se podía reclamar después de comprar el pasaje, algo que la política de la aerolínea no permitía.
 
@@ -76,7 +76,7 @@ Entrada no estructurada y reglas inestables son el territorio del agente. Aquí 
 
 ![Grabado de una lámpara de seguridad de minero con malla metálica sobre una repisa de piedra tosca](./3.webp)
 
-Una prueba para la tercera pregunta: imagine que la máquina se equivoca 1 vez de cada 50. Si usted se encogería de hombros y lo arreglaría, automatice la acción. Si perdería un cliente, mantenga a una persona en el último paso.
+Una prueba para la tercera pregunta: imagine que la máquina se equivoca 1 vez de cada 50. Si usted se encogiera de hombros y lo arreglara, automatice la acción. Si perdiera un cliente, mantenga a una persona en el último paso.
 
 ## Costo y fallos, lado a lado
 
@@ -117,7 +117,7 @@ Las tres preguntas reparten esas horas en tres montones.
 
 Horas ahorradas: 62.4 + 19.5 = 81.9 al mes, que es el 63% del total. A $30 la hora, son $2,457 al mes.
 
-![Grabado de una carretilla de albañil con una pala, un cubo y un rollo de cuerda](./4.webp)
+![Grabado de una carretilla de albañil con una pala, un balde y un rollo de cuerda](./4.webp)
 
 Supongamos que construir el flujo de trabajo cuesta $3,500 y el chatbot $4,000, y que los dos juntos cuestan $150 al mes de funcionamiento. El ahorro neto es $2,457 − $150 = $2,307 al mes. El plazo de recuperación es $7,500 ÷ $2,307 = 3.3 meses.
 

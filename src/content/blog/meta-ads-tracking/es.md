@@ -1,6 +1,6 @@
 ---
 title: "Meta Ads en 2026: Pixel, Conversions API y un seguimiento limpio"
-description: "Cómo trabajan juntos el Pixel de Meta y la Conversions API, un plan de eventos limpio para tiendas y sitios de leads, y cómo auditar una configuración desordenada."
+description: "Cómo se combinan el Pixel de Meta y la Conversions API, un plan de eventos limpio para tiendas y sitios de leads, y cómo auditar una configuración desordenada."
 date: 2026-07-05
 tags: [Marketing, Herramientas]
 keywords: ["API de conversiones de Meta", "configurar el píxel de Meta", "seguimiento de Facebook Ads", "deduplicación de eventos", "calidad de coincidencias de eventos", "seguimiento de conversiones en Meta Ads"]
@@ -28,13 +28,13 @@ La Conversions API es una segunda ruta para los mismos eventos. Su servidor, es 
 
 Meta recomienda usar las dos, con el Pixel y la Conversions API enviando los mismos eventos. Lo llama una configuración redundante.
 
-![Grabado de un cubo de madera que pierde agua, con chorros que salen entre sus duelas](./1.webp)
+![Grabado de un balde de madera que pierde agua, con chorros que salen entre sus duelas](./1.webp)
 
 Piense en 2 mensajeros que llevan copias de la misma carta por caminos distintos. Si a uno lo detienen por el camino, el otro llega igual. Si llegan los dos, el destinatario tiene que reconocer las 2 copias como una sola carta, o el pedido se anota dos veces.
 
 Ese reconocimiento se llama deduplicación. Según la [documentación de Meta](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events), 2 eventos cuentan como uno cuando llevan el mismo nombre de evento y el mismo ID de evento y llegan con menos de 48 horas de diferencia. El ID es cualquier referencia única que usted genere, como el número de pedido, enviada tanto por el navegador como por el servidor.
 
-Si los ID son distintos, o un lado no envía ninguno, Meta cuenta 2 compras donde hubo 1. Ese solo detalle es lo primero que hay que revisar cuando los recuentos de compras se ven demasiado bien.
+Si los ID son distintos, o un lado no envía ninguno, Meta cuenta 2 compras donde hubo 1. Ese solo detalle es lo primero que hay que revisar cuando los recuentos de compras parecen demasiado buenos.
 
 ## Calidad de coincidencias de eventos
 
@@ -42,7 +42,7 @@ Un evento le sirve a Meta solo si se puede vincular con una persona en sus plata
 
 Los datos personales como el correo y el teléfono se convierten en hash antes de enviarse, lo que significa que se transforman en un código que no se puede descifrar. La [referencia de parámetros](https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters) de Meta indica qué campos deben llevar hash y cuáles no.
 
-Events Manager es el lugar de las herramientas para empresas de Meta donde aparecen sus eventos. Da a cada evento una puntuación sobre 10 llamada calidad de coincidencias de eventos, que muestra hasta qué punto la información del cliente que usted envía se puede emparejar con una cuenta.
+Events Manager es la sección de las herramientas para empresas de Meta donde aparecen sus eventos. Da a cada evento una puntuación sobre 10 llamada calidad de coincidencias de eventos, que muestra hasta qué punto la información del cliente que usted envía se puede emparejar con una cuenta.
 
 ![Grabado de un baúl de viaje de cuero con una etiqueta en blanco atada al asa](./2.webp)
 

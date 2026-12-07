@@ -5,7 +5,7 @@ date: 2026-05-12
 tags: [E-commerce, IA]
 keywords: ["comercio agéntico", "agentes de compra con IA", "vender en ChatGPT", "preparar tienda online para IA", "optimizar feed de productos", "datos estructurados de producto"]
 cover: ./cover.webp
-coverAlt: "Grabado de una botica con hileras de cajones y un chico de los recados"
+coverAlt: "Grabado de una botica con hileras de cajones y un joven mensajero"
 ---
 
 Algunos de sus clientes ya le preguntan a un asistente de IA qué comprar, y el asistente lee su tienda antes que cualquier persona. En el último año las grandes plataformas han abierto vías para que las tiendas aparezcan dentro de esos asistentes, y las reglas ya han cambiado más de una vez. Este artículo explica cómo están las cosas en la primavera de 2026 y qué puede hacer de útil una tienda pequeña este mes.
@@ -14,7 +14,7 @@ Algunos de sus clientes ya le preguntan a un asistente de IA qué comprar, y el 
 
 El comercio agéntico es la compra en la que un asistente de IA hace parte del trabajo por una persona. Encuentra productos, los compara y, en algunos casos, inicia o completa la compra. “Agéntico” viene de agente: una IA que, además de responder preguntas, puede ejecutar acciones. Describí lo que los agentes pueden y no pueden hacer en [Agentes de IA para pequeñas empresas](/es/blog/ai-agents-for-small-business).
 
-Una imagen útil es la del recadero. Usted manda a alguien de compras con una lista: una chaqueta impermeable, por menos de $150, con entrega para el viernes. El recadero no se queda admirando escaparates. Lee las etiquetas, pregunta el precio, comprueba si hay existencias y se va a la tienda de al lado cuando en una no saben responderle.
+Una imagen útil es la del mensajero. Usted manda a alguien de compras con una lista: una chaqueta impermeable, por menos de $150, con entrega para el viernes. El mensajero no se queda admirando vitrinas. Lee las etiquetas, pregunta el precio, comprueba si hay existencias y se va a la tienda de al lado cuando en una no saben responderle.
 
 Hay tres niveles, y cada uno está en una etapa distinta.
 
@@ -24,7 +24,7 @@ Hay tres niveles, y cada uno está en una etapa distinta.
 
 ## La situación en la primavera de 2026
 
-Tres anuncios marcan el panorama. Todo lo que hay en esta sección es la situación en el momento de escribir, y estos programas cambian rápido, así que lea las páginas de cada plataforma antes de actuar.
+Tres anuncios marcan el panorama. Todo lo que recoge esta sección describe la situación en el momento de escribir, y estos programas cambian rápido, así que lea las páginas de cada plataforma antes de actuar.
 
 | Plataforma | Lo que ha dicho | Qué significa para una tienda pequeña |
 | --- | --- | --- |
@@ -38,15 +38,15 @@ Tres anuncios marcan el panorama. Todo lo que hay en esta sección es la situaci
 
 **Google.** En enero de 2026 Google [presentó el Universal Commerce Protocol](https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms/), desarrollado con Shopify, Etsy, Wayfair, Target y Walmart, y anunció un checkout en las fichas de producto aptas dentro de AI Mode y de la aplicación Gemini. Empieza con minoristas de Estados Unidos que cumplen los requisitos, y quien figura como vendedor sigue siendo el minorista.
 
-![Grabado de una cesta de mimbre para recados con una lista doblada bajo la tapa](./1.webp)
+![Grabado de una canasta de mimbre para mandados con una lista doblada bajo la tapa](./1.webp)
 
 Un protocolo, aquí, es un formato acordado que permite que dos programas se entiendan. Expliqué uno de ellos en [MCP en palabras sencillas](/es/blog/mcp-for-business-owners).
 
-Mi lectura de todo esto: el descubrimiento dentro de los asistentes es real, y el checkout dentro de los asistentes sigue sin asentarse. En cuestión de meses, uno de los actores más grandes pasó de “compre en el chat” a volver hacia “compre en el sitio del comerciante”. Lo que no cambia por ninguna vía es el punto de partida: datos de producto que una máquina pueda leer.
+Mi lectura de todo esto: el descubrimiento dentro de los asistentes es real, y el checkout dentro de los asistentes sigue sin asentarse. En cuestión de meses, uno de los actores más grandes dio marcha atrás: pasó de “compre en el chat” a “compre en el sitio del comerciante”. Lo que no cambia, sea cual sea la vía, es el punto de partida: datos de producto que una máquina pueda leer.
 
 ## Datos de producto
 
-Un asistente elige según los datos. Si la etiqueta no dice que es la botella de 500 ml, el recadero la deja pasar.
+Un asistente elige según los datos. Si la etiqueta no dice que es la botella de 500 ml, el mensajero la deja pasar.
 
 He trabajado en las dos plataformas principales: optimización de la conversión y automatización de contenidos para [GreekLife.Store](/es/work/greeklife) en Shopify, y optimización de la conversión y analítica para [Grumpy Dad Co.](/es/work/grumpy-dad-co) en WooCommerce. El trabajo de catálogo que sigue es el mismo en cualquiera de las dos.
 
@@ -71,7 +71,7 @@ Ningún asistente publica su receta completa, así que no puedo prometer que un 
 
 ## Políticas que una máquina pueda leer
 
-La segunda pregunta del recadero, después de “cuánto cuesta”, es “qué pasa si no queda bien”. Envíos, devoluciones y garantía deben ser páginas de texto sencillo con números: el costo, el plazo de entrega por país, el plazo de devolución, quién paga la devolución.
+La segunda pregunta del mensajero, después de “cuánto cuesta”, es “qué pasa si no queda bien”. Envíos, devoluciones y garantía deben ser páginas de texto sencillo con números: el costo, el plazo de entrega por país, el plazo de devolución, quién paga la devolución.
 
 Evite las políticas dentro de imágenes o archivos PDF, y evite frases vagas como “se aceptan devoluciones en la mayoría de los casos”. Si una persona tiene que escribirle un correo para saber el plazo de devolución, un asistente no puede saberlo de ninguna manera.
 
@@ -124,7 +124,7 @@ Los datos limpios hacen que un producto pueda ser encontrado. No hacen que un as
 
 La medición también es escasa. Algunos pedidos llegan con un asistente indicado como origen, y muchas conversaciones que influyeron en una compra no dejan rastro.
 
-La geografía también cuenta. Estos programas empezaron en Estados Unidos, así que una tienda que solo vende en Europa o en Canadá puede notar poco cambio por ahora.
+La geografía también cuenta. Estos programas empezaron en Estados Unidos, así que una tienda que solo vende en Europa o en Canadá puede notar pocos cambios por ahora.
 
 ## Una regla de decisión
 

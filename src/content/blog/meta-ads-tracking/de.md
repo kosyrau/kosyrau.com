@@ -103,17 +103,17 @@ Nehmen Sie einen erfundenen Kerzenshop. Im Juni verzeichnete sein Shopsystem 200
 
 Mit dem Pixel allein zeigt der Events Manager 148 Käufe. 148 ÷ 200 = 74 %, also haben 52 Bestellungen oder 26 Prozent Meta nie erreicht.
 
-Der Inhaber schaltet die Conversions API ein, aber ein altes Tag sendet weiter Purchase ohne Event-ID. Jetzt meldet der Server alle 200 und der Browser 148, und nichts wird dedupliziert: 200 + 148 = 348 Käufe, 174 Prozent der Wahrheit. Der gemeldete Umsatz ist 348 × 60 $ = 20.880 $ gegenüber echten 12.000 $.
+Der Inhaber schaltet die Conversions API ein, aber ein altes Tag sendet weiter Purchase ohne Event-ID. Jetzt meldet der Server alle 200 und der Browser 148, und nichts wird dedupliziert: 200 + 148 = 348 Käufe, 174 Prozent der Wahrheit. Der gemeldete Umsatz beträgt 348 × 60 $ = 20.880 $ gegenüber echten 12.000 $.
 
 Nachdem das alte Tag entfernt ist und beide Wege die Bestellnummer als Event-ID senden, zeigt der Events Manager 200 Käufe und 12.000 $.
 
 ![Stich eines hölzernen Kerbholzes, in zwei Hälften mit passenden Kerben gespalten](./4.webp)
 
-Ein späterer Monat bringt einen anderen Fehler. Die Anzahl stimmt mit 200, aber der Umsatz lautet 1.200.000 $. Der Wert wird in Cent gesendet, 6.000 statt 60, und 200 × 6.000 = 1.200.000.
+Ein späterer Monat bringt einen anderen Fehler. Die Anzahl stimmt, 200, aber der Umsatz lautet 1.200.000 $. Der Wert wird in Cent gesendet, 6.000 statt 60, und 200 × 6.000 = 1.200.000.
 
 Eine Division hat die ersten 2 Fehler aufgedeckt: Käufe im Events Manager ÷ Bestellungen im Shopsystem. Ich würde alles zwischen 0,95 und 1,05 akzeptieren und dem Rest nachgehen. Dieselbe Division beim Umsatz hat den dritten aufgedeckt.
 
-Eine Lead-Website hat denselben Test. Zeigt der Events Manager 131 Lead-Events und das CRM enthält 80 neue Leads, ist das Verhältnis 131 ÷ 80 = 1,64, und der erste Verdächtige ist ein Event, das beim Klick auf den Button ausgelöst wird.
+Eine Lead-Website hat denselben Test. Zeigt der Events Manager 131 Lead-Events und enthält das CRM 80 neue Leads, ist das Verhältnis 131 ÷ 80 = 1,64, und der erste Verdächtige ist ein Event, das beim Klick auf den Button ausgelöst wird.
 
 ## Was Tracking nicht kann
 
@@ -129,7 +129,7 @@ Und es braucht Pflege. Ein Theme-Update, eine neue Checkout-App oder eine geänd
 
 Wenn Sie überhaupt Geld für Meta Ads ausgeben, richten Sie beide Wege mit Deduplizierung ein, bevor Sie das Budget erhöhen. Auf einer gängigen Shop-Plattform ist das eine Einstellung, kein Projekt.
 
-Liegt das Verhältnis von gemeldeten Käufen zu echten Bestellungen außerhalb von 0,95 bis 1,05, aus Gründen, die die Einwilligung nicht erklärt, hören Sie auf, an Kampagnen zu drehen, und reparieren Sie zuerst das Tracking. Entscheidungen auf falschen Zahlen müssen noch einmal getroffen werden.
+Liegt das Verhältnis von gemeldeten Käufen zu echten Bestellungen außerhalb von 0,95 bis 1,05, aus Gründen, die die Einwilligung nicht erklärt, hören Sie auf, an Kampagnen zu drehen, und reparieren Sie zuerst das Tracking. Entscheidungen auf Basis falscher Zahlen müssen noch einmal getroffen werden.
 
 Bekommen Sie eine Handvoll Leads im Monat, beschränken Sie den Plan auf ein Event, Lead, das einmal bei einem echten Absenden ausgelöst wird. Mehr Events helfen einem System nicht, das so wenig hat, woraus es lernen kann.
 

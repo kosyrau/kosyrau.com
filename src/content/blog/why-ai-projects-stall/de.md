@@ -92,7 +92,7 @@ Die Entscheidung fällt in Design, wenn der Umfang aufgeschrieben wird: welche F
 
 Das Symptom ist ein funktionierendes System und ein unverändertes Team. Die Mitarbeiter übertragen Bestellungen weiter von Hand, „zur Sicherheit“, und der neue Bildschirm wird einmal pro Woche geöffnet. Ein System, dessen Bedienung niemandem gezeigt wurde, ist ein sehr teurer Bildschirmschoner.
 
-Die Ursache ist gewöhnlich: Das System verändert jemandes Arbeitstag, und wenige Menschen mögen das als Überraschung.
+Die Ursache ist gewöhnlich: Das System verändert jemandes Arbeitstag, und kaum jemand wird davon gern überrascht.
 
 Die Abhilfe ist klein. Gehen Sie den neuen Ablauf 30 Minuten lang mit den Menschen durch, die ihn nutzen werden. Geben Sie ihnen eine Seite, auf der steht, was das System tut und was zu tun ist, wenn es falsch liegt. Nennen Sie ein Datum, nach dem der alte Weg abgeschaltet wird.
 
@@ -116,7 +116,7 @@ Das sind 4 × 12 × 4,33 = 207,84 Stunden im Monat für eine Aufgabe. Ein System
 
 Nun kommt Ursache Nummer 5 dazu. Auf halbem Weg beschließt das Team, dass das System vor dem Start auch die seltenen Bestellarten bearbeiten muss, und peilt 95 Prozent an. Das verlängert die Umsetzung um 4 Monate.
 
-Die zusätzlichen 25 Punkte Abdeckung sind 207,84 × 0,25 = 51,96 Stunden wert oder 51,96 × 30 $ = 1.559 $ im Monat. Die 4 Monate Verzögerung kosten 4 × 4.365 $ = 17.460 $ an Ersparnis, die nie angekommen ist. Bei 1.559 $ im Monat braucht die zusätzliche Abdeckung 17.460 ÷ 1.559 = 11,2 Monate, nur um die Verzögerung wieder hereinzuholen, und da sind die Kosten für ihren Bau noch nicht eingerechnet.
+Die zusätzlichen 25 Prozentpunkte Abdeckung sind 207,84 × 0,25 = 51,96 Stunden wert oder 51,96 × 30 $ = 1.559 $ im Monat. Die 4 Monate Verzögerung kosten 4 × 4.365 $ = 17.460 $ an Ersparnis, die nie angekommen ist. Bei 1.559 $ im Monat braucht die zusätzliche Abdeckung 17.460 ÷ 1.559 = 11,2 Monate, nur um die Verzögerung wieder hereinzuholen, und da sind die Kosten für ihren Bau noch nicht eingerechnet.
 
 Dieselbe Arbeit in anderer Reihenfolge sieht besser aus. Starten Sie im ersten Monat mit 70 Prozent. Zählen Sie 3 Monate lang die Ausnahmen, die Menschen von Hand bearbeiten. Nehmen Sie dann die beiden häufigsten als zweites kleines Projekt dazu, mit echten Zählungen auf dem Tisch statt Vermutungen.
 
@@ -126,7 +126,7 @@ Die Liste beschreibt Projekte, die einen bekannten Prozess in einem kleinen oder
 
 Sie lässt auch Ursachen von außerhalb des Projekts aus: eine Budgetkürzung, einen Anbieter, der seine Preise oder sein Produkt ändert, eine Schlüsselperson, die geht. Die lassen sich nicht wegplanen. Sie können das Projekt aber so klein halten, dass eine davon es nicht versenkt.
 
-Manche Projekte sollen stocken. Wenn die Zahlen in Design eine Amortisation von 3 Jahren zeigen, ist Aufhören das richtige Ergebnis, und es hat ein paar Tage Nachdenken gekostet und keine Umsetzung.
+Manche Projekte sollten stocken. Wenn die Zahlen in Design eine Amortisation von 3 Jahren zeigen, ist Aufhören das richtige Ergebnis, und es hat ein paar Tage Nachdenken gekostet und keine Umsetzung.
 
 Zuletzt: Die Liste ist meine Arbeits-Checkliste und keine Studie.
 
@@ -155,7 +155,7 @@ Nach den Interviews von RAND meist aus Gründen rund um das Modell und nicht in 
 
 ### Wie lange sollte ein erstes KI-Projekt dauern?
 
-So kurz, dass ein Prozess läuft, solange er die Menschen noch interessiert. Eine erste Automatisierung lege ich als einen Prozess an, von Anfang bis Ende, in 2 bis 4 Wochen. Wenn der Plan 6 Monate braucht, bevor irgendjemand irgendetwas nutzt, ist der Umfang zu groß.
+So kurz, dass ein Prozess live ist, solange sich die Menschen noch dafür interessieren. Eine erste Automatisierung lege ich als einen Prozess an, von Anfang bis Ende, in 2 bis 4 Wochen. Wenn der Plan 6 Monate braucht, bevor irgendjemand irgendetwas nutzt, ist der Umfang zu groß.
 
 ### Wie viel von einem Prozess kann KI automatisieren?
 

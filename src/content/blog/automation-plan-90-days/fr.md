@@ -1,6 +1,6 @@
 ---
 title: "Plan d'automatisation sur 90 jours : par où commencer en 2027"
-description: "Vos 90 premiers jours d'automatisation, semaine par semaine : cartographier les processus, classer les fuites par rentabilité, en colmater une, mesurer, continuer."
+description: "Vos 90 premiers jours d'automatisation, semaine par semaine : cartographier les processus, trier les fuites par rentabilité, en colmater une, mesurer, avancer."
 date: 2026-12-07
 tags: [Automatisation, Opérations]
 keywords: ["plan d'automatisation", "feuille de route automatisation 90 jours", "audit IA entreprise", "cartographie des processus", "stratégie d'automatisation PME"]
@@ -76,7 +76,7 @@ Au XIXe siècle, les chemins de fer étaient souvent ouverts tronçon par tronç
 
 ## Ce que contient le plan écrit
 
-Un plan qui vit dans la tête de quelqu'un ne survit pas à un mois chargé. La version écrite est courte, une poignée de pages, et elle a trois parties. Ce sont les trois mêmes que livre mon AI Business Audit.
+Un plan qui vit dans la tête de quelqu'un ne survit pas à un mois chargé. La version écrite est courte, une poignée de pages, et elle a trois parties. Ce sont les trois mêmes que livre mon Audit IA d'entreprise.
 
 1. **La cartographie des processus avec les fuites repérées.** Une page que n'importe qui dans l'entreprise peut lire. Chaque fuite porte ses quatre chiffres.
 2. **Le plan sur 60 à 90 jours.** Quel processus passe en premier, lequel en second, les semaines prévues pour chacun et le nom du responsable de votre côté.
@@ -108,7 +108,7 @@ La saisie des factures passe en premier. Elle a le délai de rentabilité le plu
 
 Voici la partie qu'il est facile d'oublier. À la fin de la semaine 13, le système de factures est en service depuis 6 semaines. Cela fait 6 ÷ 4,33 = 1,39 mois, soit environ 1 500 $ économisés contre 3 500 $ dépensés. Le plan ne se rentabilise pas dans les 90 jours. Il atteint la rentabilité au trimestre suivant, 3,2 mois après la mise en service du système, et une fois les deux systèmes en marche, ils font économiser 1 091 $ + 1 247 $ = 2 338 $ par mois.
 
-## Les façons courantes dont le plan meurt
+## Comment un plan échoue le plus souvent
 
 La méthode est simple. Les échecs le sont aussi, et j'en compte sept :
 
@@ -151,7 +151,7 @@ Comptez une semaine pour la conception et 2 à 4 semaines pour la réalisation, 
 
 ### Combien coûte un plan d'automatisation ?
 
-Vous pouvez en rédiger un vous-même avec cette méthode, pour le prix de votre temps. Mon AI Business Audit coûte 950 $, prend 1 à 2 semaines et se termine par le plan écrit et un appel de bilan. La réalisation est chiffrée à part, et un Sprint d'automatisation commence à 3 500 $.
+Vous pouvez en rédiger un vous-même avec cette méthode, pour le prix de votre temps. Mon Audit IA d'entreprise coûte 950 $, prend 1 à 2 semaines et se termine par le plan écrit et un appel de bilan. La réalisation est chiffrée à part, et un Sprint d'automatisation commence à 3 500 $.
 
 ### Ai-je besoin de l'IA, ou des règles simples suffisent-elles ?
 

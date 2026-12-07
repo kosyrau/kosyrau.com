@@ -16,13 +16,13 @@ Die [Amortisationsformel](/de/blog/automation-payback) hat drei bewegliche Teile
 
 Randall Munroe hat die erste dieser Arten als Diagramm gezeichnet, im xkcd-Comic [„Is It Worth the Time?“](https://xkcd.com/1205/). Es zeigt, wie lange Sie daran arbeiten dürfen, eine Routineaufgabe effizienter zu machen, bevor Sie mehr Zeit aufwenden, als Sie in fünf Jahren sparen. Bei einer täglichen Aufgabe 5 Minuten einzusparen ist bis zu 6 Tage Arbeit wert. Bei einer jährlichen Aufgabe 5 Minuten einzusparen ist 25 Minuten wert.
 
-Der Comic bringt seinen Punkt in einem Bild unter, was ich von diesem Artikel nicht behaupten kann. Die beiden anderen Arten durchzufallen brauchen eigene Tests, und ebenso ein paar Fälle, die die Rechnung nie zu sehen bekommt.
+Der Comic bringt seinen Punkt in einem Bild unter, was ich von diesem Artikel nicht behaupten kann. Die beiden anderen Arten, durch die Rechnung zu fallen, brauchen eigene Tests, ebenso ein paar Fälle, die die Rechnung nie zu sehen bekommt.
 
 ## Sieben Arten von Prozessen
 
 ### 1. Zu selten
 
-Eine Aufgabe, die 4-mal im Jahr anfällt, kann nicht viele Stunden sparen, so mühsam sich jedes Mal auch anfühlt. Mühsam und selten ist genau die Kombination, die aus dem Gefühl heraus automatisiert wird.
+Eine Aufgabe, die 4-mal im Jahr anfällt, kann nicht viele Stunden sparen, so mühsam sie sich jedes Mal auch anfühlt. Mühsam und selten ist genau die Kombination, die aus dem Gefühl heraus automatisiert wird.
 
 **Der Test:** Multiplizieren Sie die Häufigkeit pro Jahr mit den Stunden pro Durchgang. Unter etwa 20 Stunden im Jahr macht sich eine Umsetzung zu keinem vernünftigen Preis bezahlt.
 
@@ -40,7 +40,7 @@ Eine neue Leistung, ein Preisexperiment, ein Ablauf, den das Team jeden Monat um
 
 ### 3. Zu abhängig vom Urteilsvermögen
 
-Einen ungewöhnlichen Auftrag kalkulieren, zwischen zwei Bewerbern wählen, entscheiden, ob ein säumiger Zahler mehr Zeit bekommt. Die Arbeit sieht aus wie eine Folge von Schritten, und in Wahrheit ist sie eine Entscheidung aus Erfahrung.
+Einen ungewöhnlichen Auftrag kalkulieren, zwischen zwei Bewerbern wählen, entscheiden, ob ein säumiger Zahler mehr Zeit bekommt. Die Arbeit sieht aus wie eine Folge von Schritten, in Wahrheit ist sie aber eine Entscheidung aus Erfahrung.
 
 **Der Test:** Bitten Sie zwei erfahrene Leute, die Regel aufzuschreiben. Schreiben sie unterschiedliche Regeln auf oder lautet die ehrliche Antwort „kommt darauf an“, gibt es keine Regel, die sich automatisieren ließe.
 
@@ -80,7 +80,7 @@ Die Beschwerde eines langjährigen Kunden. Die schlechte Nachricht über eine Ve
 
 **Der Test:** Fragen Sie, ob der Kunde verärgert wäre, wenn er erführe, dass kein Mensch beteiligt war. Wenn ja, macht es ein Mensch.
 
-**Stattdessen:** Automatisieren Sie die Erinnerung und lassen Sie die Nachricht in Ruhe. Das System bemerkt den Moment und legt der richtigen Person eine Aufgabe vor.
+**Stattdessen:** Automatisieren Sie die Erinnerung, nicht die Nachricht. Das System bemerkt den Moment und legt der richtigen Person eine Aufgabe vor.
 
 Die erste Antwort auf eine neue Anfrage ist der umgekehrte Fall. Dort hilft eine sofortige automatische Bestätigung, wie ich im Artikel über [Speed to Lead](/de/blog/speed-to-lead) erkläre, denn der Kunde will wissen, dass das Formular funktioniert hat.
 
@@ -102,7 +102,7 @@ Jeder Schritt macht den nächsten günstiger. Aus einem Prozess mit 12 Schritten
 | Teure Fehler | Ein falscher Lauf lässt sich nicht rückgängig machen | Entwurf vom System, Freigabe vom Menschen |
 | Kaputt | Drei Leute beschreiben drei Prozesse | Einigen, laufen lassen, messen |
 | Nicht nötig | Niemand kann sagen, wer das Ergebnis nutzt | Streichen |
-| Persönlich | Den Kunden würde es stören | Erinnerung an einen Menschen |
+| Persönlich | Den Kunden würde es stören | Erinnerung für einen Menschen |
 
 Wenn Sie noch nach Kandidaten suchen: Die Checkliste „Wo die Stunden bleiben“ im [Lab](/de/lab) nennt zehn Stellen, an denen kleine Teams Zeit durch Handarbeit verlieren.
 
@@ -130,7 +130,7 @@ Nehmen Sie ein Unternehmen mit 3 Kandidaten und bewerten Sie jeden.
 
 **Jährliche Aktualisierung der Preisliste.** 2 Personen brauchen je 16 Stunden, einmal im Jahr. Das sind 32 Stunden im Jahr oder 32 ÷ 12 = 2,67 Stunden im Monat. Bei 30 $ pro Stunde beträgt die Ersparnis 2,67 × 30 $ = 80 $ im Monat. Eine Umsetzung für 3.500 $ macht sich in 3.500 ÷ 80 = 44 Monaten bezahlt.
 
-**Bestellungen aus E-Mails ins CRM übertragen.** Das ist das Beispiel aus dem Artikel zur Amortisation: 3 × 10 × 4,33 × 0,7 = 90,9 Stunden im Monat, 2.273 $ bei 25 $ pro Stunde, und ein System für 6.000 $, das sich in 2,6 Monaten bezahlt gemacht hat.
+**Bestellungen aus E-Mails ins CRM übertragen.** Das ist das Beispiel aus dem Artikel zur Amortisation: 3 × 10 × 4,33 × 0,7 = 90,9 Stunden im Monat, 2.273 $ bei 25 $ pro Stunde, und ein System für 6.000 $, das sich in 2,6 Monaten bezahlt macht.
 
 **Rabattfreigaben.** 1 Führungskraft braucht 3 Stunden pro Woche, und höchstens 30 Prozent davon sind Routine: 1 × 3 × 4,33 × 0,3 = 3,9 Stunden im Monat. Bei 50 $ pro Stunde sind das 195 $ im Monat. Eine Umsetzung für 4.000 $ macht sich in 4.000 ÷ 195 = 20,5 Monaten bezahlt.
 
@@ -176,7 +176,7 @@ Ja. Software wiederholt die Schritte, die Sie ihr geben, auch die falschen. Eini
 
 ### Kann KI Entscheidungen automatisieren, die Urteilsvermögen brauchen?
 
-Sie kann sie gut vorbereiten: die Fakten sammeln, die Vorgeschichte zusammenfassen und eine Option vorschlagen. Die Entscheidung würde ich überall dort bei einem Menschen lassen, wo sie einen Kunden, einen Mitarbeiter oder eine große Summe betrifft und wo das Gesetz die Beteiligung eines Menschen verlangt.
+Sie kann sie gut vorbereiten: die Fakten sammeln, die Vorgeschichte zusammenfassen und eine Option vorschlagen. Die Entscheidung würde ich überall dort bei einem Menschen lassen, wo sie einen Kunden, einen Mitarbeiter oder eine große Summe betrifft, und überall dort, wo das Gesetz die Beteiligung eines Menschen verlangt.
 
 ## Der nächste Schritt
 

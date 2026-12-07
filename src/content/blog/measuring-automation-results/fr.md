@@ -1,6 +1,6 @@
 ---
 title: "Automatisation : les chiffres à suivre après le lancement"
-description: "Vérifiez qu'une automatisation en service rapporte : une référence, six chiffres, un rapport mensuel d'une page, puis une décision : corriger, étendre ou arrêter."
+description: "Vérifiez qu'une automatisation en service rapporte : une référence, six chiffres, un rapport mensuel d'une page et une décision : corriger, étendre ou arrêter."
 date: 2026-08-29
 tags: [Automatisation, ROI]
 keywords: ["mesurer le ROI d'une automatisation", "indicateurs de suivi d'une automatisation", "KPI automatisation", "rapport de suivi après lancement", "mesure de référence avant automatisation"]
@@ -49,7 +49,7 @@ Chaque chiffre répond à une question sur le système. Ensemble, ils tiennent d
 | Coût de fonctionnement par tâche | Factures mensuelles ÷ tâches | Si l'économie survit aux factures |
 | Adoption | Tâches passées par le système ÷ total des tâches | Si l'équipe s'en sert |
 
-**Heures réellement gagnées.** Comptez les heures que les gens y passent encore : contrôler ce que le système signale, corriger ses erreurs et traiter des tâches à l'ancienne. Soustrayez-les de la référence. Ne prenez pas l'économie sur un tableau de bord qui multiplie les « tâches traitées » par un nombre de minutes supposé. C'est encore l'estimation, coiffée d'un autre chapeau.
+**Heures réellement gagnées.** Comptez les heures que les gens y passent encore : contrôler ce que le système signale, corriger ses erreurs et traiter des tâches à l'ancienne. Soustrayez-les de la référence. Ne prenez pas l'économie sur un tableau de bord qui multiplie les « tâches traitées » par un nombre de minutes supposé. C'est encore l'estimation, sous un autre déguisement.
 
 **Part traitée sans intervention humaine.** Certaines tâches passent tout droit. D'autres vont à une personne parce que le système n'est pas sûr ou que les règles exigent une vérification. C'est la part automatisable de la formule, désormais mesurée. J'ai expliqué dans [la règle des 60-80 %](/fr/blog/human-in-the-loop) pourquoi elle atteint rarement 100 % et pourquoi il ne faut pas l'y pousser.
 
@@ -71,7 +71,7 @@ La deuxième source, ce sont les factures, qui donnent le coût de fonctionnemen
 
 ## Un exemple avec des chiffres inventés
 
-Reprenons l'entreprise de l'article sur la rentabilité. 3 gestionnaires passent chacun 10 heures par semaine à recopier des commandes des e-mails dans un CRM, à 25 $ de l'heure. Le plan supposait une part automatisable de 70 % : 91 heures et 2 273 $ économisés par mois, et une réalisation à 6 000 $ rentabilisée en 2,6 mois.
+Reprenons l'entreprise de l'article sur la rentabilité. 3 gestionnaires passent chacun 10 heures par semaine à recopier dans un CRM des commandes reçues par e-mail, à 25 $ de l'heure. Le plan supposait une part automatisable de 70 % : 91 heures et 2 273 $ économisés par mois, et une réalisation à 6 000 $ rentabilisée en 2,6 mois.
 
 La référence est de 3 × 10 × 4,33 = 129,9 heures par mois pour 1 300 commandes, soit environ 6 minutes par commande. Voici le mois 2 après le lancement :
 
@@ -112,7 +112,7 @@ Des heures gagnées ne sont pas de l'argent en banque. Dans l'exemple, le salair
 
 Le premier mois est brouillon. Les gens apprennent, on ajuste les règles et on corrige de petits défauts. Jugez le système sur les mois 2 et 3.
 
-Un chiffre qui devient un objectif finit tordu. Si l'on félicite l'équipe pour une forte part traitée sans intervention humaine, les cas douteux cessent d'aller en contrôle, et c'est le taux d'erreur qui paie. Lisez les six ensemble, jamais un seul.
+Un chiffre qui devient un objectif finit faussé. Si l'on félicite l'équipe pour une forte part traitée sans intervention humaine, les cas douteux cessent d'aller en contrôle, et c'est le taux d'erreur qui paie. Lisez les six ensemble, jamais un seul.
 
 Les chiffres ratent aussi ce qui ne s'est jamais produit : le client qui n'est pas parti, l'erreur qui n'a pas été commise. Considérez le résultat comme un minimum.
 

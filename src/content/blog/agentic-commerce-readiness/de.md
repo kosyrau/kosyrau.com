@@ -1,6 +1,6 @@
 ---
 title: "Agentic Commerce: Ihren Onlineshop auf KI-Käufer vorbereiten"
-description: "Einen kleinen Onlineshop auf KI-Einkaufsassistenten vorbereiten: saubere Produktdaten, strukturierte Daten, Richtlinien, Feeds, Bewertungen. Und was warten kann."
+description: "Einen kleinen Onlineshop für KI-Einkaufsassistenten rüsten: saubere Produktdaten, strukturierte Daten, Richtlinien, Feeds, Bewertungen. Und was warten kann."
 date: 2026-05-12
 tags: [E-Commerce, KI]
 keywords: ["Agentic Commerce", "KI-Shopping-Agenten", "ChatGPT Shopping", "Onlineshop für KI optimieren", "Produktfeed optimieren", "strukturierte Daten für Produkte"]
@@ -79,7 +79,7 @@ Bei Shopify füllen Sie die Richtlinienseiten im Adminbereich aus. Auf jeder Pla
 
 ## Feeds, Bewertungen und Crawler
 
-Ein Produktfeed ist eine Datei oder eine Verbindung, die jedes Produkt mit seinen Feldern auflistet und nach Zeitplan an eine Plattform geschickt wird. So gelangt Ihr Katalog in ein System, ohne dass dieses System Ihre Website selbst absuchen muss.
+Ein Produktfeed ist eine Datei oder eine Verbindung, die jedes Produkt mit seinen Feldern auflistet und nach Zeitplan an eine Plattform geschickt wird. So gelangt Ihr Katalog in ein System, ohne dass dieses System Ihre Website selbst crawlen muss.
 
 Bei Google geht der Feed ins Merchant Center, und Google hat erklärt, dort neue Attribute für das Einkaufen im Dialog zu ergänzen. Bei ChatGPT sind Shopify-Händler laut OpenAI bereits über Shopify Catalog abgedeckt. WooCommerce hat im Oktober 2025 erklärt, dass es [mit Stripe an der Unterstützung des Agentic Commerce Protocol arbeitet](https://developer.woocommerce.com/2025/10/03/ai-agentic-commerce-in-woocommerce/). Für einen Woo-Shop ist der Merchant-Center-Feed deshalb heute der praktische erste Schritt. Die weiteren Unterschiede zwischen den Plattformen stehen in meinem [Vergleich Shopify oder WooCommerce](/de/blog/shopify-vs-woocommerce).
 
@@ -91,7 +91,7 @@ Zuletzt: Prüfen Sie die Tür. Eine Datei namens robots.txt sagt Crawlern, was s
 
 ## Eine Katalogprüfung mit erfundenen Zahlen
 
-Nehmen Sie einen Shop mit 300 Produkten. Exportieren Sie den Katalog in eine Tabelle und prüfen Sie jedes Produkt an fünf Punkten.
+Nehmen Sie einen Shop mit 300 Produkten. Exportieren Sie den Katalog in eine Tabelle und prüfen Sie jedes Produkt anhand von fünf Prüfpunkten.
 
 | Prüfpunkt | Produkte mit Mangel | Minuten je Produkt | Stunden |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ Das ist eine realistische erste Woche. Die übrigen 35 Stunden lassen sich auf d
 Manche Arbeit bleibt besser liegen, bis der Boden nicht mehr schwankt.
 
 - **Eine eigene Anbindung an ein Checkout-Protokoll.** Die Plattformen bauen diese Anbindungen für ihre Händler, und die Bedingungen haben sich innerhalb von Monaten geändert. Wenn Sie keine eigene Plattform betreiben, überlassen Sie das Ihrer.
-- **Dienste, die eine Platzierung in einem Assistenten versprechen.** Kein Assistent veröffentlicht, wie er Produkte reiht, also kann niemand einen Platz garantieren.
+- **Dienste, die eine Platzierung in einem Assistenten versprechen.** Kein Assistent veröffentlicht, wie er Produkte rankt, also kann niemand einen Platz garantieren.
 - **Ein Redesign „für Agenten“.** Eine Seite, die für einen Menschen klar ist und saubere Daten enthält, ist für eine Maschine bereits lesbar.
 
 Warten heißt nicht ignorieren. Lesen Sie einmal im Monat die Ankündigungen Ihrer Plattform, und schalten Sie einen neuen Kanal ein, sobald er in dem Adminbereich auftaucht, den Sie ohnehin nutzen.
@@ -122,7 +122,7 @@ Saubere Daten sorgen dafür, dass ein Produkt gefunden werden kann. Sie sorgen n
 
 ![Stich eines Stapels kleiner Apothekerschubladen, eine davon herausgezogen](./4.webp)
 
-Auch die Messung ist dünn. Bei manchen Bestellungen ist ein Assistent als Quelle angegeben, und viele Gespräche, die einen Kauf beeinflusst haben, hinterlassen keine Spur.
+Auch die Messbarkeit ist begrenzt. Bei manchen Bestellungen ist ein Assistent als Quelle angegeben, und viele Gespräche, die einen Kauf beeinflusst haben, hinterlassen keine Spur.
 
 Auch der Standort zählt. Diese Programme sind in den USA gestartet. Ein Shop, der nur in Europa oder Kanada verkauft, merkt deshalb womöglich noch wenig davon.
 
@@ -150,4 +150,4 @@ Laut der Ankündigung von Shopify vom März 2026 werden Händler über Agentic S
 
 Wie sehr, kann außerhalb der Assistenten niemand sagen. Google dokumentiert und nutzt sie, sie machen Preis und Bestand eindeutig, und sie kosten wenig. Ich würde es also tun.
 
-Beginnen Sie mit den 20 Produkten, die sich am besten verkaufen, und prüfen Sie sie an den fünf Punkten. Wenn Sie lieber erst darüber sprechen möchten: Ein Strategiegespräch finden Sie auf [der Leistungsseite](/de/services).
+Beginnen Sie mit den 20 Produkten, die sich am besten verkaufen, und prüfen Sie sie anhand der fünf Prüfpunkte. Wenn Sie lieber erst darüber sprechen möchten: Ein Strategiegespräch finden Sie auf [der Leistungsseite](/de/services).

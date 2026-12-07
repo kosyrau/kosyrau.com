@@ -64,7 +64,7 @@ Después está la parte que nadie anota como función. Cualquier CRM en un sitio
 
 ## Lo que un CRM alquilado sigue haciendo mejor
 
-Productos como HubSpot, Pipedrive y Zoho CRM llevan encima muchos años y muchos ingenieros. Un sistema construido para un solo sitio no compite con eso, y no voy a fingir lo contrario.
+Productos como HubSpot, Pipedrive y Zoho CRM tienen detrás muchos años y muchos ingenieros. Un sistema construido para un solo sitio no compite con eso, y no voy a fingir lo contrario.
 
 Un CRM alquilado y maduro va por delante en estas áreas:
 
@@ -86,14 +86,14 @@ Si se mira solo la suscripción, construir ahorra $160 − $140 = $20 al mes. El
 
 Ahora añada el encaje. Suponga que el CRM alquilado no recibe los pedidos de la tienda de la propia empresa, así que cada vendedor dedica 2 horas a la semana a copiarlos, a un costo de $30 la hora. Suponga que el 70% de ese copiado desaparecería en un sistema construido en torno a la tienda. Con la fórmula de [cómo calcular el retorno de la automatización](/es/blog/automation-payback):
 
-- Horas ahorradas: 4 × 2 × 4.33 × 0.7 = 24.2 horas al mes.
+- Horas ahorradas: 4 × 2 × 4.33 × 0.7 = 24.248 horas al mes.
 - Dinero ahorrado: 24.248 × $30 = $727 al mes.
 - Ganancia total por construir: $727 + $20 = $747 al mes.
 - Plazo de recuperación: $7,000 ÷ $747 = 9.4 meses.
 
 Menos de un año, así que parece un buen candidato. Pero hay una tercera opción. Un conector entre la tienda y el CRM alquilado podría costar $1,500 de configuración y ahorraría los mismos $727 al mes. Su plazo de recuperación es $1,500 ÷ $727 = 2.1 meses.
 
-![Grabado de un cabriolé de alquiler que espera junto al bordillo con el farol encendido](./3.webp)
+![Grabado de un cabriolé de alquiler que espera junto a la acera con el farol encendido](./3.webp)
 
 Esa es la comparación que importa. El rival justo de un CRM a medida es un CRM alquilado más la automatización que cubre sus huecos. Construir gana solo cuando el hueco no se puede cubrir así, o cuando cubrirlo cuesta más que construir.
 

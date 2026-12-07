@@ -1,6 +1,6 @@
 ---
 title: "El camino de un lead: del anuncio a la oportunidad en el CRM"
-description: "Siga a un lead del clic a la venta cerrada: etiquetas UTM, ID de clic, campos ocultos, el registro en el CRM y el informe semanal que dice qué anuncio trajo ventas."
+description: "Siga a un lead del clic a la venta cerrada: UTM, ID de clic, campos ocultos, el registro en el CRM y el informe semanal que dice qué anuncio trajo ventas."
 date: 2026-04-11
 tags: [Marketing, Operaciones]
 keywords: ["seguimiento de leads", "de qué anuncio viene un cliente", "parámetros UTM en el CRM", "importar conversiones offline", "origen de los leads", "atribución de leads"]
@@ -61,12 +61,12 @@ Así que las dos partes hacen trabajos distintos. Los parámetros UTM son para s
 
 Ahora la etiqueta tiene que pasar de la barra de direcciones al formulario. Este es el cambio de manos en el que se rompen la mayoría de las cadenas.
 
-El visitante llega a una página cuya dirección lleva los parámetros UTM y el ID de clic. Lee, pasa a otra página, quizá se va y vuelve al día siguiente. Para cuando rellena el formulario, la dirección está limpia.
+El visitante llega a una página cuya dirección lleva los parámetros UTM y el ID de clic. Lee, pasa a otra página, quizá se va y vuelve al día siguiente. Para cuando llena el formulario, la dirección está limpia.
 
 La solución tiene dos partes pequeñas:
 
 1. **Un script en cada página** lee los parámetros a la llegada y los guarda en el navegador del visitante, en una cookie propia. Es una nota pequeña que su propio sitio guarda en ese navegador.
-2. **Campos ocultos en el formulario.** El formulario tiene campos adicionales que el visitante nunca ve: fuente, medio, campaña, término, contenido, ID de clic y página de destino. Al enviarlo, el script los rellena con los valores guardados, y viajan junto con el nombre y el correo.
+2. **Campos ocultos en el formulario.** El formulario tiene campos adicionales que el visitante nunca ve: fuente, medio, campaña, término, contenido, ID de clic y página de destino. Al enviarlo, el script los llena con los valores guardados, y viajan junto con el nombre y el correo.
 
 Guarde por separado la primera fuente y la más reciente. Un visitante que llegó primero desde un anuncio de Google y volvió una semana después desde un boletín tiene dos respuestas verdaderas, y usted querrá las dos.
 
@@ -126,15 +126,15 @@ La plataforma de anuncios ve solo las tres primeras filas. Vista así, la campa�
 
 El CRM ve el resto. La campaña B cierra 6 de sus 20 leads, es decir, el 30%. La campaña A cierra 3 de 60, el 5%. Cada dólar puesto en B devuelve el doble que un dólar puesto en A.
 
-Sin la etiqueta en cada oportunidad, esta empresa habría llevado su dinero a la campaña que vende la mitad de bien.
+Sin la etiqueta en cada oportunidad, esta empresa habría llevado su dinero a la campaña que vende la mitad que la otra.
 
 ## Lo que rompe la cadena
 
-**Las llamadas telefónicas.** Un visitante que llama en vez de rellenar el formulario no deja campos ocultos. El seguimiento de llamadas, que muestra un número de teléfono distinto a los visitantes de cada fuente, cierra la mayor parte del hueco. La alternativa barata es preguntar a cada persona que llama cómo los conoció y anotar la respuesta en el campo de fuente.
+**Las llamadas telefónicas.** Un visitante que llama en vez de llenar el formulario no deja campos ocultos. El seguimiento de llamadas, que muestra un número de teléfono distinto a los visitantes de cada fuente, cierra la mayor parte del hueco. La alternativa barata es preguntar a cada persona que llama cómo los conoció y anotar la respuesta en el campo de fuente.
 
-**Varios dispositivos.** Alguien hace clic en el anuncio desde el teléfono a la hora de comer y rellena el formulario en un portátil por la noche. El portátil nunca vio el ID de clic. El cotejo por correo con hash recupera algunos de estos casos. El resto aparece como visitas directas.
+**Varios dispositivos.** Alguien hace clic en el anuncio desde el teléfono a la hora de comer y llena el formulario en una laptop por la noche. La laptop nunca vio el ID de clic. El cotejo por correo con hash recupera algunos de estos casos. El resto aparece como visitas directas.
 
-![Grabado de una pesada cadena de hierro con un eslabón roto sobre un suelo de piedra](./4.webp)
+![Grabado de una pesada cadena de hierro con un eslabón roto sobre un piso de piedra](./4.webp)
 
 **Las cookies de vida corta.** Los navegadores limitan cuánto tiempo puede recordar cosas el script de un sitio. La prevención de seguimiento de Safari [limita a siete días las cookies escritas por scripts](https://webkit.org/blog/8613/intelligent-tracking-prevention-2-1/) desde 2019, y acorta aún más ese plazo para algunos enlaces de anuncios. Un lead que vuelve a las 2 semanas puede llegar sin etiqueta.
 

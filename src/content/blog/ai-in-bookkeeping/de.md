@@ -14,11 +14,11 @@ Buchhaltung besteht vor allem aus Regeln und ist deshalb ein guter Kandidat für
 
 Die Woche eines Buchhalters enthält 2 sehr verschiedene Arten von Arbeit.
 
-Die erste ist Abschreiben. Eine Lieferantenrechnung kommt an, und jemand überträgt Lieferant, Datum, Beträge und Steuer in die Buchhaltungssoftware. Auf dem Kontoauszug erscheint eine Zahlung, und jemand sucht die Rechnung, die sie begleicht. Die Antwort steht schon auf dem Papier, und die Arbeit besteht darin, sie zu übertragen.
+Die erste ist Abtippen. Eine Lieferantenrechnung kommt an, und jemand überträgt Lieferant, Datum, Beträge und Steuer in die Buchhaltungssoftware. Auf dem Kontoauszug erscheint eine Zahlung, und jemand sucht die Rechnung, die sie begleicht. Die Antwort steht schon auf dem Papier, und die Arbeit besteht darin, sie zu übertragen.
 
 Die zweite ist Urteilen: ob ein Laptop Aufwand ist oder Anlagevermögen, ob eine Zahlung in dieses Jahr gehört, ob sich Kosten überhaupt absetzen lassen. Hier steht die Antwort nicht auf dem Papier. Sie kommt aus Regeln, aus Erfahrung und am Ende von einem Menschen, der unterschreibt.
 
-Im Kontor des 19. Jahrhunderts gab es dieselbe Teilung. Schreiber übertrugen den ganzen Tag Buchungen, und ein Hauptbuchhalter stand für die Bücher gerade. KI ändert, wer abschreibt. Sie ändert nicht, wer geradesteht.
+Im Kontor des 19. Jahrhunderts gab es dieselbe Teilung. Schreiber übertrugen den ganzen Tag Buchungen, und ein Hauptbuchhalter stand für die Bücher gerade. KI ändert, wer abtippt. Sie ändert nicht, wer geradesteht.
 
 Ich baue [Accountant AI](/de/work/accountant-ai), eine Plattform, die die Buchhaltung für Unternehmen in Belarus automatisiert: Belege, Bankumsätze, Berichte und Steuern. Sie ist in Entwicklung, das Folgende ist also meine Sicht auf das Problem und kein Bericht über Ergebnisse.
 
@@ -106,7 +106,7 @@ Vertrauen entsteht in Etappen, und ein Quartal ist dafür ein vernünftiger Zeit
 
 Sagen Sie dem Buchhalter früh, was sich an seiner Arbeit ändert. Wer bisher getippt hat, prüft jetzt und weiß besser als jeder andere, wo der alte Prozess seine Ausnahmen versteckt hat. Aus seinen Korrekturen lernt das System.
 
-Eine Warnung: Tauschen Sie nicht im selben Quartal die Buchhaltungssoftware aus und führen KI ein. Wenn die Zahlen nicht übereinstimmen, wissen Sie nicht, welche Änderung der Grund war.
+Eine Warnung: Wechseln Sie die Buchhaltungssoftware nicht im selben Quartal, in dem Sie KI einführen. Wenn die Zahlen nicht übereinstimmen, wissen Sie nicht, welche Änderung der Grund war.
 
 ## Ein Beispiel mit erfundenen Zahlen
 

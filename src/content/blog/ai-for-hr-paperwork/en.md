@@ -79,7 +79,7 @@ Put the review where the HR team already works. If drafts arrive in a separate t
 
 Take a company with 2 HR specialists. Each spends 10 hours a week on routine documents, their time costs $30 an hour, and a trial on real documents shows that 60% of the work can be prepared by a system. The formula is the one from [how to calculate the payback of automation](/blog/automation-payback).
 
-- Hours saved: 2 × 10 × 4.33 × 0.6 = 52 hours a month.
+- Hours saved: 2 × 10 × 4.33 × 0.6 = 51.96 hours a month.
 - Money saved: 51.96 × $30 = $1,559 a month.
 - Running costs for AI usage, hosting and library updates: $150 a month, which leaves $1,409.
 - A $6,000 system pays for itself in $6,000 ÷ $1,409 = 4.3 months.

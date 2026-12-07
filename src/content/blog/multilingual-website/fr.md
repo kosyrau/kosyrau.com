@@ -139,7 +139,7 @@ Il ne peut pas servir le client. Si quelqu'un vous écrit en français et que la
 
 Il ne se positionne pas tout seul dans les résultats de recherche. Hreflang aide Google à choisir quelle version montrer, et chaque langue doit encore gagner ses propres visiteurs.
 
-Il ne couvre pas les exigences locales. Certains pays attendent des pages juridiques, des moyens de paiement ou des conditions pour les consommateurs bien précis, et c'est une question pour un professionnel sur place.
+Il ne couvre pas les exigences locales. Certains pays attendent des pages juridiques, des moyens de paiement ou des conditions de vente bien précis, et c'est une question pour un professionnel sur place.
 
 ## Une règle de décision
 

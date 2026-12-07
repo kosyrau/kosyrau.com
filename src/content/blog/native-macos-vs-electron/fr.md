@@ -106,7 +106,7 @@ Ajoutez Windows, et le tableau se retourne. Electron demande peut-être 2 semain
 | | Mac App Store | En direct |
 | --- | --- | --- |
 | Frais la 1re année | 15 % = 6 525 $ | 5 % + 0,50 $ par vente = 2 925 $ |
-| Construction unique des licences et des mises à jour | 0 $ | 2 semaines = 6 000 $ |
+| Développement ponctuel des licences et des mises à jour | 0 $ | 2 semaines = 6 000 $ |
 | Reste la 1re année | 36 975 $ | 34 575 $ |
 | Reste la 2e année, mêmes ventes | 36 975 $ | 40 575 $ |
 
@@ -138,7 +138,7 @@ Choisissez le **Mac App Store** quand l'application tient dans la sandbox et que
 
 ### Electron est-il mauvais pour les applications Mac ?
 
-Non. Des produits connus sont construits avec. Il coûte en général plus de mémoire et donne une impression moins native, et il le rembourse par un seul code pour plusieurs systèmes. Que l'échange soit bon ou non dépend du produit.
+Non. Des produits connus sont construits avec. Il coûte en général plus de mémoire et donne une impression moins native, et il compense cela par un seul code pour plusieurs systèmes. Que le compromis soit bon ou non dépend du produit.
 
 ### Une application Electron peut-elle être vendue sur le Mac App Store ?
 

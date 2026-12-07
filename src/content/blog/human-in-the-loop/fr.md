@@ -1,6 +1,6 @@
 ---
 title: "La règle des 60-80 % : ce que l'automatisation laisse aux humains"
-description: "Prévoyez la part humaine d'une automatisation : qui vérifie, comment passe le relais, combien d'heures restent et pourquoi viser 100 % coûte plus qu'il ne rapporte."
+description: "Prévoyez la part humaine d'une automatisation : qui vérifie, le passage de relais, les heures restantes et pourquoi viser 100 % coûte plus qu'il ne rapporte."
 date: 2026-04-19
 tags: [Automatisation, Agents IA]
 keywords: ["humain dans la boucle", "human in the loop", "quelle part d'un processus automatiser", "file de vérification IA", "seuil de confiance IA", "gérer les exceptions en automatisation"]
@@ -14,7 +14,7 @@ Une automatisation réaliste prend en charge 60 à 80 % d'une tâche fondée su
 
 Toute tâche de routine est un mélange de cas. La plupart sont propres : le document contient tous les champs, le client est connu, les montants tombent juste. Une minorité ne l'est pas : il manque une page, le fournisseur a changé de modèle, deux règles se contredisent.
 
-Les cas propres coûtent peu à automatiser, car une seule règle en couvre des milliers. Les cas désordonnés coûtent cher, car chaque sorte demande sa propre règle, et les sortes sont nombreuses, chacune rare.
+Les cas propres coûtent peu à automatiser, car une seule règle en couvre des milliers. Les cas désordonnés coûtent cher, car chaque type de cas demande sa propre règle, et ces types sont nombreux, chacun étant rare.
 
 Une illustration inventée : sur 1 000 factures fournisseurs, 700 viennent de 20 fournisseurs réguliers dont la mise en page ne change jamais. Les 300 autres viennent de 150 fournisseurs qui en envoient 2 chacun. Le premier groupe demande 20 règles. Le second en demanderait 150.
 
@@ -35,7 +35,7 @@ Quatre sortes de travail restent dessus, et ce sont des tâches différentes.
 | Décisions lourdes de conséquences | Les étapes où une erreur coûte de l'argent, de la confiance ou un problème juridique | Valider un remboursement, signer une déclaration |
 | Responsabilité | Surveiller les chiffres et mettre les règles à jour | Un fournisseur change son modèle de facture |
 
-La quatrième ligne est celle que la plupart des plans oublient. Une automatisation est une petite machine dont quelqu'un doit s'occuper. Sans responsable, elle se décale peu à peu de l'entreprise qui l'entoure.
+La quatrième ligne est celle que la plupart des plans oublient. Une automatisation est une petite machine dont quelqu'un doit s'occuper. Sans responsable, elle cesse peu à peu d'être en phase avec l'entreprise qui l'entoure.
 
 Je dirige un centre de certification, [BelCert](/fr/work/belcert). L'IA y prépare les documents, et je m'en sers moi-même. Pour ce genre de travail, ma règle est simple : la machine prépare, et une personne répond du résultat.
 
@@ -116,7 +116,7 @@ Le chantier ne finit jamais. Les premiers 70 % des cas ont demandé quelques r�
 
 ![Gravure d'une échelle en bois contre un mur de briques, qui s'arrête avant le sommet](./4.webp)
 
-Le système se met à deviner. Sans chemin vers une personne, un cas qui n'entre dans aucune règle doit quand même aller quelque part : il est donc forcé dans la plus proche. Ces erreurs sont silencieuses. Elles peuvent ressortir des semaines plus tard sous la forme d'une réclamation client ou d'un paiement erroné.
+Le système se met à deviner. Sans chemin vers une personne, un cas qui n'entre dans aucune règle doit quand même aller quelque part : il est donc casé de force dans la plus proche. Ces erreurs sont silencieuses. Elles peuvent ressortir des semaines plus tard sous la forme d'une réclamation client ou d'un paiement erroné.
 
 Les gens cessent de regarder. Quand un système a raison la plupart du temps, les personnes qui vérifient se mettent à valider sans lire. L'effet est assez connu pour que l'AI Act de l'UE le nomme : l'[article 14](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14) demande que les personnes qui supervisent des systèmes d'IA à haut risque restent conscientes du « biais d'automatisation », la tendance à se fier excessivement aux résultats.
 
@@ -140,7 +140,7 @@ Automatisez une tâche quand vous pouvez écrire trois choses sur une page : qu
 
 Si vous ne pouvez pas nommer la personne qui vérifie, vous n'êtes pas prêt, aussi bonne que soit la technologie.
 
-N'augmentez la part automatisée que sur preuves : un contrôle qui n'a rien attrapé en un mois, ou 300 échantillons sans erreur d'affilée. Ne l'augmentez jamais parce que la file est pénible.
+N'augmentez la part automatisée que preuves à l'appui : un contrôle qui n'a rien attrapé en un mois, ou 300 échantillons sans erreur d'affilée. Ne l'augmentez jamais parce que la file est pénible.
 
 ## Questions fréquentes
 

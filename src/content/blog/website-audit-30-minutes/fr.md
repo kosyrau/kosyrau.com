@@ -78,7 +78,7 @@ La dernière question est ce que le lead emporte avec lui. Si la demande arrive 
 
 Sans mesure, chaque décision ultérieure est une supposition. Ce contrôle comporte quatre parties.
 
-1. **La mesure d'audience est installée une seule fois.** Deux copies de la même balise comptent chaque visite deux fois, et les rapports ont meilleure mine que les affaires.
+1. **La mesure d'audience est installée une seule fois.** Deux copies de la même balise comptent chaque visite deux fois, et les rapports sont plus flatteurs que la réalité des affaires.
 2. **Les conversions sont définies.** Une conversion est l'action que vous voulez : un formulaire envoyé, un lien d'appel touché, un achat. Si la mesure d'audience ne compte que les pages vues, elle ne peut pas distinguer une bonne page d'une page fréquentée.
 3. **Les plateformes publicitaires reçoivent la conversion.** Sinon, le système publicitaire optimise pour les clics. La configuration côté Meta est décrite dans [le suivi Meta Ads](/fr/blog/meta-ads-tracking).
 4. **Le bandeau de consentement fait ce qu'il dit.** Je clique sur « refuser » et je regarde si les balises s'arrêtent vraiment.
@@ -99,7 +99,7 @@ Deuxièmement, les titres. Chaque page a besoin de son propre titre, qui décrit
 
 Troisièmement, je demande qui peut se connecter à la Search Console, l'outil gratuit de Google qui montre comment le site apparaît dans la recherche. Si personne dans l'entreprise ne le peut, le constat est là. La fonction Inspection de l'URL de l'outil répond à la question de l'indexation pour n'importe quelle page.
 
-Quatrièmement, je cherche un « noindex » oublié. C'est une instruction dans le code de la page qui dit aux moteurs de recherche de ne pas s'approcher, souvent activée pendant la construction d'un site. Si personne ne la désactive au lancement, le site a l'air terminé et Google ne le référence jamais.
+Quatrièmement, je cherche un « noindex » oublié. C'est une instruction dans le code de la page qui dit aux moteurs de recherche de passer leur chemin, souvent activée pendant la construction d'un site. Si personne ne la désactive au lancement, le site a l'air terminé et Google ne le référence jamais.
 
 ## La confiance
 
@@ -127,7 +127,7 @@ Les deux autres coûtent de l'argent aussi, mais personne ne peut dire combien, 
 
 ## Ce que 30 minutes ne peuvent pas montrer
 
-La revue est un tri. Elle vous dit où regarder de plus près, et elle reste muette sur plusieurs choses.
+La revue est un premier tri. Elle vous dit où regarder de plus près, et elle reste muette sur plusieurs choses.
 
 Elle n'a aucun chiffre de l'intérieur. Les taux de conversion, le coût par lead et les pages où les gens partent demandent tous un accès à la mesure d'audience et aux comptes publicitaires.
 

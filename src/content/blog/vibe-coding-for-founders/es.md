@@ -14,7 +14,7 @@ Hoy puede describir una aplicación con palabras corrientes y tener software que
 
 La expresión viene de una publicación del investigador de IA Andrej Karpathy, de febrero de 2025. Describió [una nueva forma de programar](https://x.com/karpathy/status/1886192184808149383) en la que usted le dice a la IA lo que quiere, acepta lo que escribe y deja de leer el código. En noviembre, el Collins Dictionary ya había elegido “vibe coding” como su [palabra del año 2025](https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/).
 
-Desde entonces el término se ha estirado, y hoy se usa para 2 cosas distintas.
+Desde entonces el término se ha ampliado, y hoy se usa para 2 cosas distintas.
 
 - El sentido original: construir software sin leer el código.
 - El sentido amplio: cualquier desarrollo con mucha ayuda de IA, incluido el de ingenieros que revisan cada línea.
@@ -29,7 +29,7 @@ Cuatro tipos de cosas salen bien.
 
 **Prototipos.** Una versión de su idea que un cliente puede recorrer con clics. Responde la pregunta que una presentación no puede responder: si la gente entiende el producto y lo quiere.
 
-**Herramientas internas.** Un panel sobre una hoja de cálculo, una calculadora de presupuestos, un formulario que genera un informe. Tiene 5 usuarios, conocen sus manías y, si se rompe, se lo dicen en el almuerzo.
+**Herramientas internas.** Un panel sobre una hoja de cálculo, una calculadora de cotizaciones, un formulario que genera un informe. Tiene 5 usuarios, conocen sus manías y, si se rompe, se lo dicen en el almuerzo.
 
 **Páginas de aterrizaje.** Una página que explica una oferta y recoge una dirección de correo. Los sitios más grandes son otro presupuesto, y de eso hablé en [cuánto cuesta el sitio web de una pequeña empresa en 2026](/es/blog/website-cost-2026).
 
@@ -39,7 +39,7 @@ Los 4 comparten un perfil. La cosa es pequeña, tiene pocos usuarios, no guarda 
 
 Un prototipo vale más cuando se construye para responder una sola pregunta. Decida primero la pregunta, por ejemplo si los clientes pagarán un depósito en línea. Construya solo lo que la pone a prueba y póngalo delante de 10 clientes reales.
 
-Una comparación que me resulta útil es la de un cobertizo de jardín y una casa. Un cobertizo se monta con un kit en un fin de semana, y cumple su función. Una casa parece un cobertizo más grande, pero tiene cimientos, instalación eléctrica y fontanería que un profesional habilitado ha aprobado con su firma. La diferencia está en lo que no se ve desde la calle.
+Una comparación que me resulta útil es la de un cobertizo de jardín y una casa. Un cobertizo se monta con un kit en un fin de semana, y cumple su función. Una casa parece un cobertizo más grande, pero tiene cimientos, instalación eléctrica y plomería que un profesional habilitado ha aprobado con su firma. La diferencia está en lo que no se ve desde la calle.
 
 ![Grabado de un pequeño cobertizo de jardín de madera con la puerta entreabierta y una carretilla](./1.webp)
 
@@ -151,11 +151,11 @@ Sí, si es un prototipo o una herramienta interna. Las herramientas producen una
 
 ### ¿Es seguro lanzar software hecho con vibe coding?
 
-Depende de lo que toque el software. Una página de aterrizaje o una calculadora son de bajo riesgo. Una aplicación con inicios de sesión, pagos o datos personales necesita la lista de arriba y la revisión de un ingeniero, porque el código que funciona puede ser inseguro igualmente.
+Depende de lo que toque el software. Una página de aterrizaje o una calculadora son de bajo riesgo. Una aplicación con inicios de sesión, pagos o datos personales necesita la lista de arriba y la revisión de un ingeniero, porque el código que funciona puede seguir siendo inseguro.
 
 ### ¿Cuánto cuesta convertir un prototipo de IA en un producto real?
 
-Depende de si el código se revisa o se reconstruye. En el ejemplo inventado de arriba, una revisión con correcciones salió por $2,700 y una reconstrucción por $9,000. Las cifras reales dependen del alcance, así que pida un presupuesto cerrado sobre una lista de funciones por escrito.
+Depende de si el código se revisa o se reconstruye. En el ejemplo inventado de arriba, una revisión con correcciones salió por $2,700 y una reconstrucción por $9,000. Las cifras reales dependen del alcance, así que pida una cotización cerrada sobre una lista de funciones por escrito.
 
 ### ¿Reemplazará la IA a los desarrolladores en las startups?
 

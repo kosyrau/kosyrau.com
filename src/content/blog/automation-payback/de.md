@@ -3,7 +3,7 @@ title: So berechnen Sie die Amortisation einer Automatisierung
 description: Eine Formel mit vier Zahlen zeigt, ob sich die Automatisierung eines Prozesses lohnt, bevor Sie Geld ausgeben.
 date: 2026-12-06
 tags: [Automatisierung, ROI]
-keywords: ["Amortisation von Automatisierung", "ROI der Automatisierung", "Amortisationszeit berechnen", "Automatisierungs-ROI-Rechner"]
+keywords: ["Amortisation von Automatisierung", "ROI der Automatisierung", "Amortisationszeit berechnen", "ROI-Rechner Automatisierung"]
 cover: ./cover.webp
 coverAlt: "Stich eines Schreibers im Kontor, der Münzen auf einer Messingwaage wiegt"
 ---
@@ -33,7 +33,7 @@ Amortisationszeit = Kosten der Umsetzung ÷ Ersparnis pro Monat.
 
 Drei Mitarbeiter verbringen jeweils 10 Stunden pro Woche damit, Bestellungen aus E-Mails in ein CRM zu übertragen. Ihre Zeit kostet 25 $ pro Stunde, und 70 Prozent der Aufgabe lassen sich automatisieren.
 
-- Gesparte Stunden: 3 × 10 × 4,33 × 0,7 = 91 Stunden im Monat.
+- Gesparte Stunden: 3 × 10 × 4,33 × 0,7 = 90,93 Stunden im Monat.
 - Ersparnis: 90,93 × 25 $ = 2.273 $ im Monat.
 - Ein System für 6.000 $ macht sich in 2,6 Monaten bezahlt.
 

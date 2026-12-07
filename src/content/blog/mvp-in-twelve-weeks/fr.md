@@ -51,7 +51,7 @@ La page d'administration est la première candidate à la coupe, et je la garde.
 
 ![Gravure d'un sécateur posé à côté d'un tas de branches coupées et d'un arbre taillé](./1.webp)
 
-Couper est inconfortable, parce que chaque ligne de droite était la préférée de quelqu'un. Il est utile de se rappeler que la colonne de droite est une file d'attente, dont l'ordre sera décidé plus tard par des gens qui ont payé.
+Couper est inconfortable, parce que chaque élément de droite était le préféré de quelqu'un. Il est utile de se rappeler que la colonne de droite est une file d'attente, dont l'ordre sera décidé plus tard par des gens qui ont payé.
 
 ### Un exemple avec des chiffres inventés
 
@@ -83,7 +83,7 @@ Le même exemple montre ce que le test cherche. Disons que la réalisation coût
 
 ## Le plan semaine par semaine
 
-Mon AI Product Build dure de 6 à 12 semaines, avec un prix fixe convenu avant le début du travail. Les étapes sont les mêmes aux deux bouts de la fourchette. Une fonction principale plus difficile allonge le milieu.
+Mon Développement de produit IA dure de 6 à 12 semaines, avec un prix fixe convenu avant le début du travail. Les étapes sont les mêmes aux deux bouts de la fourchette. Une fonction principale plus difficile allonge le milieu.
 
 | Réalisation en 6 semaines | Réalisation en 12 semaines | Ce qui se passe | Ce que vous voyez à la fin |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Pour un produit avec un utilisateur, une tâche et un chemin vers le paiement, 6
 
 ### Combien coûte un MVP ?
 
-Mon AI Product Build commence à 9 000 $, et le prix est fixé avant le début du travail. Ailleurs, les offres varient beaucoup. Comparez donc ce qui est inclus : qui possède le code et les comptes après le dernier paiement, et si le paiement, les statistiques et une page d'administration font partie du périmètre.
+Mon Développement de produit IA commence à 9 000 $, et le prix est fixé avant le début du travail. Ailleurs, les offres varient beaucoup. Comparez donc ce qui est inclus : qui possède le code et les comptes après le dernier paiement, et si le paiement, les statistiques et une page d'administration font partie du périmètre.
 
 ### Quelles fonctions un MVP doit-il avoir ?
 
@@ -163,4 +163,4 @@ Les outils no-code sont un bon moyen de tester la demande quand la tâche peut �
 
 ## L'étape suivante
 
-Le périmètre, les étapes et les prix de l'AI Product Build sont sur la [page Services](/fr/services).
+Le périmètre, les étapes et les prix du Développement de produit IA sont sur la [page Services](/fr/services).

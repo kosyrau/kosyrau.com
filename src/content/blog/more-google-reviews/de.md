@@ -27,7 +27,7 @@ Googles [Richtlinie für Inhalte auf Maps](https://support.google.com/contributi
 | Bewertungsquoten für Mitarbeiter oder Vorgaben, was in einer Bewertung stehen soll | Nicht erlaubt |
 | Bewertungen von Mitarbeitern, früheren Mitarbeitern, Verwandten oder Wettbewerbern | Nicht erlaubt |
 
-Zwei Zeilen erwischen ehrliche Unternehmen am häufigsten. Die erste ist der Anreiz. Es spielt keine Rolle, dass Sie um „irgendeine Bewertung, gut oder schlecht“ bitten: Eine Belohnung für das Veröffentlichen ist an sich verboten.
+Über zwei Zeilen stolpern ehrliche Unternehmen am häufigsten. Die erste ist der Anreiz. Es spielt keine Rolle, dass Sie um „irgendeine Bewertung, gut oder schlecht“ bitten: Eine Belohnung für das Veröffentlichen ist an sich verboten.
 
 Die zweite ist als Review Gating bekannt. Eine Umfrage fragt „Wie waren wir?“ und schickt dann alle, die mit 5 antworten, zu Google und die anderen zu einem internen Feedbackformular. Das wirkt vernünftig, und es ist genau das selektive Fragen, das die Richtlinie verbietet.
 

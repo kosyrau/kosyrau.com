@@ -1,6 +1,6 @@
 ---
 title: "Coolify: aplicaciones en producción en un servidor alquilado"
-description: "Qué hace Coolify, cómo montar un servidor alquilado con despliegue en cada push, volúmenes y copias de seguridad, y cuándo conviene más una plataforma gestionada."
+description: "Qué hace Coolify, cómo montar un servidor alquilado con despliegue en cada push, volúmenes y copias de seguridad, y cuándo conviene una plataforma gestionada."
 date: 2026-11-06
 tags: [Desarrollo, Herramientas]
 keywords: ["Coolify", "alojamiento propio con Coolify", "Coolify o Vercel", "PaaS autoalojado", "desplegar una aplicación Docker en un VPS", "alternativa a Heroku"]
@@ -12,9 +12,9 @@ Toda aplicación que usted lanza necesita un lugar donde funcionar. Lo habitual 
 
 ## Qué es Coolify
 
-[Coolify](https://coolify.io/docs/get-started/introduction) se describe a sí mismo como una plataforma de código abierto y autoalojable para desplegar y gestionar aplicaciones, bases de datos y servicios. Dicho en simple, es un panel de control que usted instala en un servidor que alquila, y hace el trabajo rutinario que de otro modo haría por usted una empresa de hosting.
+[Coolify](https://coolify.io/docs/get-started/introduction) se describe a sí mismo como una plataforma de código abierto y autoalojable para desplegar y gestionar aplicaciones, bases de datos y servicios. Dicho de forma sencilla, es un panel de control que usted instala en un servidor que alquila, y hace el trabajo rutinario que de otro modo haría por usted una empresa de hosting.
 
-Un servidor aquí es una computadora en un centro de datos que se alquila por mes. Por sí solo es una máquina vacía con una línea de comandos. Coolify le pone un panel en el navegador, donde usted conecta un repositorio de código, pulsa desplegar y obtiene un sitio web que funciona con HTTPS, el candado de la barra de direcciones.
+Un servidor aquí es una computadora en un centro de datos que se alquila por mes. Por sí solo es una máquina vacía con una línea de comandos. Coolify le pone un panel en el navegador, donde usted conecta un repositorio de código, presiona desplegar y obtiene un sitio web que funciona con HTTPS, el candado de la barra de direcciones.
 
 La imagen que uso es la de un edificio alquilado. Una plataforma gestionada es una oficina con servicios: todo está hecho y el precio es por escritorio. Un servidor desnudo es un local vacío con un juego de llaves. Coolify es un conserje que usted instala en el local vacío, uno que sabe dejar entrar a los inquilinos, cambiar las cerraduras y mantener las luces encendidas.
 
@@ -49,7 +49,7 @@ Un montaje de producción en un solo servidor tiene siete partes. Ninguna es ex�
 1. **Un servidor.** Alquile un servidor Linux a cualquier proveedor. La [guía de instalación](https://coolify.io/docs/get-started/installation) indica como mínimo 2 núcleos de CPU, 2 GB de memoria y 10 GB de disco libre, y advierte que hay que vigilar los recursos cuando las aplicaciones se construyen en la misma máquina. Yo tomaría más que el mínimo, porque las construcciones y las aplicaciones en marcha lo comparten.
 2. **El propio Coolify.** La instalación es un solo script que usted ejecuta en el servidor. Cuando termina, abre el panel en un navegador y crea la cuenta de administrador. Hágalo de inmediato: la guía advierte que quien llegue primero a la página de registro se convierte en el administrador.
 3. **Un dominio.** Apunte su dominio al servidor con un registro DNS. El DNS es la libreta de direcciones de internet: les dice a los navegadores qué máquina responde por su nombre.
-4. **Cloudflare delante.** Con un registro en modo proxy, [Cloudflare se sitúa entre sus visitantes y su servidor](https://developers.cloudflare.com/dns/proxy-status/) y responde con sus propias direcciones en lugar de las suyas. Los archivos estáticos se pueden guardar en caché cerca del visitante, y una avalancha de tráfico basura se topa primero con Cloudflare. Elija el ajuste que además cifra y verifica el tramo entre Cloudflare y su servidor.
+4. **Cloudflare delante.** Con un registro en modo proxy, [Cloudflare se sitúa entre sus visitantes y su servidor](https://developers.cloudflare.com/dns/proxy-status/) y responde con sus propias direcciones en lugar de las de usted. Los archivos estáticos se pueden guardar en caché cerca del visitante, y una avalancha de tráfico basura se topa primero con Cloudflare. Elija el ajuste que además cifra y verifica el tramo entre Cloudflare y su servidor.
 5. **Una construcción con Docker.** Un contenedor es una caja sellada que guarda su aplicación y todo lo que necesita para funcionar. Un Dockerfile es la receta de esa caja, y se guarda en el repositorio junto al código. Coolify puede desplegar desde un repositorio Git, un Dockerfile, un archivo Docker Compose o una imagen ya construida. El Dockerfile es mi opción por defecto, porque la misma receta produce la misma caja en una laptop y en el servidor.
 6. **Despliegue en cada push.** Conecte el repositorio mediante la integración de Coolify con GitHub y active el despliegue automático. A partir de ahí, enviar un cambio a la rama principal inicia una construcción y sustituye la versión en marcha. Nadie entra al servidor para publicar.
 7. **Volúmenes y copias de seguridad.** Esta es la parte que la gente se salta, así que tiene su propia sección.
@@ -75,7 +75,7 @@ Mi lista de verificación para los datos:
 - cada carpeta en la que la aplicación escribe está en un volumen, y hay una lista de ellas;
 - cada base de datos tiene una copia de seguridad programada, al menos diaria;
 - una copia de cada respaldo sale del servidor hacia un almacenamiento en otro proveedor;
-- las instantáneas del servidor que ofrece el proveedor de hosting están activadas como segunda red;
+- las instantáneas del servidor que ofrece el proveedor de hosting están activadas como segunda red de seguridad;
 - una vez por trimestre alguien restaura una copia en una máquina de pruebas y abre la aplicación.
 
 La última línea es la que cuenta. Una copia de seguridad que usted nunca ha restaurado es una esperanza.

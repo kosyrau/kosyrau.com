@@ -44,7 +44,7 @@ Manche Anrufe sollten das Skript des Agenten nie erreichen.
 
 **Schlechte Verbindungen.** Wind, Verkehr oder eine Freisprechanlage im Transporter stören die Spracherkennung, und das Symptom ist ein falscher Name oder eine falsche Adresse im Eintrag. Die Angaben vorzulesen und per SMS zu bestätigen, fängt das meiste ab, aber nicht alles.
 
-**Preise, für die man den Auftrag sehen muss.** Ein Sprachmodell kann mit überzeugter Stimme etwas Unwahres sagen. Die sichere Bauweise gibt dem Agenten eine schriftliche Liste dessen, was er über Preise, Einsatzgebiete und Zeiten sagen darf, und einen festen Satz für alles andere: „Das lasse ich vom Büro bestätigen.“
+**Preise, für die man den Auftrag sehen muss.** Ein Sprachmodell kann mit überzeugter Stimme etwas Unwahres sagen. Die sichere Lösung gibt dem Agenten eine schriftliche Liste dessen, was er über Preise, Einsatzgebiete und Zeiten sagen darf, und einen festen Satz für alles andere: „Das lasse ich vom Büro bestätigen.“
 
 ## Der Wert eines verpassten Anrufs
 
@@ -94,7 +94,7 @@ Verkleinern Sie nun den Betrieb auf 20 verpasste Anrufe im Monat. Mit den Anteil
 
 Sagen Sie Anrufern im ersten Satz, dass sie mit einer KI sprechen. „Hier ist der automatische Assistent des Sanitärbüros. Ich kann einen Termin buchen oder eine Nachricht aufnehmen“ genügt, und niemand fühlt sich mitten im Gespräch getäuscht.
 
-An manchen Orten ist das nicht nur Höflichkeit, sondern auch eine Rechtsfrage. Der AI Act der EU enthält eine Transparenzregel: Menschen [sollen darauf hingewiesen werden, dass sie es mit einer Maschine zu tun haben](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), und die Europäische Kommission nennt für das Inkrafttreten dieser Regeln den August 2026.
+An manchen Orten ist das nicht nur Höflichkeit, sondern auch eine Rechtsfrage. Der AI Act der EU enthält eine Transparenzregel: Menschen [sollen darauf hingewiesen werden, dass sie es mit einer Maschine zu tun haben](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), und laut Europäischer Kommission gelten diese Regeln ab August 2026.
 
 ![Stich eines silbernen Tabletts mit einem Fächer leerer Visitenkarten](./3.webp)
 

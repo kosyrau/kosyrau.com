@@ -1,6 +1,6 @@
 ---
 title: "Le parcours d'un lead : du clic sur l'annonce au CRM"
-description: "Suivez un lead du clic à la vente conclue : paramètres UTM, identifiant de clic, champs cachés, fiche CRM et rapport hebdomadaire qui montre quelle annonce a payé."
+description: "Suivez un lead du clic à la vente : paramètres UTM, identifiant de clic, champs cachés, fiche CRM et rapport hebdomadaire qui montre quelle annonce a rapporté."
 date: 2026-04-11
 tags: [Marketing, Opérations]
 keywords: ["suivi des leads", "suivre un lead du clic à la vente", "paramètres UTM dans le CRM", "suivi des conversions hors ligne", "attribution de la source des leads", "quelle publicité a amené le client"]
@@ -55,7 +55,7 @@ Vous ne pouvez rien lire vous-même dans ce code. Son intérêt, c'est que la pl
 
 ![Gravure d'une étiquette à bagage vierge attachée par une ficelle à la poignée d'une malle en cuir](./1.webp)
 
-Les deux parties n'ont donc pas le même travail. Les paramètres UTM servent à vos rapports, dans des mots que vous avez choisis. L'identifiant de clic sert à la conversation avec la plateforme publicitaire, dans un code qu'elle a choisi.
+Les deux parties n'ont donc pas le même rôle. Les paramètres UTM servent à vos rapports, dans des mots que vous avez choisis. L'identifiant de clic sert à la conversation avec la plateforme publicitaire, dans un code qu'elle a choisi.
 
 ## Les champs cachés du formulaire
 
@@ -88,7 +88,7 @@ La vitesse a sa place ici aussi. Un lead à l'étiquette parfaite ne vaut pas gr
 
 ## Le chemin du retour vers la plateforme publicitaire
 
-Les plateformes publicitaires optimisent sur ce que vous leur signalez. Si la seule chose que vous signalez est « formulaire envoyé », elles vous trouvent davantage de gens qui envoient des formulaires. Si vous signalez quels leads sont devenus clients, elles peuvent chercher davantage de gens qui ressemblent aux clients.
+Les plateformes publicitaires optimisent en fonction de ce que vous leur signalez. Si la seule chose que vous signalez est « formulaire envoyé », elles vous trouvent davantage de gens qui envoient des formulaires. Si vous signalez quels leads sont devenus clients, elles peuvent chercher davantage de gens qui ressemblent aux clients.
 
 Renvoyer les ventes à la plateforme s'appelle l'importation des conversions hors connexion. Quand une affaire atteint une étape que vous choisissez, par exemple « qualifiée » ou « gagnée », votre système envoie à la plateforme l'identifiant de clic, la date et le montant.
 
@@ -168,7 +168,7 @@ Captez les paramètres UTM et l'identifiant de clic à l'arrivée du visiteur, e
 
 Non. Ils font partie de l'adresse de la première page et disparaissent au clic suivant. C'est pourquoi un script doit les enregistrer à l'arrivée et les ajouter au formulaire plus tard.
 
-### Puis-je conserver des identifiants de clic dans mon CRM avec le RGPD ?
+### Puis-je conserver des identifiants de clic dans mon CRM au regard du RGPD ?
 
 Cela dépend du consentement et de l'usage que vous faites des données, et la réponse diffère d'un pays à l'autre. Une configuration prudente traite l'identifiant de clic comme une donnée personnelle et ne le collecte que si le visiteur a accepté les cookies marketing. Ceci n'est pas un conseil juridique : faites confirmer votre configuration par un spécialiste de la protection des données.
 

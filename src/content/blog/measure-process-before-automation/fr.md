@@ -71,7 +71,7 @@ Les mots « réellement travaillées » comptent. Une année à temps plein, c
 
 ![Gravure d'une série de poids en laiton emboîtés, posés dans un bloc de bois](./2.webp)
 
-Une mise en garde dans l'autre sens. Le coût complet suppose qu'une heure libérée vaut ce qu'elle coûte. C'est vrai quand la personne passe à un autre travail utile, ou quand vous évitez une embauche. Si les heures libérées doivent se diluer dans la journée, soyez honnête et prenez un chiffre plus bas.
+Une mise en garde dans l'autre sens. Le coût complet suppose qu'une heure libérée vaut ce qu'elle coûte. C'est vrai quand la personne passe à un autre travail utile, ou quand vous évitez une embauche. Si les heures libérées risquent de se diluer dans la journée, soyez honnête et prenez un chiffre plus bas.
 
 ## La part automatisable
 
@@ -107,11 +107,11 @@ Gardez ces 2 chiffres à côté du délai de rentabilité, pas dedans. Ce sont e
 
 ## Un exemple avec des chiffres inventés
 
-Prenez un grossiste où 3 gestionnaires recopient des commandes des e-mails dans le CRM. Quand on leur demande combien de temps cela prend, ils répondent environ 10 heures par semaine chacun. Le salaire est de 25 $ de l'heure, et tout le monde s'accorde à dire qu'environ 70 % pourraient être automatisés.
+Prenez un grossiste où 3 gestionnaires recopient dans le CRM des commandes reçues par e-mail. Quand on leur demande combien de temps cela prend, ils répondent environ 10 heures par semaine chacun. Le salaire est de 25 $ de l'heure, et tout le monde s'accorde à dire qu'environ 70 % pourraient être automatisés.
 
 Avec les chiffres devinés, la formule donne ceci.
 
-- Heures gagnées : 3 × 10 × 4,33 × 0,7 = 91 heures par mois.
+- Heures gagnées : 3 × 10 × 4,33 × 0,7 = 90,93 heures par mois.
 - Économie : 90,93 × 25 $ = 2 273 $ par mois.
 - Un système à 6 000 $ est rentabilisé en 2,6 mois.
 

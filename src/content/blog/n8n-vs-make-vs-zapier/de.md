@@ -46,7 +46,7 @@ Zapier und Make sind Cloud-Dienste. Ihre Daten laufen auf dem Weg zwischen Ihren
 
 n8n bietet eine zweite Möglichkeit. Die Community Edition lässt sich auf Ihrem eigenen Server installieren, und die [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) erlaubt die Nutzung für Ihre eigenen internen Geschäftszwecke. Open Source im strengen Sinn ist das nicht: Sie dürfen n8n zum Beispiel nicht als bezahlten gehosteten Dienst an andere weiterverkaufen. Für die Automatisierungen Ihres eigenen Unternehmens fällt keine Lizenzgebühr an.
 
-Keine Lizenzgebühr heißt nicht kostenlos. Self-Hosting bedeutet einen gemieteten Server, Updates, Backups und jemanden, der merkt, wenn es stehen bleibt. Docker und Coolify gehören zu den Werkzeugen, mit denen ich arbeite. Deshalb rechne ich diese Kosten als echt und als beherrschbar.
+Keine Lizenzgebühr heißt nicht kostenlos. Self-Hosting bedeutet einen gemieteten Server, Updates, Backups und jemanden, der merkt, wenn es stehen bleibt. Docker und Coolify gehören zu den Werkzeugen, mit denen ich arbeite. Deshalb halte ich diese Kosten für real und zugleich beherrschbar.
 
 ![Stich einer gusseisernen Handpumpe über einem steinernen Wassertrog](./2.webp)
 

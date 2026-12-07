@@ -33,7 +33,7 @@ Mi lista es más larga que la de RAND porque sigue un proyecto en el tiempo, des
 | 3 | Datos malos o ausentes | La demo funciona, los archivos reales no | Discover |
 | 4 | No hay responsable del lado del cliente | Las preguntas esperan semanas | Build |
 | 5 | Apuntar al 100% | La fecha de lanzamiento se sigue moviendo | Design |
-| 6 | Nadie recibió formación | El equipo sigue con el método de siempre | Build |
+| 6 | Nadie recibió capacitación | El equipo sigue con el método de siempre | Build |
 | 7 | No se mide nada tras el lanzamiento | Nadie sabe si funciona | Optimize |
 
 Scale falta en la tabla a propósito. Es el paso en el que un proceso que funciona se copia al siguiente, y nada debería llegar a él hasta que las siete primeras filas estén resueltas.
@@ -60,7 +60,7 @@ Esto es Design: la solución se diseña, y su retorno se calcula, antes de que n
 
 ### Datos malos o ausentes
 
-El síntoma es una demo que funciona con 5 muestras ordenadas y se rompe con archivos reales: escaneos torcidos, un mismo cliente escrito de tres maneras, precios que solo existen en la cabeza de un gestor. RAND incluye la falta de datos entre sus cinco causas de fondo, y Gartner pone la mala calidad de los datos en primer lugar entre sus razones.
+El síntoma es una demo que funciona con 5 muestras ordenadas y se rompe con archivos reales: escaneos torcidos, un mismo cliente escrito de tres maneras, precios que solo existen en la cabeza de un ejecutivo. RAND incluye la falta de datos entre sus cinco causas de fondo, y Gartner pone la mala calidad de los datos en primer lugar entre sus razones.
 
 La solución es aburrida y barata. Durante Discover, cuando averiguo cómo funciona el negocio en la práctica, pido de 20 a 50 ejemplos reales de lo que entra, incluidos los feos, y el lugar donde hoy se guarda la respuesta correcta.
 
@@ -88,11 +88,11 @@ La decisión se toma en Design, cuando se pone por escrito el alcance: qué caso
 
 ## Después del lanzamiento: dos causas
 
-### Nadie recibió formación
+### Nadie recibió capacitación
 
-El síntoma es un sistema que funciona y un equipo que no ha cambiado. Los gestores siguen copiando pedidos a mano “por si acaso”, y la pantalla nueva se abre una vez a la semana. Un sistema que nadie enseñó a usar es un salvapantallas muy caro.
+El síntoma es un sistema que funciona y un equipo que no ha cambiado. Los ejecutivos siguen copiando pedidos a mano “por si acaso”, y la pantalla nueva se abre una vez a la semana. Un sistema que a nadie le enseñaron a usar es un salvapantallas muy caro.
 
-La causa es corriente: el sistema le cambia a alguien la jornada de trabajo, y a pocas personas les gusta eso por sorpresa.
+La causa es corriente: el sistema le cambia a alguien la jornada de trabajo, y a pocas personas les gusta que se la cambien por sorpresa.
 
 La solución es pequeña. Recorra el flujo nuevo durante 30 minutos con las personas que lo van a usar. Deles una página que diga qué hace el sistema y qué hacer cuando se equivoca. Fije una fecha a partir de la cual el método anterior se apaga.
 
@@ -124,7 +124,7 @@ El mismo trabajo en otro orden queda mejor. Lance con el 70% el primer mes. Dura
 
 La lista describe proyectos que automatizan un proceso conocido en una empresa pequeña o mediana. Dice poco sobre los proyectos de investigación, en los que nadie sabe de antemano si la tarea se puede hacer siquiera. Ahí vive la quinta causa de RAND: algunos problemas todavía son demasiado difíciles para la IA.
 
-También deja fuera las causas que vienen de fuera del proyecto: un recorte de presupuesto, un proveedor que cambia sus precios o su producto, una persona clave que se va. Esas no se eliminan con diseño. Lo que sí puede hacer es mantener el proyecto lo bastante pequeño para que una de ellas no lo hunda.
+También deja fuera las causas que vienen de fuera del proyecto: un recorte de presupuesto, un proveedor que cambia sus precios o su producto, una persona clave que se va. Esas no se eliminan con diseño. Lo que sí puede hacer usted es mantener el proyecto lo bastante pequeño para que una de ellas no lo hunda.
 
 Algunos proyectos deben estancarse. Si los números de Design muestran un plazo de recuperación de 3 años, parar es el resultado correcto, y costó unos días de pensar y ningún desarrollo.
 
@@ -141,7 +141,7 @@ Escriba una línea para cada uno de estos seis puntos:
 5. La parte que queda en manos de personas, y quién la revisa.
 6. Los números que va a leer 30 y 90 días después del lanzamiento.
 
-Si las seis líneas están completas y el plazo de recuperación es inferior a un año, construya. Si dos o más están en blanco, no construya todavía. Los espacios en blanco son el trabajo de Discover, Identify y Design, y sale más barato llenarlos en papel que en código.
+Si las seis líneas están completas y el plazo de recuperación es inferior a un año, pase al desarrollo. Si dos o más están en blanco, no pase todavía al desarrollo. Los espacios en blanco son el trabajo de Discover, Identify y Design, y sale más barato llenarlos en papel que en código.
 
 ![Grabado de una hilera de seis ganchos con cinco llaves de hierro, el último gancho vacío](./4.webp)
 

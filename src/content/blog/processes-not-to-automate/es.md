@@ -16,7 +16,7 @@ La [fórmula de retorno](/es/blog/automation-payback) tiene tres partes móviles
 
 Randall Munroe dibujó la primera de ellas como un gráfico en la tira de xkcd [“Is It Worth the Time?”](https://xkcd.com/1205/). Muestra cuánto tiempo puede trabajar en hacer más eficiente una tarea rutinaria antes de gastar más tiempo del que ahorra en cinco años. Quitarle 5 minutos a una tarea diaria vale hasta 6 días de trabajo. Quitarle 5 minutos a una tarea anual vale 25 minutos.
 
-La tira lo explica con un solo dibujo, que es más de lo que puedo decir de este artículo. Las otras dos formas de fallar necesitan pruebas propias, y también algunos casos que la cuenta nunca ve.
+La tira lo explica con un solo dibujo, que es más de lo que puedo decir de este artículo. Las otras dos formas de fallar necesitan pruebas propias, y lo mismo ocurre con algunos casos que la cuenta nunca ve.
 
 ## Siete tipos de proceso
 
@@ -26,13 +26,13 @@ Una tarea que se hace 4 veces al año no puede ahorrar muchas horas, por penosa 
 
 **La prueba:** multiplique las veces al año por las horas de cada vez. Por debajo de unas 20 horas al año, un desarrollo no se recupera a ningún precio sensato.
 
-**En su lugar:** escriba una lista de comprobación de una página al día siguiente de la próxima vez que haga la tarea, mientras los pasos están frescos. Casi toda la pena de una tarea poco frecuente es recordar cómo se hace.
+**En su lugar:** escriba una lista de comprobación de una página al día siguiente de la próxima vez que haga la tarea, mientras los pasos están frescos. Casi todo lo penoso de una tarea poco frecuente es recordar cómo se hace.
 
 ### 2. Demasiado cambiante
 
 Un servicio nuevo, un experimento de precios, una rutina que el equipo reordena cada mes. La automatización fija los pasos en software, y cada cambio posterior es un cambio que se paga.
 
-**La prueba:** cuente cuántas veces cambiaron los pasos en los últimos 6 meses. Más de dos veces significa esperar.
+**La prueba:** cuente cuántas veces cambiaron los pasos en los últimos 6 meses. Más de dos veces significa que hay que esperar.
 
 ![Grabado de una veleta en forma de flecha que gira sobre la cumbrera de un tejado de pizarra](./1.webp)
 
@@ -54,7 +54,7 @@ Pagar a proveedores, enviar un correo a toda la lista de clientes, borrar regist
 
 **La prueba:** pregunte cuánto cuesta una ejecución equivocada y si se puede deshacer. Si las respuestas son “mucho” y “no”, la automatización completa no es la forma adecuada.
 
-**En su lugar:** automatice hasta el último paso. El sistema prepara el lote de pagos o el borrador, y una persona lo mira y pulsa el botón. Añada también límites: un importe máximo, un número máximo de destinatarios.
+**En su lugar:** automatice hasta el último paso. El sistema prepara el lote de pagos o el borrador, y una persona lo mira y presiona el botón. Añada también límites: un importe máximo, un número máximo de destinatarios.
 
 ### 5. Ya está roto
 
@@ -70,7 +70,7 @@ Si un proceso produce errores, retrabajo y discusiones cuando lo llevan personas
 
 El informe semanal que nadie abre. La aprobación que siempre se concede. La segunda carga de los mismos datos en una hoja de cálculo, heredada de cuando no se confiaba en el sistema principal.
 
-**La prueba:** pregunte quién usa el resultado y qué haría sin él. Si nadie sabe decirlo, pause el paso durante 2 semanas, de acuerdo con su responsable, y vea quién pregunta.
+**La prueba:** pregunte quién usa el resultado y qué haría sin él. Si nadie sabe decirlo, pause el paso durante 2 semanas, con el visto bueno de su responsable, y vea quién pregunta.
 
 **En su lugar:** elimínelo. Cero horas es mejor que el 70% de las horas.
 
@@ -80,7 +80,7 @@ La queja de un cliente de muchos años. Una mala noticia sobre un retraso. El ag
 
 **La prueba:** pregunte si al cliente le molestaría saber que no intervino ninguna persona. Si la respuesta es sí, lo hace una persona.
 
-**En su lugar:** automatice el recordatorio y deje el mensaje. El sistema detecta el momento y le pone una tarea delante a la persona adecuada.
+**En su lugar:** automatice el recordatorio y deje el mensaje a la persona. El sistema detecta el momento y le pone una tarea delante a la persona adecuada.
 
 La primera respuesta a una consulta nueva es el caso contrario. Ahí una confirmación automática inmediata ayuda, como explico en el artículo sobre [la velocidad de respuesta a un lead](/es/blog/speed-to-lead), porque el cliente quiere saber que el formulario funcionó.
 
@@ -118,7 +118,7 @@ Para un veredicto rápido, puntúo un proceso con 5 preguntas, de 0 a 2 cada una
 | Errores: ¿se puede deshacer una ejecución equivocada? | No, y sale caro | Con esfuerzo | Fácilmente |
 | Estado: ¿funciona cuando se hace a mano? | No | En general | Sí |
 
-El total es sobre 10. De 8 a 10, haga la cuenta del retorno y construya. De 5 a 7, arregle primero la fila débil o automatice solo la parte basada en reglas. Con 4 o menos, elimine, simplifique o use plantillas.
+El total es sobre 10. De 8 a 10, haga la cuenta del retorno y pase al desarrollo. De 5 a 7, arregle primero la fila débil o automatice solo la parte basada en reglas. Con 4 o menos, elimine, simplifique o use plantillas.
 
 ![Grabado de una diana de paja para tiro con arco sobre un soporte, con tres flechas clavadas](./3.webp)
 
@@ -156,7 +156,7 @@ La cuenta usa el volumen de hoy y solo cuenta horas. Un plan que va a triplicar 
 
 ## Una regla de decisión
 
-Automatice cuando se cumplen tres cosas a la vez: el plazo de recuperación es inferior a un año, la puntuación es 8 o más y no hay veto.
+Automatice cuando se cumplan tres cosas a la vez: el plazo de recuperación es inferior a un año, la puntuación es 8 o más y no hay veto.
 
 Si el plazo de recuperación supera los dos años o la puntuación es 4 o menos, haga lo barato y vuelva a puntuar el proceso en 6 meses. En el medio, automatice la parte basada en reglas y deje el resto a una persona.
 

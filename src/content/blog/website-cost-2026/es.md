@@ -8,16 +8,16 @@ cover: ./cover.webp
 coverAlt: "Grabado de una hilera de fachadas de tiendas, una terminada y otra detrás de un andamio con una escalera"
 ---
 
-Los presupuestos de “un sitio web” van desde un creador de sitios a $20 al mes hasta un proyecto de agencia de $50,000, y ambos pueden ser honestos. El precio depende de 6 decisiones que usted puede tomar de antemano. Este artículo las enumera, da los rangos que veo para cada tipo de sitio, suma los costos de funcionamiento y termina con una tabla para elegir quién debería construirlo.
+Las cotizaciones de “un sitio web” van desde un creador de sitios a $20 al mes hasta un proyecto de agencia de $50,000, y ambos pueden ser honestos. El precio depende de 6 decisiones que usted puede tomar de antemano. Este artículo las enumera, da los rangos que veo para cada tipo de sitio, suma los costos de funcionamiento y termina con una tabla para elegir quién debería construirlo.
 
 ## Las seis cosas que fijan el precio
 
-Un presupuesto de sitio web es un recuento de trabajo. Estas 6 cosas deciden cuánto trabajo hay.
+Una cotización de sitio web es un recuento de trabajo. Estas 6 cosas deciden cuánto trabajo hay.
 
 1. **Páginas y plantillas.** El número de páginas importa menos que el número de diseños distintos. 40 entradas de blog comparten una plantilla. Una página de inicio, una de servicios, una de precios y una de reservas son 4 trabajos de diseño.
-2. **Contenido.** Alguien tiene que escribir los textos y hacer las fotos. Es la primera partida que busco en cualquier presupuesto, porque es la más fácil de dejar fuera.
+2. **Contenido.** Alguien tiene que escribir los textos y tomar las fotos. Es la primera partida que busco en cualquier cotización, porque es la más fácil de dejar fuera.
 3. **Diseño.** Una plantilla lista, una plantilla adaptada a su marca o un diseño dibujado desde cero. Cada escalón cuesta bastante más que el anterior.
-4. **Integraciones.** Un formulario que envía un correo es sencillo. Un formulario que crea un negocio en su CRM, reserva un hueco en el calendario, cobra un anticipo y comunica el lead a sus cuentas publicitarias son 4 integraciones, y hay que probar cada una.
+4. **Integraciones.** Un formulario que envía un correo es sencillo. Un formulario que crea una oportunidad en su CRM, reserva un hueco en el calendario, cobra un anticipo y comunica el lead a sus cuentas publicitarias son 4 integraciones, y hay que probar cada una.
 5. **E-commerce.** Una tienda añade un catálogo, pagos, reglas de envío, impuestos, correos de pedido y devoluciones. En una plataforma alojada, casi todo esto es configuración. En un desarrollo a medida, es programación.
 6. **Idiomas.** Un segundo idioma es más que la tarifa de una traducción. Duplica el contenido que usted mantiene y añade estructura: una dirección aparte para cada idioma, un selector y las etiquetas que les dicen a los buscadores qué versión es cuál.
 
@@ -27,12 +27,12 @@ Hay una séptima partida escondida dentro de las otras 6: quién asume el riesgo
 
 ## Rangos por tipo de sitio
 
-Estos rangos son mi propia visión del mercado, formada con 18 sitios web de clientes para empresas de Estados Unidos, Canadá y Bielorrusia. No son una encuesta, y su región los moverá. Léalos como órdenes de magnitud.
+Estos rangos son mi propia visión del mercado, formada con 18 sitios web de clientes para empresas de Estados Unidos, Canadá y Bielorrusia. No son una encuesta, y pueden variar en su región. Léalos como órdenes de magnitud.
 
 | Tipo de sitio | Qué incluye | Creador de sitios | Freelancer | Agencia |
 | --- | --- | --- | --- | --- |
 | Sitio de presentación, 1-5 páginas | Diseño de plantilla, formulario de contacto, sus propios textos | Su tiempo más la suscripción | $1,000-$4,000 | $5,000-$15,000 |
-| Sitio de empresa de servicios, 8-20 páginas | Diseños a medida, formulario de reserva o de presupuesto, CRM y analítica conectados | Posible, con límites en las integraciones | $3,000-$10,000 | $10,000-$30,000 |
+| Sitio de empresa de servicios, 8-20 páginas | Diseños a medida, formulario de reserva o de cotización, CRM y analítica conectados | Posible, con límites en las integraciones | $3,000-$10,000 | $10,000-$30,000 |
 | Tienda online en una plataforma alojada | Configuración del tema, hasta unos cientos de productos, pagos, envíos, correos | Su tiempo, un tema y aplicaciones | $3,000-$12,000 | $15,000-$50,000 |
 | Aplicación web a medida | Cuentas de usuario, una base de datos, lógica propia | No es trabajo para un creador de sitios | Desde unos $10,000 | Desde unos $30,000 |
 
@@ -58,7 +58,7 @@ La construcción se paga una sola vez. Estos costos vuelven cada mes o cada año
 
 **Correo y herramientas.** Buzones en su dominio, una herramienta de reservas, un servicio de boletines. Cada uno es pequeño. Juntos pueden superar la factura del hosting.
 
-**Cumplimiento legal.** Una política de privacidad, el consentimiento de cookies donde corresponda y la accesibilidad. En la UE, el Acta Europea de Accesibilidad [se aplica desde el 28 de junio de 2025](https://eur-lex.europa.eu/EN/legal-content/summary/accessibility-of-products-and-services.html) a una lista de servicios que incluye el e-commerce, con una exención para las empresas de servicios muy pequeñas. Las normas varían según el país y cambian, así que consulte las vigentes o pregunte a un abogado.
+**Cumplimiento legal.** Una política de privacidad, el consentimiento de cookies donde corresponda y la accesibilidad. En la UE, la Ley Europea de Accesibilidad [se aplica desde el 28 de junio de 2025](https://eur-lex.europa.eu/EN/legal-content/summary/accessibility-of-products-and-services.html) a una lista de servicios que incluye el e-commerce, con una exención para las empresas de servicios muy pequeñas. Las normas varían según el país y cambian, así que consulte las vigentes o pregunte a un abogado.
 
 **Tráfico.** En rigor, esto no es un costo del sitio web. Pero un sitio que nadie visita no devuelve nada, así que la publicidad y el trabajo en buscadores necesitan un presupuesto propio.
 
@@ -86,13 +86,13 @@ Otro trabajo cuesta lo que siempre costó. Alguien tiene que decidir qué debe d
 
 La traducción es un buen ejemplo de esa división. Un borrador en 4 idiomas lleva minutos. Una página legal o técnica sigue necesitando un lector que hable el idioma como nativo, porque un error que suena natural es más difícil de ver que uno torpe.
 
-El efecto en los presupuestos es un cambio de proporciones. Construir páginas es una parte del precio más pequeña que antes, y pensar, conectar y mantener es una parte más grande. Los sitios sencillos se abarataron. Los sitios que hacen un trabajo dentro del negocio no se abarataron mucho, porque su costo nunca estuvo en teclear.
+El efecto en las cotizaciones es un cambio de proporciones. Construir páginas es una parte del precio más pequeña que antes, y pensar, conectar y mantener es una parte más grande. Los sitios sencillos se abarataron. Los sitios que hacen un trabajo dentro del negocio no se abarataron mucho, porque su costo nunca estuvo en teclear.
 
 Si quiere que el sitio responda preguntas, un chat que contesta a partir de su lista de precios es un pequeño [agente de IA](/es/blog/ai-agents-for-small-business). Presupuéstelo como cualquier otra integración.
 
 ## Un ejemplo con números inventados
 
-Tome una empresa de paisajismo que necesita 12 páginas, un formulario de presupuesto conectado a un CRM y 2 idiomas. Compare las 3 vías a lo largo de 3 años, con el tiempo del propio dueño contado a $50 la hora.
+Tome una empresa de paisajismo que necesita 12 páginas, un formulario de cotización conectado a un CRM y 2 idiomas. Compare las 3 vías a lo largo de 3 años, con el tiempo del propio dueño contado a $50 la hora.
 
 | Costo en 3 años | Creador de sitios | Freelancer | Agencia |
 | --- | --- | --- | --- |
@@ -115,9 +115,9 @@ La construcción de $5,000 se recupera en $5,000 ÷ $680 = 7.4 meses. Es la mism
 
 ## Lo que estos números dejan fuera
 
-Los rangos son amplios porque el mercado lo es. Dos freelancers de países distintos pueden presupuestar el mismo trabajo con varias veces de diferencia, y ambos pueden ser justos.
+Los rangos son amplios porque el mercado lo es. Dos freelancers de países distintos pueden cotizar el mismo trabajo con varias veces de diferencia, y ambos pueden ser justos.
 
-El contenido suele quedar fuera del presupuesto. Pregunte si los textos, las fotos y la traducción están incluidos, y resérveles presupuesto si no lo están.
+El contenido suele quedar fuera de la cotización. Pregunte si los textos, las fotos y la traducción están incluidos, y resérveles presupuesto si no lo están.
 
 Los precios de las suscripciones cambian. Las listas de precios enlazadas son el lugar donde comprobarlos antes de decidir.
 
@@ -153,6 +153,6 @@ En dinero, sí. En total, solo si sus horas son baratas o si disfruta del trabaj
 
 ### ¿Puede la IA construir el sitio web de mi empresa?
 
-Puede producir las páginas y un primer borrador del texto con rapidez. Alguien tiene que decidir igualmente qué necesitan leer sus clientes, comprobar que el formulario llega a su CRM y mantener el sitio en marcha. Trate la IA como un ayudante rápido de quien construya el sitio, sea quien sea.
+Puede producir las páginas y un primer borrador del texto con rapidez. Aun así, alguien tiene que decidir qué necesitan leer sus clientes, comprobar que el formulario llega a su CRM y mantener el sitio en marcha. Trate la IA como un ayudante rápido de quien construya el sitio, sea quien sea.
 
 Un precio solo significa algo al lado de un alcance. Mis propios precios fijos, y lo que incluye cada uno, están en la [página de servicios](/es/services).

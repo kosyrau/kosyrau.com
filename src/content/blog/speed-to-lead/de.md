@@ -16,7 +16,7 @@ Die bekannteste Studie ist [„The Short Life of Online Sales Leads“](https://
 
 Nur 37 Prozent der Unternehmen antworteten innerhalb einer Stunde. Weitere 24 Prozent brauchten mehr als 24 Stunden, und 23 Prozent antworteten nie. Bei den Unternehmen, die innerhalb von 30 Tagen antworteten, lag die durchschnittliche Wartezeit bei 42 Stunden.
 
-Der zweite Teil der Studie untersuchte 1,25 Millionen echte Leads, die 42 Unternehmen erhalten hatten. Firmen, die einen neuen Lead innerhalb einer Stunde zu erreichen versuchten, führten fast 7-mal so wahrscheinlich ein ernsthaftes Gespräch mit einem Entscheider wie Firmen, die es eine Stunde später versuchten. Gegenüber Firmen, die 24 Stunden oder länger warteten, war der Abstand mehr als das 60-Fache.
+Der zweite Teil der Studie untersuchte 1,25 Millionen echte Leads, die 42 Unternehmen erhalten hatten. Firmen, die einen neuen Lead innerhalb einer Stunde zu erreichen versuchten, kamen mit fast 7-mal so hoher Wahrscheinlichkeit zu einem ernsthaften Gespräch mit einem Entscheider wie Firmen, die es eine Stunde später versuchten. Gegenüber Firmen, die 24 Stunden oder länger warteten, war der Abstand mehr als das 60-Fache.
 
 Die Studie ist von 2011 und hat US-Unternehmen gemessen, nehmen Sie die Vielfachen also als Richtung, nicht als Prognose für Ihr Geschäft. Der Mechanismus ist allerdings nicht gealtert. Wer gerade ein Formular abgeschickt hat, sitzt noch am Bildschirm und füllt oft dasselbe Formular auf zwei anderen Websites aus.
 
@@ -61,7 +61,7 @@ Eine gute Erstantwort leistet 4 Dinge:
 
 Schreiben Sie zwei Fassungen. Die Fassung für die Geschäftszeiten verspricht einen Anruf innerhalb von Minuten. Die Abendfassung sagt klar, dass das Büro geschlossen ist, und nennt die Uhrzeit des Anrufs am nächsten Morgen.
 
-Verkleiden Sie das System nicht als Menschen. Eine Nachricht mit der Unterschrift „Anna“, die keine Rückfrage beantworten kann, verspielt das Vertrauen, das die Geschwindigkeit gerade verdient hat. Eine ehrliche Zeile genügt: „Dies ist eine automatische Bestätigung. Ein Mitarbeiter ruft Sie an.“
+Verkleiden Sie das System nicht als Menschen. Eine Nachricht mit der Unterschrift „Anna“, die keine Rückfrage beantworten kann, verspielt das Vertrauen, das die Geschwindigkeit gerade erst gewonnen hat. Eine ehrliche Zeile genügt: „Dies ist eine automatische Bestätigung. Ein Mitarbeiter ruft Sie an.“
 
 ### Schritt 3: die Zuteilung an einen Menschen
 
@@ -71,7 +71,7 @@ Die Benachrichtigung muss ausreichen, um zu handeln, ohne einen Laptop aufzuklap
 
 ![Stich eines hölzernen Wegweisers mit drei unbeschrifteten Armen an einer ländlichen Kreuzung](./2.webp)
 
-Drei Regeln halten die Zuteilung ehrlich. Jede Anfrage hat einen namentlich benannten Verantwortlichen, nie „das Team“. Das CRM legt in dem Moment, in dem die Anfrage eingeht, eine Aufgabe mit Frist an. Übernimmt sie niemand innerhalb einer festgelegten Zeit, etwa 10 Minuten, geht sie an eine zweite Person oder an den Inhaber des Unternehmens.
+Drei Regeln sorgen dafür, dass die Zuteilung verlässlich bleibt. Jede Anfrage hat einen namentlich benannten Verantwortlichen, nie „das Team“. Das CRM legt in dem Moment, in dem die Anfrage eingeht, eine Aufgabe mit Frist an. Übernimmt sie niemand innerhalb einer festgelegten Zeit, etwa 10 Minuten, geht sie an eine zweite Person oder an den Inhaber des Unternehmens.
 
 Das CRM, das ich für diese Website gebaut habe, hat eine Regel dieser Art: Kommt ein Deal in eine Phase, wird eine Aufgabe angelegt. Das beseitigt die häufigste Ursache einer langsamen Antwort: Alle haben angenommen, dass sich schon jemand anderes darum kümmert.
 

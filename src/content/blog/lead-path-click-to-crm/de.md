@@ -1,6 +1,6 @@
 ---
 title: "Der Weg eines Leads: vom Anzeigenklick bis zum Deal im CRM"
-description: "Vom Anzeigenklick bis zum Abschluss: UTM-Parameter, Klick-IDs, versteckte Formularfelder, CRM-Eintrag und ein Wochenbericht, der zeigt, welche Anzeige sich lohnt."
+description: "Vom Anzeigenklick bis zum Deal: UTM-Parameter, Klick-IDs, versteckte Formularfelder, CRM-Eintrag und ein Wochenbericht, der zeigt, welche Anzeige sich lohnt."
 date: 2026-04-11
 tags: [Marketing, Betrieb]
 keywords: ["Lead-Tracking", "Leads von der Anzeige bis zum Verkauf verfolgen", "UTM-Parameter im CRM", "Offline-Conversions importieren", "Lead-Quelle zuordnen", "welche Anzeige bringt Kunden"]
@@ -92,7 +92,7 @@ Werbeplattformen optimieren auf das, was Sie ihnen melden. Melden Sie nur „For
 
 Verkäufe zurückzumelden heißt Import von Offline-Conversions. Erreicht ein Deal eine Phase, die Sie festlegen, etwa „qualifiziert“ oder „gewonnen“, schickt Ihr System der Plattform die Klick-ID, das Datum und den Wert.
 
-Googles aktuelle Variante heißt [erweiterte Conversions für Leads](https://support.google.com/google-ads/answer/15713840). Ihre Website sendet im Moment des Formulars eine gehashte Kopie der E-Mail-Adresse des Leads. Gehasht heißt: nur in eine Richtung unkenntlich gemacht, sodass sie sich abgleichen, aber nicht lesen lässt. Wird aus dem Lead ein Kunde, laden Sie dieselbe gehashte E-Mail-Adresse hoch, und Google empfiehlt, die GCLID mitzuschicken, wo Sie sie haben.
+Googles aktuelle Variante heißt [erweiterte Conversions für Leads](https://support.google.com/google-ads/answer/15713840). Ihre Website sendet beim Absenden des Formulars eine gehashte Kopie der E-Mail-Adresse des Leads. Gehasht heißt: nur in eine Richtung unkenntlich gemacht, sodass sie sich abgleichen, aber nicht lesen lässt. Wird aus dem Lead ein Kunde, laden Sie dieselbe gehashte E-Mail-Adresse hoch, und Google empfiehlt, die GCLID mitzuschicken, wo Sie sie haben.
 
 ![Stich einer Brieftaube mit einer Nachrichtenhülse am Bein, die auf einem Sims sitzt](./3.webp)
 

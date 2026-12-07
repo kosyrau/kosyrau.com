@@ -70,7 +70,7 @@ The table shows what each job needs and what it should leave alone.
 
 An agent fails in a few predictable places. Knowing them in advance is cheaper than finding them in production.
 
-**Long chains.** Every step has a chance of going wrong, and the chances multiply. If each step is right 95% of the time, 10 steps in a row all come out right about 60% of the time, because 0.95 multiplied by itself 10 times is 0.60. Short jobs are reliable, and long ones need checkpoints where a person or a fixed rule confirms the result so far.
+**Long chains.** Every step has a chance of going wrong, and the chances multiply. If each step is right 95% of the time, 10 steps in a row all come out right about 60% of the time, because 0.95 to the power of 10 is 0.60. Short jobs are reliable, and long ones need checkpoints where a person or a fixed rule confirms the result so far.
 
 **Missing information.** When a model lacks a fact, it can produce a confident sentence that happens to be wrong. The fix sits in the instructions and the tools: answer only from the documents supplied, and say "I don't know" when the answer is not there.
 

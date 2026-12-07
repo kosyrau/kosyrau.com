@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Gravure d'une malle-poste sur une route longeant une péniche sur un canal"
 ---
 
-Le système publicitaire de Meta décide qui voit vos annonces à partir des conversions qu'on lui signale. S'il entend parler de 7 ventes sur 10, ou deux fois de la même vente, il optimise vers une image fausse. Cet article explique comment le suivi perd et duplique des évènements, comment le pixel et l'API Conversions y remédient ensemble, et comment auditer votre propre configuration en une heure environ.
+Le système publicitaire de Meta décide qui voit vos annonces à partir des conversions qu'on lui signale. S'il entend parler de 7 ventes sur 10, ou deux fois de la même vente, il optimise à partir d'une image faussée. Cet article explique comment le suivi perd et duplique des évènements, comment le pixel et l'API Conversions y remédient ensemble, et comment auditer votre propre configuration en une heure environ.
 
 ## Pourquoi le navigateur seul perd des conversions
 
@@ -70,7 +70,7 @@ Trois règles gardent le plan propre.
 
 Sur une plateforme courante, vous avez rarement besoin de code sur mesure. Shopify, par exemple, propose un [réglage de partage des données](https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing) à 3 niveaux : Standard utilise le pixel seul, tandis qu'Enhanced et Maximum ajoutent l'API Conversions. Si vous utilisez WooCommerce ou une autre plateforme, cherchez son intégration Meta officielle avant d'ajouter quoi que ce soit à la main. Ce qui distingue plus largement les 2 plateformes se trouve dans [Shopify ou WooCommerce](/fr/blog/shopify-vs-woocommerce).
 
-Décidez une fois pour toutes ce que valeur veut dire, et gardez-la identique sur les deux routes. J'enverrais le total de la commande avant livraison et taxes, dans la devise de la boutique, sous forme de nombre décimal.
+Décidez une fois pour toutes ce que recouvre la valeur, et gardez-la identique sur les deux routes. J'enverrais le total de la commande avant livraison et taxes, dans la devise de la boutique, sous forme de nombre décimal.
 
 Pour la génération de leads, il y a une étape de plus. Si vous collectez des leads avec les formulaires instantanés de Meta, Meta accepte par la même API des évènements ultérieurs venus de votre CRM, par exemple un lead qui devient qualifié. Les campagnes peuvent alors viser la qualité des leads plutôt que les formulaires remplis. La mise en place est décrite dans le [guide de l'API Conversions pour les CRM](https://developers.facebook.com/docs/marketing-api/conversions-api/conversion-leads-integration) de Meta, et ce qui doit arriver à un lead après le formulaire est dans [le parcours d'un lead](/fr/blog/lead-path-click-to-crm).
 
@@ -78,7 +78,7 @@ Pour la génération de leads, il y a une étape de plus. Si vous collectez des 
 
 Voici les défauts à chercher.
 
-- **Deux pixels sur un même site.** Un ancien dans le thème et un nouveau venu d'une application, chacun recevant une partie des données.
+- **Deux pixels sur un même site.** L'ancien dans le thème, le nouveau ajouté par une application, chacun recevant une partie des données.
 - **Des évènements déclenchés en double.** Le même Purchase envoyé par l'intégration de la plateforme et par un gestionnaire de balises, sans identifiant d'évènement commun.
 - **Des évènements sur le mauvais déclencheur.** Lead sur un clic de bouton, si bien que chaque envoi raté compte. Purchase à chaque rechargement de la page de remerciement.
 - **Des valeurs fausses.** Des cents envoyés comme des dollars, les taxes et la livraison incluses sur une route et pas sur l'autre, ou la devise manquante.
@@ -111,7 +111,7 @@ Une fois l'ancienne balise retirée, et les deux routes envoyant le numéro de c
 
 Un autre mois, plus tard, apporte un autre défaut. Le nombre est juste, à 200, mais le chiffre d'affaires indique 1 200 000 $. La valeur est envoyée en cents, 6 000 au lieu de 60, et 200 × 6 000 = 1 200 000.
 
-Une seule division a attrapé les 2 premiers défauts : achats dans le Gestionnaire d'évènements ÷ commandes dans le système de boutique. J'accepterais tout ce qui se situe entre 0,95 et 1,05 et j'examinerais le reste. La même division sur le chiffre d'affaires a attrapé le troisième.
+Une seule division a révélé les 2 premiers défauts : achats dans le Gestionnaire d'évènements ÷ commandes dans le système de boutique. J'accepterais tout ce qui se situe entre 0,95 et 1,05 et j'examinerais le reste. La même division sur le chiffre d'affaires a révélé le troisième.
 
 Un site de leads a le même test. Si le Gestionnaire d'évènements affiche 131 évènements Lead et que le CRM contient 80 nouveaux leads, le rapport est de 131 ÷ 80 = 1,64, et le premier suspect est un évènement déclenché sur le clic de bouton.
 
@@ -137,7 +137,7 @@ Si vous recevez une poignée de leads par mois, limitez le plan à un seul évè
 
 ### Ai-je besoin de l'API Conversions si j'ai déjà le pixel ?
 
-Oui, si la publicité compte pour vous. Le pixel seul manque les évènements que le navigateur bloque ou laisse tomber, et Meta lui-même recommande d'utiliser les deux. La route serveur comble les trous, et la déduplication garde le compte honnête.
+Oui, si la publicité compte pour vous. Le pixel seul manque les évènements que le navigateur bloque ou laisse tomber, et Meta lui-même recommande d'utiliser les deux. La route serveur comble les trous, et la déduplication garantit un décompte juste.
 
 ### Quelle est une bonne note de qualité de la correspondance des évènements ?
 

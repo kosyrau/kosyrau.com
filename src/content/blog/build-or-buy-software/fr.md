@@ -93,7 +93,7 @@ Notez chaque ligne 0, 1 ou 2, puis additionnez.
 
 De 0 à 4, achetez. De 5 à 8, achetez et construisez une fine couche autour : une intégration, ou un petit outil pour la seule étape qui ne convient pas. De 9 à 12, demandez un devis de réalisation et faites le calcul sur trois ans.
 
-Ne sautez pas la réponse du milieu. Un abonnement plus une petite pièce sur mesure obtient souvent l'adéquation du sur-mesure pour une fraction du prix.
+Ne sautez pas la réponse du milieu. Un abonnement plus une petite pièce sur mesure offre souvent la même adéquation que le sur-mesure pour une fraction du prix.
 
 ## Un exemple sur trois ans avec des chiffres inventés
 

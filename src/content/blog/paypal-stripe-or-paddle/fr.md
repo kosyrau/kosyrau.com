@@ -3,7 +3,7 @@ title: "PayPal, Stripe ou Paddle : quel paiement pour un petit produit"
 description: "Choisir entre PayPal, Stripe et Paddle : qui gère la TVA, ce que coûte chaque vente, ce que vous avez le droit de vendre et comment se règlent les litiges."
 date: 2026-09-28
 tags: [Outils, SaaS]
-keywords: ["PayPal ou Stripe", "Stripe ou Paddle", "marchand officiel merchant of record", "solution de paiement pour SaaS", "frais de paiement en ligne", "TVA sur les logiciels"]
+keywords: ["PayPal ou Stripe", "Stripe ou Paddle", "merchant of record", "solution de paiement pour SaaS", "frais de paiement en ligne", "TVA sur les logiciels"]
 cover: ./cover.webp
 coverAlt: "Gravure d'un bâtiment de douane sur un quai de pierre, à côté d'un voilier amarré"
 ---
@@ -154,4 +154,4 @@ Souvent, oui, lorsque vous vendez à des particuliers dans un pays qui taxe les 
 
 Oui, beaucoup de pages de paiement affichent côte à côte un formulaire de carte et un bouton PayPal. Commencez par le moyen que préfèrent la plupart de vos acheteurs et ajoutez le second quand son absence vous coûte des ventes.
 
-Si les paiements sont une pièce d'un produit que vous êtes sur le point de construire, la [page Services](/fr/services) montre ce qu'une réalisation comprend et ce qu'elle coûte.
+Si les paiements sont un élément d'un produit que vous êtes sur le point de construire, la [page Services](/fr/services) montre ce qu'une réalisation comprend et ce qu'elle coûte.

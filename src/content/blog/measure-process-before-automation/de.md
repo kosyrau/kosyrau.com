@@ -47,7 +47,7 @@ Ein paar Regeln halten das Protokoll ehrlich.
 
 1. Protokollieren Sie, während es passiert. Ein Eintrag, der um 17 Uhr geschrieben wird, ist eine Vermutung mit Zeitstempel.
 2. Nehmen Sie die Nacharbeit mit auf: die Korrekturen, die Nachrichten „Welcher Kunde ist das?“, den zweiten Blick.
-3. Sagen Sie dem Team, was gemessen wird. Es ist der Prozess, und die Blätter können anonym sein, wenn das hilft.
+3. Sagen Sie dem Team, was gemessen wird: der Prozess. Die Blätter können anonym sein, wenn das hilft.
 4. Wählen Sie eine gewöhnliche Woche. Meiden Sie die Woche einer Prüfung, eines Feiertags oder einer Produkteinführung.
 5. Notieren Sie zu jedem Vorgang 2 weitere Dinge: ob er dem Standardweg folgte, und wann er ankam und wann er fertig war.
 
@@ -75,7 +75,7 @@ Eine Warnung in die andere Richtung. Die vollen Kosten unterstellen, dass eine f
 
 ## Der automatisierbare Anteil
 
-Der Anteil, den ein System übernehmen kann, ist die Zahl, die am häufigsten zu hoch geraten wird. Schätzen Sie ihn anhand von Fällen, nicht anhand einer Beschreibung des Prozesses.
+Der Anteil, den ein System übernehmen kann, ist die Zahl, die am häufigsten zu hoch geschätzt wird. Schätzen Sie ihn anhand von Fällen, nicht anhand einer Beschreibung des Prozesses.
 
 Nehmen Sie 50 aktuelle Vorgänge. Stellen Sie zu jedem eine einzige Frage: Hätte er sich nach schriftlichen Regeln erledigen lassen, ohne Entscheidung eines Menschen? Sortieren Sie die Vorgänge auf 2 Stapel, Standard und Sonderfall.
 
@@ -111,7 +111,7 @@ Nehmen Sie einen Großhändler, bei dem 3 Mitarbeiter Bestellungen aus E-Mails i
 
 Mit den geratenen Zahlen ergibt die Formel das hier.
 
-- Gesparte Stunden: 3 × 10 × 4,33 × 0,7 = 91 Stunden im Monat.
+- Gesparte Stunden: 3 × 10 × 4,33 × 0,7 = 90,93 Stunden im Monat.
 - Ersparnis: 90,93 × 25 $ = 2.273 $ im Monat.
 - Ein System für 6.000 $ macht sich in 2,6 Monaten bezahlt.
 
@@ -183,4 +183,4 @@ Bei regelbasierter Arbeit mit Dokumenten und Dateneingabe sind 60–80 Prozent r
 
 Nein. Eine Zählung aus dem System, das Sie schon nutzen, eine Stoppuhr und ein Blatt Papier reichen für eine Woche. Software verdient ihren Platz erst, wenn Sie nach dem Start der Automatisierung weitermessen wollen.
 
-Sind die 4 Zahlen gemessen, dauert die Rechnung eine Minute. Geben Sie sie in den [Amortisationsrechner](/de/lab#roi) ein und sehen Sie, auf welcher Seite eines Jahres Sie landen.
+Sind die 4 Zahlen gemessen, dauert die Rechnung eine Minute. Geben Sie sie in den [Amortisationsrechner](/de/lab#roi) ein und sehen Sie, ob Sie unter oder über einem Jahr landen.

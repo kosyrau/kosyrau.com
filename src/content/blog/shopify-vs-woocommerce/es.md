@@ -109,7 +109,7 @@ Este terreno cambia mes a mes, y las reglas de cada canal de IA las fija su due�
 
 ## El dolor de la migración
 
-Mudar una tienda es posible en las dos direcciones, y siempre cuesta más que el presupuesto por mover los datos.
+Mudar una tienda es posible en las dos direcciones, y siempre cuesta más que la cotización por mover los datos.
 
 Los productos, los clientes y los pedidos anteriores se mueven bien, con una exportación de archivos o con una herramienta de migración. El resto se reconstruye a mano: el tema, los complementos y su configuración, los flujos de correo, la medición, las reglas de impuestos y de envío.
 
@@ -176,7 +176,7 @@ Para la mayoría de las tiendas pequeñas los totales quedan cerca, porque las c
 
 ### ¿Puedo pasar de WooCommerce a Shopify sin perder mis posiciones en Google?
 
-Puede conservar la mayoría si cada dirección vieja se redirige a la nueva y el contenido de las páginas sigue igual. Las posiciones pueden moverse igualmente durante un tiempo después del cambio. Las pérdidas reales suelen venir de redirecciones que faltan, así que haga una lista de todas las direcciones antes de la mudanza.
+Puede conservar la mayoría si cada dirección vieja se redirige a la nueva y el contenido de las páginas sigue igual. Aun así, las posiciones pueden moverse durante un tiempo después del cambio. Las pérdidas reales suelen venir de redirecciones que faltan, así que haga una lista de todas las direcciones antes de la mudanza.
 
 ## El siguiente paso
 

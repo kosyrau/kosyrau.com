@@ -51,7 +51,7 @@ Le résultat, ce sont des données structurées : chaque valeur se trouve dans 
 
 ### Validation par des règles
 
-C'est à la validation qu'un système de documents gagne la confiance. Un modèle peut se tromper avec assurance, et de simples règles rattrapent ce que le score de confiance laisse passer.
+C'est à la validation qu'un système de documents gagne votre confiance. Un modèle peut se tromper avec assurance, et de simples règles rattrapent ce que le score de confiance laisse passer.
 
 | Contrôle | Exemple | En cas d'échec |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Les données propres sortent par une API, c'est-à-dire une porte qu'un programm
 
 Trois détails distinguent un système que l'on peut auditer d'un système que l'on ne peut pas auditer. Chaque écriture garde un lien vers le fichier et la page d'origine. Chaque valeur indique qui l'a approuvée : le système ou une personne nommée. Et l'export peut être répété sans risque : une nouvelle tentative après une panne ne crée jamais de seconde facture.
 
-Les documents sont au cœur de plusieurs de mes propres projets. Chez [BelCert](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée par l'IA, et je m'en sers moi-même. [Vernu](/fr/work/vernu), en cours de développement, comprend le traitement des scans et le rapprochement des documents pour les documents comptables signés. Accountant AI, lui aussi en cours de développement, traite les pièces justificatives, qui sont une partie de la tenue de la comptabilité.
+Les documents sont au cœur de plusieurs de mes propres projets. Chez [BelCert](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée par l'IA, et je m'en sers moi-même. [Vernu](/fr/work/vernu), en cours de développement, comprend le traitement des scans et le rapprochement des pièces comptables signées. Accountant AI, lui aussi en cours de développement, traite les pièces justificatives, l'un des volets de la tenue de la comptabilité.
 
 ## Ce qui tourne mal
 
@@ -105,14 +105,14 @@ Les mises en page bougent aussi avec le temps. Un fournisseur change la présent
 
 J'utilise la formule de l'article sur [le calcul de la rentabilité d'une automatisation](/fr/blog/automation-payback). Prenons une entreprise où 2 comptables passent chacun 12 heures par semaine à saisir des factures fournisseurs. Leur temps coûte 28 $ de l'heure, et la tâche est automatisable à 70 %.
 
-- Heures gagnées : 2 × 12 × 4,33 × 0,7 = 72,7 heures par mois.
+- Heures gagnées : 2 × 12 × 4,33 × 0,7 = 72,74 heures par mois.
 - Économie : 72,74 × 28 $ = 2 037 $ par mois.
 - Moins 90 $ par mois de traitement et d'hébergement : 1 947 $.
 - Un système à 7 000 $ est rentabilisé en 7 000 ÷ 1 947 = 3,6 mois.
 
 Maintenant, dégradons les documents. La moitié sont des bons de livraison manuscrits, et seuls 40 % de la tâche sont automatisables.
 
-- Heures gagnées : 2 × 12 × 4,33 × 0,4 = 41,6 heures par mois.
+- Heures gagnées : 2 × 12 × 4,33 × 0,4 = 41,57 heures par mois.
 - Économie : 41,57 × 28 $ = 1 164 $, moins 90 $, soit 1 074 $ par mois.
 - Délai de rentabilité : 7 000 ÷ 1 074 = 6,5 mois.
 
@@ -122,7 +122,7 @@ Les deux cas sont rentabilisés en moins d'un an, et c'est l'écart entre eux qu
 
 Il lit. Il ne décide pas si une facture doit être payée, si un prix est juste ou si une clause de contrat est acceptable. Cela reste à la personne qui signe.
 
-Il n'arrive pas avec une précision garantie. Les chiffres publiés par un éditeur ont été mesurés sur les documents de cet éditeur. Le seul chiffre qui compte est celui d'un test sur les vôtres.
+Sa précision n'est pas garantie d'avance. Les chiffres publiés par un éditeur ont été mesurés sur les documents de cet éditeur. Le seul chiffre qui compte est celui d'un test sur les vôtres.
 
 ![Gravure de trois épaisses liasses de papiers nouées d'un ruban sur une étagère](./4.webp)
 

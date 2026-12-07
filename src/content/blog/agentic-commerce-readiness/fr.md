@@ -1,6 +1,6 @@
 ---
 title: "Commerce agentique : préparer sa boutique aux acheteurs IA"
-description: "Préparez une petite boutique en ligne aux assistants d'achat IA : données produits propres, données structurées, politiques, flux, avis, et ce qui peut attendre."
+description: "Préparez une petite boutique en ligne aux assistants d'achat IA : données produits propres, données structurées, politiques, flux, avis et ce qui peut attendre."
 date: 2026-05-12
 tags: [E-commerce, IA]
 keywords: ["commerce agentique", "agents d'achat IA", "ChatGPT shopping", "préparer sa boutique en ligne à l'IA", "optimisation du flux produits", "données structurées produit"]
@@ -46,7 +46,7 @@ Ma lecture de tout cela : la découverte dans les assistants est une réalité,
 
 ## Les données produits
 
-Un assistant choisit sur des données. Si l'étiquette ne dit pas qu'il s'agit du flacon de 500 ml, le coursier passe son chemin.
+Un assistant choisit d'après les données. Si l'étiquette ne dit pas qu'il s'agit du flacon de 500 ml, le coursier passe son chemin.
 
 J'ai travaillé sur les deux grandes plateformes : optimisation de la conversion et automatisation des contenus pour [GreekLife.Store](/fr/work/greeklife) sur Shopify, optimisation de la conversion et analyse des données pour [Grumpy Dad Co.](/fr/work/grumpy-dad-co) sur WooCommerce. Le travail sur le catalogue décrit ci-dessous est le même sur l'une et sur l'autre.
 
@@ -67,7 +67,7 @@ Google documente précisément ce qu'il attend pour les [fiches de marchand](htt
 
 Pour voir ce qu'une page déclare aujourd'hui, collez l'adresse d'un produit dans le Rich Results Test de Google et comparez le résultat à cette liste. Dix minutes sur vos 3 meilleures ventes montrent si le thème fait son travail.
 
-Aucun assistant ne publie sa recette complète, je ne peux donc pas promettre qu'un champ donné fait remonter un produit. Les données structurées restent le moyen le moins cher d'indiquer le prix, la disponibilité et les identifiants sans ambiguïté, et elles aident aussi dans la recherche classique.
+Aucun assistant ne publie sa recette complète, je ne peux donc pas promettre qu'un champ donné fasse remonter un produit. Les données structurées restent le moyen le moins cher d'indiquer le prix, la disponibilité et les identifiants sans ambiguïté, et elles aident aussi dans la recherche classique.
 
 ## Des politiques qu'une machine peut lire
 
@@ -102,7 +102,7 @@ Prenez une boutique de 300 produits. Exportez le catalogue dans un tableur et no
 | L'image principale montre le produit seul | 45 | 10 | 7,5 |
 | **Total** | | | **44** |
 
-À 25 $ de l'heure, 44 heures font 1 100 $. C'est trop pour une semaine dans une petite équipe, il faut donc classer. Supposons que 60 des 300 produits, soit un cinquième, apportent 70 % du chiffre d'affaires. Les corriger en premier prend environ un cinquième du temps : 44 × 0,2 = 8,8 heures, soit 220 $.
+À 25 $ de l'heure, 44 heures font 1 100 $. C'est trop pour une semaine dans une petite équipe, il faut donc prioriser. Supposons que 60 des 300 produits, soit un cinquième, apportent 70 % du chiffre d'affaires. Les corriger en premier prend environ un cinquième du temps : 44 × 0,2 = 8,8 heures, soit 220 $.
 
 Voilà une première semaine réaliste. Les 35 heures restantes peuvent être étalées sur les deux mois suivants, et un outil d'IA peut rédiger un premier jet des descriptions, à condition qu'une personne vérifie chaque fait sur le produit réel.
 
@@ -122,7 +122,7 @@ Des données propres rendent un produit trouvable. Elles n'obligent pas un assis
 
 ![Gravure d'une pile de petits tiroirs d'apothicaire, dont un est ouvert](./4.webp)
 
-La mesure est maigre, elle aussi. Certaines commandes arrivent avec un assistant indiqué comme source, et beaucoup de conversations qui ont influencé un achat ne laissent aucune trace.
+Le suivi des résultats reste limité, lui aussi. Certaines commandes arrivent avec un assistant indiqué comme source, et beaucoup de conversations qui ont influencé un achat ne laissent aucune trace.
 
 La géographie compte aussi. Ces programmes ont démarré aux États-Unis : une boutique qui ne vend qu'en Europe ou au Canada verra peut-être peu de changement pour l'instant.
 

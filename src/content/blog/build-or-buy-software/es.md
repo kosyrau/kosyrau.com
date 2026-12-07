@@ -1,6 +1,6 @@
 ---
 title: "Construir o comprar: software a medida frente a otra suscripción"
-description: "Decida entre una suscripción SaaS y una herramienta a medida: seis preguntas, una tabla de puntos y una cuenta de costos a tres años para rehacer con sus números."
+description: "Decida entre una suscripción SaaS y una herramienta a medida: seis preguntas, una tabla de puntos y una cuenta a tres años para rehacer con sus números."
 date: 2026-04-04
 tags: [Desarrollo, ROI]
 keywords: ["desarrollar o comprar software", "software a medida o SaaS", "costo total de propiedad del software", "cuándo desarrollar software a medida", "costo de las suscripciones SaaS"]
@@ -34,11 +34,11 @@ Una regla práctica que uso: si la herramienta cubre el proceso con pequeños ro
 
 ## El costo a tres años
 
-Compare a tres años, no a un mes. Una suscripción parece barata al mes y un desarrollo parece caro en la factura, y las dos impresiones engañan. Tres años son suficientes para que se noten el crecimiento del equipo y una subida de precio, y lo bastante pocos para que usted todavía pueda estimar su plantilla.
+Compare a tres años, no a un mes. Una suscripción parece barata al mes y un desarrollo parece caro en la factura, y las dos impresiones engañan. Tres años son suficientes para que se noten el crecimiento del equipo y una subida de precio, y lo bastante pocos para que usted todavía pueda estimar su personal.
 
 El lado de la suscripción en la cuenta:
 
-- usuarios × precio por usuario × 36 meses, con la plantilla que espera tener, no la que tiene;
+- usuarios × precio por usuario × 36 meses, con el personal que espera tener, no el que tiene;
 - el plan que va a necesitar, no el plan con el que empieza, porque el acceso a la API, los informes o los permisos suelen estar en un plan superior;
 - los complementos y las herramientas conectoras que hacen que hable con sus otros sistemas;
 - las horas de trabajo paralelo de la pregunta sobre el encaje, al precio de lo que cuestan esas personas.
@@ -91,7 +91,7 @@ Puntúe cada fila con 0, 1 o 2 y después sume.
 | Rapidez | Se necesita este mes | Se necesita este trimestre | Puede esperar a un desarrollo |
 | Riesgo del proveedor | Fácil de reemplazar | Doloroso de reemplazar | El negocio se detiene sin él |
 
-De 0 a 4, compre. De 5 a 8, compre y construya una capa fina alrededor: una integración o una herramienta pequeña para el único paso que no encaja. De 9 a 12, pida un presupuesto de desarrollo y haga la cuenta a tres años.
+De 0 a 4, compre. De 5 a 8, compre y construya una capa fina alrededor: una integración o una herramienta pequeña para el único paso que no encaja. De 9 a 12, pida una cotización de desarrollo y haga la cuenta a tres años.
 
 No se salte la respuesta del medio. Una suscripción más una pieza pequeña a medida a menudo consigue el encaje de un desarrollo por una fracción del precio.
 
@@ -111,7 +111,7 @@ Tome una empresa de servicio técnico a domicilio con 12 personas y una suscripc
 - Una herramienta de planificación a medida: $18,000.
 - Mantenimiento al 18% anual: $3,240 × 3 = $9,720.
 - Hosting y uso: $80 al mes × 36 = $2,880.
-- El traslado: 40 horas de importación y formación a $30 la hora = $1,200.
+- El traslado: 40 horas de importación y capacitación a $30 la hora = $1,200.
 - Total: $18,000 + $9,720 + $2,880 + $1,200 = $31,800.
 
 Con estos números, el desarrollo sale $24,706 más barato en tres años.

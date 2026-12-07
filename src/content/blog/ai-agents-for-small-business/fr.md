@@ -1,6 +1,6 @@
 ---
 title: "Agents IA pour PME : ce qu'ils font et ce qu'ils ne font pas"
-description: "Ce qu'est un agent IA, les tâches qu'il fait bien dans une petite entreprise, là où il échoue, ce qu'il coûte à faire tourner, et une règle pour choisir le premier."
+description: "Ce qu'est un agent IA, les tâches qu'il fait bien dans une petite entreprise, là où il échoue, son coût de fonctionnement et une règle pour choisir le premier."
 date: 2026-01-01
 tags: [Agents IA, Automatisation]
 keywords: ["agent IA pour petite entreprise", "qu'est-ce qu'un agent IA", "exemples d'agents IA", "différence entre agent IA et chatbot", "coût d'un agent IA", "automatisation pour PME"]
@@ -41,7 +41,7 @@ Le journal est l'élément que les dirigeants négligent, à tort. Sans lui, vou
 
 Vous pouvez voir un journal en action dans [le Lab](/fr/lab). La Démo d'agent commercial y répond aux demandes d'une entreprise de nettoyage fictive, et chaque appel d'outil s'affiche à l'écran à côté de la conversation. La regarder 2 minutes explique la boucle mieux qu'un schéma.
 
-Quand un éditeur vous montre un agent, interrogez-le sur ces 4 éléments, un par un : quel modèle, quels outils, qui écrit les instructions, et où vous pouvez lire le journal. Si la dernière réponse est vague, continuez à chercher.
+Quand un éditeur vous montre un agent, interrogez-le sur ces 4 éléments, un par un : quel modèle, quels outils, qui écrit les instructions, et où vous pouvez lire le journal. Si la dernière réponse est vague, cherchez ailleurs.
 
 ## Quatre tâches qu'un agent fait bien
 
@@ -70,7 +70,7 @@ Le tableau montre ce dont chaque tâche a besoin et ce qu'elle doit laisser de c
 
 Un agent échoue à quelques endroits prévisibles. Les connaître à l'avance coûte moins cher que de les découvrir en production.
 
-**Les longues chaînes.** Chaque étape a une chance de mal tourner, et ces chances se multiplient. Si chaque étape est juste 95 % du temps, 10 étapes de suite sont toutes justes environ 60 % du temps, car 0,95 multiplié 10 fois par lui-même donne 0,60. Les tâches courtes sont fiables, et les longues ont besoin de points de contrôle où une personne ou une règle fixe confirme le résultat obtenu jusque-là.
+**Les longues chaînes.** Chaque étape a une chance de mal tourner, et ces chances se multiplient. Si chaque étape est juste 95 % du temps, 10 étapes de suite sont toutes justes environ 60 % du temps, car 0,95 puissance 10 donne 0,60. Les tâches courtes sont fiables, et les longues ont besoin de points de contrôle où une personne ou une règle fixe confirme le résultat obtenu jusque-là.
 
 **L'information manquante.** Quand un fait manque à un modèle, il peut produire une phrase pleine d'assurance qui se trouve être fausse. Le remède est dans les instructions et les outils : répondre uniquement à partir des documents fournis, et dire « je ne sais pas » quand la réponse n'y est pas.
 

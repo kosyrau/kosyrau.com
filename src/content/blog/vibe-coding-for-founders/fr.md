@@ -37,7 +37,7 @@ Quatre sortes de choses sortent bien.
 
 Ces 4 cas ont le même profil. La chose est petite, elle a peu d'utilisateurs, elle ne détient ni l'argent ni les données personnelles de quelqu'un d'autre, et vous pourriez la supprimer demain sans dommage.
 
-Un prototype vaut le plus quand il est construit pour répondre à une seule question. Décidez d'abord de la question, par exemple : les clients paieront-ils un acompte en ligne. Ne construisez que ce qui la teste, et mettez-le devant 10 vrais clients.
+Un prototype a le plus de valeur quand il est construit pour répondre à une seule question. Décidez d'abord de la question, par exemple : les clients paieront-ils un acompte en ligne. Ne construisez que ce qui la teste, et mettez-le devant 10 vrais clients.
 
 Une comparaison que je trouve utile : l'abri de jardin et la maison. Un abri en kit se monte en un week-end, et il fait son travail. Une maison ressemble à un abri en plus grand, mais elle a des fondations, une installation électrique et une plomberie qu'une personne qualifiée a validées. La différence est dans ce qu'on ne voit pas depuis la rue.
 
@@ -110,7 +110,7 @@ Une fondatrice veut un outil de réservation pour toiletteurs canins. Elle estim
 - Coût : 1 500 $ + 100 $ + 2 700 $ = 4 300 $.
 - Premiers retours en semaine 2, lancement en semaine 4.
 
-Les voies 2 et 3 coûtent moins que la voie 1, mais l'argent n'est pas le gain principal. Le gain principal, ce sont 6 semaines : les clients ont réagi en semaine 2, avant que le travail coûteux commence. Le prototype a fait son travail de question, même sur la voie où rien de son code n'a survécu.
+Les voies 2 et 3 coûtent moins que la voie 1, mais l'argent n'est pas le gain principal. Le gain principal, ce sont 6 semaines : les clients ont réagi en semaine 2, avant que le travail coûteux commence. Le prototype a rempli son rôle, celui de poser une question, même sur la voie où rien de son code n'a survécu.
 
 La voie 3 cesse de suffire le jour où l'on ajoute les acomptes. Avec des paiements dans l'application, je prendrais la voie 2.
 
@@ -155,7 +155,7 @@ Cela dépend de ce que le logiciel touche. Une landing page ou un calculateur pr
 
 ### Combien coûte la transformation d'un prototype IA en vrai produit ?
 
-Cela dépend si le code est relu ou reconstruit. Dans l'exemple inventé ci-dessus, une relecture avec corrections est revenue à 2 700 $ et une reconstruction à 9 000 $. Les vrais chiffres suivent le périmètre, donc demandez un devis ferme sur la base d'une liste écrite de fonctions.
+Tout dépend si le code est relu ou reconstruit. Dans l'exemple inventé ci-dessus, une relecture avec corrections est revenue à 2 700 $ et une reconstruction à 9 000 $. Les vrais chiffres suivent le périmètre, donc demandez un devis ferme sur la base d'une liste écrite de fonctions.
 
 ### L'IA va-t-elle remplacer les développeurs dans les startups ?
 

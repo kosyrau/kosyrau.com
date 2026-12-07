@@ -56,7 +56,7 @@ Diese drei Gewohnheiten haben handfeste Folgen.
 
 **Suche.** Der Text steht schon in der ersten Antwort im HTML, und auch ein Crawler, der keine Skripte ausführt, sieht alles. Beim Ranking bleibt Google in den eigenen Hinweisen zur [Nutzerfreundlichkeit von Seiten](https://developers.google.com/search/docs/appearance/page-experience) nüchtern: Die Ranking-Systeme nutzen die Core Web Vitals, gute Werte garantieren keinen Spitzenplatz, und relevanter Inhalt kommt zuerst. Tempo rettet keine dünne Seite. Es hilft, wenn Sie gegen Seiten antreten, die so nützlich sind wie Ihre.
 
-**Hosting.** Vorab gebaute Seiten sind Dateien. Jeder Webserver kann sie ausliefern, und ein Netzwerk wie Cloudflare kann Kopien in der Nähe der Besucher vorhalten. Ein Besucheransturm bedeutet mehr Datei-Downloads, und keine Datenbank muss für jeden Besucher mehr arbeiten. Das hält die Hosting-Rechnung klein und planbar, und das zählt, wenn Sie zusammenrechnen, [was eine Website für ein kleines Unternehmen kostet](/de/blog/website-cost-2026).
+**Hosting.** Vorab gebaute Seiten sind Dateien. Jeder Webserver kann sie ausliefern, und ein Netzwerk wie Cloudflare kann Kopien in der Nähe der Besucher vorhalten. Ein Besucheransturm bedeutet mehr Datei-Downloads, aber keine Datenbank, die für jeden Besucher zusätzlich arbeiten muss. Das hält die Hosting-Rechnung klein und planbar, und das zählt, wenn Sie zusammenrechnen, [was eine Website für ein kleines Unternehmen kostet](/de/blog/website-cost-2026).
 
 ## Wie diese Website aufgebaut ist
 
@@ -95,7 +95,7 @@ Nehmen Sie einen Besucher mit einer schwachen Mobilfunkverbindung von 1,6 Megabi
 
 Der Unterschied beträgt 4,3 Sekunden, und da hat das Smartphone die 900 KB Code noch nicht ausgeführt, was auf einem billigen Gerät zusätzlich Zeit kostet. Gemessen am Ziel von 2,5 Sekunden für den Hauptinhalt hat die vorab gebaute Seite Luft. Die Seite im App-Stil hat das Ziel verfehlt, bevor sie zu arbeiten anfängt.
 
-Echte Seiten sind verschieden, und ein sorgfältiges Team bekommt eine Website im App-Stil deutlich leichter hin. Das Beispiel zeigt die Richtung und die Größenordnung des Effekts. Lassen Sie einen Geschwindigkeitstest über Ihre eigenen Seiten laufen, bevor Sie irgendetwas entscheiden.
+Echte Seiten sind verschieden, und ein sorgfältiges Team kann eine Website im App-Stil deutlich schlanker bauen als hier. Das Beispiel zeigt die Richtung und die Größenordnung des Effekts. Lassen Sie einen Geschwindigkeitstest über Ihre eigenen Seiten laufen, bevor Sie irgendetwas entscheiden.
 
 ## Wo Astro das falsche Werkzeug ist
 

@@ -1,9 +1,9 @@
 ---
 title: "KI-Assistent auf Ihrer Website: So starten Sie ihn sicher"
-description: "Checkliste für den Start eines KI-Assistenten auf der Website: Aufgabe, Wissen, Leitplanken, Übergabe an einen Menschen, Kostengrenzen, feindselige Tests und Logs."
+description: "Checkliste für den Start eines KI-Assistenten auf der Website: Aufgabe, Wissen, Leitplanken, Übergabe an einen Menschen, Kostengrenzen, Angriffstests und Logs."
 date: 2026-11-29
 tags: [KI-Agenten, Websites]
-keywords: ["KI-Chatbot für Website", "KI-Assistent auf der Website", "Chatbot Website Leitplanken", "Leads mit KI-Chatbot gewinnen", "Chatbot Kosten begrenzen"]
+keywords: ["KI-Chatbot für Website", "KI-Assistent auf der Website", "KI-Chatbot Guardrails", "Leads mit KI-Chatbot gewinnen", "Chatbot Kosten begrenzen"]
 cover: ./cover.webp
 coverAlt: "Stich eines Reisenden am Auskunftsschalter in einer stillen Bahnhofshalle"
 ---
@@ -14,7 +14,7 @@ Ein Chatfenster auf Ihrer Website kann um 2 Uhr nachts dieselben zehn Fragen bea
 
 Geben Sie dem Assistenten eine eng gefasste Aufgabe. Er beantwortet Fragen zu dem, was Sie verkaufen, nennt die Preise, die Sie veröffentlicht haben, erklärt, wie die Arbeit abläuft, und übergibt den Besucher an einen Menschen, wenn das Gespräch darüber hinausgeht.
 
-Das Bild, das ich im Kopf habe, ist eine neue Empfangskraft am ersten Tag, mit einem Ordner in der Hand. Sie antwortet aus dem Ordner. Bei allem anderen sagt sie „Ich frage nach“ und notiert Ihren Namen.
+Das Bild, das ich im Kopf habe, ist eine neue Empfangskraft am ersten Tag, mit einem Ordner in der Hand. Sie antwortet aus dem Ordner. Bei allem anderen sagt sie „Ich frage nach“ und notiert sich den Namen.
 
 Der KI-Berater auf dieser Website arbeitet so. Er beantwortet Fragen zu Leistungen, Preisen und zum Ablauf eines Projekts, und er sagt, dass es für ein verbindliches Angebot weiterhin mich braucht.
 
@@ -54,7 +54,7 @@ Vor jedem Gespräch liest das Modell einen festen Satz von Anweisungen. Entwickl
 5. Lehne Anfragen, die nichts mit dem Geschäft zu tun haben, höflich ab und kehre zum Geschäft zurück.
 6. Wenn der Besucher nach einem Menschen fragt oder du unsicher bist, übergib.
 
-Die zweite Regel ist keine Vorsicht um ihrer selbst willen. Im Februar 2024 verpflichtete ein kanadisches Tribunal Air Canada, einem Kunden 650,88 $ Schadenersatz zu zahlen, nachdem der Chatbot auf der Website falsche Auskünfte über Trauerfalltarife gegeben hatte. In [Moffatt v. Air Canada](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) wies das Tribunal das Argument zurück, die Fluggesellschaft sei nicht verantwortlich für das, was ihr Chatbot gesagt hatte.
+Die zweite Regel ist keine Vorsicht um ihrer selbst willen. Im Februar 2024 verpflichtete ein kanadisches Gericht Air Canada, einem Kunden 650,88 $ Schadenersatz zu zahlen, nachdem der Chatbot auf der Website falsche Auskünfte über Trauerfalltarife gegeben hatte. In [Moffatt v. Air Canada](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) wies das Gericht das Argument zurück, die Fluggesellschaft sei nicht verantwortlich für das, was ihr Chatbot gesagt hatte.
 
 Die Summe war klein, das Prinzip groß: Was Ihr Assistent sagt, hat Ihr Unternehmen gesagt. Die Regeln unterscheiden sich von Land zu Land. Prüfen Sie also die aktuellen für Ihren Markt oder lassen Sie sich fachlich beraten.
 
@@ -143,7 +143,7 @@ Er kann nicht für Sie verkaufen. Er kann antworten und Angaben aufnehmen, aber 
 
 Er kann kein schwaches Angebot reparieren. Sind die Preise auf der Website unklar, sind sie es auch im Chat.
 
-Er läuft nicht von allein. Preise ändern sich, der Anbieter aktualisiert das Modell, und jede Änderung braucht die Testliste erneut. Planen Sie dafür ein bis zwei Stunden im Monat ein.
+Er läuft nicht von allein. Preise ändern sich, der Anbieter aktualisiert das Modell, und nach jeder Änderung muss die Testliste erneut durchlaufen werden. Planen Sie dafür ein bis zwei Stunden im Monat ein.
 
 ## Eine Regel für den Start
 
@@ -152,7 +152,7 @@ Starten Sie, wenn alle fünf Punkte zutreffen:
 - die Antworten liegen bereits schriftlich vor und sind aktuell;
 - eine namentlich benannte Person antwortet auf übergebene Leads innerhalb eines Werktags;
 - die Limits und das Tagesbudget stehen im Code;
-- die Liste der feindseligen Fragen ist bestanden;
+- der Test mit den feindseligen Fragen ist bestanden;
 - im ersten Monat liest jemand jede Woche die Logs.
 
 Starten Sie nicht, wenn jeder Preis verhandelt wird und nichts veröffentlicht ist, wenn die Fragen eine regulierte Beratung verlangen oder wenn niemand die Übergaben annimmt. Bei wenig Besuchern erledigen eine klare FAQ-Seite und ein Formular dieselbe Arbeit für weniger Geld. Wenn Sie unsicher sind, welche Art von Werkzeug die Aufgabe braucht, beginnen Sie mit [Chatbot, KI-Agent oder einfache Automatisierung](/de/blog/chatbot-agent-or-automation).

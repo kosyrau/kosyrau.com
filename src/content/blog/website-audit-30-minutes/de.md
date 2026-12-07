@@ -42,7 +42,7 @@ Machen Sie dann denselben Test mit der Seite, auf die Ihre Anzeigen führen. Fü
 
 ## Tempo und die Ansicht auf dem Smartphone
 
-Für das Tempo öffne ich [PageSpeed Insights](https://pagespeed.web.dev/), füge die Adresse ein und lese zuerst den obersten Block. Er zeigt Felddaten: wie die Seite in den vergangenen 28 Tagen bei echten Chrome-Nutzern abgeschnitten hat. Darunter stehen Labdaten, das ist ein einzelner simulierter Test. Vertrauen sollten Sie den Felddaten, und eine Website mit wenigen Besuchern hat womöglich nur das Laborergebnis.
+Für das Tempo öffne ich [PageSpeed Insights](https://pagespeed.web.dev/), füge die Adresse ein und lese zuerst den obersten Block. Er zeigt Felddaten: wie die Seite in den vergangenen 28 Tagen bei echten Chrome-Nutzern abgeschnitten hat. Darunter stehen Labordaten, das ist ein einzelner simulierter Test. Vertrauen sollten Sie den Felddaten, und eine Website mit wenigen Besuchern hat womöglich nur das Laborergebnis.
 
 Der oberste Block zeigt die [Core Web Vitals](https://web.dev/articles/vitals), drei Messwerte, die Google definiert. Zum Zeitpunkt des Schreibens sind das:
 
@@ -133,7 +133,7 @@ Sie hat keine Zahlen von innen. Conversion-Raten, Kosten pro Lead und die Seiten
 
 Sie sieht sich weder den Code noch das Hosting, die Backups oder die Sicherheit an. Eine Website kann alle acht Prüfungen bestehen und trotzdem auf Software laufen, die zuletzt vor Jahren aktualisiert wurde.
 
-Sie sieht einen Besuch in einem Moment. Ein Formular, das in einem Browser versagt, oder eine Seite, die jeden Abend langsamer wird, kann durchrutschen.
+Sie sieht einen einzigen Besuch zu einem einzigen Zeitpunkt. Ein Formular, das in einem bestimmten Browser versagt, oder eine Seite, die jeden Abend langsamer wird, kann durchrutschen.
 
 Und sie beurteilt das Angebot nicht. Eine klare, schnelle, sauber gemessene Website für eine Leistung, die niemand will, wird sie nicht verkaufen.
 
@@ -154,7 +154,7 @@ Wenn 2 oder 3 Prüfungen durchfallen, reparieren Sie die Website, die Sie haben.
 
 ### Wie prüfe ich die Geschwindigkeit meiner Website?
 
-Fügen Sie Ihre Adresse in PageSpeed Insights ein und lesen Sie oben die Felddaten, auf dem Tab für Mobilgeräte. Sie zeigen, wie die Seite in den vergangenen 28 Tagen bei echten Besuchern abgeschnitten hat.
+Fügen Sie Ihre Adresse in PageSpeed Insights ein und lesen Sie oben die Felddaten, im Tab für Mobilgeräte. Sie zeigen, wie die Seite in den vergangenen 28 Tagen bei echten Besuchern abgeschnitten hat.
 
 ### Was sind die Core Web Vitals?
 

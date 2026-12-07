@@ -1,6 +1,6 @@
 ---
 title: "El costo real de automatizar con IA: construir, operar y mantener"
-description: "Presupueste una automatización con IA al completo: diagnóstico, desarrollo, integraciones, uso del modelo, hosting, supervisión y mantenimiento, con un ejemplo."
+description: "Presupueste una automatización con IA completa: diagnóstico, desarrollo, integraciones, uso del modelo, hosting, supervisión y mantenimiento, con un ejemplo."
 date: 2026-05-05
 tags: [Automatización, ROI]
 keywords: ["costo de la automatización con IA", "cuánto cuesta automatizar con IA", "costos de funcionamiento de la IA", "precio de los tokens", "costo de mantenimiento de una automatización", "presupuesto de automatización"]
@@ -12,14 +12,14 @@ La fórmula simple de retorno pide un solo costo: el precio del desarrollo. Una 
 
 ## Dos tipos de costo
 
-Piense en una furgoneta de reparto. El precio de compra es un número, y el combustible, el seguro y las revisiones son otro conjunto que no se acaba nunca. Una automatización funciona igual: está lo que usted paga por tenerla y lo que paga por mantenerla en marcha.
+Piense en una camioneta de reparto. El precio de compra es un número, y el combustible, el seguro y las revisiones son otro conjunto que no se acaba nunca. Una automatización funciona igual: está lo que usted paga por tenerla y lo que paga por mantenerla en marcha.
 
 | Costo | Cuándo | De qué depende |
 | --- | --- | --- |
 | Diagnóstico | Una vez | Lo bien que ya se entiende el proceso |
 | Desarrollo | Una vez | El número de pasos y excepciones |
 | Integraciones | Una vez, y después mantenimiento | El número de sistemas que se tocan |
-| Pruebas y formación | Una vez | Las horas de su propio equipo |
+| Pruebas y capacitación | Una vez | Las horas de su propio equipo |
 | Uso del modelo | Mensual | El volumen y la longitud de los documentos |
 | Hosting y plataforma | Mensual | Casi todo fijo |
 | Supervisión | Mensual | Las horas de alguien |
@@ -43,7 +43,7 @@ Lo que más mueve ese precio son las integraciones. Una integración es una cone
 
 ![Grabado de dos tubos de hierro unidos por una brida atornillada con un volante](./1.webp)
 
-Los sistemas con una API, una puerta que un programa ofrece a otros programas, son baratos de conectar. Los programas de escritorio antiguos y los portales por los que solo una persona puede ir haciendo clic son caros. Así que cuente los sistemas antes de pedir un presupuesto. Un proceso que toca 2 sistemas y otro que toca 5 son proyectos distintos, aunque los pasos se parezcan.
+Los sistemas con una API, una puerta que un programa ofrece a otros programas, son baratos de conectar. Los programas de escritorio antiguos y los portales por los que solo una persona puede ir haciendo clic son caros. Así que cuente los sistemas antes de pedir una cotización. Un proceso que toca 2 sistemas y otro que toca 5 son proyectos distintos, aunque los pasos se parezcan.
 
 Cada integración es además una futura partida de mantenimiento. Cuando el otro proveedor cambia su sistema, lo que se rompe es su conexión.
 
@@ -82,19 +82,19 @@ El segundo es que la proporción de tres cuartos vale para texto en inglés. Otr
 
 **El mantenimiento** es el trabajo de mantenerla viva mientras el mundo a su alrededor se mueve. Los proveedores retiran versiones antiguas de los modelos, y la sustituta hay que probarla con sus documentos antes del cambio. Los sistemas conectados se actualizan. Como regla práctica, reservo entre el 15% y el 20% del precio del desarrollo al año.
 
-## Solicitudes de cambio y formación
+## Solicitudes de cambio y capacitación
 
 Su negocio no se va a quedar quieto por la automatización. Un nuevo tipo de documento, un nuevo proveedor o una nueva regla de aprobación significan, cada uno, un pequeño trabajo adicional. Yo aparto alrededor del 10% del precio del desarrollo al año para cambios, y desconfiaría de un presupuesto que no tenga nada en esa partida.
 
-La formación se paga en horas. Las personas que antes hacían la tarea ahora revisan lo que produce el sistema y se ocupan de las excepciones, y tienen que aprender ese trabajo nuevo. La parte que se queda con ellas es el tema de [la regla del 60-80%](/es/blog/human-in-the-loop).
+La capacitación se paga en horas. Las personas que antes hacían la tarea ahora revisan lo que produce el sistema y se ocupan de las excepciones, y tienen que aprender ese trabajo nuevo. La parte que se queda con ellas es el tema de [la regla del 60-80%](/es/blog/human-in-the-loop).
 
 ![Grabado de una aceitera, una llave inglesa y un trapo doblado sobre un banco de trabajo](./3.webp)
 
-No cuente dos veces ese tiempo de revisión. La fórmula de retorno ya deja entre el 20% y el 40% de las horas con las personas, así que está dentro del ahorro, no encima de los costos.
+No cuente dos veces ese tiempo de revisión. La fórmula de retorno ya deja entre el 20% y el 40% de las horas con las personas, así que ya está descontado del ahorro y no se suma a los costos.
 
 ## Un presupuesto paso a paso con números inventados
 
-Tome el ejemplo del artículo sobre el retorno. Tres gestores dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM, su tiempo cuesta $25 la hora y el 70% se puede automatizar. El ahorro es 3 × 10 × 4.33 × 0.7 × $25 = $2,273 al mes. Frente a un desarrollo de $6,000, el plazo de recuperación simple es de 2.6 meses.
+Tome el ejemplo del artículo sobre el retorno. Tres ejecutivos dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM, su tiempo cuesta $25 la hora y el 70% se puede automatizar. El ahorro es 3 × 10 × 4.33 × 0.7 × $25 = $2,273 al mes. Frente a un desarrollo de $6,000, el plazo de recuperación simple es de 2.6 meses.
 
 Ahora el costo único completo.
 
@@ -103,7 +103,7 @@ Ahora el costo único completo.
 | Diagnóstico | $950 |
 | Desarrollo | $6,000 |
 | Una integración adicional con el sistema de contabilidad | $1,200 |
-| Pruebas y formación: 24 horas del personal × $25 | $600 |
+| Pruebas y capacitación: 24 horas del personal × $25 | $600 |
 | **Total** | **$8,750** |
 
 Para el uso del modelo, suponga que hay 2,000 pedidos al mes y que la muestra da 2,500 tokens de entrada y 500 tokens de salida por pedido. A un precio inventado de $3 por millón de tokens de entrada y $15 por millón de tokens de salida, la entrada son 5 millones de tokens × $3 = $15 y la salida es 1 millón de tokens × $15 = $15. Con el 30% encima, $30 se convierten en $39.
@@ -121,7 +121,7 @@ El ahorro neto es $2,273 − $376 = $1,897 al mes, y el plazo de recuperación e
 
 Destacan dos cosas. El uso del modelo, el costo que más preocupa a la gente, es la partida más pequeña. La persona que vigila el sistema es la más grande.
 
-Ahora haga el proceso más pequeño: 1 gestor en lugar de 3. El ahorro baja a $758 al mes, mientras que los costos de funcionamiento apenas se mueven, porque solo el uso del modelo sigue al volumen. Incluso con los mismos $376, el ahorro neto es de $382 y el plazo de recuperación es $8,750 ÷ $382 = 23 meses. El mismo desarrollo ha pasado de un sí fácil a uno dudoso.
+Ahora haga el proceso más pequeño: 1 ejecutivo en lugar de 3. El ahorro baja a $758 al mes, mientras que los costos de funcionamiento apenas se mueven, porque solo el uso del modelo sigue al volumen. Incluso con los mismos $376, el ahorro neto es de $382 y el plazo de recuperación es $8,750 ÷ $382 = 23 meses. El mismo desarrollo ha pasado de un sí fácil a uno dudoso.
 
 ## Los costos de funcionamiento, a la vista
 

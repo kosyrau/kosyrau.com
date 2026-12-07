@@ -1,6 +1,6 @@
 ---
 title: "IA en contabilidad: qué delegar y qué conservar"
-description: "Qué tareas contables puede asumir la IA, cuáles siguen en manos de una persona, cómo funciona una cola de revisión y qué comprobar antes de fiarse de un producto."
+description: "Qué tareas contables puede asumir la IA, cuáles quedan en manos humanas, cómo funciona una cola de revisión y qué comprobar antes de fiarse de un producto."
 date: 2026-06-28
 tags: [Documentos, Automatización]
 keywords: ["IA en contabilidad", "contabilidad con inteligencia artificial", "contabilidad automatizada", "procesamiento de facturas con IA", "conciliación bancaria automática", "automatización contable"]
@@ -16,7 +16,7 @@ La semana de un auxiliar contable contiene 2 tipos de trabajo muy distintos.
 
 El primero es la transcripción. Llega la factura de un proveedor, y alguien copia el proveedor, la fecha, los importes y el impuesto en el sistema contable. Aparece un pago en el extracto bancario, y alguien busca la factura que ese pago salda. La respuesta ya está en la página, y el trabajo consiste en trasladarla.
 
-El segundo es el criterio: si un portátil es un gasto o un activo, si un pago corresponde a este año, si un costo se puede deducir siquiera. Aquí la respuesta no está en la página. Sale de las normas, de la experiencia y, al final, de una persona que firma.
+El segundo es el criterio: si una laptop es un gasto o un activo, si un pago corresponde a este año, si un costo se puede deducir siquiera. Aquí la respuesta no está en la página. Sale de las normas, de la experiencia y, al final, de una persona que firma.
 
 Una oficina contable del siglo XIX tenía el mismo reparto. Los escribientes copiaban asientos todo el día, y un jefe de contabilidad respondía por los libros. La IA cambia quién hace el copiado. No cambia quién responde.
 
@@ -44,7 +44,7 @@ Codificar significa elegir la cuenta y el tratamiento fiscal de cada asiento. La
 
 Los recordatorios y los borradores de informes son los que menos inteligencia necesitan, y aun así ahorran tiempo de verdad. Otro producto mío, [Vernu](/es/work/vernu), está construido en torno a una tarea así de estrecha: seguir si los documentos contables firmados han vuelto, y recordárselo a las contrapartes cuando no. También está en desarrollo.
 
-Un borrador de informe es útil porque es un borrador. Está listo en cuanto entran los asientos del periodo, y una persona puede dedicar su tiempo a cuestionar las cifras extrañas en lugar de reunir las corrientes.
+Un borrador de informe es útil porque es un borrador. Está listo en cuanto entran los asientos del periodo, y una persona puede dedicar su tiempo a cuestionar las cifras extrañas en lugar de reunir las habituales.
 
 ## Qué conservar
 

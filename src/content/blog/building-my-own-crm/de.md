@@ -1,6 +1,6 @@
 ---
 title: "Warum diese Website auf einem selbst gebauten CRM läuft"
-description: "Ein Werkstattbericht über das kleine CRM in kosyrau.com: was es tut, warum ich es gebaut habe, was gemietete CRMs besser können und eine Regel für Ihre Entscheidung."
+description: "Werkstattbericht zum kleinen CRM hinter kosyrau.com: was es tut, warum ich es gebaut habe, was gemietete CRMs besser können und eine Regel für Ihre Wahl."
 date: 2026-11-14
 tags: [Entwicklung, Betrieb]
 keywords: ["eigenes CRM entwickeln", "individuelles CRM", "CRM selbst bauen oder mieten", "einfaches CRM für kleine Unternehmen", "CRM mit SQLite"]
@@ -23,7 +23,7 @@ Meines ist klein. Eine Pipeline ist die Reihe der Phasen, die ein Deal durchläu
 | Aufgaben | Hängen einen nächsten Schritt an einen Deal | Ein Deal ohne nächsten Schritt schläft ein |
 | Phasenregel | Legt eine Aufgabe an, wenn ein Deal in eine Phase kommt | Das Nachfassen hängt nicht an meinem Gedächtnis |
 | Statistik | Fasst die Pipeline in Zahlen zusammen | Ich sehe, wo Deals hängen bleiben |
-| CSV-Export | Speichert die Daten als einfache Tabellendatei | Die Daten können gehen, wann immer ich will |
+| CSV-Export | Speichert die Daten als einfache Tabellendatei | Ich kann die Daten jederzeit mitnehmen |
 | Ausgehender Webhook | Schickt eine Nachricht an ein anderes System, wenn etwas passiert | Andere Tools können ohne mich reagieren |
 
 Leads kommen aus zwei Quellen: dem Formular auf der Website und PayPal-Zahlungen, denn die Leistungen zum Festpreis lassen sich online kaufen. Die Daten liegen in SQLite, einer Datenbank, die als eine einzige Datei gespeichert wird.
@@ -56,7 +56,7 @@ Stunden nenne ich nicht, denn meine würden Ihnen wenig über Ihre sagen. Nützl
 6. **Statistik.** Ein paar Zahlen zur Pipeline. Genug, um zu sehen, wo sich Deals stauen.
 7. **Die Ausgänge.** CSV-Export und ein ausgehender Webhook. Ein Webhook ist eine Nachricht, die das System bei einem Ereignis an eine Adresse Ihrer Wahl schickt, damit ein anderes Tool darauf reagieren kann.
 
-Der siebte Baustein ist kein Nachgedanke. Ich baue den Ausgang, bevor ich ihn brauche. Wächst das Geschäft über dieses System hinaus, nimmt der Export die Historie mit zu dem, was danach kommt, und bis dahin können andere Tools über den Webhook mithören.
+Der siebte Baustein ist keine Nebensache. Ich baue den Ausgang, bevor ich ihn brauche. Wächst das Geschäft über dieses System hinaus, nimmt der Export die Historie mit zu dem, was danach kommt, und bis dahin können andere Tools über den Webhook mithören.
 
 ![Stich einer Taschenuhr an einer Kette auf einem geschlossenen Notizbuch](./2.webp)
 
@@ -86,7 +86,7 @@ Allein beim Abo spart das Bauen 160 $ − 140 $ = 20 $ im Monat. Die Amortisatio
 
 Jetzt kommt die Passung dazu. Angenommen, das gemietete CRM empfängt keine Bestellungen aus dem eigenen Shop des Unternehmens, sodass jeder Vertriebsmitarbeiter 2 Stunden pro Woche damit verbringt, sie hineinzukopieren, zu Kosten von 30 $ pro Stunde. Angenommen, 70 Prozent dieses Kopierens würden in einem System wegfallen, das um den Shop herum gebaut ist. Mit der Formel aus [So berechnen Sie die Amortisation einer Automatisierung](/de/blog/automation-payback):
 
-- Gesparte Stunden: 4 × 2 × 4,33 × 0,7 = 24,2 Stunden im Monat.
+- Gesparte Stunden: 4 × 2 × 4,33 × 0,7 = 24,248 Stunden im Monat.
 - Ersparnis: 24,248 × 30 $ = 727 $ im Monat.
 - Gesamtgewinn durch das Bauen: 727 $ + 20 $ = 747 $ im Monat.
 - Amortisationszeit: 7.000 $ ÷ 747 $ = 9,4 Monate.
@@ -99,7 +99,7 @@ Das ist der Vergleich, auf den es ankommt. Der faire Gegner eines eigenen CRM is
 
 ## Was die Zahlen nicht erfassen
 
-Das Beispiel behandelt die Pflege als 2 ruhige Stunden im Monat. Echte Pflege kommt in Brocken: ein Quartal lang nichts, dann eine Woche, weil ein Zahlungsanbieter seine Schnittstelle ändert.
+Das Beispiel behandelt die Pflege als 2 ruhige Stunden im Monat. Echte Pflege kommt schubweise: ein Quartal lang nichts, dann eine Woche, weil ein Zahlungsanbieter seine Schnittstelle ändert.
 
 Es behandelt außerdem den Entwicklungspreis als endgültig. Ein Festpreis für die erste Version ist ehrlich, aber nur für die erste Version, und im zweiten Jahr kommen die Wünsche.
 

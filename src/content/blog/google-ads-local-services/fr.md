@@ -20,7 +20,7 @@ Le système ne sait rien de votre entreprise au-delà de ce que vous lui dites. 
 
 | À confier au système | À garder en main |
 |---|---|
-| L'enchère à chaque mise aux enchères | Les recherches pour lesquelles vous refusez de payer |
+| Le montant de chaque enchère | Les recherches pour lesquelles vous refusez de payer |
 | L'association des annonces aux recherches | Les lieux où les annonces sont diffusées |
 | Le mélange des titres et des descriptions | Les budgets par service |
 | Le déplacement des dépenses entre les heures et les appareils | Les pages de destination, les appels et ce qui compte comme un lead |

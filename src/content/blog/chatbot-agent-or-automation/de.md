@@ -1,6 +1,6 @@
 ---
 title: "Chatbot, KI-Agent, Automatisierung: was zu Ihrem Prozess passt"
-description: "Drei Fragen und eine Entscheidungstabelle zeigen, ob ein Prozess einen regelbasierten Workflow, einen Chatbot oder einen KI-Agenten braucht und was jeder kostet."
+description: "Drei Fragen und eine Entscheidungstabelle zeigen, ob ein Prozess einen regelbasierten Workflow, einen Chatbot oder KI-Agenten braucht und was jeder kostet."
 date: 2026-03-19
 tags: [KI-Agenten, Automatisierung]
 keywords: ["Chatbot oder KI-Agent", "Unterschied Chatbot und KI-Agent", "KI-Agent oder Workflow-Automatisierung", "Arten der KI-Automatisierung", "regelbasierte Automatisierung oder KI", "welche KI-Automatisierung passt"]
@@ -42,7 +42,7 @@ Ein Chatbot nimmt eine Frage in gewöhnlicher Sprache entgegen und schreibt eine
 
 Zwei meiner eigenen Projekte arbeiten so. Der KI-Berater auf dieser Website beantwortet Fragen zu Leistungen, Preisen und dem Ablauf eines Projekts und sagt dazu, dass es für ein verbindliches Angebot weiterhin mich braucht. КадроВед AI, ein HR-Assistent, beantwortet arbeitsrechtliche Fragen aus dem Text der Vorschriften.
 
-Ein Chatbot liest und schreibt. Er ändert nichts in Ihren Systemen, und das macht ihn sicherer als einen Agenten. Harmlos ist er nicht, denn eine falsche Antwort ist trotzdem die Antwort Ihres Unternehmens. 2024 verpflichtete ein kanadisches Tribunal [Air Canada, einen Kunden zu entschädigen](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do), nachdem der Chatbot auf der Website der Airline erklärt hatte, ein Sondertarif für Trauerfälle lasse sich auch nach dem Ticketkauf noch beantragen, was die Richtlinien der Fluggesellschaft nicht erlaubten.
+Ein Chatbot liest und schreibt. Er ändert nichts in Ihren Systemen, und das macht ihn sicherer als einen Agenten. Harmlos ist er nicht, denn eine falsche Antwort ist trotzdem die Antwort Ihres Unternehmens. 2024 verpflichtete ein kanadisches Gericht [Air Canada, einen Kunden zu entschädigen](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do), nachdem der Chatbot auf der Website der Airline erklärt hatte, ein Sondertarif für Trauerfälle lasse sich auch nach dem Ticketkauf noch beantragen, was die Richtlinien der Fluggesellschaft nicht erlaubten.
 
 Chatbots passen, wenn Menschen dieselben 40 Fragen in 400 Formulierungen stellen, die Antworten schriftlich vorliegen und für alles außerhalb dieses Materials ein Mensch erreichbar ist.
 

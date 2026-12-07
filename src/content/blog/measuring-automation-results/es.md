@@ -71,7 +71,7 @@ La segunda fuente son las facturas, que dan el costo de funcionamiento. La terce
 
 ## Un ejemplo con números inventados
 
-Tome la empresa del artículo sobre el retorno. Sus 3 gestores dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM, a $25 la hora. El plan suponía una parte automatizable del 70%: 91 horas y $2,273 ahorrados al mes, y un desarrollo de $6,000 recuperado en 2.6 meses.
+Tome la empresa del artículo sobre el retorno. Sus 3 ejecutivos dedican 10 horas a la semana cada uno a copiar pedidos del correo a un CRM, a $25 la hora. El plan suponía una parte automatizable del 70%: 91 horas y $2,273 ahorrados al mes, y un desarrollo de $6,000 recuperado en 2.6 meses.
 
 La línea de base es 3 × 10 × 4.33 = 129.9 horas al mes para 1,300 pedidos, o unos 6 minutos por pedido. Este es el mes 2 después del lanzamiento:
 
@@ -84,7 +84,7 @@ La línea de base es 3 × 10 × 4.33 = 129.9 horas al mes para 1,300 pedidos, o 
 
 La gente dedica ahora 1,760 + 1,200 + 60 = 3,020 minutos, que son 50.3 horas. Las horas realmente ahorradas son 129.9 − 50.3 = 79.6, que valen 79.6 × $25 = $1,990. Después de las facturas, el ahorro neto es de $1,780 al mes.
 
-El plazo de recuperación real es $6,000 ÷ $1,780 = 3.4 meses, frente a los 2.6 del plan. El costo de funcionamiento por tarea es $210 ÷ 1,100 = $0.19, frente a $2.50 por 6 minutos del tiempo de un gestor.
+El plazo de recuperación real es $6,000 ÷ $1,780 = 3.4 meses, frente a los 2.6 del plan. El costo de funcionamiento por tarea es $210 ÷ 1,100 = $0.19, frente a $2.50 por 6 minutos del tiempo de un ejecutivo.
 
 ![Grabado de un haz de palos de cuenta con muescas, atados con un cordel, junto a un cuchillo pequeño](./3.webp)
 
@@ -102,13 +102,13 @@ El informe es una página con la misma distribución todos los meses:
 - El ahorro neto en dinero: horas ahorradas × costo por hora, menos las facturas.
 - Tres líneas de texto: qué cambió, qué se rompió, qué decidió usted.
 
-Rellenarlo debería llevar menos de una hora. Si lleva más, al registro le falta algo. La última línea es la que más importa, porque un informe sin decisión no cambia nada.
+Llenarlo debería llevar menos de una hora. Si lleva más, al registro le falta algo. La última línea es la que más importa, porque un informe sin decisión no cambia nada.
 
 Envíelo al dueño y a la persona que lleva el proceso. Manténgalo mensual durante los primeros 6 meses, y pase a trimestral cuando los números dejen de moverse.
 
 ## Lo que los números no incluyen
 
-Las horas ahorradas no son dinero en el banco. En el ejemplo, a nadie le bajó el sueldo en $1,990. El ahorro se vuelve real solo cuando las horas liberadas van a trabajo que no se estaba haciendo, así que pregunte qué hacen ahora los gestores con ellas.
+Las horas ahorradas no son dinero en el banco. En el ejemplo, a nadie le bajó el sueldo en $1,990. El ahorro se vuelve real solo cuando las horas liberadas van a trabajo que no se estaba haciendo, así que pregunte qué hacen ahora los ejecutivos con ellas.
 
 El primer mes tiene mucho ruido. La gente está aprendiendo, las reglas se están ajustando y se corrigen fallos pequeños. Juzgue el sistema por los meses 2 y 3.
 
@@ -139,13 +139,13 @@ Apagar es la decisión difícil, porque el desarrollo ya está pagado. Ese diner
 
 Compare las horas que la gente dedica ahora a la tarea con la línea de base, multiplique la diferencia por el costo por hora y reste las facturas mensuales. Divida el costo de desarrollo entre ese ahorro neto mensual y tendrá el plazo de recuperación real.
 
-### ¿Qué parte de tareas resueltas sin una persona es buena?
+### ¿Qué porcentaje de tareas resueltas sin una persona es bueno?
 
 En tareas basadas en reglas, con documentos y carga de datos, un 60-80% es un rango realista. Una parte más alta solo es buena noticia si la tasa de error auditada se mantiene igual o por debajo de la que tenía la gente a mano.
 
 ### ¿Cuánto debo esperar después del lanzamiento para juzgar una automatización?
 
-De 2 a 3 meses completos. En el primer mes se mezclan la formación, los cambios de reglas y los fallos iniciales, así que dice más del lanzamiento que del sistema.
+De 2 a 3 meses completos. En el primer mes se mezclan la capacitación, los cambios de reglas y los fallos iniciales, así que dice más del lanzamiento que del sistema.
 
 ### ¿Y si nadie midió el proceso antes del lanzamiento?
 

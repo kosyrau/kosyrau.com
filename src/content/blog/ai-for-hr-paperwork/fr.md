@@ -1,6 +1,6 @@
 ---
 title: "IA et documents RH : ce qu'une personne doit encore vérifier"
-description: "Répartissez les documents RH entre l'IA et les personnes : ce qu'un système peut rédiger et calculer, les trois points à vérifier et comment intégrer ce contrôle."
+description: "Répartissez les documents RH entre l'IA et l'humain : ce qu'un système peut rédiger et calculer, les trois points à vérifier et comment intégrer ce contrôle."
 date: 2026-10-06
 tags: [Documents, Automatisation]
 keywords: ["IA pour les documents RH", "automatisation des documents RH", "assistant RH IA", "générateur de contrat de travail", "assistant IA en droit du travail"]
@@ -50,7 +50,7 @@ Aucune des trois ne porte sur le style. Les brouillons de l'IA se lisent bien en
 
 ## La vérification comme étape du processus
 
-Une vérification qui dépend de la mémoire de quelqu'un sautera lors d'une semaine chargée. Intégrez-la au circuit, de sorte qu'un document ne puisse pas devenir définitif sans y passer.
+Une vérification qui dépend de la mémoire de quelqu'un passera à la trappe lors d'une semaine chargée. Intégrez-la au circuit, de sorte qu'un document ne puisse pas devenir définitif sans y passer.
 
 1. **Classez les documents par risque.** Une attestation de travail et une décision de licenciement ne demandent pas la même attention. Attribuez à chaque type de document un niveau de vérification, comme dans le tableau ci-dessous.
 2. **Affichez les sources à côté du brouillon.** La personne qui vérifie voit les faits utilisés, le modèle et l'article cité avec sa date, le tout sur un seul écran.
@@ -79,7 +79,7 @@ Placez la vérification là où l'équipe RH travaille déjà. Si les brouillons
 
 Prenons une entreprise avec 2 gestionnaires RH. Chacun passe 10 heures par semaine sur des documents courants, leur temps coûte 30 $ de l'heure, et un essai sur des documents réels montre que 60 % du travail peut être préparé par un système. La formule est celle de l'article sur [le calcul de la rentabilité d'une automatisation](/fr/blog/automation-payback).
 
-- Heures gagnées : 2 × 10 × 4,33 × 0,6 = 52 heures par mois.
+- Heures gagnées : 2 × 10 × 4,33 × 0,6 = 51,96 heures par mois.
 - Économie : 51,96 × 30 $ = 1 559 $ par mois.
 - Coûts de fonctionnement pour l'utilisation de l'IA, l'hébergement et les mises à jour de la bibliothèque : 150 $ par mois, ce qui laisse 1 409 $.
 - Un système à 6 000 $ est rentabilisé en 6 000 $ ÷ 1 409 $ = 4,3 mois.
@@ -100,7 +100,7 @@ Elle traite le cas courant. Les modèles couvrent les cas qui se répètent. Un 
 
 ![Gravure d'une loupe en laiton posée sur une pile de dossiers reliés fermés](./4.webp)
 
-Elle doit préparer les documents et laisser aux managers les décisions qui concernent les personnes. Rédiger le texte d'une décision, c'est de la préparation. Décider qui embaucher, promouvoir ou licencier, c'est autre chose, et l'AI Act européen classe l'IA utilisée pour le recrutement et pour les décisions de promotion ou de rupture du contrat parmi ses [usages à haut risque](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Gardez l'outil du côté des documents de cette ligne.
+Elle doit préparer les documents et laisser aux managers les décisions qui concernent les personnes. Rédiger le texte d'une décision, c'est de la préparation. Décider qui embaucher, promouvoir ou licencier, c'est autre chose, et l'AI Act européen classe l'IA utilisée pour le recrutement et pour les décisions de promotion ou de rupture du contrat parmi ses [usages à haut risque](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Gardez l'outil du côté administratif de cette frontière.
 
 Elle ne peut pas se tenir à jour toute seule. Une bibliothèque réglementaire ne change que si quelqu'un y charge le nouveau texte, et un modèle ne change que si quelqu'un le modifie. Prévoyez chaque mois du temps pour cet entretien, sinon le système se périme sans que personne ne s'en aperçoive.
 

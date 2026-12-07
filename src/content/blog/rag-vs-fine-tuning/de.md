@@ -71,9 +71,9 @@ Fine-Tuning heißt, ein vorhandenes Modell mit Ihren eigenen Beispielen weiterzu
 
 Es ist das richtige Werkzeug für Verhalten, nicht für Wissen. OpenAIs eigener Leitfaden zum Thema [trennt die beiden Probleme](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy): Fehlen dem Modell Informationen, geben Sie ihm über eine Suche Kontext. Hat es die Informationen und antwortet trotzdem uneinheitlich, ziehen Sie Fine-Tuning in Betracht.
 
-Für ein kleines Unternehmen im Jahr 2026 ist es für mich das letzte Mittel, aus drei Gründen. Gute Beispiele vorzubereiten kostet die Zeit von Menschen, und das trainierte Modell muss neu gemacht werden, wenn das Basismodell abgeschaltet wird.
+Für ein kleines Unternehmen im Jahr 2026 ist es für mich das letzte Mittel, aus drei Gründen. Gute Beispiele vorzubereiten kostet die Zeit von Menschen, und das trainierte Modell muss neu trainiert werden, wenn das Basismodell abgeschaltet wird.
 
-Der dritte Grund: Die Möglichkeit selbst wird enger. Im Mai 2026 hat OpenAI [begonnen, das Fine-Tuning im Self-Service für Organisationen zu schließen, die es zuvor nicht genutzt hatten](https://developers.openai.com/api/docs/deprecations). Offene Modelle, die Sie selbst hosten, lassen sich weiterhin trainieren, aber dann betreiben Sie Server.
+Der dritte Grund: Die Möglichkeit selbst wird eingeschränkt. Im Mai 2026 hat OpenAI [begonnen, das Fine-Tuning im Self-Service für Organisationen zu schließen, die es zuvor nicht genutzt hatten](https://developers.openai.com/api/docs/deprecations). Offene Modelle, die Sie selbst hosten, lassen sich weiterhin trainieren, aber dann betreiben Sie Server.
 
 ## Ein Kostenvergleich mit erfundenen Zahlen
 
@@ -110,7 +110,7 @@ Welchen Weg Sie auch nehmen, testen Sie ihn auf dieselbe Weise: mit Fragen, dere
 4. Lassen Sie alle 50 durchlaufen und bewerten Sie drei Dinge: Die Antwort stimmt, die genannte Quelle ist die richtige, und auf die 10 unbeantwortbaren Fragen kommt „Ich weiß es nicht“.
 5. Ändern Sie immer nur eine Sache und lassen Sie den Satz erneut durchlaufen.
 
-Ein Ergebnis wie „44 von 50“ kann ein Inhaber ohne Glossar lesen. Ich würde nicht starten, solange auch nur eine der 10 unbeantwortbaren Fragen eine selbstsichere erfundene Antwort bekommt.
+Ein Ergebnis wie „44 von 50“ kann ein Inhaber ohne Glossar lesen. Ich würde nicht live gehen, solange auch nur eine der 10 unbeantwortbaren Fragen eine selbstsichere erfundene Antwort bekommt.
 
 Fällt eine Frage durch, sehen Sie sich zuerst die zitierte Stelle an. Ist die Stelle falsch, liegt der Fehler in der Suche. Ist die Stelle richtig und die Antwort trotzdem falsch, liegt der Fehler in den Anweisungen oder im Modell.
 
@@ -124,7 +124,7 @@ Keiner von ihnen kümmert sich um Zugriffsrechte, wenn Sie sie nicht einbauen. E
 
 ![Stich eines Vorhängeschlosses aus Messing an einer Überfalle vor den Türen eines hohen Schranks](./4.webp)
 
-RAG ist außerdem schwach bei Fragen über alles auf einmal, etwa „Welche unserer 300 Verträge haben eine Vertragsstrafenklausel“. Es findet Stellen, und es zählt nicht über das ganze Archiv hinweg. Dafür braucht es einen anderen Aufbau, bei dem jeder Vertrag einmal gelesen wird und die Fakten in eine Tabelle wandern.
+RAG ist außerdem schwach bei Fragen über alles auf einmal, etwa „Welche unserer 300 Verträge haben eine Vertragsstrafenklausel“. Es findet Stellen, zählt aber nicht über das ganze Archiv hinweg. Dafür braucht es einen anderen Aufbau, bei dem jeder Vertrag einmal gelesen wird und die Fakten in eine Tabelle wandern.
 
 Und keiner von ihnen liegt jedes Mal richtig. Bei Entscheidungen, die Gewicht haben, prüft weiterhin ein Mensch. Das ist das Thema [der 60-80-Prozent-Regel](/de/blog/human-in-the-loop).
 

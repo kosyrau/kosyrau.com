@@ -47,7 +47,7 @@ Cuando un proveedor le enseñe un agente, pregunte por estas 4 partes por su nom
 
 Los trabajos que le van bien a un agente tienen una forma en común. Entra texto, sale un número pequeño de acciones bien definidas y una persona puede comprobar el resultado.
 
-**Responder consultas.** Un visitante pregunta cuánto cuesta un servicio o si usted trabaja en su zona. El agente responde con su lista de precios, hace las 2 o 3 preguntas que haría usted y reserva una llamada o crea un lead. El chat del consultor de IA de este sitio funciona así: responde preguntas sobre servicios, precios y cómo se desarrolla un proyecto, y dice que para un presupuesto en firme sigo haciendo falta yo.
+**Responder consultas.** Un visitante pregunta cuánto cuesta un servicio o si usted trabaja en su zona. El agente responde con su lista de precios, hace las 2 o 3 preguntas que haría usted y reserva una llamada o crea un lead. El chat del consultor de IA de este sitio funciona así: responde preguntas sobre servicios, precios y cómo se desarrolla un proyecto, y dice que para una cotización en firme sigo haciendo falta yo.
 
 **Leer documentos.** Solicitudes, facturas, certificados y contratos llegan como PDF y escaneos. Un agente puede extraer los campos, compararlos con sus reglas y enumerar lo que falta. En [BelCert](/es/work/belcert), el centro de certificación que dirijo, la preparación de documentos está automatizada con IA, y yo mismo la uso.
 
@@ -61,7 +61,7 @@ La tabla muestra qué necesita cada trabajo y qué debe dejar sin tocar.
 
 | Trabajo | Herramientas que necesita el agente | Qué queda en manos de una persona |
 | --- | --- | --- |
-| Responder consultas | Consulta de la lista de precios, calendario, crear un lead | Presupuestos en firme, quejas, peticiones poco habituales |
+| Responder consultas | Consulta de la lista de precios, calendario, crear un lead | Cotizaciones en firme, quejas, peticiones poco habituales |
 | Leer documentos | Leer un archivo, comprobarlo con las reglas, escribir campos | La aprobación, y todo lo que las reglas no cubren |
 | Actualizar el CRM | Buscar un contacto, crear una oportunidad, crear una tarea | El valor de la oportunidad, las prioridades, la relación |
 | Responder a partir de sus reglas | Buscar en los documentos | Las decisiones que los documentos no resuelven |
@@ -70,7 +70,7 @@ La tabla muestra qué necesita cada trabajo y qué debe dejar sin tocar.
 
 Un agente falla en unos pocos lugares previsibles. Conocerlos de antemano sale más barato que descubrirlos en producción.
 
-**Cadenas largas.** Cada paso tiene una probabilidad de salir mal, y las probabilidades se multiplican. Si cada paso sale bien el 95% de las veces, 10 pasos seguidos salen todos bien alrededor del 60% de las veces, porque 0.95 multiplicado por sí mismo 10 veces da 0.60. Los trabajos cortos son fiables, y los largos necesitan puntos de control donde una persona o una regla fija confirme el resultado hasta ese momento.
+**Cadenas largas.** Cada paso tiene una probabilidad de salir mal, y las probabilidades se multiplican. Si cada paso sale bien el 95% de las veces, 10 pasos seguidos salen todos bien alrededor del 60% de las veces, porque 0.95 elevado a la 10 da 0.60. Los trabajos cortos son fiables, y los largos necesitan puntos de control donde una persona o una regla fija confirme el resultado hasta ese momento.
 
 **Información que falta.** Cuando a un modelo le falta un dato, puede producir una frase muy segura que resulta ser falsa. El arreglo está en las instrucciones y en las herramientas: responder solo a partir de los documentos suministrados, y decir “no lo sé” cuando la respuesta no está ahí.
 
@@ -90,7 +90,7 @@ El uso del modelo se factura en tokens. Un token es un trozo de texto, y el cent
 
 En cada paso del bucle el agente relee sus instrucciones, la conversación hasta ese momento y los resultados de las llamadas anteriores a herramientas. Una conversación que en pantalla parecen 300 palabras puede gastar decenas de miles de tokens por detrás.
 
-El mantenimiento es el costo que nadie incluye en el presupuesto. Alguien lee cada semana una muestra de los registros, actualiza la lista de precios cuando cambia y ajusta las instrucciones cuando aparece un tipo de pregunta nuevo.
+El mantenimiento es el costo que nadie incluye en la cotización. Alguien lee cada semana una muestra de los registros, actualiza la lista de precios cuando cambia y ajusta las instrucciones cuando aparece un tipo de pregunta nuevo.
 
 ## Un ejemplo con números inventados
 
@@ -152,6 +152,6 @@ Reemplaza tareas, y normalmente solo una parte de ellas. En tareas basadas en re
 
 ### ¿Es seguro darle a un agente de IA acceso a mi CRM?
 
-Es tan seguro como acotadas sean sus herramientas. Dele “crear una tarea” y “leer un contacto”, y deje fuera “borrar” y “exportar todo”. Conserve el registro, y exija la aprobación de una persona para todo lo que no se pueda deshacer.
+Su seguridad depende de lo acotadas que estén sus herramientas. Dele “crear una tarea” y “leer un contacto”, y deje fuera “borrar” y “exportar todo”. Conserve el registro, y exija la aprobación de una persona para todo lo que no se pueda deshacer.
 
 Vale la pena construir un agente cuando los números lo dicen, y comprobarlos lleva 5 minutos. Ponga su propio proceso en la [calculadora de retorno](/es/lab#roi) antes de hablar con nadie que venda agentes, yo incluido.

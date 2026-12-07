@@ -117,7 +117,7 @@ Un serveur, c'est un point de défaillance unique. Si la machine tombe, tout ce 
 
 Les mises à jour sont pour vous. Le système d'exploitation, Docker et Coolify lui-même ont tous besoin de correctifs, et un serveur non corrigé sur l'Internet public ne reste pas longtemps inaperçu. Le tableau de bord est aussi une porte unique vers toutes vos applications : il lui faut donc un mot de passe solide et une exposition aussi réduite que possible.
 
-Dans les années 1800, un meunier possédait la roue à eau, et donc chaque réparation de la roue à eau lui revenait. L'auto-hébergement est le même marché. Vous cessez de payer un loyer pour la machinerie et vous devenez celui qu'on appelle quand elle s'arrête.
+Au XIXe siècle, un meunier possédait la roue à eau, et donc chaque réparation de la roue à eau lui revenait. L'auto-hébergement est le même marché. Vous cessez de payer un loyer pour la machinerie et vous devenez celui qu'on appelle quand elle s'arrête.
 
 ![Gravure d'une burette d'huile et d'une clé plate appuyées contre une roue dentée en fer](./4.webp)
 

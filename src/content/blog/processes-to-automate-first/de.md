@@ -78,7 +78,7 @@ Ich betreibe ein Zertifizierungszentrum, BelCert, in dem die Vorbereitung von Do
 
 ## Aufmerksamkeit: Posteingang, Gesprächsnotizen und Wochenberichte
 
-Die letzten 3 sparen eher Aufmerksamkeit als Stunden. Das macht ihre Amortisation schwerer zu belegen.
+Die letzten 3 sparen eher Aufmerksamkeit als Stunden. Deshalb lässt sich ihre Amortisation schwerer belegen.
 
 Die Vorsortierung des Posteingangs ordnet eingehende Post einigen wenigen Labels zu, leitet jede Nachricht an die richtige Person weiter und entwirft Antworten auf Routinefragen. Abgeschickt wird die Antwort von einem Menschen. Ich würde ein System erst dann selbst aus einem gemeinsamen Postfach senden lassen, wenn seine Entwürfe wochenlang gestimmt haben.
 

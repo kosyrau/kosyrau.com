@@ -73,7 +73,7 @@ Die zweite Quelle sind die Rechnungen, aus denen sich die laufenden Kosten ergeb
 
 Nehmen Sie das Unternehmen aus dem Amortisationsartikel. 3 Mitarbeiter verbringen jeweils 10 Stunden pro Woche damit, Bestellungen aus E-Mails in ein CRM zu übertragen, zu 25 $ pro Stunde. Der Plan ging von 70 Prozent automatisierbarem Anteil aus: 91 Stunden und 2.273 $ Ersparnis im Monat, und eine Umsetzung für 6.000 $, die sich in 2,6 Monaten bezahlt macht.
 
-Die Ausgangsbasis ist 3 × 10 × 4,33 = 129,9 Stunden im Monat für 1.300 Bestellungen, also etwa 6 Minuten pro Bestellung. So sieht Monat 2 nach dem Start aus:
+Die Ausgangsbasis beträgt 3 × 10 × 4,33 = 129,9 Stunden im Monat für 1.300 Bestellungen, also etwa 6 Minuten pro Bestellung. So sieht Monat 2 nach dem Start aus:
 
 - 1.300 Bestellungen kamen an, und 1.100 gingen durch das System. Akzeptanz: 1.100 ÷ 1.300 = 85 %.
 - 660 wurden ohne einen Menschen erledigt. Anteil: 660 ÷ 1.100 = 60 %.
@@ -96,7 +96,7 @@ Damit hat der nächste Monat zwei Aufgaben, in dieser Reihenfolge: herausfinden,
 
 ## Der Monatsbericht auf einer Seite
 
-Der Bericht ist eine Seite mit jeden Monat demselben Aufbau:
+Der Bericht ist eine Seite, jeden Monat mit demselben Aufbau:
 
 - Eine Tabelle mit den sechs Zahlen als Zeilen und vier Spalten: Ausgangsbasis, Plan, letzter Monat, dieser Monat.
 - Die Nettoersparnis in Geld: gesparte Stunden × Kosten pro Stunde, minus die Rechnungen.

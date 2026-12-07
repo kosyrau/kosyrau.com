@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Stich einer Wassermühle an einem Fluss mit einer Gestalt am Schleusentor"
 ---
 
-Jede App, die Sie starten, muss irgendwo laufen. Meist steht die Wahl zwischen einer Managed-Plattform, die jede App einzeln abrechnet, und einem nackten Server, der von Ihnen erwartet, Systemadministrator zu sein. Coolify liegt zwischen beiden, und dieser Artikel erklärt, was es tut, wie ich einen Mietserver für den Produktivbetrieb einrichten würde, was das kostet und wann Sie es lassen sollten.
+Jede App, die Sie starten, muss irgendwo laufen. Meist haben Sie die Wahl zwischen einer Managed-Plattform, die jede App einzeln abrechnet, und einem nackten Server, der von Ihnen erwartet, Systemadministrator zu sein. Coolify liegt zwischen beiden, und dieser Artikel erklärt, was es tut, wie ich einen Mietserver für den Produktivbetrieb einrichten würde, was das kostet und wann Sie es lassen sollten.
 
 ## Was Coolify ist
 
@@ -58,7 +58,7 @@ Die ersten sechs Schritte sind Routinearbeit für einen Entwickler. Am siebten u
 
 ![Stich eines steinernen Torhauses mit hochgezogenem Fallgitter und einer hängenden Laterne](./2.webp)
 
-Eine Gewohnheit hilft vom ersten Tag an: Halten Sie schriftlich fest, was es gibt, also den Server, die Domains, die Apps, die Geheimnisse und die Backups. Wenn eine App als [ein MVP in sechs bis zwölf Wochen](/de/blog/mvp-in-twelve-weeks) beginnt, gehört diese Seite Notizen in den Umfang.
+Eine Gewohnheit hilft vom ersten Tag an: Halten Sie schriftlich fest, was es gibt, also den Server, die Domains, die Apps, die Geheimnisse und die Backups. Wenn eine App als [ein MVP in sechs bis zwölf Wochen](/de/blog/mvp-in-twelve-weeks) beginnt, gehört diese Seite mit Notizen zum Umfang.
 
 ## Volumes und Backups
 
@@ -75,7 +75,7 @@ Meine Checkliste für die Datenseite:
 - jeder Ordner, in den die App schreibt, liegt auf einem Volume, und es gibt eine Liste davon;
 - jede Datenbank hat ein geplantes Backup, mindestens täglich;
 - eine Kopie jedes Backups verlässt den Server und geht in einen Speicher bei einem anderen Anbieter;
-- die Server-Snapshots des Hosting-Anbieters sind als zweites Netz eingeschaltet;
+- die Server-Snapshots des Hosting-Anbieters sind als zweites Sicherheitsnetz eingeschaltet;
 - einmal im Quartal stellt jemand ein Backup auf einer Testmaschine wieder her und öffnet die App.
 
 Die letzte Zeile ist die, die zählt. Ein Backup, das Sie nie wiederhergestellt haben, ist eine Hoffnung.
@@ -115,9 +115,9 @@ Ohne die 2 Stunden Aufmerksamkeit sieht der Server nach 45 $ im Monat aus und ge
 
 Ein Server ist ein einzelner Ausfallpunkt. Fällt die Maschine aus, fällt alles darauf gemeinsam aus. Eine Managed-Plattform betreibt Ihre App meist auf mehr als einer Maschine, und ein einzelner Mietserver kann das nicht.
 
-Die Updates gehören Ihnen. Das Betriebssystem, Docker und Coolify selbst brauchen Patches, und ein ungepatchter Server im öffentlichen Internet bleibt nicht lange unbemerkt. Das Dashboard ist außerdem eine einzige Tür zu jeder App, die Sie betreiben, es braucht also ein starkes Passwort und sollte von außen so wenig wie möglich erreichbar sein.
+Die Updates sind Ihre Sache. Das Betriebssystem, Docker und Coolify selbst brauchen Patches, und ein ungepatchter Server im öffentlichen Internet bleibt nicht lange unbemerkt. Das Dashboard ist außerdem eine einzige Tür zu jeder App, die Sie betreiben, es braucht also ein starkes Passwort und sollte von außen so wenig wie möglich erreichbar sein.
 
-Ein Müller im 19. Jahrhundert besaß das Wasserrad, und damit gehörte ihm auch jede Reparatur des Wasserrads. Self-Hosting ist derselbe Handel. Sie zahlen keine Miete mehr für die Maschinerie und sind von nun an derjenige, der gerufen wird, wenn sie stehen bleibt.
+Ein Müller im 19. Jahrhundert besaß das Wasserrad, und damit gehörte ihm auch jede Reparatur des Wasserrads. Self-Hosting ist derselbe Tausch. Sie zahlen keine Miete mehr für die Maschinerie und sind von nun an derjenige, der gerufen wird, wenn sie stehen bleibt.
 
 ![Stich einer Ölkanne und eines Schraubenschlüssels, an ein eisernes Zahnrad gelehnt](./4.webp)
 
@@ -129,10 +129,10 @@ Hosten Sie selbst mit Coolify, wenn alle vier Punkte zutreffen:
 
 - Sie betreiben 5 oder mehr Apps oder rechnen binnen eines Jahres damit;
 - jemand kann dem Server 1 bis 2 Stunden im Monat geben und ist erreichbar, wenn etwas kaputtgeht;
-- eine Stunde Ausfall ist ein Ärgernis und kein Verlust, den Sie in Tausenden von Dollar zählen können;
+- eine Stunde Ausfall ist ein Ärgernis und kein Verlust, den Sie in Tausenden von Dollar beziffern können;
 - die Daten unterliegen keinen besonderen Hosting-Regeln.
 
-Bleiben Sie auf einer Managed-Plattform, wenn Sie eine oder zwei Apps haben, wenn niemand Technisches in Reichweite ist oder wenn jede Minute Ausfall einen Preis hat. Die Plattformgebühr ist dann die günstigste Versicherung, die Sie kaufen können. Es ist dieselbe Überlegung wie bei [der Entscheidung, Software zu bauen oder zu kaufen](/de/blog/build-or-buy-software): Besitzen Sie etwas nur dann, wenn der Besitz Ihnen etwas gibt, das die Miete nicht gibt.
+Bleiben Sie auf einer Managed-Plattform, wenn Sie eine oder zwei Apps haben, wenn niemand mit technischem Know-how in Reichweite ist oder wenn jede Minute Ausfall einen Preis hat. Die Plattformgebühr ist dann die günstigste Versicherung, die Sie kaufen können. Es ist dieselbe Überlegung wie bei [der Entscheidung, Software zu bauen oder zu kaufen](/de/blog/build-or-buy-software): Besitzen Sie etwas nur dann, wenn der Besitz Ihnen etwas gibt, das die Miete nicht gibt.
 
 ## Häufige Fragen
 
@@ -142,7 +142,7 @@ Die selbst gehostete Version ist kostenlos und quelloffen. Sie zahlen für den S
 
 ### Wie groß muss ein Server für Coolify sein?
 
-Das offizielle Minimum sind 2 CPU-Kerne, 2 GB Arbeitsspeicher und 10 GB freier Speicherplatz. Die Apps und ihre Builds brauchen ebenfalls Platz, beginnen Sie also eine Größe über dem Minimum und beobachten Sie im ersten Monat die Kurve des Arbeitsspeichers.
+Das offizielle Minimum sind 2 CPU-Kerne, 2 GB Arbeitsspeicher und 10 GB freier Speicherplatz. Die Apps und ihre Builds brauchen ebenfalls Platz, beginnen Sie also mit einer Größe über dem Minimum und beobachten Sie im ersten Monat die Kurve des Arbeitsspeichers.
 
 ### Was passiert mit meinen Apps, wenn Coolify nicht mehr funktioniert?
 
@@ -150,6 +150,6 @@ Laut Coolifys Dokumentation laufen deployte Apps weiter, wenn das Dashboard ausf
 
 ### Ist Self-Hosting für ein kleines Unternehmen sicher?
 
-Es ist so sicher, wie der Mensch sorgfältig ist, der es pflegt. Mit Updates, einer Firewall, Cloudflare davor und getesteten Backups ist ein Server ein vernünftiges Zuhause für eine Firmenwebsite und interne Tools. Ohne diese vier ist eine Managed-Plattform die sicherere Wahl.
+Es ist so sicher, wie der Mensch, der es pflegt, sorgfältig ist. Mit Updates, einer Firewall, Cloudflare davor und getesteten Backups ist ein Server ein vernünftiges Zuhause für eine Firmenwebsite und interne Tools. Ohne diese vier ist eine Managed-Plattform die sicherere Wahl.
 
 Wenn Sie das einmal eingerichtet und mit den Schlüsseln und den schriftlichen Aufzeichnungen übergeben haben möchten, stehen die Festpreis-Angebote auf der [Leistungsseite](/de/services).

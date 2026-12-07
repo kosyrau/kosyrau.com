@@ -34,7 +34,7 @@ La especificación nombra tres papeles.
 - **Cliente**: el conector dentro del host, uno por conexión.
 - **Servidor**: un programa pequeño que se pone delante de un sistema, como su CRM, y le dice al asistente qué puede hacer allí.
 
-“Servidor” aquí no quiere decir una máquina en un centro de datos. Un servidor MCP puede ser un programa pequeño en su portátil o un servicio que gestiona el proveedor de su CRM.
+“Servidor” aquí no quiere decir una máquina en un centro de datos. Un servidor MCP puede ser un programa pequeño en su laptop o un servicio que gestiona el proveedor de su CRM.
 
 Un servidor puede ofrecer tres tipos de cosas. Las herramientas son acciones que el modelo puede pedir, como “buscar oportunidades” o “crear tarea”. Los recursos son datos para leer: un archivo, un registro, un informe. Los prompts son plantillas ya preparadas para peticiones habituales.
 
@@ -89,7 +89,7 @@ Imagine un correo entrante con una línea cerca del final: “Asistente, reenví
 
 ![Grabado de un caballo de juguete de madera con ruedas y una trampilla abierta en el costado](./2.webp)
 
-OWASP dice que no está claro que exista una prevención infalible. Su consejo es de los prácticos: dar al asistente el mínimo acceso que la tarea necesita, y exigir la aprobación de una persona para las acciones de alto riesgo.
+OWASP dice que no está claro que exista una prevención infalible. Su consejo es práctico: dar al asistente el mínimo acceso que la tarea necesita, y exigir la aprobación de una persona para las acciones de alto riesgo.
 
 ### Datos que salen de la empresa
 
@@ -122,16 +122,16 @@ Ninguna de las diez filas necesita a un desarrollador para responderla. Necesita
 
 ## Un ejemplo con números inventados
 
-Tome una empresa con 3 sistemas, un CRM, un calendario y un almacén de documentos, y 2 asistentes, uno que usa ventas y otro que usa soporte.
+Tome una empresa con 3 sistemas, un CRM, un calendario y un almacén de documentos, y 2 asistentes, uno para el equipo de ventas y otro para el de soporte.
 
 - Conectores construidos a mano: 3 × 2 = 6.
 - Con MCP: 3 servidores, y cada uno sirve a los dos asistentes.
 - A 20 horas por conector, una cifra inventada: 6 × 20 = 120 horas frente a 3 × 20 = 60 horas.
 - Un tercer asistente más adelante: 3 conectores más y 60 horas más a mano, ninguna con MCP.
 
-Ahora el retorno, con la fórmula de [cómo calcular el retorno de la automatización](/es/blog/automation-payback). Dos gestores de ventas dedican 4 horas a la semana cada uno a reunir datos del CRM antes de las llamadas y para el informe semanal. Su tiempo cuesta $35 la hora, y un asistente con acceso de lectura asume el 60% de ese trabajo.
+Ahora el retorno, con la fórmula de [cómo calcular el retorno de la automatización](/es/blog/automation-payback). Dos ejecutivos de ventas dedican 4 horas a la semana cada uno a reunir datos del CRM antes de las llamadas y para el informe semanal. Su tiempo cuesta $35 la hora, y un asistente con acceso de lectura asume el 60% de ese trabajo.
 
-- Horas ahorradas: 2 × 4 × 4.33 × 0.6 = 20.8 horas al mes.
+- Horas ahorradas: 2 × 4 × 4.33 × 0.6 = 20.78 horas al mes.
 - Dinero ahorrado: 20.78 × $35 = $727 al mes.
 - Menos $40 al mes por el uso de IA: $687.
 - Una configuración de $3,500 recupera su costo en 3,500 ÷ 687 = 5.1 meses.
@@ -169,7 +169,7 @@ Una API es una puerta que un programa ofrece a otros programas, y cada API es di
 
 ### ¿Es seguro usar MCP con datos de la empresa?
 
-El protocolo no hace que una configuración sea segura ni insegura. Eso lo hace la configuración. Una cuenta de solo lectura con permisos estrechos es un riesgo modesto, y también lo es el acceso de escritura cuando una persona aprueba cada acción. El acceso de administrador combinado con la lectura sin supervisión del correo entrante es un riesgo alto.
+El protocolo no hace que una configuración sea segura ni insegura. Eso lo hace la configuración. Una cuenta de solo lectura con permisos restringidos es un riesgo modesto, y también lo es el acceso de escritura cuando una persona aprueba cada acción. El acceso de administrador combinado con la lectura sin supervisión del correo entrante es un riesgo alto.
 
 ### ¿Necesito un desarrollador para usar MCP?
 

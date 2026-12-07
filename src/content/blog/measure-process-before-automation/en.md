@@ -111,7 +111,7 @@ Take a wholesale company where 3 managers copy orders from email into the CRM. A
 
 On the guessed numbers, the formula gives this.
 
-- Hours saved: 3 × 10 × 4.33 × 0.7 = 91 hours a month.
+- Hours saved: 3 × 10 × 4.33 × 0.7 = 90.93 hours a month.
 - Money saved: 90.93 × $25 = $2,273 a month.
 - A $6,000 system pays for itself in 2.6 months.
 

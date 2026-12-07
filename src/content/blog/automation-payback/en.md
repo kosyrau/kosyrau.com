@@ -33,7 +33,7 @@ Payback period = cost to build ÷ money saved per month.
 
 Three managers each spend 10 hours a week copying orders from email into a CRM. Their time costs $25 an hour, and 70% of the task can be automated.
 
-- Hours saved: 3 × 10 × 4.33 × 0.7 = 91 hours a month.
+- Hours saved: 3 × 10 × 4.33 × 0.7 = 90.93 hours a month.
 - Money saved: 90.93 × $25 = $2,273 a month.
 - A $6,000 system pays for itself in 2.6 months.
 

@@ -1,6 +1,6 @@
 ---
 title: "Cómo medir un proceso antes de automatizarlo"
-description: "Registre los tiempos durante una semana, calcule el costo completo por hora y estime la parte automatizable: así su retorno se apoya en datos, no en suposiciones."
+description: "Registre los tiempos durante una semana, calcule el costo completo por hora y estime la parte automatizable: su retorno se apoyará en datos, no en suposiciones."
 date: 2026-01-09
 tags: [Automatización, ROI]
 keywords: ["medir un proceso antes de automatizar", "estudio de tiempos de un proceso", "costo por hora de un empleado", "calcular el ROI de la automatización", "qué proceso automatizar primero", "justificar una automatización"]
@@ -107,11 +107,11 @@ Mantenga estas 2 cifras al lado del número de retorno, no dentro de él. Son la
 
 ## Un ejemplo con números inventados
 
-Tome una empresa mayorista donde 3 gestores copian pedidos del correo al CRM. Cuando se les pregunta cuánto tiempo les lleva, dicen que unas 10 horas a la semana cada uno. El salario es de $25 la hora, y todos coinciden en que alrededor del 70% se podría automatizar.
+Tome una empresa mayorista donde 3 ejecutivos copian pedidos del correo al CRM. Cuando se les pregunta cuánto tiempo les lleva, dicen que unas 10 horas a la semana cada uno. El salario es de $25 la hora, y todos coinciden en que alrededor del 70% se podría automatizar.
 
 Con los números supuestos, la fórmula da esto.
 
-- Horas ahorradas: 3 × 10 × 4.33 × 0.7 = 91 horas al mes.
+- Horas ahorradas: 3 × 10 × 4.33 × 0.7 = 90.93 horas al mes.
 - Dinero ahorrado: 90.93 × $25 = $2,273 al mes.
 - Un sistema de $6,000 recupera su costo en 2.6 meses.
 
@@ -136,7 +136,7 @@ Ahora la fórmula otra vez, con datos medidos.
 
 El proyecto sigue siendo un buen candidato. Pero el plazo de recuperación es de 4.0 meses, no de 2.6, y las razones ya están sobre la mesa.
 
-La tarea le lleva a cada gestor 5.8 horas a la semana, no 10. La hora cuesta $38.30, no $25. Y solo alrededor de la mitad del tiempo consiste en seguir reglas.
+La tarea le lleva a cada ejecutivo 5.8 horas a la semana, no 10. La hora cuesta $38.30, no $25. Y solo alrededor de la mitad del tiempo consiste en seguir reglas.
 
 La distancia entre 5.8 y 10 no es descuido de nadie. Una tarea que interrumpe el día 20 veces parece mucho más grande que sus minutos.
 

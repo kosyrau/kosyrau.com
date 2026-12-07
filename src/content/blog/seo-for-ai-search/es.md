@@ -64,7 +64,7 @@ Nada de lo anterior importa si un rastreador no puede leer la página. Cuatro co
 | Los rastreadores tienen permiso | robots.txt no bloquea a Googlebot ni a OAI-SearchBot | susitio.com/robots.txt |
 | Los datos estructurados coinciden con la página | El nombre de la empresa, la dirección, los servicios y los precios repiten lo que un visitante puede leer | Rich Results Test de Google |
 
-Los datos estructurados son un bloque de etiquetas en el código de la página que le dice a una máquina qué es cada dato: este es el nombre de la empresa, este es el precio, este es el horario de apertura. La guía de Google dice que no son obligatorios para las funciones de IA. Yo los añadiría igual, porque eliminan las conjeturas sobre lo básico, y de todos modos tienen que coincidir con el texto visible.
+Los datos estructurados son un bloque de etiquetas en el código de la página que le dice a una máquina qué es cada dato: este es el nombre de la empresa, este es el precio, este es el horario de apertura. La guía de Google dice que no son obligatorios para las funciones de IA. Yo los añadiría aun así, porque eliminan las conjeturas sobre lo básico, y de todos modos tienen que coincidir con el texto visible.
 
 ![Grabado de un fichero de madera con un cajón largo abierto](./2.webp)
 
@@ -126,7 +126,7 @@ El tráfico bajó y las consultas subieron en 3. En una empresa real esa última
 Cada cambio en la búsqueda crea un mercado de atajos. Estos son los que yo no pagaría.
 
 - **Texto oculto.** El texto blanco sobre fondo blanco, o las instrucciones para el modelo escondidas en el código, son el truco más viejo que existe. Las políticas de spam de Google nombran el texto oculto directamente, y una página a la que sorprendan usándolo puede perder también su lugar en los resultados normales.
-- **Páginas por centenares.** Generar una página para cada variante de una pregunta, todas con la misma respuesta pobre, es lo que Google llama abuso de contenido a escala.
+- **Páginas por centenares.** Generar una página para cada variante de una pregunta, todas con la misma respuesta pobre, es lo que Google llama abuso de contenido a gran escala.
 - **Un archivo especial para la IA.** La guía de Google dice que no hace falta ningún archivo nuevo legible por máquinas para aparecer en sus funciones de IA.
 - **Citas garantizadas.** Nadie fuera de estas empresas controla qué fuentes muestra una respuesta, y la misma pregunta puede devolver fuentes distintas una hora después.
 

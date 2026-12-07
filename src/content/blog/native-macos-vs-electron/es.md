@@ -1,6 +1,6 @@
 ---
 title: "macOS nativo o Electron: el stack para una aplicación de Mac"
-description: "Cómo decidir entre una aplicación nativa en Swift y un envoltorio de Electron para un producto de Mac: acceso al sistema, memoria, aspecto, equipo y distribución."
+description: "Cómo elegir entre una app nativa en Swift y un envoltorio de Electron para un producto de Mac: acceso al sistema, memoria, aspecto, equipo y distribución."
 date: 2026-05-28
 tags: [Desarrollo, Herramientas]
 keywords: ["macOS nativo vs Electron", "Swift o Electron", "desarrollar una app para Mac", "desarrollo de apps con SwiftUI", "vender una app fuera del Mac App Store", "app para la barra de menús"]
@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Grabado de un taller de sastre con un abrigo en un maniquí y una barra con abrigos colgados"
 ---
 
-Una aplicación para Mac se puede construir con las herramientas de Apple o como una página web dentro de un envoltorio de escritorio, y la elección es difícil de deshacer una vez que los clientes tienen la aplicación. Decide qué puede hacer la aplicación en el equipo, cómo se siente al usarla, quién puede construirla y cómo la vende usted. Este artículo compara los dos caminos punto por punto y termina con una regla para elegir.
+Una aplicación para Mac se puede construir con las herramientas de Apple o como una página web dentro de un envoltorio de escritorio, y la elección es difícil de deshacer una vez que los clientes tienen la aplicación. Decide qué puede hacer la aplicación en el equipo, qué sensación da al usarla, quién puede construirla y cómo la vende usted. Este artículo compara los dos caminos punto por punto y termina con una regla para elegir.
 
 ## Dos caminos hacia una aplicación para Mac
 
@@ -40,9 +40,9 @@ La razón es estructural. El motor se ejecuta como varios procesos, igual que un
 
 No doy cifras, porque dependen de la aplicación. Usted puede medir las aplicaciones que ya usa: abra el Monitor de Actividad en su Mac y compárelas en las pestañas Memoria y Energía.
 
-Cuánto importa esto depende de cómo vive la aplicación. Una utilidad que funciona todo el día en la barra de menús de un portátil debería ser casi invisible para la batería. Un gestor de batería que agotara la batería sería un producto difícil de vender. A una herramienta principal de trabajo que se queda abierta en una mesa de trabajo, como un editor o un chat de equipo, se le perdona mucho más.
+Cuánto importa esto depende de cómo vive la aplicación. Una utilidad que funciona todo el día en la barra de menús de una laptop debería ser casi invisible para la batería. Un gestor de batería que agotara la batería sería un producto difícil de vender. A una herramienta principal de trabajo que se queda abierta en una mesa de trabajo, como un editor o un chat de equipo, se le perdona mucho más.
 
-La ingeniería sigue pesando más que el framework. Una aplicación nativa descuidada puede malgastar energía, y una aplicación Electron hecha con cuidado puede ser perfectamente educada.
+La ingeniería sigue pesando más que el framework. Una aplicación nativa descuidada puede malgastar energía, y una aplicación Electron hecha con cuidado puede comportarse de forma impecable.
 
 ## Aspecto y sensación de uso
 
@@ -56,7 +56,7 @@ En un envoltorio web usted lo dibuja todo. Eso es una ventaja cuando la marca qu
 
 La accesibilidad merece su propia línea en el plan. En un envoltorio web, la compatibilidad con lectores de pantalla y el uso solo con teclado hay que construirlos y probarlos como cualquier otra función.
 
-Esto lo decide quiénes son sus compradores. La gente que paga por una utilidad para Mac a menudo eligió el Mac por cómo se siente al usarlo. Una herramienta interna para 30 empleados no tiene ese público.
+Esto lo decide quiénes son sus compradores. La gente que paga por una utilidad para Mac a menudo eligió el Mac por la sensación que da al usarlo. Una herramienta interna para 30 empleados no tiene ese público.
 
 ## Velocidad de desarrollo y conocimientos del equipo
 
@@ -138,7 +138,7 @@ Elija el **Mac App Store** cuando la aplicación cabe dentro del sandbox y usted
 
 ### ¿Electron es malo para las aplicaciones de Mac?
 
-No. Hay productos muy conocidos hechos con él. Suele costar más memoria y da una sensación menos nativa, y lo compensa con un solo código para varios sistemas. Si ese intercambio es bueno depende del producto.
+No. Hay productos muy conocidos hechos con él. Suele consumir más memoria y da una sensación menos nativa, y lo compensa con un solo código para varios sistemas. Si ese intercambio es bueno depende del producto.
 
 ### ¿Se puede vender una aplicación Electron en el Mac App Store?
 

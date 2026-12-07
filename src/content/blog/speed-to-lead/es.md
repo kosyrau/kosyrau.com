@@ -28,7 +28,7 @@ Una respuesta rápida son tres trabajos distintos, y solo el primero tiene que s
 
 1. **Acuse de recibo.** En menos de un minuto, la persona se entera de que la consulta llegó, qué pasa después y cuándo.
 2. **Asignación.** La consulta llega a la persona correcta, con todo lo necesario para hacer la llamada.
-3. **Seguimiento.** Si el primer intento no alcanza al cliente, los siguientes se hacen a su hora sin que nadie tenga que acordarse.
+3. **Seguimiento.** Si el primer intento no logra contactar con el cliente, los siguientes se hacen a su hora sin que nadie tenga que acordarse.
 
 Piense en quien recibe a los clientes en la puerta de un restaurante. Usted espera 10 minutos por una mesa si alguien lo saludó en los primeros 10 segundos y le dijo cuánto iba a tardar. Se va a los 3 minutos si nadie levantó la vista.
 
@@ -50,7 +50,7 @@ La hora registrada importa más de lo que parece. Sin el momento de llegada y el
 
 ### Paso 2: la primera respuesta automática
 
-La primera respuesta la envía el sistema, por el canal que usó la persona, en menos de un minuto. Un formulario recibe un correo y, cuando la persona dio un número de móvil y aceptó recibir mensajes, un mensaje de texto breve. Una llamada perdida recibe un mensaje de texto: “Sentimos no haber atendido su llamada. Le llamaremos en menos de 15 minutos. Responda aquí si le resulta más fácil escribir.”
+La primera respuesta la envía el sistema, por el canal que usó la persona, en menos de un minuto. Un formulario recibe un correo y, cuando la persona dio un número de celular y aceptó recibir mensajes, un mensaje de texto breve. Una llamada perdida recibe un mensaje de texto: “Sentimos no haber atendido su llamada. Le llamaremos en menos de 15 minutos. Responda aquí si le resulta más fácil escribir.”
 
 Una buena primera respuesta hace 4 cosas:
 
@@ -61,19 +61,19 @@ Una buena primera respuesta hace 4 cosas:
 
 Escriba dos versiones. La del horario de trabajo promete una llamada en minutos. La de la noche dice sin rodeos que la oficina está cerrada e indica la hora de la llamada a la mañana siguiente.
 
-No disfrace el sistema de persona. Un mensaje firmado “Anna” que no puede contestar la pregunta siguiente gasta la confianza que la rapidez acaba de ganar. Basta con una línea honesta: “Esta es una confirmación automática. Un gestor le llamará.”
+No disfrace el sistema de persona. Un mensaje firmado “Anna” que no puede contestar la pregunta siguiente gasta la confianza que la rapidez acaba de ganar. Basta con una línea honesta: “Esta es una confirmación automática. Un ejecutivo le llamará.”
 
 ### Paso 3: la asignación a una persona
 
 Ahora el sistema tiene minutos para poner la consulta frente a alguien que pueda hablar. Las reglas de asignación deciden quién es: por servicio, por zona, por idioma, por tamaño del trabajo o por turno.
 
-La notificación tiene que bastar para actuar sin abrir el portátil. Lleva el nombre, el teléfono, lo que pidió el cliente con sus propias palabras y el origen, todo en un solo mensaje en el móvil. Si el gestor tiene que iniciar sesión en algún lado para encontrar el número, los 5 minutos se fueron.
+La notificación tiene que bastar para actuar sin abrir la laptop. Lleva el nombre, el teléfono, lo que pidió el cliente con sus propias palabras y el origen, todo en un solo mensaje en el celular. Si el ejecutivo tiene que iniciar sesión en algún lado para encontrar el número, los 5 minutos se fueron.
 
 ![Grabado de un poste indicador de madera con tres brazos en blanco en un cruce de caminos rurales](./2.webp)
 
 Tres reglas hacen que la asignación funcione de verdad. Cada consulta tiene un responsable con nombre, nunca “el equipo”. El CRM crea una tarea con fecha límite en el momento en que llega la consulta. Si nadie la toma en un tiempo fijado, digamos 10 minutos, pasa a una segunda persona o al dueño del negocio.
 
-El CRM que construí para este sitio tiene una regla de este tipo: cuando una venta entra en una etapa, se crea una tarea. Elimina la causa más común de una respuesta lenta, que es que todos supusieron que otro la tenía.
+El CRM que construí para este sitio tiene una regla de este tipo: cuando una oportunidad entra en una etapa, se crea una tarea. Elimina la causa más común de una respuesta lenta, que es que todos suponían que otro se estaba encargando.
 
 ### Paso 4: la secuencia de seguimiento
 
@@ -146,7 +146,7 @@ Tome las consultas del mes pasado y busque la mediana del tiempo hasta la primer
 
 - **Más de una hora, y usted paga por los leads con anuncios:** automatice esto antes que cualquier otra cosa.
 - **Ya está por debajo de 15 minutos:** sáltese la primera respuesta y construya solo la secuencia de seguimiento.
-- **Menos de 10 consultas al mes:** una notificación en el móvil y una plantilla guardada son suficientes.
+- **Menos de 10 consultas al mes:** una notificación en el celular y una plantilla guardada son suficientes.
 - **La mayoría de las consultas llega fuera del horario de trabajo:** construya primero la respuesta automática y una lista de tareas para la mañana.
 
 ## Preguntas frecuentes
@@ -161,7 +161,7 @@ Cuenta como acuse de recibo, y eso ya es útil por sí solo: la persona deja de 
 
 ### ¿Es mejor responder por mensaje de texto o por correo?
 
-Responda por el canal que usó la persona, y añada un mensaje de texto cuando haya dado un número de móvil y aceptado recibir mensajes. Un mensaje de texto se lee antes, y un correo admite más detalle. Para una llamada perdida, el mensaje de texto es la respuesta natural.
+Responda por el canal que usó la persona, y añada un mensaje de texto cuando haya dado un número de celular y aceptado recibir mensajes. Un mensaje de texto se lee antes, y un correo admite más detalle. Para una llamada perdida, el mensaje de texto es la respuesta natural.
 
 ## El siguiente paso
 

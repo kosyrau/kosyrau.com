@@ -25,7 +25,7 @@ Das System weiß über Ihr Geschäft nur, was Sie ihm sagen. Es weiß nicht, aus
 | Das Kombinieren von Anzeigentiteln und Beschreibungen | Budgets pro Leistung |
 | Das Verschieben der Ausgaben zwischen Uhrzeiten und Geräten | Landingpages, Anrufe und was als Lead zählt |
 
-Ich betreue Google Ads für Kundenunternehmen, darunter [EdStone Inc.](/de/work/edstone-inc), ein Unternehmen für Küchenarbeitsplatten, und [Grumpy Dad Co.](/de/work/grumpy-dad-co), ein Onlineshop. Mit der Aufteilung unten denke ich über jedes Konto nach, egal wie groß es ist.
+Ich betreue Google Ads für Kundenunternehmen, darunter [EdStone Inc.](/de/work/edstone-inc), ein Unternehmen für Küchenarbeitsplatten, und [Grumpy Dad Co.](/de/work/grumpy-dad-co), ein Onlineshop. Nach der Aufteilung unten betrachte ich jedes Konto, egal wie groß es ist.
 
 ## Die Kampagnentypen in einfachen Worten
 
@@ -41,7 +41,7 @@ Zu Local Services Ads [erklärt Google, welche Kontakte als Lead zählen](https:
 
 Innerhalb der Suche gibt es außerdem eine optionale Einstellung namens AI Max. Damit darf Google Suchanfragen über Ihre Keywords hinaus zuordnen, Anzeigentexte umschreiben und die Landingpage auswählen. Betrachten Sie es als mehr Wind: nützlich mit guten Conversion-Daten, teuer ohne sie. Lesen Sie die Hilfeseite dazu, bevor Sie es einschalten.
 
-Die anderen Typen, etwa Display und Video, zeigen Bild- und Videoanzeigen auf Websites und auf YouTube. Sie machen bekannt, und ich würde sie liegen lassen, bis die Nachfrage aus der Suche vollständig abgedeckt ist.
+Die anderen Typen, etwa Display und Video, zeigen Bild- und Videoanzeigen auf Websites und auf YouTube. Sie steigern die Bekanntheit, und ich würde sie liegen lassen, bis die Nachfrage aus der Suche vollständig abgedeckt ist.
 
 Mein Standard für ein neues lokales Konto ist eine Suchkampagne pro Leistung und sonst nichts, bis das Tracking stimmt.
 
@@ -117,7 +117,7 @@ Nehmen Sie einen erfundenen Dachdeckerbetrieb, der 3.000 $ im Monat für 2 Grupp
 | Umsatz | 5.400 $ | 36.000 $ |
 | Umsatz pro 1 $ Werbung | 3 $ | 30 $ |
 
-Die Rechnung: 1.800 $ ÷ 45 = 40 $ pro Lead und 1.200 $ ÷ 12 = 100 $ pro Lead. Der Umsatz ist 9 × 600 $ = 5.400 $ und 4 × 9.000 $ = 36.000 $. Teilen Sie den Umsatz durch die Ausgaben, und es kommen 3 $ und 30 $ heraus.
+Die Rechnung: 1.800 $ ÷ 45 = 40 $ pro Lead und 1.200 $ ÷ 12 = 100 $ pro Lead. Der Umsatz beträgt 9 × 600 $ = 5.400 $ und 4 × 9.000 $ = 36.000 $. Teilen Sie den Umsatz durch die Ausgaben, und es kommen 3 $ und 30 $ heraus.
 
 Wenn jeder Lead als 1 Conversion zählt, sieht das System Reparatur-Leads zu 40 $ und Erneuerungs-Leads zu 100 $. Es tut mit dieser Information das Vernünftige und verschiebt Budget zu den Reparaturen.
 

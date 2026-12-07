@@ -1,6 +1,6 @@
 ---
 title: "Prix fixes et abonnements : comment j'ai conçu mes offres"
-description: "Mettez vos services en offres comme je l'ai fait : un catalogue à prix fixes, une unité définie pour le travail mensuel et un périmètre fixé avant le prix."
+description: "Structurez vos services en offres comme je l'ai fait : un catalogue à prix fixes, une unité définie pour le travail mensuel et un périmètre fixé avant le prix."
 date: 2026-10-22
 tags: [Opérations, Tarifs]
 keywords: ["service productisé", "prestation de services à prix fixe", "abonnement de services", "comment packager ses services", "fixer le prix d'une prestation de services"]
@@ -27,10 +27,10 @@ Voici les services que je vends, tels qu'ils sont publiés sur la [page Services
 | Service | Prix | Durée | Ce que c'est |
 |---|---|---|---|
 | Séance stratégique | 150 $ | 60 minutes | Une seule conversation |
-| AI Business Audit | 950 $ | 1 à 2 semaines | Une cartographie des processus avec les fuites repérées, un plan d'automatisation sur 60 à 90 jours, le coût et la rentabilité estimés par étape, et un appel de bilan |
+| Audit IA d'entreprise | 950 $ | 1 à 2 semaines | Une cartographie des processus avec les fuites repérées, un plan d'automatisation sur 60 à 90 jours, le coût et la rentabilité estimés par étape, et un appel de bilan |
 | Sprint d'automatisation | à partir de 3 500 $ | 2 à 4 semaines | Un processus automatisé de bout en bout |
 | Système de croissance | à partir de 2 500 $ | 3 à 6 semaines | Site web, publicité, analytique et CRM reliés, pour que chaque lead soit suivi du premier clic jusqu'à la vente |
-| AI Product Build | à partir de 9 000 $ | 6 à 12 semaines | Un produit construit selon un périmètre convenu à l'avance |
+| Développement de produit IA | à partir de 9 000 $ | 6 à 12 semaines | Un produit construit selon un périmètre convenu à l'avance |
 | Forfaits mensuels : Care, Flow, Partner | 500 $, 2 500 $, 4 500 $ par mois | En continu | Un travail suivi, avec le droit de mettre en pause ou de résilier à tout moment |
 
 Il y a trois formes dans ce tableau, et chacune convient à un type de travail différent.
@@ -79,7 +79,7 @@ L'unité protège les deux parties. Le client sait ce qu'il peut demander sans n
 
 ![Gravure d'une pince à poinçonner en laiton posée à côté d'une bande de tickets en carton vierges](./3.webp)
 
-Les forfaits peuvent être mis en pause ou résiliés à tout moment. Cette règle me coûte de la certitude, et je pense que c'est le bon sens. Un forfait qu'il faut mériter de nouveau chaque mois garde le travail utile, et un client qui n'a rien à demander ce mois-ci devrait mettre en pause au lieu de payer pour une file d'attente vide.
+Les forfaits peuvent être mis en pause ou résiliés à tout moment. Cette règle me coûte de la certitude, et je pense que c'est le bon choix. Un forfait qu'il faut mériter de nouveau chaque mois garde le travail utile, et un client qui n'a rien à demander ce mois-ci devrait mettre en pause au lieu de payer pour une file d'attente vide.
 
 ## Un exemple avec des chiffres inventés
 

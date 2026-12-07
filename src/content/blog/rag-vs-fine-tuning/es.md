@@ -14,11 +14,11 @@ Un modelo de IA sabe muchísimo del mundo y nada de su empresa: su lista de prec
 
 Imagine a un empleado nuevo y capaz en su primer día. Tiene buena formación y nunca ha visto el manual de la empresa.
 
-**El prompt largo** es entregarle el manual entero y pedirle que lo relea antes de cada respuesta. Funciona bien mientras el manual sea delgado.
+**El prompt largo** es entregarle el manual entero y pedirle que lo relea antes de cada respuesta. Funciona bien mientras el manual sea corto.
 
 **RAG**, sigla en inglés de generación aumentada por recuperación (retrieval-augmented generation), es darle un archivador con un buen índice. Para cada pregunta saca las pocas páginas que importan, las lee, responde y le dice qué páginas usó.
 
-**El fine-tuning** es mandarlo a un curso de formación. Vuelve con hábitos nuevos: un tono, un formato, una manera de clasificar los casos. No vuelve sabiendo la lista de precios de este mes.
+**El fine-tuning** es mandarlo a un curso de capacitación. Vuelve con hábitos nuevos: un tono, un formato, una manera de clasificar los casos. No vuelve sabiendo la lista de precios de este mes.
 
 | | Prompt largo | RAG | Fine-tuning |
 | --- | --- | --- | --- |
@@ -31,13 +31,13 @@ Imagine a un empleado nuevo y capaz en su primer día. Tiene buena formación y 
 
 Todo modelo tiene una ventana de contexto, la cantidad de texto que puede leer de una vez, medida en tokens. Un token equivale a unas tres cuartas partes de una palabra. Expliqué cómo se cuentan y se cobran los tokens en [el costo real de automatizar con IA](/es/blog/ai-automation-costs).
 
-Esas ventanas han crecido. Google escribe que muchos de sus modelos Gemini aceptan [1 millón de tokens o más](https://ai.google.dev/gemini-api/docs/long-context). La recomendación de Anthropic es que una base de conocimiento de menos de 200,000 tokens, unas 500 páginas, [puede incluirse sin más en el prompt](https://www.anthropic.com/engineering/contextual-retrieval), sin ninguna búsqueda.
+Esas ventanas han crecido. Google indica que muchos de sus modelos Gemini aceptan [1 millón de tokens o más](https://ai.google.dev/gemini-api/docs/long-context). La recomendación de Anthropic es que una base de conocimiento de menos de 200,000 tokens, unas 500 páginas, [puede incluirse sin más en el prompt](https://www.anthropic.com/engineering/contextual-retrieval), sin ninguna búsqueda.
 
 Así que para una empresa pequeña la primera opción suele bastar. No hay un paso de búsqueda que pueda fallar, el desarrollo es corto y actualizarlo consiste en reemplazar un archivo.
 
 ![Grabado de un grueso manual cerrado con broches de latón junto a unos anteojos plegados](./1.webp)
 
-Tiene dos costos. Usted paga por cada página en cada pregunta, aunque los proveedores cobran el texto repetido a una tarifa reducida de caché. Y las entradas muy largas se leen de forma menos pareja: un estudio de 2023 titulado [Lost in the Middle](https://arxiv.org/abs/2307.03172) encontró que los modelos aprovechaban mejor la información al principio o al final de una entrada larga, y peor en el medio. Los modelos han mejorado desde entonces, pero es un motivo para probar con preguntas cuyas respuestas estén muy adentro de los documentos.
+Tiene dos costos. Usted paga por cada página en cada pregunta, aunque los proveedores cobran el texto repetido a una tarifa reducida de caché. Y las entradas muy largas se leen de forma menos uniforme: un estudio de 2023 titulado [Lost in the Middle](https://arxiv.org/abs/2307.03172) encontró que los modelos aprovechaban mejor la información al principio o al final de una entrada larga, y peor en el medio. Los modelos han mejorado desde entonces, pero es un motivo para probar con preguntas cuyas respuestas estén muy adentro de los documentos.
 
 ## La recuperación, paso a paso
 
@@ -57,7 +57,7 @@ Una respuesta que señala su fuente se puede comprobar en 10 segundos. Una respu
 
 Las citas también dejan al descubierto los errores del propio sistema. Si el pasaje citado no tiene nada que ver con la pregunta, usted sabe que la búsqueda falló y sabe dónde mirar.
 
-Una buena cita es estrecha: el documento, la sección y la frase citada. “Véase el manual” no es una fuente.
+Una buena cita es precisa: el documento, la sección y la frase citada. “Véase el manual” no es una fuente.
 
 En algunos campos la referencia es la mayor parte de la respuesta. КадроВед AI, un asistente de recursos humanos que construí para Bielorrusia, [responde preguntas de derecho laboral con RAG sobre la normativa](/es/work/kadroved) y genera documentos de recursos humanos. El derecho es el caso más claro para la recuperación: el texto cambia, y una respuesta solo sirve si nombra la norma que la respalda.
 
@@ -107,10 +107,10 @@ Sea cual sea el camino que tome, pruébelo de la misma manera, con preguntas cuy
 1. Reúna 50 preguntas reales del personal o de los clientes.
 2. Incluya 10 cuya respuesta no esté en absoluto en los documentos.
 3. Pida a la persona que conoce el tema que escriba la respuesta correcta y la página donde está.
-4. Ejecute las 50 y califique tres cosas: la respuesta es correcta, la fuente citada es la correcta y las 10 preguntas sin respuesta reciben un “no lo sé”.
+4. Ejecute las 50 y evalúe tres cosas: si la respuesta es correcta, si la fuente citada es la correcta y si las 10 preguntas sin respuesta reciben un “no lo sé”.
 5. Cambie una sola cosa a la vez y ejecute el conjunto de nuevo.
 
-Una puntuación como “44 de 50” es algo que un dueño puede leer sin glosario. Yo no lanzaría mientras alguna de las 10 preguntas sin respuesta reciba una respuesta inventada y dicha con seguridad.
+Una puntuación como “44 de 50” es algo que un dueño puede leer sin glosario. Yo no lo pondría en marcha mientras alguna de las 10 preguntas sin respuesta reciba una respuesta inventada y dicha con seguridad.
 
 Cuando una pregunta falla, mire primero el pasaje citado. Si el pasaje es el equivocado, la falla está en la búsqueda. Si el pasaje es el correcto y la respuesta sigue mal, la falla está en las instrucciones o en el modelo.
 
@@ -120,11 +120,11 @@ Conserve el conjunto. Ejecútelo de nuevo cada vez que cambien los documentos, l
 
 Ninguno arregla los documentos. Dos versiones de una lista de precios que se contradicen producirán dos respuestas. Los escaneos con texto deficiente hay que limpiarlos primero, algo que traté en [procesar documentos con IA](/es/blog/ai-document-processing).
 
-Ninguno gestiona los permisos a menos que usted los construya. Un sistema de recuperación le mostrará el archivo de salarios a quien lo pida, si el archivo de salarios está en el índice.
+Ninguno gestiona los permisos a menos que usted los implemente. Un sistema de recuperación le mostrará el archivo de salarios a quien lo pida, si el archivo de salarios está en el índice.
 
 ![Grabado de un candado de latón en el pasador que cierra las puertas de un armario alto](./4.webp)
 
-La recuperación también es débil con las preguntas sobre todo a la vez, como “cuáles de nuestros 300 contratos tienen una cláusula de penalización”. Encuentra pasajes, y no cuenta a lo largo de todo el archivo. Eso requiere un diseño distinto, en el que cada contrato se lee una vez y los datos van a una tabla.
+La recuperación también es débil con las preguntas que abarcan todo el archivo a la vez, como “cuáles de nuestros 300 contratos tienen una cláusula de penalización”. Encuentra pasajes, y no cuenta a lo largo de todo el archivo. Eso requiere un diseño distinto, en el que cada contrato se lee una vez y los datos van a una tabla.
 
 Y ninguno acierta siempre. En las decisiones que importan, una persona sigue revisando, que es el tema de [la regla del 60-80%](/es/blog/human-in-the-loop).
 
@@ -134,7 +134,7 @@ Y ninguno acierta siempre. En las decisiones que importan, una persona sigue rev
 - **Pase a RAG** cuando los documentos ya no quepan, cuando distintas personas tengan permiso para ver distintos documentos, cuando cada respuesta deba señalar un pasaje exacto en un archivo grande, o cuando el volumen haga caro releerlo todo.
 - **Considere el fine-tuning** solo después de resolver los datos, cuando el problema que queda sea de comportamiento: un formato, un tono o una clasificación que se repite a gran volumen.
 
-Los tres se combinan. Un sistema puede recuperar los datos y aun así usar un modelo ajustado para escribirlos con el estilo de la casa.
+Los tres se pueden combinar. Un sistema puede recuperar los datos y aun así usar un modelo ajustado para escribirlos con el estilo de la casa.
 
 ## Preguntas frecuentes
 

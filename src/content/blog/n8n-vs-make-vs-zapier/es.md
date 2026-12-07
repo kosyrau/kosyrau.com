@@ -1,6 +1,6 @@
 ---
 title: "n8n, Make o Zapier: cómo elijo para cada trabajo"
-description: "Compare n8n, Make y Zapier por modelo de precios, alojamiento propio, funciones de IA, gestión de errores y mantenimiento, y elija la adecuada para cada trabajo."
+description: "Compare n8n, Make y Zapier por unidad de cobro, alojamiento propio, funciones de IA, gestión de errores y mantenimiento, y elija la adecuada para cada trabajo."
 date: 2026-01-24
 tags: [Herramientas, Automatización]
 keywords: ["n8n vs Make vs Zapier", "n8n o Zapier", "Make o Zapier cuál es mejor", "mejor plataforma de automatización", "n8n autoalojado", "herramientas para automatizar flujos de trabajo"]
@@ -106,7 +106,7 @@ Con poco volumen, elija por el responsable. Con mucho volumen, elija por la unid
 
 ## Código en lugar de las tres
 
-Las plataformas de automatización son buenas en los bordes de un negocio: llevar un lead de un formulario a un CRM, enviar una notificación, mantener 2 listas sincronizadas. Dejo de usarlas cuando el flujo de trabajo se convierte en el núcleo.
+Las plataformas de automatización son buenas en los márgenes de un negocio: llevar un lead de un formulario a un CRM, enviar una notificación, mantener 2 listas sincronizadas. Dejo de usarlas cuando el flujo de trabajo se convierte en el núcleo.
 
 Paso al código cuando se cumple alguna de estas condiciones.
 
@@ -115,7 +115,7 @@ Paso al código cuando se cumple alguna de estas condiciones.
 - Los clientes interactúan con ella directamente y esperan una respuesta instantánea.
 - El diagrama ha crecido tanto que nadie puede explicarlo.
 
-Este sitio es un ejemplo del reparto. Su CRM es código: un tablero del embudo, tareas y una regla que crea una tarea cuando una oportunidad entra en una etapa. También tiene un webhook saliente, que es un mensaje que un sistema le envía a otro cuando ocurre algo, para que una plataforma de automatización pueda seguir desde ahí. El núcleo está en código y los bordes están en una plataforma.
+Este sitio es un ejemplo del reparto. Su CRM es código: un tablero del embudo, tareas y una regla que crea una tarea cuando una oportunidad entra en una etapa. También tiene un webhook saliente, que es un mensaje que un sistema le envía a otro cuando ocurre algo, para que una plataforma de automatización pueda seguir desde ahí. El núcleo está en código y los márgenes, en una plataforma.
 
 ![Grabado de un yunque de herrero con un martillo y unas tenazas apoyados encima](./4.webp)
 

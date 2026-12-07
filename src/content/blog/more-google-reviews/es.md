@@ -39,13 +39,13 @@ Otros países tienen sus propias normas y yo no soy abogado, así que consulte l
 
 ## Cuándo y cómo pedirla
 
-El mejor momento es justo después de que el cliente ha visto el resultado terminado. La caldera funciona, la cocina está instalada, el paquete está abierto. Una solicitud enviada 3 semanas después compite con todo lo demás que hay en la bandeja de entrada. Una solicitud enviada antes de terminar el trabajo pide una opinión que el cliente todavía no tiene.
+El mejor momento es justo después de que el cliente haya visto el resultado terminado. La caldera funciona, la cocina está instalada, el paquete está abierto. Una solicitud enviada 3 semanas después compite con todo lo demás que hay en la bandeja de entrada. Una solicitud enviada antes de terminar el trabajo pide una opinión que el cliente todavía no tiene.
 
 Pida la reseña a todos, con las mismas palabras. Esa es la norma, y además simplifica el proceso, porque no hay filtro que construir ni hay que juzgar a quién es “seguro” preguntar.
 
 Escriba un mensaje breve, envíelo en nombre de una persona concreta y ponga en él el enlace directo. Su Perfil de Negocio tiene un enlace de reseñas y un código QR para eso, y los [consejos de Google para conseguir más reseñas](https://support.google.com/business/answer/3474122?hl=en) remiten a ambos. Este es un ejemplo inventado:
 
-> Hola, Anna. Soy Mark, el fontanero que le instaló hoy la caldera. Gracias por confiar en nosotros. Si tiene dos minutos, una reseña sincera ayuda a otras personas a decidir: [enlace]. Escriba lo que escriba, lo leemos.
+> Hola, Anna. Soy Mark, el plomero que le instaló hoy la caldera. Gracias por confiar en nosotros. Si tiene dos minutos, una reseña sincera ayuda a otras personas a decidir: [enlace]. Escriba lo que escriba, lo leemos.
 
 El mensaje no habla de estrellas ni sugiere qué escribir. Las dos cosas serían intentos de dirigir la reseña.
 
@@ -112,7 +112,7 @@ Un cliente puede editar su reseña después de que usted haya resuelto el proble
 
 ![Grabado de una taza de porcelana agrietada, reparada con grapas de metal, sobre un platillo](./3.webp)
 
-Unas cuantas reseñas críticas no son un desastre. Los propios consejos de Google dicen que una mezcla de opiniones positivas y negativas suele parecer más fiable que una fila perfecta.
+Unas cuantas reseñas críticas no son un desastre. Los propios consejos de Google dicen que una mezcla de opiniones positivas y negativas suele parecer más fiable que una hilera perfecta de cinco estrellas.
 
 ## Un ejemplo con números inventados
 
@@ -124,7 +124,7 @@ Las dos tasas de respuesta son supuestos para hacer la cuenta, no valores de ref
 
 Mensajes: 150 + 132 = 282 al mes. A un precio inventado de $0.03 por mensaje de texto, son 282 × $0.03 = $8.46, más la suscripción de la herramienta de automatización.
 
-Respuestas: 25 reseñas a 6 minutos cada una, a mano, son 150 minutos. Con borradores y aprobación, a 2 minutos cada una, son 50 minutos. Los 100 minutos ahorrados se agradecen y son poca cosa. El cambio real son 21 reseñas más al mes, y respuestas que de verdad llegan a escribirse.
+Respuestas: 25 reseñas a 6 minutos cada una, a mano, son 150 minutos. Con borradores y aprobación, a 2 minutos cada una, son 50 minutos. Los 100 minutos ahorrados se agradecen, pero son poca cosa. El cambio real son 21 reseñas más al mes, y respuestas que de verdad llegan a escribirse.
 
 Si 1 de cada 12 reseñas es crítica, son unas 2 al mes. Decida de antemano quién las responde.
 

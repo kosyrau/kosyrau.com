@@ -1,6 +1,6 @@
 ---
 title: "Un sitio web, cinco idiomas: qué hace falta y qué se rompe"
-description: "Planifique un sitio multilingüe: estructura de URL, hreflang, contenido guardado por idioma, traducción con IA y revisión humana, y los fallos que hay que probar."
+description: "Planifique un sitio multilingüe: estructura de URL, hreflang, contenido por idioma, traducción con IA y revisión humana, y los fallos que hay que probar."
 date: 2026-10-29
 tags: [Sitios web, SEO]
 keywords: ["sitio web multilingüe", "hreflang", "traducir un sitio web con IA", "SEO multilingüe", "SEO internacional", "página web en varios idiomas"]
@@ -75,7 +75,7 @@ La primera son los metadatos: el título y la descripción de la página que se 
 
 La segunda es la identidad. El sistema tiene que saber que la página de precios en alemán y la página de precios en inglés son la misma página. Una clave compartida para cada página hace posibles el selector de idioma y las etiquetas hreflang.
 
-La tercera es una regla para los huecos. Tarde o temprano una página existe en inglés y todavía no en francés. Decida de antemano qué ve un visitante francés: la página en inglés con una nota, o nada. Las dos opciones son aceptables, y un enlace roto no lo es.
+La tercera es una regla para los huecos. Tarde o temprano una página existe en inglés y todavía no en francés. Decida de antemano qué ve un visitante francés: la página en inglés con una nota, o nada. Las dos opciones son aceptables, pero un enlace roto no lo es.
 
 ## El selector, las fechas y los números
 
@@ -137,7 +137,7 @@ El costo de funcionamiento es la parte que la gente olvida. Si el blog suma 4 ar
 
 No puede atender al cliente. Si alguien le escribe en francés y la respuesta llega en inglés tres días después, el sitio en francés hizo una promesa que la empresa no cumplió.
 
-No se posiciona solo. Hreflang ayuda a Google a elegir qué versión mostrar, y cada idioma tiene que ganarse igualmente sus propios visitantes.
+No se posiciona solo. Hreflang ayuda a Google a elegir qué versión mostrar, pero aun así cada idioma tiene que ganarse sus propios visitantes.
 
 No cubre los requisitos locales. Algunos países esperan determinadas páginas legales, métodos de pago o condiciones para consumidores, y esa es una pregunta para un profesional de allí.
 

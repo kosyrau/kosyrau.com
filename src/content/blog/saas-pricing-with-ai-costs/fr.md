@@ -1,6 +1,6 @@
 ---
 title: "Fixer le prix d'un SaaS quand l'IA est le plus gros coût"
-description: "Calculez le coût mensuel d'un utilisateur en appels d'IA, choisissez entre prix par utilisateur, usage, crédits et forfaits, et protégez la marge par des limites."
+description: "Calculez le coût mensuel d'un utilisateur en IA, choisissez entre prix par utilisateur, usage, crédits et forfaits, et protégez la marge par des limites."
 date: 2026-07-21
 tags: [SaaS, Tarifs]
 keywords: ["tarification SaaS IA", "tarification à l'usage", "tarification par crédits", "coût LLM par utilisateur", "stratégie de prix SaaS", "marge des fonctionnalités IA"]

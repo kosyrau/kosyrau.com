@@ -14,7 +14,7 @@ Eine zweite Sprache sieht nach einem Übersetzungsauftrag aus. In der Praxis ist
 
 Das nützliche Denkmodell ist die Multiplikation. Eine Website mit 30 Seiten in 1 Sprache hat 30 Seiten. In 5 Sprachen hat sie 150, und jede spätere Änderung wird 5-mal gemacht: ein neuer Preis, eine umbenannte Leistung, eine korrigierte Telefonnummer.
 
-Diese Website läuft auf Englisch, Spanisch, Deutsch, Französisch und Russisch, mit Englisch als Standardsprache. Jede Seite, die für sie geschrieben wird, muss also 5-mal existieren, in jeder Version dasselbe sagen, auf ihre Geschwister verlinken und im Gleichschritt bleiben, wenn sich eine von ihnen ändert.
+Diese Website läuft auf Englisch, Spanisch, Deutsch, Französisch und Russisch, mit Englisch als Standardsprache. Jede Seite, die für sie geschrieben wird, muss also 5-mal existieren, in jeder Version dasselbe sagen, auf ihre anderen Sprachversionen verlinken und im Gleichschritt bleiben, wenn sich eine von ihnen ändert.
 
 Deshalb geht es in den Entscheidungen unten zuerst um Struktur und erst danach um Wörter.
 
@@ -161,7 +161,7 @@ Wenn dieselbe Seite in mehr als einer Sprache existiert, lohnen sie sich. Google
 
 ### Schadet KI-Übersetzung dem SEO?
 
-An sich nicht. Googles [Spamrichtlinien](https://developers.google.com/search/docs/essentials/spam-policies) richten sich gegen Seiten, die in Masse und mit wenig Nutzen für die Nutzer erstellt werden, egal mit welchem Werkzeug. Übersetzen Sie Ihre eigenen Inhalte, lassen Sie die wichtigen Seiten von jemandem prüfen, der die Sprache liest, und veröffentlichen Sie nur, was Sie einem Kunden gern zu lesen geben.
+An sich nicht. Googles [Spamrichtlinien](https://developers.google.com/search/docs/essentials/spam-policies) richten sich gegen Seiten, die massenhaft und mit wenig Nutzen für die Nutzer erstellt werden, egal mit welchem Werkzeug. Übersetzen Sie Ihre eigenen Inhalte, lassen Sie die wichtigen Seiten von jemandem prüfen, der die Sprache liest, und veröffentlichen Sie nur, was Sie einem Kunden gern zu lesen geben.
 
 ### Sollte jede Sprache eine eigene Domain haben?
 

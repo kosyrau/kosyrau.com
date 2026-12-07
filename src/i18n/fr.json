@@ -164,7 +164,7 @@
         "duration": "60 minutes"
       },
       "audit": {
-        "name": "AI Business Audit",
+        "name": "Audit IA d'entreprise",
         "for": "Pour les entreprises qui veulent savoir où l'automatisation sera rentable en premier.",
         "d": "Je cartographie vos processus, je repère où vous perdez du temps et de l'argent, et je prépare un plan d'automatisation sur 60 à 90 jours, avec un retour estimé pour chaque étape. À réaliser avec moi, avec votre propre équipe ou avec quelqu'un d'autre.",
         "includes": [
@@ -188,7 +188,7 @@
         "duration": "2 à 4 semaines"
       },
       "product": {
-        "name": "AI Product Build",
+        "name": "Développement de produit IA",
         "for": "Pour les fondateurs et les entreprises qui lancent un SaaS, une application ou un outil interne.",
         "d": "Conception du produit, développement, fonctions IA, paiements et infrastructure, du premier prototype au lancement public.",
         "includes": [

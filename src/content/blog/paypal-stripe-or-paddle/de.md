@@ -1,6 +1,6 @@
 ---
 title: "PayPal, Stripe oder Paddle: Zahlungen für ein kleines Produkt"
-description: "Wählen Sie zwischen PayPal, Stripe und Paddle danach, wer die Umsatzsteuer übernimmt, was ein Verkauf kostet, was Sie verkaufen dürfen und wie Streitfälle laufen."
+description: "Wählen Sie PayPal, Stripe oder Paddle danach, wer die Umsatzsteuer übernimmt, was ein Verkauf kostet, was Sie verkaufen dürfen und wie Streitfälle laufen."
 date: 2026-09-28
 tags: [Tools, SaaS]
 keywords: ["PayPal oder Stripe", "Stripe oder Paddle", "Merchant of Record", "Zahlungsanbieter für SaaS", "Zahlungsanbieter Gebühren Vergleich", "Umsatzsteuer digitale Produkte"]
@@ -71,7 +71,7 @@ Die Währung ist der stille Kostenpunkt. Zahlt ein Käufer in Euro und Ihr Konto
 
 Ein Abo ist mehr als eine wiederholte Abbuchung. Karten laufen ab und werden abgelehnt, Kunden wechseln mitten im Monat in einen höheren Tarif, und jemand muss die fehlgeschlagenen Zahlungen erneut versuchen und die Erinnerungen verschicken. Dieses erneute Versuchen heißt Dunning. Alle drei Anbieter können Abos abwickeln, und sie unterscheiden sich darin, wie viel davon Sie selbst zusammenbauen.
 
-Der Checkout ist der Teil, den Ihr Kunde sieht. Die Stärke von PayPal ist der Button, den die Leute schon kennen: Ein Käufer mit PayPal-Konto zahlt, ohne eine Kartennummer einzutippen. Die Stärke von Stripe ist Kontrolle, denn das Zahlungsformular kann in Ihrer eigenen Seite sitzen und zu ihr passen. Bei einem Merchant of Record tragen Checkout und Beleg den Namen des Anbieters neben Ihrem, und der Anbieter beantwortet die Abrechnungsfragen der Käufer.
+Der Checkout ist der Teil, den Ihr Kunde sieht. Die Stärke von PayPal ist der Button, den die Leute schon kennen: Ein Käufer mit PayPal-Konto zahlt, ohne eine Kartennummer einzutippen. Die Stärke von Stripe ist Kontrolle, denn das Zahlungsformular lässt sich direkt in Ihre eigene Seite einbetten und an sie anpassen. Bei einem Merchant of Record tragen Checkout und Beleg den Namen des Anbieters neben Ihrem, und der Anbieter beantwortet die Abrechnungsfragen der Käufer.
 
 Eine Einschränkung entscheidet die Wahl für viele kleine Unternehmen. Merchants of Record sind für Software und digitale Güter gebaut. Die [Nutzungsrichtlinie](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle) von Paddle schließt physische Produkte und von Menschen erbrachte Dienstleistungen wie Beratung aus, und auch Managed Payments von Stripe verlangt ein vollständig automatisiertes digitales Produkt. Wenn Sie eine Dienstleistung verkaufen, brauchen Sie einen Zahlungsabwickler.
 
@@ -120,7 +120,7 @@ Ein späterer Wechsel ist möglich und nie kostenlos. Aktive Abos hängen an den
 | Ein digitales Produkt mit Käufern vor allem im eigenen Land | Stripe oder PayPal | Zu Hause melden Sie ohnehin Steuern, also gewinnt die niedrigere Gebühr |
 | Software oder ein Abo für Verbraucher in vielen Ländern | Paddle oder Stripe mit Managed Payments | Registrierungen und Erklärungen gehen an den Anbieter über |
 | Ein Produkt unter 10 $ | Die niedrigste feste Gebühr, die Sie bekommen können | Der feste Anteil entscheidet über die Marge |
-| Käufer, die einen vertrauten Button erwarten | PayPal, allein oder neben Karten | Ein Button, dem sie schon vertrauen, nimmt im letzten Schritt einen Zweifel |
+| Käufer, die einen vertrauten Button erwarten | PayPal, allein oder neben Karten | Ein Button, dem sie schon vertrauen, räumt im letzten Schritt einen Zweifel aus |
 
 Wenn zwei Zeilen auf Sie passen, lassen Sie die Steuerzeile gewinnen. Ein Gebührenunterschied kostet Sie jeden Monat einen bekannten Betrag. Eine nicht abgegebene Steuererklärung kostet später einen unbekannten Betrag.
 

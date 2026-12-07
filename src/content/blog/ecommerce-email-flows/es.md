@@ -1,6 +1,6 @@
 ---
 title: "Correo automatizado para tiendas online: seis flujos que rinden"
-description: "Configure los seis correos automáticos que necesita una tienda online pequeña, fije el momento de cada uno, mida los ingresos por flujo y evite la carpeta de spam."
+description: "Configure los seis correos automáticos que necesita una tienda online pequeña, fije el momento de cada uno, mida los ingresos por flujo y evite caer en spam."
 date: 2026-08-21
 tags: [E-commerce, Marketing]
 keywords: ["email marketing para tienda online", "automatización de email marketing", "correo de carrito abandonado", "correos de bienvenida", "recuperar clientes inactivos", "entregabilidad del correo"]
@@ -8,7 +8,7 @@ cover: ./cover.webp
 coverAlt: "Grabado de palomas mensajeras que salen de un palomar en una azotea, sobre un pueblo tranquilo"
 ---
 
-Una tienda pequeña envía un boletín cuando alguien encuentra tiempo, es decir, rara vez. Los flujos automáticos envían el correo adecuado cuando un cliente hace algo, haya o no haya alguien en el escritorio. Este artículo repasa los seis flujos que vale la pena configurar, qué dispara cada uno, qué enviar y cuándo, y cómo comprobar que cada uno se gana su lugar.
+Una tienda pequeña envía un boletín cuando alguien encuentra tiempo, es decir, rara vez. Los flujos automáticos envían el correo adecuado cuando un cliente hace algo, esté o no alguien atendiendo. Este artículo repasa los seis flujos que vale la pena configurar, qué dispara cada uno, qué enviar y cuándo, y cómo comprobar que cada uno se gana su lugar.
 
 ## En qué se diferencia un flujo de una campaña
 
@@ -131,7 +131,7 @@ También le hace daño a la voz. Si todos los correos salen con el mismo tono pu
 
 Los flujos no traen visitantes. Trabajan con la gente que ya llegó, así que una tienda con poco tráfico saca poco de ellos.
 
-Necesitan volumen antes de que los números signifiquen algo. Un flujo en el que entran 20 personas al mes no se puede juzgar durante mucho tiempo. Configúrelo y déjelo tranquilo.
+Necesitan volumen antes de que los números signifiquen algo. Un flujo en el que entran 20 personas al mes tardará mucho en poder juzgarse. Configúrelo y déjelo tranquilo.
 
 No pueden arreglar el motivo por el que la gente se va. Si los carritos se abandonan porque el costo del envío aparece en el último paso, un recordatorio repite el problema con buenos modales.
 

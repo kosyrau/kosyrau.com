@@ -12,7 +12,7 @@ La formule de rentabilité simple demande un seul coût : le prix de la réalis
 
 ## Deux sortes de coûts
 
-Pensez à une camionnette de livraison. Le prix d'achat est un chiffre, et le carburant, l'assurance et l'entretien en forment une autre série qui ne s'arrête jamais. Une automatisation fonctionne de la même façon : il y a ce que vous payez pour l'obtenir, et ce que vous payez pour qu'elle continue de tourner.
+Pensez à une camionnette de livraison. Le prix d'achat est un chiffre, et le carburant, l'assurance et l'entretien forment une autre série de dépenses, qui ne s'arrête jamais. Une automatisation fonctionne de la même façon : il y a ce que vous payez pour l'obtenir, et ce que vous payez pour qu'elle continue de tourner.
 
 | Coût | Quand | Ce qui le fait varier |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ La [formule de rentabilité à quatre chiffres](/fr/blog/automation-payback) n'u
 
 Le cadrage, c'est le travail qui consiste à découvrir comment le processus se déroule vraiment : qui fait quoi, à quelle fréquence, et où se cachent les exceptions. J'ai traité la partie mesure dans l'article sur [la façon de mesurer un processus avant de l'automatiser](/fr/blog/measure-process-before-automation).
 
-Il a un prix même quand personne ne le facture. Vos collaborateurs passent des heures à expliquer leur travail et à sortir des exemples. Si une personne extérieure fait la cartographie, il y a aussi des honoraires. Mon AI Business Audit, qui figure sur [la page Services](/fr/services), coûte 950 $ et prend 1 à 2 semaines.
+Il a un prix même quand personne ne le facture. Vos collaborateurs passent des heures à expliquer leur travail et à sortir des exemples. Si une personne extérieure fait la cartographie, il y a aussi des honoraires. Mon Audit IA d'entreprise, qui figure sur [la page Services](/fr/services), coûte 950 $ et prend 1 à 2 semaines.
 
 Sauter le cadrage ne supprime pas le coût. Cela le déplace dans la réalisation, où les mêmes questions ressurgissent sous forme de demandes de modification, à un prix plus élevé.
 

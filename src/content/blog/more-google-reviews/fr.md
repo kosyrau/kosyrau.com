@@ -124,7 +124,7 @@ Les deux taux de réponse sont des hypothèses pour le calcul, pas des valeurs d
 
 Messages : 150 + 132 = 282 par mois. À un prix inventé de 0,03 $ par SMS, cela fait 282 × 0,03 $ = 8,46 $, plus l'abonnement à l'outil d'automatisation.
 
-Réponses : 25 avis à 6 minutes chacun à la main, cela fait 150 minutes. Avec les brouillons et la validation, à 2 minutes chacun, cela fait 50 minutes. Les 100 minutes gagnées sont agréables, et c'est peu. Le vrai changement, ce sont 21 avis de plus par mois, et des réponses qui s'écrivent vraiment.
+Réponses : 25 avis à 6 minutes chacun à la main, cela fait 150 minutes. Avec les brouillons et la validation, à 2 minutes chacun, cela fait 50 minutes. Les 100 minutes gagnées sont appréciables, mais c'est peu. Le vrai changement, ce sont 21 avis de plus par mois, et des réponses qui s'écrivent vraiment.
 
 Si 1 avis sur 12 est critique, cela en fait environ 2 par mois. Décidez à l'avance qui y répond.
 
@@ -142,7 +142,7 @@ Elle ne concerne que Google. Les autres sites d'avis ont leurs propres règles s
 
 ## Une règle de décision
 
-- Moins de 20 interventions terminées par mois : demandez à la main, avec un message personnel et le lien. À ce volume, l'automatisation fait gagner peu.
+- Moins de 20 interventions terminées par mois : demandez à la main, avec un message personnel et le lien. À ce volume, l'automatisation fait gagner peu de temps.
 - 20 interventions ou plus, et un système qui enregistre « intervention terminée » avec un contact : automatisez la demande avec un déclencheur, un message et une relance.
 - 10 avis par mois ou plus : ajoutez les brouillons d'IA avec validation. En dessous, écrivez les réponses vous-même.
 - Si vous vous surprenez à concevoir un filtre pour choisir à qui demander, arrêtez. Consacrez cet effort au service.
@@ -159,7 +159,7 @@ Non. Solliciter de façon sélective des avis positifs, ou détourner de Google 
 
 ### Puis-je supprimer un mauvais avis Google ?
 
-Pas vous-même. Vous pouvez signaler un avis qui enfreint les règles de contenu de Google, et Google le supprime s'il est du même avis. Un avis simplement injuste à vos yeux reste en ligne, et le bon outil dans ce cas est une réponse publique et calme.
+Pas vous-même. Vous pouvez signaler un avis qui enfreint les règles de contenu de Google, et Google le supprime s'il vous donne raison. Un avis simplement injuste à vos yeux reste en ligne, et le bon outil dans ce cas est une réponse publique et calme.
 
 ### Comment obtenir un lien pour les avis Google ?
 

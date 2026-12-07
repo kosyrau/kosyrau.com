@@ -1,6 +1,6 @@
 ---
 title: "Lead magnet IA : montrer le résultat au client avant l'achat"
-description: "Préparez un visualiseur IA qui montre votre produit sur la photo du visiteur : comment il est construit, ce qu'il coûte par visiteur et à quels produits il convient."
+description: "Concevez un visualiseur IA qui montre votre produit sur la photo du visiteur : comment il est construit, son coût par visiteur et à quels produits il convient."
 date: 2026-09-05
 tags: [Marketing, IA]
 keywords: ["lead magnet IA", "visualiseur IA pour la rénovation", "génération de leads avec l'IA", "simulateur de cuisine IA", "lead magnet interactif"]
@@ -89,9 +89,9 @@ Prenons une entreprise de revêtements de sol. Tous les chiffres ici sont invent
 - Coût par personne qui essaie l'outil : 200 $ ÷ 500 = 0,40 $.
 - 100 des 500 laissent leurs coordonnées : 200 $ ÷ 100 = 2,00 $ par lead.
 
-Passons au retour. Supposons que la même page, avec un simple formulaire, apportait 60 demandes par mois : l'outil en ajoute donc 40. Si 1 sur 10 devient un chantier, cela fait 4 chantiers de plus. Avec une marge de 800 $ chacun, ils rapportent 3 200 $ par mois, soit 3 000 $ une fois le coût de fonctionnement déduit.
+Passons au retour. Supposons qu'avec un simple formulaire, la même page ait apporté jusqu'ici 60 demandes par mois : l'outil en ajoute donc 40. Si 1 sur 10 devient un chantier, cela fait 4 chantiers de plus. Avec une marge de 800 $ chacun, ils rapportent 3 200 $ par mois, soit 3 000 $ une fois le coût de fonctionnement déduit.
 
-Une réalisation à 9 000 $, le prix de départ que je publie moi-même pour un AI Product Build, serait rentabilisée en 3 mois.
+Une réalisation à 9 000 $, le prix de départ que je publie moi-même pour un Développement de produit IA, serait rentabilisée en 3 mois.
 
 Deux de ces chiffres décident de tout et ne peuvent pas être connus à l'avance : combien de leads supplémentaires l'outil apporte, et combien d'entre eux achètent. Ceux qui s'amusent avec un visualiseur ne sont pas tous des acheteurs. Mesurez les deux pendant 2 ou 3 mois avant de croire un chiffre de rentabilité, celui-ci compris.
 
@@ -114,7 +114,7 @@ Un dernier point a sa place ici. La photo d'un logement peut constituer une donn
 
 ## Là où l'idée convient
 
-L'idée convient quand quatre choses sont vraies du produit. Il se voit. On le choisit pour son aspect. Il coûte assez cher pour qu'on hésite. Et il finit chez le client, dans son propre espace. Plans de travail, peinture, sols, aménagement de jardin et mobilier passent tous le test.
+L'idée convient quand le produit remplit quatre conditions. Il se voit. On le choisit pour son aspect. Il coûte assez cher pour qu'on hésite. Et il finit chez le client, dans son propre espace. Plans de travail, peinture, sols, aménagement de jardin et mobilier passent tous le test.
 
 Ils ne sont pas tous aussi faciles. La peinture et les sols sont de grandes surfaces planes : c'est le cas le plus simple. Pour les plans de travail, le motif de la pierre doit rester fidèle. Le mobilier pose un problème d'échelle : un canapé qui paraît bien sur l'image peut ne pas tenir dans la pièce, et la page doit le dire. Une image de jardin montre une ambiance, pas un plan de plantation.
 

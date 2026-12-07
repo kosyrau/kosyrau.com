@@ -131,7 +131,7 @@ Les étiquettes sont aussi moins nettes que mon tableau. Beaucoup de produits ve
 
 Un chatbot ne vaut que ce que valent les documents derrière lui. Si vos prix vivent dans trois tableurs qui se contredisent, le chatbot en choisira un. Réparez la source avant de construire la machine.
 
-Aucune des trois ne supprime les personnes. Chacune les déplace vers le contrôle, les exceptions et le jugement.
+Aucune des trois ne rend les personnes inutiles. Chacune les déplace vers le contrôle, les exceptions et le jugement.
 
 ## La règle de décision
 

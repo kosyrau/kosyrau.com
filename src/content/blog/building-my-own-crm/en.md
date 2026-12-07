@@ -86,7 +86,7 @@ On subscription alone, building saves $160 − $140 = $20 a month. The payback i
 
 Now add fit. Suppose the rented CRM does not receive orders from the company's own shop, so each salesperson spends 2 hours a week copying them in, at a cost of $30 an hour. Suppose 70% of that copying would disappear in a system built around the shop. With the formula from [how to calculate the payback of automation](/blog/automation-payback):
 
-- Hours saved: 4 × 2 × 4.33 × 0.7 = 24.2 hours a month.
+- Hours saved: 4 × 2 × 4.33 × 0.7 = 24.248 hours a month.
 - Money saved: 24.248 × $30 = $727 a month.
 - Total gain from building: $727 + $20 = $747 a month.
 - Payback: $7,000 ÷ $747 = 9.4 months.

@@ -76,11 +76,11 @@ Le rapport hebdomadaire que personne n'ouvre. La validation qui est toujours acc
 
 ### 7. Trop personnel
 
-La réclamation d'un client de longue date. Une mauvaise nouvelle au sujet d'un retard. Un remerciement après une grosse commande. Ces moments portent la relation, et le client sait reconnaître qui a écrit.
+La réclamation d'un client de longue date. Une mauvaise nouvelle au sujet d'un retard. Un remerciement après une grosse commande. C'est sur ces moments que repose la relation, et le client sait reconnaître qui a écrit.
 
 **Le test :** demandez-vous si le client serait contrarié d'apprendre qu'aucune personne n'est intervenue. Si oui, c'est une personne qui s'en charge.
 
-**À la place :** automatisez le rappel et laissez le message. Le système repère le moment et place une tâche devant la bonne personne.
+**À la place :** automatisez le rappel, mais pas le message. Le système repère le moment et place une tâche devant la bonne personne.
 
 La première réponse à une nouvelle demande est le cas inverse. Là, une confirmation automatique immédiate est utile, comme je l'explique dans l'article sur [la rapidité de réponse à un lead](/fr/blog/speed-to-lead), parce que le client veut savoir que le formulaire a fonctionné.
 

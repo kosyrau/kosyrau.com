@@ -36,7 +36,7 @@ Sammeln Sie dann 20 bis 50 echte Fälle. Echt heißt: aus der Arbeit des letzten
 
 Schreiben Sie zu jedem Fall die richtige Antwort auf. Das ist der langweilige Teil und zugleich der wertvolle, und machen muss ihn jemand, der die Arbeit kennt. Das Ergebnis nennen Ingenieure ein Evaluationsset, und es wird jedes Modell überleben, das Sie damit auswählen.
 
-Legen Sie zuletzt fest, was „richtig“ heißt, bevor Sie sich ein einziges Ergebnis ansehen. Bei Feldern, die aus einem Dokument ausgelesen werden, stimmt jedes Feld exakt überein. Bei einer Kategorie ist es dieselbe Kategorie. Für eine geschriebene Antwort nehmen Sie eine kurze Checkliste, die ein Mensch beurteilt: Sie beantwortet die Frage, sie erfindet nichts, der Ton stimmt.
+Legen Sie zuletzt fest, was „richtig“ heißt, bevor Sie sich ein einziges Ergebnis ansehen. Bei Feldern, die aus einem Dokument ausgelesen werden, muss jedes Feld exakt übereinstimmen. Bei einer Kategorie ist es dieselbe Kategorie. Für eine geschriebene Antwort nehmen Sie eine kurze Checkliste, die ein Mensch beurteilt: Sie beantwortet die Frage, sie erfindet nichts, der Ton stimmt.
 
 Legen Sie gleichzeitig die Bestehensgrenze fest. Zum Beispiel: 95 Prozent der Fälle richtig, den Rest fängt ein Mensch bei der Prüfung ab. Mehr über diese Arbeitsteilung steht in meinem Artikel darüber, [was nach der Automatisierung beim Menschen bleibt](/de/blog/human-in-the-loop).
 
@@ -50,7 +50,7 @@ Lassen Sie dieselben Fälle durch zwei Modelle eines Anbieters laufen: das grö�
 | Tempo | Sekunden von der Anfrage bis zur vollständigen Antwort, im Normalfall und im schlechtesten Fall | Ob ein Mensch darauf warten kann |
 | Kosten pro Aufgabe | Eingabe- und Ausgabe-Tokens eines typischen Falls, multipliziert mit der Preisliste | Ob Sie sich Ihre Menge leisten können |
 
-Qualität kommt zuerst, denn eine schnelle, billige, falsche Antwort hat ihren eigenen Preis. Jemand muss sie finden und korrigieren. Geben Sie einem Fehler einen Preis, in Minuten Arbeitszeit mal Stundensatz, und der Vergleich wird zur Rechenaufgabe.
+Qualität kommt zuerst, denn eine schnelle, billige, falsche Antwort hat ihren eigenen Preis. Jemand muss sie finden und korrigieren. Beziffern Sie, was ein Fehler kostet, in Minuten Arbeitszeit mal Stundensatz, und der Vergleich wird zur Rechenaufgabe.
 
 Tempo zählt, wenn ein Mensch wartet: ein Kunde im Chat, ein Mitarbeiter, der ein Formular ausfüllt. Bei Arbeit, die im Hintergrund läuft, machen 2 Sekunden oder 20 keinen Unterschied.
 
@@ -58,7 +58,7 @@ Die Kosten pro Aufgabe sind die kleinste der drei Zahlen und die, um die man sic
 
 ![Stich eines Vorschlaghammers und eines kleinen Goldschmiedehammers nebeneinander auf einer Werkbank](./2.webp)
 
-Lesen Sie dann die Fehler und nicht nur das Ergebnis. Gehen Sie jeden Fall durch, den ein Modell falsch gemacht hat. Fehler häufen sich oft: alle Scans, alle langen E-Mails, ein Lieferant. Eine Häufung ist eine gute Nachricht, denn eine Häufung lässt sich mit einer Regel abfangen.
+Lesen Sie dann die Fehler und nicht nur das Ergebnis. Gehen Sie jeden Fall durch, den ein Modell falsch gelöst hat. Fehler häufen sich oft: alle Scans, alle langen E-Mails, ein Lieferant. Eine Häufung ist eine gute Nachricht, denn eine Häufung lässt sich mit einer Regel abfangen.
 
 Die Auswertung ist einfach. Bestehen beide Modelle, nehmen Sie das kleinere. Besteht nur das große, nehmen Sie es und prüfen Sie, ob klarere Anweisungen und ein, zwei Beispiele das kleine über die Grenze heben.
 
@@ -73,7 +73,7 @@ Es gibt zwei einfache Arten von Routing.
 1. **Nach einer Regel, die sich prüfen lässt, bevor ein Modell läuft.** Die Art des Dokuments, seine Länge, seine Sprache, ob es ein Scan ist. Saubere PDFs gehen an das kleine Modell, Scans an das große.
 2. **Per Eskalation.** Das kleine Modell antwortet zuerst. Eine Kontrolle entscheidet dann, ob die Antwort annehmbar ist: Alle Pflichtfelder sind vorhanden, der Gesamtbetrag entspricht der Summe der Positionen. Antworten, die durchfallen, gehen an das große Modell, und was dort durchfällt, geht an einen Menschen.
 
-Routing bringt ein bewegliches Teil mehr. Zwei Sätze von Anweisungen sind zu pflegen und zwei Modelle nach jeder Änderung zu testen. Es lohnt sich nur bei großen Mengen, und das Beispiel unten zeigt, wo die Grenze liegt.
+Routing bringt ein bewegliches Teil mehr. Zwei Fassungen der Anweisungen sind zu pflegen und zwei Modelle nach jeder Änderung zu testen. Es lohnt sich nur bei großen Mengen, und das Beispiel unten zeigt, wo die Grenze liegt.
 
 ![Stich eines Weichenhebels neben zwei auseinanderlaufenden Gleisen](./3.webp)
 
@@ -81,7 +81,7 @@ Wie das Lesen von Dokumenten insgesamt funktioniert und was mit den Fällen gesc
 
 ## Ein Plan für Modell-Updates
 
-Ein Modell ist eher ein Abonnement als ein Kauf, denn der Anbieter wird es ändern. Anbieter schalten ältere Modelle nach einem veröffentlichten Zeitplan ab: Sehen Sie sich die Abkündigungsseiten von [OpenAI](https://developers.openai.com/api/docs/deprecations) und [Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations) an. Die Vorlaufzeit zählt in Monaten, und nach dem Abschalttermin schlagen Anfragen an das alte Modell fehl.
+Ein Modell ist eher ein Abonnement als ein Kauf, denn der Anbieter wird es ändern. Anbieter schalten ältere Modelle nach einem veröffentlichten Zeitplan ab: Sehen Sie sich die Abkündigungsseiten von [OpenAI](https://developers.openai.com/api/docs/deprecations) und [Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations) an. Die Vorlaufzeit bemisst sich in Monaten, und nach dem Abschalttermin schlagen Anfragen an das alte Modell fehl.
 
 Vier Gewohnheiten machen daraus einen Routinevorgang:
 

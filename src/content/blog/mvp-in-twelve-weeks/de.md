@@ -93,7 +93,7 @@ Mein AI Product Build dauert 6 bis 12 Wochen, zu einem Festpreis, der vor Beginn
 | Woche 5 | Wochen 9-10 | Zahlung, Admin-Seite, Analytics | Eine echte Zahlung geht durch |
 | Woche 6 | Wochen 11-12 | 5 echte Nutzer, Korrekturen, Start, Übergabe | Ein Produkt im Livebetrieb, mit Code und Konten auf Ihren Namen |
 
-Zwei Entscheidungen in diesem Plan sind Absicht. Der riskanteste Teil kommt zuerst, denn ein Risiko, das in Woche 2 auffällt, kostet ein Gespräch, und dasselbe Risiko in Woche 10 kostet den Starttermin. In einem KI-Produkt ist der riskanteste Teil fast immer die KI-Funktion selbst. Sie wird deshalb mit echten Eingaben getestet, bevor irgendetwas um sie herum gebaut wird.
+Zwei Entscheidungen in diesem Plan sind bewusst so getroffen. Der riskanteste Teil kommt zuerst, denn ein Risiko, das in Woche 2 auffällt, kostet ein Gespräch, und dasselbe Risiko in Woche 10 kostet den Starttermin. In einem KI-Produkt ist der riskanteste Teil fast immer die KI-Funktion selbst. Sie wird deshalb mit echten Eingaben getestet, bevor irgendetwas um sie herum gebaut wird.
 
 ![Stich von fünf Steinstufen, die zu einer schlichten Holztür hinaufführen](./2.webp)
 
@@ -105,7 +105,7 @@ Der Stack ist der Satz von Technologien, aus denen ein Produkt gebaut ist. Für 
 
 **Verbreitet und gut dokumentiert.** Nach der letzten Zahlung gehören Code, Konten und Dokumentation dem Kunden, also muss ein anderer Entwickler das Produkt übernehmen können. Verbreitete Werkzeuge machen das möglich. Ungewöhnliche binden Sie an den, der sie ausgesucht hat.
 
-**Web zuerst.** Eine Web-App, die im Browser eines Handys funktioniert, erreicht mit einer einzigen Codebasis jedes Gerät. Native Apps sind für Aufgaben, die auf dem Gerät leben. [Dotwatt](/de/work/dotwatt), meine macOS-App, ist nativ, geschrieben in Swift und SwiftUI, weil sie das Laden des Akkus auf Macs mit Apple Silicon steuert, und das kann eine Webseite nicht.
+**Web zuerst.** Eine Web-App, die im Browser eines Handys funktioniert, erreicht mit einer einzigen Codebasis jedes Gerät. Native Apps eignen sich für Aufgaben, die an das Gerät gebunden sind. [Dotwatt](/de/work/dotwatt), meine macOS-App, ist nativ, geschrieben in Swift und SwiftUI, weil sie das Laden des Akkus auf Macs mit Apple Silicon steuert, und das kann eine Webseite nicht.
 
 **Mieten, was nicht Ihr Produkt ist.** Anmeldung, Zahlung, E-Mail-Versand und Dateispeicher sind gelöste Probleme mit fertigen Diensten. Mit der gehosteten Bezahlseite eines Zahlungsanbieters berühren Kartendaten Ihr System nie. Die Regeln zu Umsatzsteuer und Rechnungsstellung sind von Land zu Land verschieden. Prüfen Sie also die aktuellen Regeln oder fragen Sie vor dem ersten Verkauf einen Steuerberater.
 
@@ -127,7 +127,7 @@ KI-Coding-Tools verkürzen das Bauen. Die Entscheidungen über den Umfang treffe
 
 ## Was eine erste Version nicht kann
 
-Sie zeigt, ob einige Menschen zahlen. Sie zeigt nicht, wie groß der Markt ist, und sie bringt die Kunden nicht. Die ersten 10 Nutzer zu finden ist eigene Arbeit, und sie beginnt vor Woche 1.
+Sie zeigt, ob einige Menschen zahlen. Sie zeigt nicht, wie groß der Markt ist, und sie bringt die Kunden nicht. Die ersten 10 Nutzer zu finden ist eine eigene Aufgabe, und sie beginnt vor Woche 1.
 
 Sie ist nicht für 100.000 Nutzer gebaut. Teile davon werden neu geschrieben, wenn das Produkt wächst, und das ist ein Zeichen von Erfolg, nicht von schlechtem Handwerk.
 

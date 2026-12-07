@@ -28,7 +28,7 @@ Eine native App erreicht Apples Frameworks direkt, auch neue in dem Jahr, in dem
 
 ![Stich eines Rings mit eisernen Schlüsseln an einem Haken neben einem Schlüsselloch](./1.webp)
 
-Die Regel ist also einfach. Sind die meisten Ihrer 5 Punkte Systemfunktionen, ist die App von Natur aus nativ. Ein Werkzeug, das Laden und Stromverbrauch steuert, lebt ganz auf dieser Liste, und für etwas so nah an der Hardware würde ich keinen anderen Weg in Betracht ziehen.
+Die Regel ist also einfach. Sind die meisten Ihrer 5 Punkte Systemfunktionen, ist die App von Natur aus nativ. Ein Werkzeug, das Laden und Stromverbrauch steuert, besteht ganz aus Punkten dieser Liste, und für etwas so nah an der Hardware würde ich keinen anderen Weg in Betracht ziehen.
 
 Lauten die 5 Punkte vor allem „funktioniert offline“ und „hat ein Symbol im Dock“, ist das System nicht Ihr Produkt, und der Web-Weg steht offen.
 
@@ -40,7 +40,7 @@ Der Grund liegt im Aufbau. Die Engine läuft in mehreren Prozessen, wie ein Brow
 
 Zahlen nenne ich keine, weil sie von der App abhängen. Sie können die Apps messen, die Sie schon nutzen: Öffnen Sie auf Ihrem Mac die Aktivitätsanzeige und vergleichen Sie sie in den Tabs „Speicher“ und „Energie“.
 
-Wie viel das ausmacht, hängt davon ab, wie die App lebt. Ein Hilfsprogramm, das den ganzen Tag in der Menüleiste eines Laptops läuft, sollte für den Akku fast unsichtbar sein. Ein Akku-Manager, der den Akku leert, wäre ein schwer verkäufliches Produkt. Einem Hauptarbeitswerkzeug, das auf dem Schreibtisch offen bleibt, etwa einem Editor oder einem Team-Chat, verzeiht man deutlich mehr.
+Wie viel das ausmacht, hängt davon ab, wie die App genutzt wird. Ein Hilfsprogramm, das den ganzen Tag in der Menüleiste eines Laptops läuft, sollte für den Akku fast unsichtbar sein. Ein Akku-Manager, der den Akku leert, wäre ein schwer verkäufliches Produkt. Einem Hauptarbeitswerkzeug, das auf dem Schreibtisch offen bleibt, etwa einem Editor oder einem Team-Chat, verzeiht man deutlich mehr.
 
 Das Handwerk zählt trotzdem mehr als das Framework. Eine nachlässige native App kann Strom verschwenden, und eine sorgfältig gebaute Electron-App kann sich tadellos benehmen.
 
@@ -72,7 +72,7 @@ Die Frage, die ich am nützlichsten finde: Wer pflegt die App in Jahr 3? Wählen
 
 ## Vertrieb
 
-Für eine Mac-App gibt es zwei Läden, und beide Stacks können jeden davon nutzen.
+Für eine Mac-App gibt es zwei Vertriebswege, und beide Stacks können jeden davon nutzen.
 
 | | Mac App Store | Direkt über Ihre Website |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ Nehmen Sie ein Mac-Hilfsprogramm für 29 $, das sich im ersten Jahr 1.500-mal ve
 
 Kommt Windows dazu, dreht sich das Bild. Electron braucht vielleicht 2 Wochen mehr, zusammen 30.000 $. Nativ braucht ein zweites Projekt von 9 Wochen, zusammen 30.000 $ + 27.000 $ = 57.000 $. Der Abstand beträgt 27.000 $ zugunsten von Electron.
 
-**Der Laden.** Der Umsatz ist 1.500 × 29 $ = 43.500 $.
+**Der Vertriebsweg.** Der Umsatz beträgt 1.500 × 29 $ = 43.500 $.
 
 | | Mac App Store | Direkt |
 | --- | --- | --- |
@@ -124,7 +124,7 @@ Der Vergleich lässt auch den Entwickler außer Acht. Ein guter Entwickler in de
 
 ![Stich einer offenen Werkzeugkiste eines Tischlers mit Säge, Hobel und Holzhammer](./4.webp)
 
-Zuletzt: Apples Regeln stehen nicht fest. Provisionsbedingungen, Sandbox-Anforderungen und Notarisierung haben sich über die Jahre alle geändert. Lesen Sie also die aktuelle Dokumentation, bevor Sie sich auf einen Laden festlegen.
+Zuletzt: Apples Regeln stehen nicht fest. Provisionsbedingungen, Sandbox-Anforderungen und Notarisierung haben sich über die Jahre alle geändert. Lesen Sie also die aktuelle Dokumentation, bevor Sie sich auf einen Vertriebsweg festlegen.
 
 ## Eine Entscheidungsregel
 
@@ -138,7 +138,7 @@ Wählen Sie den **Mac App Store**, wenn die App in die Sandbox passt und Sie lie
 
 ### Ist Electron schlecht für Mac-Apps?
 
-Nein. Bekannte Produkte sind damit gebaut. Es kostet meist mehr Speicher und fühlt sich weniger nativ an, und es zahlt das mit einer Codebasis für mehrere Systeme zurück. Ob dieser Tausch gut ist, hängt vom Produkt ab.
+Nein. Bekannte Produkte sind damit gebaut. Es kostet meist mehr Speicher und fühlt sich weniger nativ an, und gleicht das mit einer Codebasis für mehrere Systeme aus. Ob dieser Tausch gut ist, hängt vom Produkt ab.
 
 ### Kann man eine Electron-App im Mac App Store verkaufen?
 

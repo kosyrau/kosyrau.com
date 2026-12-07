@@ -1,5 +1,5 @@
 ---
-title: "Festpreise und Abos: so habe ich meine Leistungen verpackt"
+title: "Festpreise und Abos: So habe ich meine Leistungen verpackt"
 description: "So schnüren Sie Dienstleistungen zu Paketen, wie ich es getan habe: Katalog mit Festpreisen, feste Einheit für Monatsarbeit, Umfang vor dem Preis."
 date: 2026-10-22
 tags: [Betrieb, Preise]
@@ -79,7 +79,7 @@ Die Einheit schützt beide Seiten. Der Kunde weiß, worum er ohne neues Angebot 
 
 ![Stich einer Fahrkartenzange aus Messing neben einem Streifen unbedruckter Kartonfahrkarten](./3.webp)
 
-Die Pakete lassen sich jederzeit pausieren oder kündigen. Diese Regel kostet mich Sicherheit, und ich halte es genau so herum für richtig. Ein Paket, das jeden Monat neu verdient werden muss, hält die Arbeit nützlich, und ein Kunde, der in diesem Monat nichts anzufragen hat, sollte pausieren, statt für eine leere Warteschlange zu zahlen.
+Die Pakete lassen sich jederzeit pausieren oder kündigen. Diese Regel kostet mich Planungssicherheit, und genau so herum halte ich es für richtig. Ein Paket, das jeden Monat neu verdient werden muss, hält die Arbeit nützlich, und ein Kunde, der in diesem Monat nichts anzufragen hat, sollte pausieren, statt für eine leere Warteschlange zu zahlen.
 
 ## Ein Beispiel mit erfundenen Zahlen
 
@@ -98,11 +98,11 @@ Prüfen Sie den Preis nun an der Spanne. Bei jedem Auftrag kommen die 4 Stunden 
 | Durchschnittlicher | 30 + 4 = 34 | 2.800 $ ÷ 34 = 82 $ |
 | Längster | 40 + 4 = 44 | 2.800 $ ÷ 44 = 64 $ |
 
-Bei einem durchschnittlichen Auftrag verdient das Studio seine 70 $ mit Luft nach oben, und selbst der längste Auftrag bringt noch 64 $ pro Stunde. Der Käufer sieht eine einzige Zahl, wo eine Schätzung nach Stunden „zwischen 22 und 40 Stunden“ gesagt hätte.
+Bei einem durchschnittlichen Auftrag verdient das Studio seine 70 $ mit Spielraum, und selbst der längste Auftrag bringt noch 64 $ pro Stunde. Der Käufer sieht eine einzige Zahl, wo eine Schätzung nach Stunden „zwischen 22 und 40 Stunden“ gesagt hätte.
 
 Der Festpreis ist nicht die günstigste Zahl. Bei 70 $ pro Stunde wäre der durchschnittliche Auftrag mit 30 × 70 $ = 2.100 $ abgerechnet worden. Die Differenz zahlt der Käufer für einen Preis, den er vorher kennt, und das Studio wird endlich für die Umfangsklärung bezahlt.
 
-Die Tabelle zeigt auch den Haken. Rutscht der Umfang weg und ein Auftrag dauert 60 Stunden, verdient das Studio 2.800 $ ÷ 64 = 44 $ pro Stunde. Der Festpreis hat dieses Risiko nicht geschaffen. Er hat es zum Verkäufer verschoben, und der hat jetzt allen Grund, den Umfang sorgfältig zu klären.
+Die Tabelle zeigt auch den Haken. Läuft der Umfang aus dem Ruder und ein Auftrag dauert 60 Stunden, verdient das Studio 2.800 $ ÷ 64 = 44 $ pro Stunde. Der Festpreis hat dieses Risiko nicht geschaffen. Er hat es zum Verkäufer verschoben, und der hat jetzt allen Grund, den Umfang sorgfältig zu klären.
 
 ## Was schiefgehen kann
 
@@ -137,7 +137,7 @@ Auf diese Liste gehört auch ein Zahlungsweg. Ist der Preis fest und öffentlich
 
 ## Eine Entscheidungsregel
 
-Schnüren Sie die Arbeit zum Paket, die sich wiederholt, und seien Sie ehrlich bei der Arbeit, die es nicht tut.
+Schnüren Sie die Arbeit zum Paket, die sich wiederholt, und seien Sie ehrlich bei der Arbeit, die sich nicht wiederholt.
 
 | Art der Arbeit | Wie Sie sie verkaufen |
 |---|---|

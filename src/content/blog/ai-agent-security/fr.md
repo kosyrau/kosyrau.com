@@ -28,7 +28,7 @@ Un chatbot sans outils qui se fait tromper ne peut que dire quelque chose de fau
 
 ![Gravure d'une trousse à outils en toile, ouverte, avec seulement un marteau, un ciseau et une scie](./1.webp)
 
-Simon Willison, le développeur qui a donné son nom à l'injection de prompt, propose un test utile qu'il appelle [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), le trio fatal : l'accès à des données privées, l'exposition à du contenu non fiable et la capacité de communiquer vers l'extérieur. Un agent qui réunit les trois peut recevoir d'un inconnu l'ordre de trouver vos données et de les envoyer dehors. Retirez-en un seul, et ce vol ne fonctionne plus.
+Simon Willison, le développeur qui a baptisé l'injection de prompt, propose un test utile qu'il appelle [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), le trio fatal : l'accès à des données privées, l'exposition à du contenu non fiable et la capacité de communiquer vers l'extérieur. Un agent qui réunit les trois peut recevoir d'un inconnu l'ordre de trouver vos données et de les envoyer dehors. Retirez-en un seul, et ce vol ne fonctionne plus.
 
 La plupart des agents utiles ne sont pas loin de réunir les trois. Un assistant de messagerie lit du courrier privé, ce courrier vient d'inconnus, et l'assistant peut envoyer. Voilà pourquoi ce n'est pas un souci de spécialistes.
 

@@ -1,6 +1,6 @@
 ---
 title: "Precios fijos y suscripciones: cómo empaqueté mis servicios"
-description: "Empaquete sus servicios como empaqueté los míos: un catálogo con precios fijos, una unidad definida para el trabajo mensual y el alcance acordado antes del precio."
+description: "Empaquete sus servicios como hice con los míos: catálogo de precios fijos, una unidad definida para el trabajo mensual y el alcance acordado antes del precio."
 date: 2026-10-22
 tags: [Operaciones, Precios]
 keywords: ["servicios productizados", "servicios a precio fijo", "suscripción de servicios", "cómo empaquetar servicios", "cómo poner precio a un servicio"]
@@ -8,13 +8,13 @@ cover: ./cover.webp
 coverAlt: "Grabado de una panadería con filas de hogazas idénticas en estantes de madera"
 ---
 
-Vender horas es lo habitual en los negocios de servicios, y hace que el comprador cargue con el riesgo de cada estimación. Yo vendo servicios a precio fijo y planes mensuales. Este artículo muestra el catálogo, las reglas que lo hacen funcionar, las formas en que puede salir mal y los pasos para empaquetar sus propios servicios de la misma manera.
+Vender horas es lo habitual en los negocios de servicios, y hace que el comprador cargue con el riesgo de cada estimación. Yo, en cambio, vendo servicios a precio fijo y planes mensuales. Este artículo muestra el catálogo, las reglas que lo hacen funcionar, las formas en que puede salir mal y los pasos para empaquetar sus propios servicios de la misma manera.
 
 ## El problema de vender horas
 
 Una tarifa por hora no le dice casi nada al comprador. $80 la hora de un proveedor y $120 de otro no se pueden comparar hasta saber cuántas horas necesitará cada uno, y eso al principio no lo sabe nadie. El comprador firma por una tarifa y se entera del precio al final.
 
-Los incentivos además apuntan hacia el lado equivocado. Un proveedor que cobra por hora gana más cuando el trabajo va lento y menos cuando mejora en lo que hace. La mayoría de los proveedores son honestos en esto, pero el comprador igual tiene que confiar y comprobar.
+Los incentivos además apuntan hacia el lado equivocado. Un proveedor que cobra por hora gana más cuando el trabajo va lento y menos cuando mejora en lo que hace. La mayoría de los proveedores son honestos en esto, pero el comprador aun así tiene que confiar y comprobar.
 
 Nadie se ha llevado nunca una sorpresa agradable con una factura por horas.
 
@@ -41,9 +41,9 @@ La primera es una cosa fija a un precio fijo. La sesión y la auditoría tienen 
 
 La segunda es un precio “desde”. Un sprint para un proceso sencillo y un sprint para uno enredado no son el mismo trabajo, así que la cifra publicada es el mínimo. La cifra real se acuerda antes de empezar el trabajo, y después ya no se mueve.
 
-La tercera es una suscripción. Hay trabajo que nunca llega como proyecto. Llega como un goteo constante de cosas pequeñas: un informe que ajustar, un paso que añadir, una integración que reparar. Presupuestar cada una por separado les costaría a las dos partes más que el propio trabajo, así que ese tipo de trabajo tiene un precio mensual.
+La tercera es una suscripción. Hay trabajo que nunca llega como proyecto. Llega como un goteo constante de cosas pequeñas: un informe que ajustar, un paso que añadir, una integración que reparar. Cotizar cada una por separado les costaría a las dos partes más que el propio trabajo, así que ese tipo de trabajo tiene un precio mensual.
 
-El catálogo es también una escalera. Quien no está seguro puede empezar con una conversación de $150 y decidir el resto después. La auditoría produce el plan y los números con los que luego se presupuesta un sprint o un desarrollo.
+El catálogo es también una escalera. Quien no está seguro puede empezar con una conversación de $150 y decidir el resto después. La auditoría produce el plan y los números con los que luego se cotiza un sprint o un desarrollo.
 
 Una condición vale para toda la tabla. Después del pago final, el código, las cuentas y la documentación pertenecen al cliente. Un precio fijo por algo que después no es suyo sería un alquiler con otro nombre.
 
@@ -69,21 +69,21 @@ El cuarto punto es el que más importa. “Los pedidos de la tienda online apare
 
 ## La definición de una solicitud
 
-Un plan mensual necesita una unidad, o la palabra “continuo” significa algo distinto para cada parte. Mi unidad es la solicitud, y su definición es corta: una solicitud es un resultado concreto que lleva hasta dos días laborables.
+Un plan mensual necesita una unidad, o la palabra “continuo” significa algo distinto para cada parte. Mi unidad es la solicitud, y su definición es corta: una solicitud es un resultado concreto que lleva hasta dos días hábiles.
 
-“Un resultado concreto” significa que la solicitud tiene un final visible: un paso de automatización, un informe, una página. “Hasta dos días laborables” fija el tamaño. Todo lo que sea más grande se divide en varias solicitudes, o se presupuesta como un desarrollo a precio fijo.
+“Un resultado concreto” significa que la solicitud tiene un final visible: un paso de automatización, un informe, una página. “Hasta dos días hábiles” fija el tamaño. Todo lo que sea más grande se divide en varias solicitudes, o se cotiza como un desarrollo a precio fijo.
 
 Una solicitud está lista para enviarse cuando pasa tres pruebas. Se puede describir en dos o tres frases. Tiene un final que el cliente puede ver. Y no depende de una decisión que nadie ha tomado todavía.
 
-La unidad protege a las dos partes. El cliente sabe qué puede pedir sin un presupuesto nuevo. Yo sé que “una cosita más” tiene un límite de tamaño. Sin una unidad, una suscripción se convierte en una discusión sobre lo que estaba incluido.
+La unidad protege a las dos partes. El cliente sabe qué puede pedir sin una cotización nueva. Yo sé que “una cosita más” tiene un límite de tamaño. Sin una unidad, una suscripción se convierte en una discusión sobre lo que estaba incluido.
 
-![Grabado de una perforadora de billetes de latón junto a una tira de billetes de cartón en blanco](./3.webp)
+![Grabado de una perforadora de boletos de latón junto a una tira de boletos de cartón en blanco](./3.webp)
 
 Los planes se pueden pausar o cancelar en cualquier momento. Esa regla me cuesta certeza, y creo que así es como debe ser. Un plan que hay que volver a ganarse cada mes mantiene el trabajo útil, y un cliente que este mes no tiene nada que pedir debería pausar en vez de pagar por una cola vacía.
 
 ## Un ejemplo con números inventados
 
-Tome un pequeño estudio de diseño que quiere dejar de presupuestar por horas las páginas de aterrizaje. Mira sus últimos 10 trabajos de páginas de aterrizaje. Llevaron entre 22 y 40 horas, 30 de media, y el estudio quiere ganar $70 la hora.
+Tome un pequeño estudio de diseño que quiere dejar de cotizar por horas las páginas de aterrizaje. Mira sus últimos 10 trabajos de páginas de aterrizaje. Llevaron entre 22 y 40 horas, 30 de media, y el estudio quiere ganar $70 la hora.
 
 - Trabajo medio: 30 horas.
 - Margen para los trabajos que se alargan, 20%: 6 horas.
@@ -106,7 +106,7 @@ La tabla también muestra la trampa. Si el alcance se desborda y un trabajo llev
 
 ## Qué puede salir mal
 
-**El alcance que se estira.** El trabajo crece a base de peticiones pequeñas, cada una demasiado menor como para discutirla. La defensa es el alcance por escrito y una frase tranquila: es una buena idea, y es un trabajo aparte.
+**El alcance que se estira.** El trabajo crece a base de peticiones pequeñas, cada una demasiado pequeña como para discutirla. La defensa es el alcance por escrito y una frase tranquila: es una buena idea, y es un trabajo aparte.
 
 **Una mala estimación.** Si calculo mal un trabajo, lo pago yo, y ese es el trato. Una mala estimación es un costo. Varias seguidas significan que el paquete está mal y necesita un precio nuevo o un alcance más estrecho.
 
@@ -126,7 +126,7 @@ El método es el mismo para un estudio, un despacho contable o una empresa de re
 
 1. **Haga una lista de sus últimos 10 a 20 trabajos** y agrupe los que se repiten. Los que se repiten son sus productos.
 2. **Escriba el resultado de cada grupo en una frase.** Si el cliente no puede saber cuándo está hecho, siga reescribiendo.
-3. **Marque los bordes:** qué se incluye, qué no, qué aporta el cliente y cuántas rondas de cambios hay.
+3. **Marque los límites:** qué se incluye, qué no, qué aporta el cliente y cuántas rondas de cambios hay.
 4. **Ponga el precio a partir de sus propios registros:** horas medias, un margen y el tiempo de definir el alcance, como en el ejemplo. Si no tiene registros, [mida primero el trabajo](/es/blog/measure-process-before-automation).
 5. **Añada un primer paso pequeño y de pago,** como un diagnóstico o un plan. Deja que un cliente nuevo lo pruebe a usted con poco riesgo y le da el alcance para el trabajo más grande.
 6. **Defina una unidad para el trabajo continuado** y véndala por meses.
@@ -144,7 +144,7 @@ Empaquete el trabajo que se repite, y sea honesto con el que no.
 | Se repite, y el resultado se conoce de antemano | Precio fijo, publicado |
 | Se repite, pero el tamaño varía | Precio “desde”, fijo una vez escrito el alcance |
 | Un goteo constante de tareas pequeñas | Plan mensual con una unidad definida |
-| Nuevo e incierto | Primero un paso de exploración de pago, después un presupuesto fijo |
+| Nuevo e incierto | Primero un paso de exploración de pago, después una cotización fija |
 | Asesoría o investigación sin final definido | Por tiempo, con un tope acordado de antemano |
 
 Las dos últimas filas importan. El precio fijo es una herramienta para el trabajo cuyo resultado se puede describir. Donde todavía no se puede describir, el primer producto que hay que vender es la descripción.

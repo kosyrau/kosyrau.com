@@ -20,9 +20,9 @@ Así que el alcance de una primera versión cabe en una frase con tres huecos:
 
 > **Un usuario** puede **hacer una tarea** y **pagarla de una sola forma**.
 
-En [SubmitPilot](/es/work/submitpilot), un servicio que construí, los dos primeros huecos dicen: una startup encarga envíos a directorios, con una descripción del producto adaptada a cada uno, y recibe un informe. Hay un usuario y una tarea. Todo lo demás que el producto podría hacer no aparece en la frase, y para eso se escribe.
+En [SubmitPilot](/es/work/submitpilot), un servicio que construí, los dos primeros huecos dicen: una startup encarga envíos a directorios, con una descripción del producto adaptada a cada uno, y recibe un informe. Hay un usuario y una tarea. Todo lo demás que el producto podría hacer no aparece en la frase, y para eso sirve la frase.
 
-La frase hace por usted la mayor parte del recorte. Una función que sirve a un segundo tipo de usuario no la pasa. Una función que atiende una segunda tarea no la pasa. Una segunda forma de pagar no la pasa. Cada una puede ser una buena idea, y cada una va a una lista llamada “después”.
+La frase hace por usted la mayor parte del recorte. Una función que sirve a un segundo tipo de usuario no pasa el filtro. Una función que atiende una segunda tarea no pasa el filtro. Una segunda forma de pagar no pasa el filtro. Cada una puede ser una buena idea, y cada una va a una lista llamada “después”.
 
 Si no puede rellenar los huecos, el trabajo pendiente es elegir, no construir. En mi framework de seis pasos, los tres primeros, Discover, Identify y Design, ocurren antes de escribir una línea de código, y esta frase es donde desembocan.
 
@@ -139,7 +139,7 @@ Una función de IA, además, nunca está terminada en el lanzamiento. Sus respue
 
 ## Una regla de decisión
 
-- **Construya** cuando pueda escribir la frase de alcance, nombrar a 10 personas que tienen el problema y haya hablado con al menos 5 de ellas.
+- **Construya** cuando pueda escribir la frase de alcance y nombrar a 10 personas que tienen el problema, y haya hablado con al menos 5 de ellas.
 - **Pruebe primero de forma más barata** cuando la tarea se pueda hacer a mano detrás de un formulario, una hoja de cálculo y una herramienta de automatización. Un mes así enseña más que un mes de desarrollo. Mi comparación de [n8n, Make y Zapier](/es/blog/n8n-vs-make-vs-zapier) repasa las herramientas.
 - **No construya todavía** cuando no pueda elegir entre dos usuarios o dos tareas. Una hora dedicada a esa elección es más barata que cualquier código.
 

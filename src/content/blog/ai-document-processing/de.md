@@ -3,7 +3,7 @@ title: "KI-Dokumentenverarbeitung: von PDF und Scan zu sauberen Daten"
 description: "Jeder Schritt der KI-Dokumentenverarbeitung vom Scan bis zur Buchung, dazu Schwellenwerte und die Rechnung, ob sie sich bei Ihrer Menge lohnt."
 date: 2026-02-16
 tags: [Dokumente, Automatisierung]
-keywords: ["KI Dokumentenverarbeitung", "intelligente Dokumentenverarbeitung", "Daten aus PDF auslesen mit KI", "Rechnungen automatisch auslesen", "OCR oder KI", "Dokumente automatisch verarbeiten"]
+keywords: ["KI Dokumentenverarbeitung", "intelligente Dokumentenverarbeitung", "Daten aus PDF mit KI auslesen", "Rechnungen automatisch auslesen", "OCR oder KI", "Dokumente automatisch verarbeiten"]
 cover: ./cover.webp
 coverAlt: "Stich eines Gießereihofs mit Karren voll rohem Erz und gestapelten Metallbarren"
 ---
@@ -83,7 +83,7 @@ Saubere Daten verlassen das System über eine API, also eine Tür, die ein Progr
 
 Drei Details trennen ein System, das Sie nachprüfen können, von einem, bei dem das nicht geht. Jeder Eintrag behält einen Verweis auf die Originaldatei und die Seite. Zu jedem Wert ist vermerkt, wer ihn freigegeben hat: das System oder eine namentlich genannte Person. Und der Export lässt sich gefahrlos wiederholen, sodass ein neuer Versuch nach einem Fehler nie eine zweite Rechnung anlegt.
 
-Dokumente stehen im Mittelpunkt mehrerer meiner eigenen Projekte. Bei [BelCert](/de/work/belcert), dem Zertifizierungszentrum, das ich leite, ist die Vorbereitung der Dokumente mit KI automatisiert, und ich nutze sie selbst. [Vernu](/de/work/vernu) ist in Entwicklung und umfasst die Verarbeitung von Scans und den Dokumentenabgleich für unterschriebene Buchhaltungsdokumente. Accountant AI, ebenfalls in Entwicklung, deckt Belege als einen Teil der Buchhaltung ab.
+Dokumente stehen im Mittelpunkt mehrerer meiner eigenen Projekte. Bei [BelCert](/de/work/belcert), der Zertifizierungsstelle, die ich leite, ist die Vorbereitung der Dokumente mit KI automatisiert, und ich nutze sie selbst. [Vernu](/de/work/vernu) ist in Entwicklung und umfasst die Verarbeitung von Scans und den Dokumentenabgleich für unterschriebene Buchhaltungsdokumente. Accountant AI, ebenfalls in Entwicklung, deckt Belege als einen Teil der Buchhaltung ab.
 
 ## Was schiefgeht
 
@@ -105,14 +105,14 @@ Auch Layouts verändern sich. Ein Lieferant gestaltet seine Rechnung um, und ein
 
 Ich nehme die Formel aus dem Artikel darüber, [wie Sie die Amortisation einer Automatisierung berechnen](/de/blog/automation-payback). Nehmen Sie ein Unternehmen, in dem 2 Buchhalter jeweils 12 Stunden pro Woche Lieferantenrechnungen erfassen. Ihre Zeit kostet 28 $ pro Stunde, und 70 Prozent der Aufgabe lassen sich automatisieren.
 
-- Gesparte Stunden: 2 × 12 × 4,33 × 0,7 = 72,7 Stunden im Monat.
+- Gesparte Stunden: 2 × 12 × 4,33 × 0,7 = 72,74 Stunden im Monat.
 - Ersparnis: 72,74 × 28 $ = 2.037 $ im Monat.
 - Abzüglich 90 $ im Monat für Verarbeitung und Hosting: 1.947 $.
 - Ein System für 7.000 $ macht sich in 7.000 ÷ 1.947 = 3,6 Monaten bezahlt.
 
 Machen Sie nun die Dokumente schlechter. Die Hälfte sind handgeschriebene Lieferscheine, und nur 40 Prozent der Aufgabe lassen sich automatisieren.
 
-- Gesparte Stunden: 2 × 12 × 4,33 × 0,4 = 41,6 Stunden im Monat.
+- Gesparte Stunden: 2 × 12 × 4,33 × 0,4 = 41,57 Stunden im Monat.
 - Ersparnis: 41,57 × 28 $ = 1.164 $, abzüglich 90 $ sind 1.074 $ im Monat.
 - Amortisation: 7.000 ÷ 1.074 = 6,5 Monate.
 
@@ -122,7 +122,7 @@ Beide Fälle amortisieren sich innerhalb eines Jahres, und auf den Abstand zwisc
 
 Es liest. Es entscheidet nicht, ob eine Rechnung bezahlt werden soll, ob ein Preis fair ist oder ob eine Vertragsklausel annehmbar ist. Das bleibt bei dem, der unterschreibt.
 
-Es kommt nicht mit einer garantierten Genauigkeit. Die Zahlen, die ein Anbieter veröffentlicht, wurden an den Dokumenten dieses Anbieters gemessen. Die einzige Zahl, die zählt, stammt aus einem Test mit Ihren eigenen.
+Eine garantierte Genauigkeit gibt es nicht. Die Zahlen, die ein Anbieter veröffentlicht, wurden an den Dokumenten dieses Anbieters gemessen. Die einzige Zahl, die zählt, stammt aus einem Test mit Ihren eigenen.
 
 ![Stich von drei dicken, mit Band verschnürten Papierbündeln auf einem Regalbrett](./4.webp)
 
@@ -156,4 +156,4 @@ Das hängt von den Bedingungen des Anbieters ab: wo die Daten verarbeitet werden
 
 ## Der nächste Schritt
 
-Im [Lab](/de/lab) finden Sie die Demo eines Dokumentenlesers: ein schneller Weg, die Idee bei der Arbeit zu sehen, bevor Sie einen Test mit Ihren eigenen Dateien machen.
+Im [Lab](/de/lab) finden Sie die Demo eines Dokumentenlesers: ein schneller Weg, die Idee in Aktion zu sehen, bevor Sie einen Test mit Ihren eigenen Dateien machen.

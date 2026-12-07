@@ -27,7 +27,7 @@ Un septième poste se cache dans les 6 autres : qui porte le risque quand quelq
 
 ## Fourchettes par type de site
 
-Ces fourchettes sont ma propre lecture du marché, formée sur 18 sites de clients pour des entreprises aux États-Unis, au Canada et en Biélorussie. Ce n'est pas une enquête, et votre région les déplacera. Lisez-les comme des ordres de grandeur.
+Ces fourchettes sont ma propre lecture du marché, fondée sur 18 sites de clients pour des entreprises aux États-Unis, au Canada et en Biélorussie. Ce n'est pas une enquête, et votre région les déplacera. Lisez-les comme des ordres de grandeur.
 
 | Type de site | Ce qu'il comprend | Créateur de site | Freelance | Agence |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Quel que soit celui qui construit le site, 3 choses doivent vous appartenir dès
 
 Les outils d'IA ont changé la facture de façon inégale.
 
-Certains travaux sont devenus presque gratuits. Le premier jet du texte d'une page, une traduction brute, une mise en page tirée d'une description, un site sur modèle debout en un après-midi : tout cela, c'était de la frappe, et la frappe est désormais bon marché.
+Certains travaux sont devenus presque gratuits. Le premier jet du texte d'une page, une traduction brute, une mise en page tirée d'une description, un site sur modèle monté en un après-midi : tout cela, c'était de la frappe, et la frappe est désormais bon marché.
 
 ![Gravure d'une presse à imprimer à manivelle avec une pile de feuilles blanches à côté](./3.webp)
 
@@ -86,7 +86,7 @@ D'autres travaux coûtent ce qu'ils ont toujours coûté. Quelqu'un doit décide
 
 La traduction est un bon exemple de ce partage. Un brouillon en 4 langues prend quelques minutes. Une page juridique ou technique a toujours besoin d'un lecteur dont c'est la langue maternelle, parce qu'une erreur bien tournée est plus difficile à repérer qu'une erreur maladroite.
 
-L'effet sur les devis est un déplacement des proportions. Construire des pages pèse moins dans le prix qu'avant, et réfléchir, relier et entretenir pèse plus. Les sites simples sont devenus moins chers. Les sites qui font un travail dans l'entreprise n'ont pas beaucoup baissé, parce que leur coût n'a jamais été la frappe.
+L'effet sur les devis est un déplacement des proportions. Construire des pages pèse moins dans le prix qu'avant, et réfléchir, relier et entretenir pèsent davantage. Les sites simples sont devenus moins chers. Les sites qui font un travail dans l'entreprise n'ont pas beaucoup baissé, parce que leur coût n'a jamais été la frappe.
 
 Si vous voulez que le site réponde aux questions, un chat qui répond à partir de votre grille tarifaire est un petit [agent IA](/fr/blog/ai-agents-for-small-business). Prévoyez son budget comme pour n'importe quelle autre intégration.
 
@@ -111,7 +111,7 @@ Deux choses ressortent. La voie du créateur de site n'est pas gratuite : 6 60
 
 La comparaison qui compte est celle avec ce que le site rapporte. Disons qu'il amène 2 chantiers de plus par mois à 400 $ de bénéfice chacun, soit 800 $ par mois. Sur la voie du freelance, le coût de fonctionnement est de 20 $ + 100 $ = 120 $ par mois, donc le site rapporte 680 $ net.
 
-La construction à 5 000 $ est remboursée en 5 000 $ ÷ 680 $ = 7,4 mois. C'est le même [calcul de rentabilité](/fr/blog/automation-payback) que j'utilise pour l'automatisation.
+La construction à 5 000 $ est rentabilisée en 5 000 $ ÷ 680 $ = 7,4 mois. C'est le même [calcul de rentabilité](/fr/blog/automation-payback) que j'utilise pour l'automatisation.
 
 ## Ce que ces chiffres laissent de côté
 

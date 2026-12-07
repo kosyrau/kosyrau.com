@@ -18,7 +18,7 @@ En el calendario, las 13 semanas se dividen en tres partes. Las semanas 1 a 3 so
 
 El número que importa en este plan es el uno. Un proceso entra en funcionamiento en el primer trimestre. Si empieza tres a la vez, se arriesga a terminar el trimestre con tres cosas a medias y nada que medir.
 
-Si empieza en la primera semana completa de enero de 2027, el primer proceso entra en funcionamiento en la última semana de febrero, y a mediados de marzo usted sabe si resultó rentable.
+Si empieza en la primera semana completa de enero de 2027, el primer proceso entra en funcionamiento en la última semana de febrero, y a mediados de marzo sabrá si ha resultado rentable.
 
 ## El mapa y las fugas
 
@@ -26,13 +26,13 @@ Discover significa averiguar cómo funciona el negocio en la práctica, que rara
 
 De cada proceso, anote seis cosas: qué lo inicia, los pasos, quién los hace, qué herramientas tocan, con qué frecuencia ocurre y cuánto tiempo lleva. Siéntese junto a la persona que hace el trabajo durante un caso real. La gente describe de memoria la versión ordenada y hace la real con las manos.
 
-![Grabado de un cubo de madera con agua que sale por dos agujeros](./1.webp)
+![Grabado de un balde de madera con agua que sale por dos agujeros](./1.webp)
 
 Identify significa marcar las fugas en ese mapa. Busco tres tipos:
 
 - **Tiempo.** Copiar datos de un sistema a otro, armar el mismo informe cada semana, perseguir documentos.
 - **Dinero.** Trabajo que se hizo y nunca se facturó, errores que se pagan dos veces, herramientas que nadie usa.
-- **Oportunidades.** Consultas respondidas con un día de retraso, presupuestos que tardan una semana, clientes a los que nadie dio seguimiento.
+- **Oportunidades.** Consultas respondidas con un día de retraso, cotizaciones que tardan una semana, clientes a los que nadie dio seguimiento.
 
 Después, cada fuga recibe los cuatro números de [cómo calcular el retorno de la automatización](/es/blog/automation-payback): las personas implicadas, las horas que cada una dedica a la semana, el costo por hora y la parte que un sistema puede asumir. Si todavía no tiene números, dedique una semana a reunirlos. El método está en [cómo medir un proceso antes de automatizarlo](/es/blog/measure-process-before-automation).
 
@@ -95,7 +95,7 @@ Tome una empresa mayorista con 12 empleados. El mapa muestra tres fugas que vale
 | Proceso | Personas × horas por semana | Parte | Costo por hora | Ahorro al mes | Costo de desarrollo | Plazo de recuperación |
 | --- | --- | --- | --- | --- | --- | --- |
 | Carga de facturas de proveedores | 1 × 12 | 70% | $30 | $1,091 | $3,500 | 3.2 meses |
-| Preparación de presupuestos | 2 × 6 | 60% | $40 | $1,247 | $4,500 | 3.6 meses |
+| Preparación de cotizaciones | 2 × 6 | 60% | $40 | $1,247 | $4,500 | 3.6 meses |
 | Informe semanal de ventas | 1 × 3 | 80% | $45 | $468 | $3,500 | 7.5 meses |
 
 La cuenta de la primera línea: 1 × 12 × 4.33 × 0.7 = 36.4 horas al mes. 36.372 × $30 = $1,091. $3,500 ÷ $1,091 = 3.2 meses.
@@ -104,9 +104,9 @@ La de la segunda: 2 × 6 × 4.33 × 0.6 = 31.2 horas, y 31.176 × $40 = $1,247. 
 
 La de la tercera: 1 × 3 × 4.33 × 0.8 = 10.4 horas, y 10.392 × $45 = $468. $3,500 ÷ $468 = 7.5 meses.
 
-La carga de facturas va primero. Tiene el plazo de recuperación más corto, un solo responsable y reglas que rara vez cambian. La preparación de presupuestos ahorra más cada mes, pero la hacen dos personas de dos formas algo distintas, así que le conviene esperar hasta que el primer proyecto les haya enseñado a todos cómo funciona esto.
+La carga de facturas va primero. Tiene el plazo de recuperación más corto, un solo responsable y reglas que rara vez cambian. La preparación de cotizaciones ahorra más cada mes, pero la hacen dos personas de dos formas algo distintas, así que le conviene esperar hasta que el primer proyecto les haya enseñado a todos cómo funciona esto.
 
-Aquí viene la parte que es fácil dejar fuera. Al final de la semana 13, el sistema de facturas lleva 6 semanas en funcionamiento. Son 6 ÷ 4.33 = 1.39 meses, o unos $1,500 ahorrados frente a $3,500 gastados. El plan no se paga solo dentro de los 90 días. Recupera su costo en el trimestre siguiente, 3.2 meses después de que el sistema entró en funcionamiento, y cuando los dos sistemas estén en marcha ahorrarán $1,091 + $1,247 = $2,338 al mes.
+Aquí viene la parte que es fácil dejar fuera. Al final de la semana 13, el sistema de facturas lleva 6 semanas en funcionamiento. Son 6 ÷ 4.33 = 1.39 meses, o unos $1,500 ahorrados frente a $3,500 gastados. El plan no se paga solo dentro de los 90 días. Recupera su costo en el trimestre siguiente, 3.2 meses después de que el sistema entrara en funcionamiento, y cuando los dos sistemas estén en marcha ahorrarán $1,091 + $1,247 = $2,338 al mes.
 
 ## Formas habituales en que muere el plan
 

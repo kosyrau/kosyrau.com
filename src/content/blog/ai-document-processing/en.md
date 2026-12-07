@@ -105,14 +105,14 @@ Layouts also drift. A supplier changes its invoice design, and a field that was 
 
 I use the formula from the article on [how to calculate the payback of automation](/blog/automation-payback). Take a company where 2 bookkeepers each spend 12 hours a week entering supplier invoices. Their time costs $28 an hour, and 70% of the task can be automated.
 
-- Hours saved: 2 × 12 × 4.33 × 0.7 = 72.7 hours a month.
+- Hours saved: 2 × 12 × 4.33 × 0.7 = 72.74 hours a month.
 - Money saved: 72.74 × $28 = $2,037 a month.
 - Minus $90 a month for processing and hosting: $1,947.
 - A $7,000 system pays back in 7,000 ÷ 1,947 = 3.6 months.
 
 Now make the documents worse. Half of them are handwritten delivery notes, and only 40% of the task can be automated.
 
-- Hours saved: 2 × 12 × 4.33 × 0.4 = 41.6 hours a month.
+- Hours saved: 2 × 12 × 4.33 × 0.4 = 41.57 hours a month.
 - Money saved: 41.57 × $28 = $1,164, minus $90 is $1,074 a month.
 - Payback: 7,000 ÷ 1,074 = 6.5 months.
 

@@ -64,7 +64,7 @@ Nichts davon zählt, wenn ein Crawler die Seite nicht lesen kann. Vier Prüfunge
 | Crawler sind zugelassen | robots.txt sperrt weder Googlebot noch OAI-SearchBot | ihre-website.com/robots.txt |
 | Strukturierte Daten passen zur Seite | Firmenname, Adresse, Leistungen und Preise wiederholen, was ein Besucher lesen kann | Rich Results Test von Google |
 
-Strukturierte Daten sind ein Block von Etiketten im Code der Seite, der einer Maschine sagt, was jede Angabe ist: Das ist der Firmenname, das ist der Preis, das ist die Öffnungszeit. Laut Googles Leitfaden sind sie für KI-Funktionen nicht erforderlich. Ich würde sie trotzdem einbauen, weil sie das Raten bei den Grundangaben beenden, und zum sichtbaren Text müssen sie ohnehin passen.
+Strukturierte Daten sind ein Block von Etiketten im Code der Seite, der einer Maschine sagt, was jede Angabe ist: Das ist der Firmenname, das ist der Preis, das sind die Öffnungszeiten. Laut Googles Leitfaden sind sie für KI-Funktionen nicht erforderlich. Ich würde sie trotzdem einbauen, weil sie das Raten bei den Grundangaben beenden, und zum sichtbaren Text müssen sie ohnehin passen.
 
 ![Stich eines hölzernen Karteischranks mit einer weit herausgezogenen langen Schublade](./2.webp)
 
@@ -82,7 +82,7 @@ Drei Dinge lohnen sich:
 - Verdienen Sie Erwähnungen, die es auch ohne SEO gäbe: ein Vortrag, ein Auftrag, über den ein Lieferant berichtet, eine Antwort in einem Fachforum unter Ihrem echten Namen.
 - Bitten Sie Kunden auf dem normalen Weg um Bewertungen und antworten Sie darauf.
 
-Gekaufte Erwähnungen sind etwas anderes. Sie sind ein Vetter der bezahlten Links, die Googles [Spam-Richtlinien](https://developers.google.com/search/docs/essentials/spam-policies) seit Jahren als Manipulation behandeln.
+Gekaufte Erwähnungen sind etwas anderes. Sie sind eng verwandt mit bezahlten Links, die Googles [Spam-Richtlinien](https://developers.google.com/search/docs/essentials/spam-policies) seit Jahren als Manipulation behandeln.
 
 ## Was Sie messen sollten
 
@@ -126,7 +126,7 @@ Die Besuche gingen zurück, und die Anfragen stiegen um 3. In einem echten Unter
 Jede Veränderung in der Suche bringt einen Markt für Abkürzungen hervor. Für diese hier würde ich nicht bezahlen.
 
 - **Versteckter Text.** Weißer Text auf weißem Grund oder im Code versteckte Anweisungen an das Modell: Das ist der älteste Trick überhaupt. Googles Spam-Richtlinien nennen versteckten Text ausdrücklich, und eine Seite, die damit erwischt wird, kann auch ihren Platz in den gewöhnlichen Ergebnissen verlieren.
-- **Seiten zu Hunderten.** Für jede Variante einer Frage eine Seite zu erzeugen, jede mit derselben dünnen Antwort, nennt Google Missbrauch skalierter Inhalte.
+- **Seiten zu Hunderten.** Für jede Variante einer Frage eine Seite zu erzeugen, jede mit derselben dünnen Antwort, nennt Google Missbrauch von skalierten Inhalten.
 - **Eine besondere Datei für KI.** Googles Leitfaden sagt, dass keine neue maschinenlesbare Datei nötig ist, um in den KI-Funktionen zu erscheinen.
 - **Garantierte Zitate.** Niemand außerhalb dieser Unternehmen steuert, welche Quellen eine Antwort zeigt, und dieselbe Frage kann eine Stunde später andere Quellen liefern.
 

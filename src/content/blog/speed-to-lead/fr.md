@@ -1,6 +1,6 @@
 ---
 title: "Speed to lead : répondre à une demande en moins de cinq minutes"
-description: "Mettez en place la première réponse automatique, l'attribution et la relance des nouvelles demandes, et calculez ce que les réponses lentes vous coûtent par mois."
+description: "Automatisez la première réponse, l'attribution et la relance des nouvelles demandes, et calculez ce que les réponses lentes vous coûtent par mois."
 date: 2026-02-09
 tags: [Marketing, Automatisation]
 keywords: ["speed to lead", "délai de réponse aux leads", "répondre à un lead en 5 minutes", "automatiser la relance des leads", "réponse automatique aux demandes", "attribution des leads dans le CRM"]
@@ -14,7 +14,7 @@ La plupart des demandes vont à l'entreprise qui répond la première avec quelq
 
 L'étude la plus connue est [« The Short Life of Online Sales Leads »](https://hbr.org/2011/03/the-short-life-of-online-sales-leads), publiée dans la Harvard Business Review en mars 2011 par James Oldroyd, Kristina McElheran et David Elkington. Les auteurs ont envoyé une demande test via les sites web de 2 241 entreprises américaines et ont chronométré les réponses.
 
-Seules 37 % des entreprises ont répondu dans l'heure. Encore 24 % ont mis plus de 24 heures, et 23 % n'ont jamais répondu. Parmi les entreprises qui ont répondu dans les 30 jours, l'attente moyenne était de 42 heures.
+Seules 37 % des entreprises ont répondu dans l'heure. Par ailleurs, 24 % ont mis plus de 24 heures, et 23 % n'ont jamais répondu. Parmi les entreprises qui ont répondu dans les 30 jours, l'attente moyenne était de 42 heures.
 
 La seconde partie de l'étude portait sur 1,25 million de leads réels reçus par 42 entreprises. Les entreprises qui tentaient de joindre un nouveau lead dans l'heure avaient près de 7 fois plus de chances d'avoir une vraie conversation avec un décideur que celles qui essayaient une heure plus tard. Face aux entreprises qui attendaient 24 heures ou plus, l'écart dépassait 60 fois.
 
@@ -104,7 +104,7 @@ La répartition que j'applique : le système gère les faits et le calendrier, 
 
 Un agent IA peut déplacer une partie de cette frontière. Il peut poser les questions de qualification sous forme de conversation et réserver l'appel. Je décris les cas où cela fonctionne dans l'article sur [ce que les agents IA font pour une petite entreprise](/fr/blog/ai-agents-for-small-business), et le [Lab](/fr/lab) propose une démo d'agent commercial pour une entreprise de nettoyage fictive, où chaque étape de l'agent est affichée.
 
-![Gravure d'un mouchoir noué à un coin à côté d'une paire de gants](./3.webp)
+![Gravure d'un mouchoir avec un nœud à un coin, à côté d'une paire de gants](./3.webp)
 
 J'ai construit des automatisations de marketing et de communication pour des entreprises de déménagement, parmi lesquelles [Boosted Movers](/fr/work/boosted-movers) et Dependable Movers. Le déménagement est un cas typique où la rapidité compte : quelqu'un qui prépare un déménagement peut écrire à plusieurs entreprises en une soirée, et les devis sont faciles à comparer.
 
