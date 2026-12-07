@@ -70,7 +70,7 @@ if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
     const size = () => Math.min(160, Math.max(64, a.clientWidth * 0.105));
     let x = 0, y = 0, r = 0, tx = 0, ty = 0, tr = 0, raf = 0;
     const step = () => {
-      // standing still (reduced motion, or motion paused in the footer) the glass does not glide: it is simply there
+      // standing still (reduced motion) the glass does not glide: it is simply there
       const k = document.documentElement.hasAttribute('data-still') ? 1 : 0.16;
       (x += (tx - x) * k), (y += (ty - y) * k), (r += (tr - r) * k);
       a.style.setProperty('--lx', `${x.toFixed(1)}px`);

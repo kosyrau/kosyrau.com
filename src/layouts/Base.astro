@@ -200,8 +200,6 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
             <a class="quiet" href={href(lang, '/terms')}>{t.footer.terms}</a>
             <a class="quiet" href={href(lang, '/privacy')}>{t.footer.privacy}</a>
           </span>
-          {/* everything that moves by itself can be stopped here (and stays stopped on the next visit) */}
-          <button class="quiet" type="button" id="motion" data-off={t.footer.motionOff} data-on={t.footer.motionOn}>{t.footer.motionOff}</button>
         </div>
       </div>
     </footer>
@@ -245,19 +243,9 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
 
       // day and night: the new theme comes down over the page (the turn keyframes in global.css)
       const root = document.documentElement;
-      // still: nothing moves by itself, by the system's setting or by the visitor's choice in the footer
-      let still = matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('motion') === 'off';
-      const motion = document.getElementById('motion')!;
-      const rest = () => {
-        root.toggleAttribute('data-still', still);
-        motion.textContent = still ? motion.dataset.on! : motion.dataset.off!;
-      };
-      rest();
-      motion.addEventListener('click', () => {
-        still = !still;
-        localStorage.setItem('motion', still ? 'off' : 'on');
-        rest();
-      });
+      // still: nothing moves by itself, by the system's reduced-motion setting
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.toggleAttribute('data-still', still);
       document.getElementById('theme')!.addEventListener('click', () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         const set = () => {
