@@ -12,8 +12,12 @@ const at = (x: number, y: number, w?: number): Vars => ({ x: `${x}%`, y: `${y}%`
 
 const el = (cls: string, v: Vars, inner = '') => `<span class="life ${cls}" style="${css(v)}">${inner}</span>`;
 // pixel sizes of the cut-outs, so the browser knows each one's shape before it loads
-const sizes: Record<string, string> = { balloon: 'width="291" height="437"', puff: 'width="120" height="148"', sail: 'width="160" height="151"', shuttle: 'width="181" height="33"' };
+const sizes: Record<string, string> = { balloon: 'width="291" height="437"', puff: 'width="120" height="148"', sail: 'width="160" height="151"', shuttle: 'width="181" height="33"', fall: 'width="49" height="55"' };
 const pic = (img: string) => `<img src="/art/life/${img}.webp" alt="" ${sizes[img]} loading="lazy" decoding="async">`;
+/** water that flows: a patch of the print itself (`node scripts/art.mjs <print> <out> --patch`, which prints its place),
+ *  laid over where it was cut and slid dx/dy cqw along the stream, inside `clip` (% of the patch) */
+const flow = (img: string, x: number, y: number, w: number, dx: number, dy: number, clip: Pt[], t = 1.5) =>
+  el('life-flow', { ...at(x, y, w), dx: `${dx}cqw`, dy: `${dy}cqw`, t: `${t}s`, clip: `polygon(${clip.map(([px, py]) => `${px}% ${py}%`).join(',')})` }, pic(img) + pic(img));
 
 /** gulls: [x %, y %, width %] inside the flock's own box; each beats its wings and glides at its own pace */
 const flock = (v: Vars, gulls: [number, number, number][], cls = 'life-day') =>
@@ -70,7 +74,8 @@ export const life: Record<string, string> = {
     steam(87.4, 65.4, 2.2, 2.4, -3.8, 4, 8) +
     // pole to pole; between the first two the wires run behind a tree
     wire([[32.4, 67], [44.6, 72.2], [52.2, 73.3], [57.4, 72.9], [60.7, 72.1], [63, 71.4], [64.9, 70.6], [66.4, 70], [67.6, 69.4], [68.6, 68.8], [69.5, 68.3]], { t: '9s' }, [[40, 73.5, 4.3, 6.5]]) +
-    el('life-fall', { ...at(80.4, 83.4, 2.3), h: '4.6%' }) +
+    // the tail-race leaves the wheel at its hub (81.7-83.4% across, 82.7% down) and arcs down-left into the foam (80.5-82.6%, 87.3%)
+    flow('fall', 80.404, 82.422, 3.19, -0.52, 1.7, [[40, 7], [22, 33], [11, 63], [4, 87], [70, 96], [71, 83], [76, 53], [84, 25], [95, 3]]) +
     dots('glints', [...scatter(4, [74.6, 65.6, 78, 68.6], 2), ...scatter(7, [56, 78, 77, 82.5], 3), ...scatter(9, [69, 85, 96, 93], 4)], 3.4, 'life-day') +
     // windows of the town, then of the mill
     dots('lights', [[72.9, 61.4], [74.1, 61.5], [78.3, 61.6], [79.3, 61.6], [78.8, 62.8], [82.1, 60.6], [87.5, 59.5], [88.2, 62.2], [88.2, 63.4], [91.2, 58.6], [90.2, 63.9], [91.2, 63.9], [81.05, 75], [84.95, 75], [86.85, 74.9], [91.2, 73.9], [91.2, 70.2], [97.9, 76.1]], 6, 'life-night', 2),

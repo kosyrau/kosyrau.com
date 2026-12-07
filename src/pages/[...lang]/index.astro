@@ -32,7 +32,7 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
         </div>
       </div>
     </div>
-    <Art name="surveyor" eager sizes="(min-width: 900px) 100vw, 170vw" class="hero-art" lens="76,61" />
+    <Art name="surveyor" eager sizes="(min-width: 900px) 100vw, 170vw" class="hero-art" />
     <ul class="wrap facts">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
   </section>
 
@@ -133,10 +133,15 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
       <div class="wrap">
         <div class="head"><h2>{t.home.testimonialsTitle}</h2></div>
         <div class="grid cols-3">
+          <a class="card" href={site.google.url} target="_blank" rel="noopener">
+            <span class="price">{site.google.rating.toLocaleString(lang, { minimumFractionDigits: 1 })}</span>
+            <p>{t.home.testimonialsGoogle}</p>
+          </a>
           {site.testimonials.map((q) => (
             <figure class="card">
-              <blockquote style="margin:0">{q.quote}</blockquote>
-              <figcaption class="tag">{q.name} · {q.role}</figcaption>
+              {/* the reviews were written in English and stay as written */}
+              <blockquote class="quote" lang="en">{q.quote}</blockquote>
+              <figcaption class="tag">{[q.name, q.role].filter(Boolean).join(' · ')}</figcaption>
             </figure>
           ))}
         </div>
@@ -157,6 +162,8 @@ const pillars = [['build', 'loom'], ['automate', 'engine'], ['grow', 'telegraph'
   .hero-foot .lead { margin: 0; }
   .hero-art { width: 170%; margin: -28vw 0 0 -62%; }
   .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
+  /* a client's words: larger than a card's text, in the ink of the page */
+  .quote { margin: 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (min-width: 900px) {
     .hero-foot { width: 46%; margin-left: auto; }
     .hero-art { width: 100%; margin: -24vw 0 0; }

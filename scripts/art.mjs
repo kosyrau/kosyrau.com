@@ -9,6 +9,7 @@
 //   node scripts/art.mjs <in> <out.webp> --line [--width 1600] [--contrast 1.6] [--blank x,y,w,h] [--around] [--close 6]
 //   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60]
 //   node scripts/art.mjs <in> <out.webp> --cut [--box x,y,w,h] [--width 200]
+//   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h
 //   node scripts/art.mjs --test
 //
 // --cells   dots across the picture   --dot  size of one dot cell in pixels (out width = cells * dot)
@@ -26,6 +27,8 @@
 //           (--line --contrast 1 on a finished print only gives it its body again)
 // --cut     a moving detail (a bird, a boat, the balloon): the subject in --box of the source alone,
 //           clear around it, trimmed to its own edges; prints where it sits, in % of the picture
+// --patch   a piece of a finished print, its pixels untouched (in pixels of the print): water that flows
+//           is the print's own strokes sliding over their place (life-flow in src/styles/art.css)
 import sharp from 'sharp';
 
 // 8x8 Bayer matrix: the threshold of each cell, so greys become even dot patterns instead of noise
@@ -123,6 +126,10 @@ if (process.argv.includes('--test')) {
   assert.deepEqual([...matte(Uint8Array.from(room), 5, 5, 1)], room.map((_, i) => (i < 10 || i === 12 ? 0 : 255)), 'matte: the sky stops at the lines, gap or not');
   assert.deepEqual([...matte(Uint8Array.from(room), 5, 5, 0)], room.map((v) => (v ? 0 : 255)), 'matte: an open gap lets the sky in');
   console.log('art.mjs: ok');
+} else if (box('patch')) {
+  const [src, out] = process.argv.slice(2), [left, top, width, height] = box('patch'), m = await sharp(src).metadata(), pc = (v, of) => ((v / of) * 100).toFixed(3);
+  await sharp(src).extract({ left, top, width, height }).webp({ lossless: true, effort: 6 }).toFile(out);
+  console.log(`${out}: ${width}x${height}, patch; left ${pc(left, m.width)}% top ${pc(top, m.height)}% width ${pc(width, m.width)}% of the picture`);
 } else {
   const [src, out] = process.argv.slice(2);
   if (!src || !out) throw new Error('usage: node scripts/art.mjs <in> <out.webp> [--line | --cut] (see the top of this file)');

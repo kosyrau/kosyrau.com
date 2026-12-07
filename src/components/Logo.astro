@@ -1,29 +1,15 @@
 ---
-// The logo: the mark (a K under a printer's screen, drawn by scripts/logo.mjs) and the name.
-// The page draws the mark's dots once, in the header; `copy` (the footer) shows the same drawing again.
-import Mark from '../assets/logo.svg';
-
+// The logo: the name on two lines in the site's face, the first name light and the surname bold.
 interface Props {
   href: string;
-  copy?: boolean;
 }
-const { href, copy } = Astro.props;
+const { href } = Astro.props;
 ---
 
-<a class="logo" href={href}>
-  {copy ? <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#mark" /></svg> : <Mark id="mark" aria-hidden="true" />}
-  kosyrau
-</a>
+<a class="logo name" href={href}>Vitali <b>Kosyrau</b></a>
 
 <style is:global>
-  .logo { display: inline-flex; align-items: center; gap: 0.42em; }
-  .logo svg { width: 1.4em; height: 1.4em; flex: none; }
-  /* under the pointer the K is printed again: its dots fall back to the bare screen and take ink, in three passes */
-  .logo circle { transform-box: fill-box; transform-origin: center; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    html:not([data-still]) .logo:hover circle { animation: logo-ink 0.9s var(--out); }
-    html:not([data-still]) .logo:hover circle:nth-child(3n + 2) { animation-delay: 0.07s; }
-    html:not([data-still]) .logo:hover circle:nth-child(3n) { animation-delay: 0.14s; }
-  }
-  @keyframes logo-ink { 35% { scale: 0.3; } }
+  /* two classes, so this outweighs .logo in global.css (the CRM's one-line logo keeps that one) whichever sheet loads last */
+  .logo.name { display: inline-block; font-weight: 400; line-height: 0.98; }
+  .logo.name b { display: block; font-weight: 700; }
 </style>

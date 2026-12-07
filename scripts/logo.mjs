@@ -1,49 +1,27 @@
-// The site's mark: a bold K under a printer's screen turned 45 degrees. Each dot is as large as the K covers its
-// cell, so the letter is made of the same dots as the prints and the portrait.
+// The site's icon: the initials VK in the site's face on a tile of ink.
+// (The logo itself is live text, src/components/Logo.astro.)
 //
-//   node scripts/logo.mjs         writes src/assets/logo.svg (the mark, in the page's ink) and the tab icons in public/
-//   node scripts/logo.mjs --test  checks the screen and the .ico container
+//   node scripts/logo.mjs         writes the tab icons in public/
+//   node scripts/logo.mjs --test  checks the tile and the .ico container
 import { writeFile } from 'node:fs/promises';
 import { argv } from 'node:process';
 import assert from 'node:assert/strict';
 
-const BOX = 28; // the mark is drawn in a 28 x 28 box
 const INK = '#062b8a', PAPER = '#e6dbc7'; // the day theme's two colours (src/styles/global.css)
-// the K: stem, upper arm, lower arm
-const K = [[5, 3], [10.6, 3], [10.6, 11.6], [18.4, 3], [25.2, 3], [15.6, 13.4], [25.6, 25], [18.8, 25], [11.9, 16.6], [10.6, 18], [10.6, 25], [5, 25]];
+// V and K as Geist draws them: its outlines at weight 400, 1000 units to the em, y up, the K one V's advance (667) on.
+// shortcut: the bold is that outline with a stroke round it, not the font's own bold (the font tools here cannot
+// read a weight out of the variable file); take the real outline if the icon is ever shown larger than a home screen
+const VK = 'M277 0L20 710L114 710L334 94L553 710L647 710L390 0Z M759 0L759 710L845 710L845 357L1164 710L1273 710L995 402L1292 0L1187 0L937 338L845 237L845 0Z';
+const X0 = 20, X1 = 1292, CAP = 710, BOLD = 48; // the pair from side to side, its height, and the stroke that makes it bold
 
-/** is the point inside the polygon (even-odd rule) */
-export const inside = (x, y, p = K) => {
-  let c = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const [xi, yi] = p[i], [xj, yj] = p[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
-  }
-  return c;
+/** the pair's size on a 100 x 100 tile when it takes the share `k` of the tile's width: [scale, width, height] */
+export const fit = (k) => {
+  const s = (k * 100) / (X1 - X0 + BOLD);
+  return [s, (X1 - X0 + BOLD) * s, (CAP + BOLD) * s];
 };
-
-/** The screen: dots [x, y, r] on a grid turned 45 degrees, `pitch` apart along a row. A dot grows from `rmin`
- *  (bare paper; 0 leaves it out) to `rmax` (inside the K) with the share of its cell the K covers. */
-export const screen = (pitch = 3.5, rmax = 1.5, rmin = 0.28) => {
-  const n = Math.round(BOX / pitch), pad = (BOX - n * pitch) / 2, dots = [];
-  for (let j = 0; j <= n * 2; j++)
-    for (let i = 0; i <= n; i++) {
-      const x = (i + (j % 2) / 2) * pitch + pad, y = (j * pitch) / 2 + pad;
-      if (x < 1 || x > BOX - 1 || y < 1 || y > BOX - 1) continue;
-      let hit = 0, all = 0;
-      // the cell is a diamond around the dot: 25 samples of it
-      for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.abs(a) + Math.abs(b) <= 3) (all++, (hit += inside(x + (a * pitch) / 6, y + (b * pitch) / 6)));
-      const r = rmin + (rmax - rmin) * Math.sqrt(hit / all);
-      if (r > 0) dots.push([x, y, r].map((v) => +v.toFixed(2)));
-    }
-  return dots;
-};
-
-const circles = (dots) => dots.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
-/** the K alone on an ink tile, its dots grown until they join: at a browser tab's 16 pixels the paper's dots and the
- *  gaps would be noise. `rx` rounds the tile, `k` scales the letter. */
+/** VK on an ink tile; `rx` rounds the tile, `k` is the share of its width the letters take */
 const tile = (rx, k) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}"><rect width="${BOX}" height="${BOX}" rx="${rx}" fill="${INK}"/><g fill="${PAPER}" transform="translate(${BOX / 2} ${BOX / 2}) scale(${k}) translate(${-BOX / 2} ${-BOX / 2})">${circles(screen(3.5, 1.85, 0))}</g></svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="${rx}" fill="${INK}"/><path fill="${PAPER}" stroke="${PAPER}" stroke-width="${BOLD}" transform="translate(50 50) scale(${fit(k)[0].toFixed(5)} ${(-fit(k)[0]).toFixed(5)}) translate(${-(X0 + X1) / 2} ${-CAP / 2})" d="${VK}"/></svg>`;
 
 /** A .ico file holding PNG pictures (every browser that still asks for /favicon.ico reads those). */
 export const ico = (pngs) => {
@@ -65,22 +43,18 @@ export const ico = (pngs) => {
 };
 
 if (argv.includes('--test')) {
-  const dots = screen(), at = (x, y) => dots.reduce((a, d) => (Math.hypot(d[0] - x, d[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? d : a));
-  assert.equal(at(7.8, 14)[2], 1.5, 'a dot in the stem is full');
-  assert.equal(at(24, 14)[2], 0.28, 'a dot between the arms is bare paper');
-  assert.ok(dots.every(([x, y, r]) => x - r >= 0 && x + r <= BOX && y - r >= 0 && y + r <= BOX), 'no dot leaves the box');
-  assert.ok(screen(3.5, 1.85, 0).length < dots.length, 'bare paper is left out of the tile');
+  const [, w, h] = fit(0.8);
+  assert.ok(Math.abs(w - 80) < 1e-9 && h < w && h > 40, 'the letters take the asked share of the tile and stay inside it');
   const file = ico([{ size: 16, data: Buffer.from('ab') }, { size: 32, data: Buffer.from('cde') }]);
   assert.deepEqual([file.readUInt16LE(2), file.readUInt16LE(4), file.readUInt32LE(6 + 8), file.readUInt32LE(6 + 12), file.readUInt32LE(22 + 12), file.length], [1, 2, 2, 38, 40, 43]);
   console.log('logo: ok');
 } else {
   const { default: sharp } = await import('sharp');
-  const png = (svg, size) => sharp(Buffer.from(svg), { density: 72 * (size / BOX) * 2 }).resize(size, size).png().toBuffer();
+  const png = (svg, size) => sharp(Buffer.from(svg), { density: (72 * size * 2) / 100 }).resize(size, size).png().toBuffer();
   const root = new URL('..', import.meta.url);
-  await writeFile(new URL('src/assets/logo.svg', root), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}" fill="currentColor">${circles(screen())}</svg>\n`);
-  await writeFile(new URL('public/favicon.svg', root), tile(6.4, 0.9) + '\n');
-  await writeFile(new URL('public/favicon.ico', root), ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(tile(6.4, 0.9), size) })))));
-  // a phone rounds the corners itself and wants more room around the letter
-  await writeFile(new URL('public/apple-touch-icon.png', root), await png(tile(0, 0.72), 180));
-  console.log('logo: src/assets/logo.svg, public/favicon.svg, favicon.ico, apple-touch-icon.png');
+  await writeFile(new URL('public/favicon.svg', root), tile(22, 0.8) + '\n');
+  await writeFile(new URL('public/favicon.ico', root), ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(tile(22, 0.8), size) })))));
+  // a phone rounds the corners itself and wants more room around the letters
+  await writeFile(new URL('public/apple-touch-icon.png', root), await png(tile(0, 0.62), 180));
+  console.log('logo: public/favicon.svg, favicon.ico, apple-touch-icon.png');
 }
