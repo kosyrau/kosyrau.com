@@ -8,10 +8,12 @@ import { site } from '../../data/site';
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
+// the title names the role too, where the two fit a search result's line
+const role = `${t.about.h1}: ${t.meta.role}`;
 const stack = ['Next.js', 'React', 'Swift / SwiftUI', 'Supabase', 'Docker', 'Coolify', 'GitHub Actions', 'Cloudflare', 'Vercel', 'Netlify', 'WordPress', 'Shopify', 'WooCommerce', 'n8n', 'Make', 'Zapier', 'Google Ads', 'Meta Ads'];
 ---
 
-<Base lang={lang} path="/about" title={t.about.h1} description={t.about.lead}>
+<Base lang={lang} path="/about" title={role.length > 60 ? t.about.h1 : role} description={t.about.lead} ld={[{ '@type': 'ProfilePage', mainEntity: { '@id': `${Astro.site}#person` } }]}>
   <PageHero title={t.about.h1} sub={t.about.lead} art="vitali" alt={site.name}>
     <p slot="before" class="eyebrow">{t.meta.role}</p>
   </PageHero>

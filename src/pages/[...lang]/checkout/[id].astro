@@ -18,7 +18,7 @@ const it = t.services.items[svc.id];
 const c = t.checkout;
 ---
 
-<Base lang={lang} path={`/checkout/${svc.id}`} title={`${c.h1}: ${it.name}`}>
+<Base lang={lang} path={`/checkout/${svc.id}`} title={`${c.h1}: ${it.name}`} noindex>
   <PageHero title={c.h1} sub={it.name} />
   <section>
     <div class="wrap grid cols-2">

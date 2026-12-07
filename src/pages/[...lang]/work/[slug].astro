@@ -18,7 +18,7 @@ const img = shot(p.slug);
 const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.links ?? [])];
 ---
 
-<Base lang={lang} path={`/work/${p.slug}`} title={p.name} description={text.d}>
+<Base lang={lang} path={`/work/${p.slug}`} title={`${p.name}: ${p.tags}`} description={[text.d, text.scope].filter(Boolean).join(' ')} keywords={[p.name, ...p.tags.split(' · ')].join(', ')}>
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">{t.work.kinds[p.kind]}</p>

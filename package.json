@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "node --test src/lib/*.test.ts && node scripts/art.mjs --test && node scripts/globe.mjs --test && node scripts/logo.mjs --test",
+    "test": "node --test src/lib/*.test.ts && node scripts/art.mjs --test && node scripts/blog-art.mjs --test && node scripts/globe.mjs --test && node scripts/logo.mjs --test",
     "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {

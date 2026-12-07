@@ -2,42 +2,103 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Close from '../../../components/Close.astro';
-import { langFrom, useT, href, isLang } from '../../../i18n';
+import Art from '../../../components/Art.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { site } from '../../../data/site';
+import { faq } from '../../../lib/seo';
+import { langFrom, useT, href, isLang, type Lang } from '../../../i18n';
 
-export const getStaticPaths = async () =>
-  (await getCollection('blog')).flatMap((entry) => {
+export const getStaticPaths = async () => {
+  const all = await getCollection('blog');
+  return all.flatMap((entry) => {
     const [slug, l] = entry.id.split('/');
-    return isLang(l) ? [{ params: { lang: l === 'en' ? undefined : l, slug }, props: { entry } }] : [];
+    // the languages this article is written in: the page says so to search engines and to the language switch
+    const langs = all.map((e) => e.id.split('/')).filter(([s, x]) => s === slug && isLang(x)).map(([, x]) => x as Lang);
+    return isLang(l) ? [{ params: { lang: l === 'en' ? undefined : l, slug }, props: { entry, langs } }] : [];
   });
+};
 
-const { entry } = Astro.props;
+const { entry, langs } = Astro.props;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
-const { Content } = await render(entry);
-const { title, description, date, tags, youtube } = entry.data;
+const { Content, headings } = await render(entry);
+const { title, description, date, tags, youtube, cover, coverAlt, keywords } = entry.data;
+const slug = Astro.params.slug;
+const url = new URL(href(lang, `/blog/${slug}`), Astro.site).href;
+const image = cover && `/og/blog/${slug}.jpg`;
+const body = entry.body ?? '';
+const contents = headings.filter((h) => h.depth === 2);
+const [text, link] = [title, url].map(encodeURIComponent);
+const shares = [
+  { label: 'X', url: `https://x.com/intent/post?text=${text}&url=${link}` },
+  { label: 'LinkedIn', url: `https://www.linkedin.com/sharing/share-offsite/?url=${link}` },
+  { label: 'Telegram', url: `https://t.me/share/url?url=${link}&text=${text}` },
+];
+// the article and the questions it answers, for search engines; the person and the page are Base.astro's nodes
+const me = { '@id': `${Astro.site}#person` };
+const questions = faq(body);
+const ld = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: title,
+    description,
+    datePublished: date.toISOString(),
+    dateModified: date.toISOString(),
+    inLanguage: lang,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    author: me,
+    publisher: me,
+    articleSection: tags,
+    wordCount: body.split(/\s+/).length,
+    ...(keywords.length > 0 && { keywords: keywords.join(', ') }),
+    ...(image && { image: new URL(image, Astro.site).href }),
+  },
+  ...(questions.length > 0
+    ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]
+    : []),
+];
 ---
 
-<Base lang={lang} path={`/blog/${Astro.params.slug}`} title={title} description={description}>
+<Base lang={lang} path={`/blog/${slug}`} title={title} description={description} langs={langs} type="article" image={image} keywords={keywords.join(', ') || undefined} ld={ld}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={date.toISOString()} />
+    <meta property="article:author" content={new URL(href(lang, '/about'), Astro.site).href} />
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  </Fragment>
   <article>
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">
-          <time datetime={date.toISOString()}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(date)}</time>
-          {tags.length > 0 && ` · ${tags.join(' · ')}`}
-        </p>
-        <div class="head">
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </div>
-      </div>
-    </section>
+    <PageHero title={title} sub={description}>
+      <p class="eyebrow" slot="before">
+        <time datetime={date.toISOString()}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(date)}</time>
+        {' · '}<a rel="author" href={href(lang, '/about')}>{site.name}</a>
+        {tags.length > 0 && ` · ${tags.join(' · ')}`}
+      </p>
+      {cover && <Art slot="media" src={cover} alt={coverAlt} eager sizes="(min-width: 900px) 45vw, 100vw" />}
+    </PageHero>
     <section>
       <div class="wrap">
         {youtube && (
           <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={t.blog.watch} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
         )}
-        <div class="prose"><Content /></div>
-        <p style="margin-top:40px"><a class="link" href={href(lang, '/blog')}>{t.blog.back}</a></p>
+        <div class="article">
+          {/* beside the text on a wide screen; on a narrow one the contents come before it and the share links after */}
+          <aside class="toc">
+            {contents.length > 1 && (
+              <nav aria-label={t.blog.contents}>
+                <p class="toc-label" aria-hidden="true">{t.blog.contents}</p>
+                <ol>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+              </nav>
+            )}
+            <div class="share">
+              <p class="toc-label">{t.blog.share}</p>
+              <p class="row">{shares.map((s) => <a class="pill" href={s.url} target="_blank" rel="noopener">{s.label}</a>)}</p>
+            </div>
+          </aside>
+          <div>
+            <div class="prose"><Content /></div>
+            <p style="margin-top:40px"><a class="link" href={href(lang, '/blog')}>{t.blog.back}</a></p>
+          </div>
+        </div>
       </div>
     </section>
   </article>

@@ -5,7 +5,9 @@ import { life } from '../data/art';
 
 interface Props {
   /** file name in src/assets/art, without .webp */
-  name: string;
+  name?: string;
+  /** or the print itself, when it lives elsewhere (a blog article's cover) */
+  src?: ImageMetadata;
   /** leave empty when the picture only decorates the text beside it */
   alt?: string;
   /** the first picture of the page: loaded at once instead of lazily */
@@ -16,8 +18,8 @@ interface Props {
   lens?: string;
 }
 const prints = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', { eager: true });
-const { name, alt = '', eager = false, sizes = '(min-width: 1536px) 1536px, 100vw', class: cls, lens } = Astro.props;
-const print = prints[`../assets/art/${name}.webp`];
+const { name = '', src, alt = '', eager = false, sizes = '(min-width: 1536px) 1536px, 100vw', class: cls, lens } = Astro.props;
+const print = src ? { default: src } : prints[`../assets/art/${name}.webp`];
 if (!print) throw new Error(`Art: no src/assets/art/${name}.webp`);
 ---
 

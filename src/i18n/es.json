@@ -1,8 +1,18 @@
 {
   "meta": {
     "role": "Arquitecto y desarrollador de sistemas de IA",
-    "title": "Vitali Kosyrau — Sistemas de IA y automatización para empresas en crecimiento",
-    "description": "Encuentro dónde se le van las horas a una empresa y construyo el agente de IA, la automatización o la aplicación que se hace cargo de ese trabajo. Probado antes en mis propias empresas."
+    "title": "Vitali Kosyrau — IA y automatización para empresas en crecimiento",
+    "description": "Encuentro dónde se le van las horas a una empresa y construyo el agente de IA, la automatización o la aplicación que se hace cargo de ese trabajo. Probado antes en mis propias empresas.",
+    "keywords": {
+      "home": "automatización con IA, agentes de IA para empresas, automatización de procesos de negocio, arquitecto de sistemas de IA, desarrollo SaaS, software a medida, consultor de automatización",
+      "services": "servicios de automatización con IA, desarrollo de agentes de IA, auditoría de automatización, desarrollo de MVP, desarrollo SaaS, desarrollo de software a precio fijo, consultoría de IA",
+      "work": "proyectos de automatización con IA, portafolio SaaS, portafolio de desarrollo web, apps para macOS, tiendas online, sitios web de clientes",
+      "products": "productos SaaS, apps para macOS, herramientas de IA, productos de software propios, productos de Vitali Kosyrau",
+      "blog": "blog de automatización con IA, agentes de IA para pymes, guías de automatización, desarrollo SaaS, SEO para búsqueda con IA, software para pequeñas empresas",
+      "lab": "calculadora de ROI de automatización, calculadora de retorno de la automatización, demo de agente de IA, demo de herramientas de IA",
+      "about": "Vitali Kosyrau, arquitecto de sistemas de IA, desarrollador de automatización, fundador de SaaS, desarrollador full-stack, emprendedor",
+      "contact": "contactar con Vitali Kosyrau, reservar una llamada, consulta de automatización con IA, contratar desarrollador de IA, presupuesto de automatización"
+    }
   },
   "nav": {
     "services": "Servicios",
@@ -391,7 +401,9 @@
     "sub": "Notas prácticas de mi trabajo en productos propios y sistemas de clientes: métodos, números y lo que cada método no puede hacer.",
     "read": "Leer el artículo",
     "back": "Ver todos los artículos",
-    "watch": "Ver el video"
+    "watch": "Ver el video",
+    "contents": "Contenido",
+    "share": "Compartir"
   },
   "lab": {
     "h1": "Herramientas y demos de IA para probar",

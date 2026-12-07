@@ -11,9 +11,16 @@ export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const s = t.services;
+const url = new URL(href(lang, '/services'), Astro.site).href;
+const usd = (price: number, from?: boolean) => ({ '@type': 'Offer', priceCurrency: 'USD', url, ...(from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'USD' } } : { price }) });
+// for search engines: each service with its price, and the questions this page answers
+const ld = [
+  ...services.map((svc) => ({ '@type': 'Service', '@id': `${url}#${svc.id}`, name: s.items[svc.id].name, description: s.items[svc.id].d, provider: { '@id': `${Astro.site}#person` }, offers: usd(svc.price, svc.from) })),
+  { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
 ---
 
-<Base lang={lang} path="/services" title={s.h1} description={s.sub}>
+<Base lang={lang} path="/services" title={s.h1} description={s.sub} ld={ld}>
   <PageHero title={s.h1} sub={s.sub} />
 
   <section>

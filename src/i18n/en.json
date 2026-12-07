@@ -2,7 +2,17 @@
   "meta": {
     "role": "AI Systems Architect & Builder",
     "title": "Vitali Kosyrau — AI systems and automation for growing businesses",
-    "description": "I find where a company loses its hours, then build the AI agent, automation or app that takes that work over. Tested in my own companies first."
+    "description": "I find where a company loses its hours, then build the AI agent, automation or app that takes that work over. Tested in my own companies first.",
+    "keywords": {
+      "home": "AI automation, AI agents for business, business process automation, AI systems architect, SaaS development, custom software, automation consultant",
+      "services": "AI automation services, AI agent development, automation audit, MVP development, SaaS development, fixed-price software development, AI consulting",
+      "work": "AI automation projects, SaaS portfolio, web development portfolio, macOS apps, e-commerce websites, client websites",
+      "products": "SaaS products, macOS apps, AI tools, own software products, Vitali Kosyrau products",
+      "blog": "AI automation blog, AI agents for small business, business automation guides, SaaS development, SEO for AI search, small business software",
+      "lab": "automation ROI calculator, automation payback calculator, AI agent demo, AI tools demo, try an AI agent",
+      "about": "Vitali Kosyrau, AI systems architect, automation developer, SaaS founder, full-stack developer, entrepreneur",
+      "contact": "contact Vitali Kosyrau, book a call, AI automation consultation, hire an AI developer, automation quote"
+    }
   },
   "nav": {
     "services": "Services",
@@ -391,7 +401,9 @@
     "sub": "Practical notes from building my own products and client systems: methods, numbers, and what each method cannot do.",
     "read": "Read the article",
     "back": "See all articles",
-    "watch": "Watch the video"
+    "watch": "Watch the video",
+    "contents": "Contents",
+    "share": "Share"
   },
   "lab": {
     "h1": "AI tools and demos to try",

@@ -1,8 +1,18 @@
 {
   "meta": {
     "role": "Architecte et développeur de systèmes d'IA",
-    "title": "Vitali Kosyrau — systèmes d'IA et automatisation pour entreprises en croissance",
-    "description": "Je repère où une entreprise perd ses heures, puis je construis l'agent IA, l'automatisation ou l'application qui reprend ce travail. Testé d'abord dans mes propres entreprises."
+    "title": "Vitali Kosyrau — IA et automatisation pour PME en croissance",
+    "description": "Je repère où une entreprise perd ses heures, puis je construis l'agent IA, l'automatisation ou l'application qui reprend ce travail. Testé d'abord dans mes propres entreprises.",
+    "keywords": {
+      "home": "automatisation par l'IA, agents IA pour les entreprises, automatisation des processus métier, architecte de systèmes d'IA, développement SaaS, logiciel sur mesure, consultant en automatisation",
+      "services": "services d'automatisation par l'IA, développement d'agents IA, audit d'automatisation, développement de MVP, développement SaaS, développement logiciel à prix fixe, conseil en IA",
+      "work": "projets d'automatisation par l'IA, portfolio SaaS, portfolio de développement web, apps macOS, boutiques en ligne, sites web de clients",
+      "products": "produits SaaS, apps macOS, outils IA, produits logiciels maison, produits de Vitali Kosyrau",
+      "blog": "blog sur l'automatisation par l'IA, agents IA pour les petites entreprises, guides d'automatisation, développement SaaS, SEO pour la recherche par IA, logiciels pour petites entreprises",
+      "lab": "calculateur de ROI de l'automatisation, calculateur de rentabilité de l'automatisation, démo d'agent IA, démo d'outils IA",
+      "about": "Vitali Kosyrau, architecte de systèmes d'IA, développeur d'automatisations, fondateur de SaaS, développeur full-stack, entrepreneur",
+      "contact": "contacter Vitali Kosyrau, réserver un appel, conseil en automatisation par l'IA, engager un développeur IA, devis d'automatisation"
+    }
   },
   "nav": {
     "services": "Services",
@@ -391,7 +401,9 @@
     "sub": "Notes pratiques tirées du développement de mes produits et des systèmes de mes clients : les méthodes, les chiffres, et ce que chaque méthode ne sait pas faire.",
     "read": "Lire l'article",
     "back": "Voir tous les articles",
-    "watch": "Regarder la vidéo"
+    "watch": "Regarder la vidéo",
+    "contents": "Sommaire",
+    "share": "Partager"
   },
   "lab": {
     "h1": "Outils et démos IA à essayer",

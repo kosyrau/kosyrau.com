@@ -1,8 +1,18 @@
 {
   "meta": {
     "role": "KI-Systemarchitekt & Entwickler",
-    "title": "Vitali Kosyrau – KI-Systeme und Automatisierung für wachsende Unternehmen",
-    "description": "Ich finde heraus, wo ein Unternehmen seine Stunden verliert, und baue den KI-Agenten, die Automatisierung oder die App, die diese Arbeit übernimmt. Zuerst in meinen eigenen Firmen erprobt."
+    "title": "Vitali Kosyrau – KI und Automatisierung für wachsende Firmen",
+    "description": "Ich finde heraus, wo ein Unternehmen seine Stunden verliert, und baue den KI-Agenten, die Automatisierung oder die App, die diese Arbeit übernimmt. Zuerst in meinen eigenen Firmen erprobt.",
+    "keywords": {
+      "home": "KI-Automatisierung, KI-Agenten für Unternehmen, Automatisierung von Geschäftsprozessen, KI-Systemarchitekt, SaaS-Entwicklung, Individualsoftware, Automatisierungsberater",
+      "services": "KI-Automatisierung Leistungen, Entwicklung von KI-Agenten, Automatisierungs-Audit, MVP-Entwicklung, SaaS-Entwicklung, Softwareentwicklung zum Festpreis, KI-Beratung",
+      "work": "KI-Automatisierungsprojekte, SaaS-Portfolio, Webentwicklung Portfolio, macOS-Apps, Onlineshops, Kundenwebsites",
+      "products": "SaaS-Produkte, macOS-Apps, KI-Tools, eigene Softwareprodukte, Produkte von Vitali Kosyrau",
+      "blog": "Blog über KI-Automatisierung, KI-Agenten für kleine Unternehmen, Leitfäden zur Automatisierung, SaaS-Entwicklung, SEO für KI-Suche, Software für kleine Unternehmen",
+      "lab": "ROI-Rechner für Automatisierung, Amortisationsrechner für Automatisierung, KI-Agent Demo, KI-Tools Demo",
+      "about": "Vitali Kosyrau, KI-Systemarchitekt, Automatisierungsentwickler, SaaS-Gründer, Full-Stack-Entwickler, Unternehmer",
+      "contact": "Kontakt Vitali Kosyrau, Gespräch buchen, Beratung zur KI-Automatisierung, KI-Entwickler beauftragen, Angebot für Automatisierung"
+    }
   },
   "nav": {
     "services": "Leistungen",
@@ -391,7 +401,9 @@
     "sub": "Praktische Notizen aus der Arbeit an eigenen Produkten und Kundensystemen: Methoden, Zahlen und das, was eine Methode nicht kann.",
     "read": "Artikel lesen",
     "back": "Alle Artikel ansehen",
-    "watch": "Video ansehen"
+    "watch": "Video ansehen",
+    "contents": "Inhalt",
+    "share": "Teilen"
   },
   "lab": {
     "h1": "KI-Tools und Demos zum Testen",

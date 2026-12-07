@@ -7,6 +7,7 @@ import { locales, langNames, href, useT, type Lang } from '../i18n';
 import { site } from '../data/site';
 import AiBox from '../components/AiBox.astro';
 import Logo from '../components/Logo.astro';
+import { fit } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -14,12 +15,51 @@ interface Props {
   path: string;
   title?: string;
   description?: string;
+  /** the languages this page exists in (a blog article may not be translated); all of them when omitted */
+  langs?: Lang[];
+  /** the picture a link to this page is shown with: a path on this site (the site's own print when omitted) */
+  image?: string;
+  /** an article has an author and a date; everything else is a page of the website */
+  type?: 'website' | 'article';
+  /** this page's own search phrases; its section's (meta.keywords in the dictionaries) when omitted */
+  keywords?: string;
+  /** kept out of search results: a checkout, a page that is not there */
+  noindex?: boolean;
+  /** what else this page is to a search engine (an article, a list of services): schema.org nodes for its graph */
+  ld?: object[];
 }
-const { lang, path, title, description } = Astro.props;
+const { lang, path, title, description, langs = [...locales], image = '/og/site.jpg', type = 'website', keywords, noindex, ld = [] } = Astro.props;
+// where the language switch goes for a language this page is not written in: one level up (the blog's list)
+const there = (l: Lang) => href(l, langs.includes(l) ? path : path.replace(/\/[^/]*$/, '') || '/');
 const t = useT(lang);
-const pageTitle = title ? `${title} — ${site.name}` : t.meta.title;
-const desc = description ?? t.meta.description;
+// the site's name follows the page's title while the two fit a search result's line (about 60 characters)
+const pageTitle = title ? (title.length + site.name.length > 57 ? title : `${title} — ${site.name}`) : t.meta.title;
+const desc = fit(description ?? t.meta.description);
 const abs = (l: Lang) => new URL(href(l, path), Astro.site).href;
+const url = abs(lang);
+const img = new URL(image, Astro.site).href;
+const segs = path.split('/').filter(Boolean);
+const kw = keywords ?? (t.meta.keywords as Record<string, string>)[segs[0]] ?? t.meta.keywords.home;
+const ogLocale = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', ru: 'ru_RU' };
+const x = site.socials.find((s) => s.label === 'X')?.url.split('/').pop();
+// Who writes here and what this page is, for search engines and the AI answers built on them (schema.org).
+// The ids are the same on every page, so a page's own nodes (ld) can point at the person and at the page.
+const me = { '@id': `${Astro.site}#person` };
+const web = { '@id': `${Astro.site}#website` };
+const nav = t.nav as Record<string, string>;
+const graph = [
+  { '@type': 'Person', ...me, name: site.name, url: new URL(href(lang, '/about'), Astro.site).href, jobTitle: t.meta.role, description: t.meta.description, knowsAbout: t.meta.keywords.home.split(', '), sameAs: site.socials.map((s) => s.url) },
+  { '@type': 'WebSite', ...web, url: new URL(href(lang), Astro.site).href, name: site.name, description: t.meta.description, inLanguage: lang, publisher: me },
+  { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: pageTitle, description: desc, inLanguage: lang, isPartOf: web, author: me, primaryImageOfPage: img },
+  ...(segs.length > 0
+    ? [{
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#path`,
+        itemListElement: [{ name: site.name, item: new URL(href(lang), Astro.site).href }, ...segs.map((s, i) => ({ name: nav[s] ?? (i === segs.length - 1 && title ? title : s), item: new URL(href(lang, `/${segs.slice(0, i + 1).join('/')}`), Astro.site).href }))].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+      }]
+    : []),
+  ...ld,
+];
 const cta = site.bookingUrl || href(lang, '/contact');
 const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const).map((k) => ({
   label: t.nav[k],
@@ -35,15 +75,31 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
+    <meta name="keywords" content={kw} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="canonical" href={abs(lang)} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={abs('en')} />
-    <meta property="og:type" content="website" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(langs.includes('en') ? 'en' : langs[0])} />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:url" content={abs(lang)} />
-    <meta property="og:locale" content={lang} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={img} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={img} />
+    {x && <meta name="twitter:site" content={`@${x}`} />}
+    {x && <meta name="twitter:creator" content={`@${x}`} />}
+    {/* "<" is written as an escape so that no text can close the script */}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
     <ThemeBoot />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -52,6 +108,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     {/* only the alphabet this page is set in: Latin, plus Cyrillic for Russian */}
     <Font cssVariable="--font-sans" preload={[{ subset: 'latin' }, ...(lang === 'ru' ? [{ subset: 'cyrillic' }] : [])]} />
     <Font cssVariable="--font-mono" />
+    <slot name="head" />
   </head>
   <body>
     <a class="btn skip" href="#main">{t.nav.skip}</a>
@@ -93,7 +150,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
             <summary aria-label={t.nav.language}>{lang.toUpperCase()}</summary>
             <div class="menu">
               {locales.map((l) => (
-                <a href={href(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} data-astro-prefetch="false">
+                <a href={there(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} data-astro-prefetch="false">
                   {langNames[l]}
                 </a>
               ))}

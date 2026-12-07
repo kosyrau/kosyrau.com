@@ -316,6 +316,23 @@ ai-box { display: grid; gap: 12px; }
 .prose blockquote { border-left: 2px solid var(--ink); padding-left: 18px; color: var(--muted); margin-inline: 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 1rem; }
 .prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-top: 1px solid var(--line-2); }
+/* the pictures in an article are small prints set into the text, in the theme's ink like every print (art.css) */
+.prose img { display: block; width: min(100%, 26rem); height: auto; margin: 2.2em auto; filter: url(#print); }
+/* an article: its contents and share links stand beside the text on a wide screen;
+   on a narrow one the aside dissolves, the contents go before the text and the share links after it */
+.article { display: grid; gap: clamp(32px, 4vw, 64px); }
+.toc { display: contents; font-size: 0.9375rem; }
+.toc > nav { order: -1; }
+.toc > .share { order: 1; }
+.toc-label { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.toc ol a { display: block; padding: 7px 0 7px 16px; border-left: 1px solid var(--line-2); color: var(--muted); line-height: 1.35; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.toc ol a:hover { color: var(--text); border-color: var(--ink); }
+a.pill { text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+a.pill:hover { color: var(--text); border-color: var(--ink); }
+@media (min-width: 1100px) {
+  .article { grid-template-columns: minmax(0, 44rem) minmax(0, 17rem); justify-content: space-between; align-items: start; }
+  .toc { display: grid; gap: 36px; order: 1; position: sticky; top: 96px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
 .video { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: var(--r-m); background: var(--surface); margin-bottom: 32px; }
 
 /* the blog index: a ruled list of large titles */
@@ -323,6 +340,13 @@ ai-box { display: grid; gap: 12px; }
 .post:last-child { border-bottom: 1px solid var(--line-2); }
 .post h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); letter-spacing: -0.04em; max-width: 22ch; }
 .post p { max-width: 40rem; }
+.post-text { display: flex; flex-direction: column; gap: 14px; }
+/* the article's engraving beside its title; on a phone the list stays a list of titles */
+.post-art { display: none; }
+@media (min-width: 760px) {
+  .post { flex-direction: row; justify-content: space-between; align-items: end; gap: clamp(24px, 4vw, 64px); }
+  .post-art { display: block; flex: none; width: clamp(200px, 24vw, 320px); }
+}
 
 /* a large line of the brand: the motto on the About page */
 .motto { margin-top: clamp(40px, 6vw, 88px); font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; max-width: 14ch; }

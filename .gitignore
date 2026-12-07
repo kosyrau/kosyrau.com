@@ -34,3 +34,6 @@ design/art/preview/
 
 # internal brand notes: kept on disk, not published
 /docs/
+
+# the sheets ChatGPT drew for the blog (two large PNGs per article): scripts/blog-art.mjs prints from them
+design/art/blog-src/
