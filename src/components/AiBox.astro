@@ -32,6 +32,7 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   data-offline={t.offline}
   data-limit={t.limit}
   data-failed={t.failed}
+  data-retry={t.retry}
   data-contact={contact}
   data-contact-label={contact && t.contact}
 >
@@ -83,14 +84,24 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   <form class:list={['ai-form', { inline: chat }]}>
     {
       chat ? (
-        <input name="q" type="text" placeholder={placeholder} aria-label={placeholder} maxlength="1000" autocomplete="off" required />
+        <>
+          {/* one line that grows with the text; Enter sends, Shift+Enter starts a new line (ai-box.ts) */}
+          <textarea name="q" rows="1" placeholder={placeholder} aria-label={placeholder} maxlength="1000" autocomplete="off" enterkeyhint="send" required />
+          {/* while an answer comes the button stops it */}
+          <button class="ai-send" type="submit" aria-label={run} data-run={run} data-stop={t.stop}>
+            <svg class="ai-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" /></svg>
+            <svg class="ai-halt" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" /></svg>
+          </button>
+        </>
       ) : (
-        <textarea name="q" rows="5" placeholder={placeholder} aria-label={placeholder} maxlength="4000" required />
+        <>
+          <textarea name="q" rows="5" placeholder={placeholder} aria-label={placeholder} maxlength="4000" required />
+          <div class="ai-actions">
+            <button class="btn btn-s" type="submit">{run}</button>
+          </div>
+        </>
       )
     }
-    <div class="ai-actions">
-      <button class="btn btn-s" type="submit">{run}</button>
-    </div>
   </form>
   {c && <p class="ai-legal" set:html={privacy(c.chat.legal)} />}
 </ai-box>

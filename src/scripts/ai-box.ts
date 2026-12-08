@@ -109,6 +109,9 @@ class AiBox extends HTMLElement {
       down();
     };
 
+    // the log as it stands before any conversation: a new conversation starts from it again
+    const blank = [...log.childNodes].map((n) => n.cloneNode(true));
+
     history.forEach((m) => {
       if (m.content) add(m.role === 'user' ? 'ai-user' : 'ai-bot', m.content);
       m.blocks?.forEach((b) => show(b, m));
@@ -122,6 +125,7 @@ class AiBox extends HTMLElement {
       if (hit.dataset.ask !== undefined) return void ask(hit.textContent!);
       if (hit.dataset.fill !== undefined) {
         field.value = hit.dataset.fill;
+        grow();
         field.focus();
         return;
       }
@@ -133,18 +137,68 @@ class AiBox extends HTMLElement {
       });
     });
 
+    // busy: an answer is coming. The chat's button then stops it; the Lab's one-shot tools just wait.
+    const stoppable = submit.dataset.stop !== undefined;
+    let busy = false;
+    let stop: AbortController | undefined;
+    let turn = 0; // a new conversation leaves the answer still coming behind
+    const setBusy = (on: boolean) => {
+      busy = on;
+      if (!stoppable) return void (submit.disabled = on);
+      submit.toggleAttribute('data-busy', on);
+      submit.setAttribute('aria-label', on ? submit.dataset.stop! : submit.dataset.run!);
+    };
+    submit.addEventListener('click', (e) => {
+      if (!busy) return;
+      e.preventDefault(); // no form check: the field may be empty
+      stop?.abort();
+    });
+
+    // the chat's field is one line that grows with the text, up to a few lines (max-height in CSS)
+    const grow = () => {
+      if (!chat) return;
+      field.style.height = '';
+      field.style.height = `${field.scrollHeight}px`;
+    };
+    field.addEventListener('input', grow);
+    // Enter sends, Shift+Enter starts a new line; not while an input method is composing a word
+    if (chat)
+      field.addEventListener('keydown', (e) => {
+        if (!(e instanceof KeyboardEvent) || e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+        e.preventDefault();
+        if (!busy && field.value.trim()) form.requestSubmit();
+      });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (submit.disabled) return;
+      if (busy) return;
       const q = field.value;
       if (chat) field.value = '';
+      grow();
       ask(q);
+    });
+
+    // a new conversation (the button in the Command Center's head): the dialog and its deal are forgotten, the next message opens a new one
+    this.addEventListener('reset', () => {
+      turn++;
+      stop?.abort();
+      setBusy(false);
+      history = [];
+      deal = undefined;
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(`${key}:deal`);
+      log.replaceChildren(...blank.map((n) => n.cloneNode(true)));
+      field.value = '';
+      grow();
+      field.focus();
     });
 
     const ask = async (text: string) => {
       const q = text.trim();
-      if (!q || submit.disabled) return;
-      submit.disabled = true;
+      if (!q || busy) return;
+      setBusy(true);
+      const gen = ++turn;
+      stop = new AbortController();
       let mine: HTMLElement | undefined;
       if (chat) {
         // what was offered with the last answer is no longer on offer: the questions to press, a slider left alone
@@ -169,6 +223,7 @@ class AiBox extends HTMLElement {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ mode, lang, chat: deal, page: location.pathname, messages: history.map((m) => ({ role: m.role, content: [m.content, m.ctx].filter(Boolean).join('\n') })) }),
+          signal: stop.signal,
         });
         if (!res.ok || !res.body) throw new Error(res.status === 429 ? 'limit' : res.status === 503 ? 'offline' : 'failed');
         const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -210,22 +265,52 @@ class AiBox extends HTMLElement {
           }
         }
         if (!full && !answer.blocks) throw new Error('failed');
-        answer.content = full;
-        answer.ctx = answer.blocks?.map((b) => b.note).filter(Boolean).join('\n');
-        history.push(answer);
-        if (!full) bubble.remove(); // an answer of blocks alone
       } catch (err) {
-        history.splice(history.indexOf(asked), 1); // the question got no answer — do not resend it as context next time
-        bubble.textContent = this.dataset[(err as Error).message] ?? this.dataset.failed!;
-        bubble.classList.add('ai-err');
-        // a demo that cannot answer still leaves a way on: the contact page
-        if (this.dataset.contact) bubble.append(' ', Object.assign(document.createElement('a'), { className: 'link', href: this.dataset.contact, textContent: this.dataset.contactLabel }));
+        if (gen !== turn) return; // a new conversation began meanwhile: this one is gone
+        const stopped = (err as Error).name === 'AbortError';
+        if (!stopped || (!full && !answer.blocks)) {
+          history.splice(history.indexOf(asked), 1); // the question got no answer — do not resend it as context next time
+          if (stopped) {
+            // stopped before a word: as if it was never asked, the question back in the field
+            bubble.remove();
+            mine?.remove();
+            if (!field.value) field.value = q;
+            grow();
+            field.focus();
+          } else {
+            const why = (err as Error).message;
+            bubble.textContent = this.dataset[why] ?? this.dataset.failed!;
+            bubble.classList.add('ai-err');
+            // a failed answer can be asked for again; a limit or a missing key cannot
+            if (why !== 'limit' && why !== 'offline') {
+              const again = Object.assign(el('button', 'ai-retry', this.dataset.retry), { type: 'button' });
+              again.addEventListener('click', () => {
+                bubble.remove();
+                mine?.remove();
+                ask(q);
+              });
+              bubble.append(' ', again);
+            }
+            // a demo that cannot answer still leaves a way on: the contact page
+            if (this.dataset.contact) bubble.append(' ', Object.assign(document.createElement('a'), { className: 'link', href: this.dataset.contact, textContent: this.dataset.contactLabel }));
+          }
+          bubble.classList.remove('ai-typing');
+          save();
+          setBusy(false);
+          return;
+        }
       }
+      // an answer, or as much of it as came before it was stopped
+      bubble.querySelector('.think')?.remove();
+      answer.content = full;
+      answer.ctx = answer.blocks?.map((b) => b.note).filter(Boolean).join('\n');
+      history.push(answer);
+      if (!full) bubble.remove(); // an answer of blocks alone
       bubble.classList.remove('ai-typing');
       // a long answer is read from its start: the question goes to the top of the window (the browser stops at the end of a short one)
       if (mine) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top;
       save();
-      submit.disabled = false;
+      setBusy(false);
     };
   }
 }

@@ -374,6 +374,20 @@ ai-box { display: grid; gap: 12px; }
 @keyframes blink { 50% { opacity: 0; } }
 .ai-form { display: grid; gap: 10px; }
 .ai-form.inline { grid-template-columns: 1fr auto; }
+/* a chat's composer: one sheet holding the field that grows with the text and a round button, send or stop (ai-box.ts) */
+.ai-form.inline { align-items: end; gap: 8px; padding: 5px 5px 5px 16px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: color-mix(in srgb, var(--surface) 55%, transparent); transition: border-color 0.15s; }
+.ai-form.inline:hover { border-color: var(--ink); }
+.ai-form.inline:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--bg); }
+.ai-form.inline textarea { min-height: 0; max-height: 9.5em; padding: 9px 0; border: 0; border-radius: 0; background: none; resize: none; line-height: 1.45; }
+.ai-form.inline textarea:focus-visible { outline: none; background: none; }
+.ai-send { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); cursor: pointer; transition: opacity 0.15s, scale 0.15s; }
+.ai-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ai-send .ai-halt { fill: currentColor; stroke: none; }
+.ai-send:not([data-busy]) .ai-halt, .ai-send[data-busy] .ai-go { display: none; }
+.ai-form.inline:has(textarea:placeholder-shown) .ai-send:not([data-busy]) { opacity: 0.4; } /* nothing to send yet */
+.ai-send:active { scale: 0.92; }
+.ai-retry { margin-left: 4px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 500 0.875rem/1.4 var(--font); cursor: pointer; }
+.ai-retry:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .ai-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .note { color: var(--muted); font-size: 0.875rem; }
 /* what the consultant shows besides text (lib/chat.ts): questions to press, cards, a request form, a slider */
@@ -413,15 +427,30 @@ ai-box { display: grid; gap: 12px; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
-.cc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
-#chat-close { background: none; border: 0; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 6px 10px; border-radius: var(--r-s); }
-#chat-close:hover { color: var(--text); }
+.cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.cc-head > span { flex: 1; }
+.cc-icon { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); cursor: pointer; transition: color 0.15s, background 0.15s; }
+.cc-icon:hover { color: var(--text); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.cc-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cc:not(:has(.ai-user)) #chat-reset { display: none; } /* nothing to put away yet */
 .cc ai-box { padding: 16px clamp(16px, 3vw, 28px); min-height: 0; overflow: hidden; grid-template-rows: minmax(0, 1fr) auto auto; }
 .cc .ai-log { max-height: none; padding: 5px; margin: -5px; } /* room for the focus rings of the buttons and fields it holds */
 /* cards in the conversation: a grid of small sheets, two abreast where there is room */
 .cc .ai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
 .cc .ai-card, .cc .ai-card:last-child { align-content: start; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
 .cc .ai-card .btn { align-self: end; margin-top: 8px; }
+/* before the first question: the greeting and the questions to start with stand over the field, as cards */
+.cc .ai-log:has(> [data-starters]) { align-content: end; }
+.cc .ai-log > .ai-bot:has(+ [data-starters]) { max-width: 34em; padding: 0 2px 6px; background: none; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
+.cc [data-starters] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.cc [data-starters] button { padding: 14px 16px; border-radius: var(--r-m); font-size: 0.9375rem; }
+/* the request form in the conversation: a sheet of its own, name and email side by side where there is room */
+.cc .ai-lead { padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
+@media (min-width: 600px) {
+  .cc .ai-lead { grid-template-columns: 1fr 1fr; }
+  .cc .ai-lead > :not(label:nth-of-type(-n + 2)) { grid-column: 1 / -1; }
+}
+.cc .ai-legal { text-align: center; }
 /* it opens out of the button that was pressed and folds back into it (Base.astro) */
 html[data-cc]::view-transition-old(root) { animation: none; } /* the page stays, the backdrop fades over it */
 ::view-transition-group(cc) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }

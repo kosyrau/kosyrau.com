@@ -532,7 +532,9 @@
     "note": "Die Demos laufen mit Claude von Anthropic. Geben Sie keine vertraulichen Daten ein.",
     "offline": "Die KI-Demo ist auf diesem Server noch nicht angebunden.",
     "limit": "Zu viele Anfragen. Versuchen Sie es in einer Stunde erneut.",
-    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+    "stop": "Stoppen",
+    "retry": "Erneut versuchen"
   },
   "chat": {
     "open": "KI-Berater fragen",
@@ -555,7 +557,8 @@
       "hours": "Stunden pro Woche für Routineaufgaben",
       "team": "Personen im Team",
       "budget": "Budget, USD"
-    }
+    },
+    "reset": "Neues Gespräch"
   },
   "about": {
     "h1": "Über Vitali Kosyrau",

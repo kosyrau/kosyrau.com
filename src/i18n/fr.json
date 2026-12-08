@@ -532,7 +532,9 @@
     "note": "Les démos fonctionnent avec Claude d'Anthropic. Ne saisissez pas de données confidentielles.",
     "offline": "La démo IA n'est pas encore connectée sur ce serveur.",
     "limit": "Trop de demandes. Réessayez dans une heure.",
-    "failed": "Une erreur s'est produite. Réessayez."
+    "failed": "Une erreur s'est produite. Réessayez.",
+    "stop": "Arrêter",
+    "retry": "Réessayer"
   },
   "chat": {
     "open": "Interroger le consultant IA",
@@ -555,7 +557,8 @@
       "hours": "Heures par semaine consacrées aux tâches répétitives",
       "team": "Personnes dans l'équipe",
       "budget": "Budget, USD"
-    }
+    },
+    "reset": "Nouvelle conversation"
   },
   "about": {
     "h1": "À propos de Vitali Kosyrau",
