@@ -162,8 +162,9 @@ class AiBox extends HTMLElement {
         node.append(el('strong', '', tx.title));
         const lines = b.items.map((it) => ({ it, ...check(it.title, `${it.from ? `${tx.from} ` : ''}${usd(it.price)}${it.monthly ? ` ${tx.perMonth}` : ''}`, b.picked.includes(it.id)) }));
         node.append(...lines.map((l) => l.row));
-        const hours = range(tx.hours, 1, 80, 1, 10);
-        const rate = range(tx.rate, 5, 200, 5, 25);
+        // where the sliders start is set in the CRM (a block kept from before that has no start)
+        const hours = range(tx.hours, 1, 80, 1, b.start?.hours ?? 10);
+        const rate = range(tx.rate, 5, 200, 5, b.start?.rate ?? 25);
         const sum = el('dl', 'ai-sum');
         const cell = (name: string) => {
           const dd = el('dd');
@@ -209,9 +210,10 @@ class AiBox extends HTMLElement {
           const v = leaks(on);
           go.hidden = !v;
           if (!v) return void (verdict.textContent = tx.empty);
+          // the service that fits is not named when the owner keeps it out of the chat
           const fit = b.fits[v.service];
-          verdict.textContent = `${tx.range}: ${v.lo}–${v.hi} ${tx.unit}. ${tx.fit}: ${fit.name}. ${fit.why}`;
-          said = `${tx.checked}: ${on.map((x) => x.text).join('; ')}. ${tx.range}: ${v.lo}–${v.hi} ${tx.unit}. ${tx.fit}: ${fit.name}`;
+          verdict.textContent = `${tx.range}: ${v.lo}–${v.hi} ${tx.unit}.` + (fit ? ` ${tx.fit}: ${fit.name}. ${fit.why}` : '');
+          said = `${tx.checked}: ${on.map((x) => x.text).join('; ')}. ${tx.range}: ${v.lo}–${v.hi} ${tx.unit}` + (fit ? `. ${tx.fit}: ${fit.name}` : '');
         };
         node.addEventListener('change', paint);
         go.addEventListener('click', () => ask(said));
@@ -260,7 +262,22 @@ class AiBox extends HTMLElement {
     };
 
     // the log as it stands before any conversation: a new conversation starts from it again
-    const blank = [...log.childNodes].map((n) => n.cloneNode(true));
+    let blank = [...log.childNodes].map((n) => n.cloneNode(true));
+    // the CRM's settings for the empty chat (Base.astro): the owner's greeting and starter questions (an empty one keeps the translation), or none;
+    // now and in every new conversation
+    this.addEventListener('settings', (e) => {
+      const c = (e as CustomEvent<{ starters: boolean; hello?: string; questions?: string[] }>).detail;
+      const greeting = (nodes: Node[]) => nodes.find((n): n is Element => n instanceof Element && n.matches('.ai-bot'));
+      const chips = (nodes: Node[]) => nodes.find((n): n is Element => n instanceof Element && n.matches('[data-starters]'));
+      for (const nodes of [blank, [...log.childNodes]]) {
+        if (c.hello) greeting(nodes)?.replaceChildren(c.hello);
+        chips(nodes)?.querySelectorAll('button').forEach((b, i) => c.questions?.[i] && (b.textContent = c.questions[i]));
+      }
+      if (!c.starters) {
+        chips([...log.childNodes])?.remove();
+        blank = blank.filter((n) => n !== chips(blank));
+      }
+    });
 
     history.forEach((m) => {
       if (m.content) add(m.role === 'user' ? 'ai-user' : 'ai-bot', m.content);

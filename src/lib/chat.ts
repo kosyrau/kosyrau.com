@@ -9,7 +9,7 @@ export type Card = { title: string; text: string; price: string; href: string; c
 export type Slider = { label: string; min: number; max: number; step: number; value: number };
 /** a line of the cost calculator: a service (paid once) or a monthly plan, at the site's price in USD */
 export type CalcItem = { id: string; title: string; price: number; from: boolean; monthly: boolean };
-export type Calc = { items: CalcItem[]; text: Record<string, string> };
+export type Calc = { items: CalcItem[]; /** where the hours and rate sliders start */ start: { hours: number; rate: number }; text: Record<string, string> };
 /** the "where the hours go" checklist (lib/roi.ts): its lines, and the services its verdict can point to */
 export type Leaks = { tasks: { text: string; hours: [number, number]; fit: 'automation' | 'growth' }[]; fits: Record<string, { name: string; why: string }>; text: Record<string, string> };
 /** `note` is the line that stands for the block where only text can go: the model's later turns and the CRM feed */

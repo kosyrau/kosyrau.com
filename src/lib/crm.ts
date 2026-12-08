@@ -6,10 +6,13 @@ import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram } from './inbox';
 import { bookingLink } from './cal';
+import { settings } from './assistant';
 import { site } from '../data/site';
 import en from '../i18n/en.json';
 
 export const store = createStore(CRM_DB_PATH);
+/** the Cal.com event clients book: the one chosen in the AI Command Center, else the one in the site's code */
+export const calLink = () => settings(store).cal || site.calLink;
 
 export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную', telegram: 'Telegram', chat: 'Чат на сайте', cal: 'Cal.com booking' };
 export const taskLabel: Record<Task['kind'], string> = { todo: 'Дело', call: 'Звонок', meet: 'Встреча', mail: 'Письмо' };
@@ -61,7 +64,7 @@ export function filterOf(p: URLSearchParams): Filter {
 /** {name}, {company}, {service}, {amount} in a template → the deal's values */
 export const fill = (text: string, l: Lead) =>
   text.replace(/\{(name|company|service|amount|booking)\}/g, (_, k: string) =>
-    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, site.calLink, l) : l[k as 'name' | 'company'],
+    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, calLink(), l) : l[k as 'name' | 'company'],
   );
 
 // ── channels ───────────────────────────────────────────────────────────────

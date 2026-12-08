@@ -1,16 +1,21 @@
 // POST /api/chat — streams the AI answer as NDJSON: {t:"text",v} · {t:"tool",name,input,result} · {t:"error"},
 // and for the site's consultant {t:"chat",id} (the token of the dialog's deal in the CRM) · {t:"block",v} (cards, a form, a slider, questions)
+// GET /api/chat — what every page needs before the chat opens: is it on, its starter questions, its calendar (the CRM's AI Command Center)
 import type { APIRoute } from 'astro';
 import Anthropic from '@anthropic-ai/sdk';
 import { ANTHROPIC_API_KEY } from 'astro:env/server';
-import { isLang, langNames } from '../../i18n';
+import { isLang, langFrom, langNames } from '../../i18n';
 import { allow } from '../../lib/limit';
 import { json, readJson, str } from '../../lib/http';
-import { isMode, systemFor, agentTools, runAgentTool, consultantTools, catalogFor } from '../../lib/ai';
+import { isMode, systemFor, agentTools, runAgentTool, consultantFor } from '../../lib/ai';
 import { toBlock, hear, chatDeal } from '../../lib/chat';
 import { store, arrived } from '../../lib/crm';
+import { MODELS, publicSettings, settings } from '../../lib/assistant';
+import { site } from '../../data/site';
 
 export const prerender = false;
+
+export const GET: APIRoute = ({ url }) => json(200, publicSettings(settings(store), site.calLink, langFrom(url.searchParams.get('lang') ?? undefined)));
 
 const MAX_MESSAGES = 16;
 const MAX_CHARS = 4000;
@@ -24,6 +29,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const body = await readJson(request, 80_000);
   const { mode, lang, messages: raw, chat, page } = body ?? {};
   if (!isMode(mode) || !isLang(lang) || !Array.isArray(raw)) return json(400, { error: 'bad_request' });
+
+  // the consultant runs on the owner's settings; switched off in the CRM, it does not answer
+  const set = mode === 'consultant' ? settings(store) : undefined;
+  if (set && !set.on) return json(503, { error: 'off' });
 
   const messages: Anthropic.Beta.BetaMessageParam[] = raw
     .slice(-MAX_MESSAGES)
@@ -48,7 +57,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       console.error('[chat] dialog not saved:', String(err));
     }
   }
-  const catalog = catalogFor(lang);
+  const consultant = set && consultantFor(set, lang);
+  const model = set?.model ?? 'claude-opus-5-5';
+  const tools = consultant ? consultant.tools : mode === 'agent' ? agentTools : [];
+  const allowed = new Set(tools.map((x) => x.name));
 
   const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
   const encoder = new TextEncoder();
@@ -63,17 +75,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
           const run = client.beta.messages.stream(
             {
-              model: 'claude-opus-5-5',
+              model,
               // deliberately capped: short answers on an anonymous public endpoint
               max_tokens: 4000,
-              output_config: { effort: mode === 'audit' ? 'medium' : 'low' },
+              output_config: { effort: set?.effort ?? (mode === 'audit' ? 'medium' : 'low') },
               cache_control: { type: 'ephemeral' },
-              system: systemFor(mode, langNames[lang]),
+              system: consultant ? consultant.system : systemFor(mode as Exclude<typeof mode, 'consultant'>, langNames[lang]),
               messages,
-              ...(mode === 'agent' ? { tools: agentTools } : mode === 'consultant' ? { tools: consultantTools } : {}),
-              // if a safety classifier declines, the API retries on the fallback model in the same call
-              betas: ['server-side-fallback-2026-07-01'],
-              fallbacks: 'default',
+              ...(tools.length ? { tools } : {}),
+              // if a safety classifier declines, the API retries on the fallback model in the same call (Haiku has no fallback)
+              ...(MODELS.find((m) => m.id === model)?.fallback !== false ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
             },
             { signal: request.signal },
           );
@@ -91,9 +102,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
           for (const block of message.content) {
             if (block.type !== 'tool_use') continue;
-            if (mode === 'consultant') {
-              // the model only names what to show: the block is built from the site's data and checked before it goes out
-              const shown = toBlock(block.name, block.input, catalog);
+            if (consultant) {
+              // the model only names what to show: the block is built from the site's data and checked before it goes out;
+              // a block the owner switched off is never shown
+              const shown = allowed.has(block.name) ? toBlock(block.name, block.input, consultant.catalog) : null;
               if (shown) send({ t: 'block', v: shown });
               if (shown?.note) said.push(shown.note);
               results.push({ type: 'tool_result', tool_use_id: block.id, content: shown ? 'shown' : 'not shown: nothing on the site matches this input', is_error: !shown });

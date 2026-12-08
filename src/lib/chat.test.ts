@@ -8,7 +8,7 @@ const card = (title: string, price = '') => ({ title, text: `${title} in a line`
 const cat: Catalog = {
   cards: { service: { audit: card('Audit', '$950'), consult: card('Session', '$150') }, plan: { care: card('Care', '$500 per month') }, project: { belcert: card('BelCert') } },
   sliders: { hours: { label: 'Hours a week', min: 1, max: 60, step: 1, value: 10 } },
-  calc: { items: [{ id: 'audit', title: 'Audit', price: 950, from: false, monthly: false }, { id: 'care', title: 'Care', price: 500, from: false, monthly: true }], text: {} },
+  calc: { items: [{ id: 'audit', title: 'Audit', price: 950, from: false, monthly: false }, { id: 'care', title: 'Care', price: 500, from: false, monthly: true }], start: { hours: 10, rate: 25 }, text: {} },
   leaks: { tasks: [{ text: 'Reports', hours: [2, 5], fit: 'automation' }], fits: {}, text: {} },
   booking: 'me/30min',
 };
