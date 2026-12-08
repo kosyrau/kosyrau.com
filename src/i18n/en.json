@@ -540,6 +540,7 @@
     "open": "Ask the AI consultant",
     "bar": "Ask the AI consultant anything…",
     "expand": "Open the chat",
+    "resume": "Continue the conversation",
     "title": "AI consultant",
     "hello": "Hi, I'm Vitali's AI assistant. Ask me about services, prices or how a project runs. For a firm quote you will still need Vitali.",
     "placeholder": "Type your question",
@@ -574,7 +575,9 @@
     "book": "Pick a time for a call with Vitali.",
     "booked": "Call booked: {when}. The invitation is on its way to your email.",
     "calLoading": "Loading the calendar…",
-    "calPage": "Open it on Cal.com"
+    "calPage": "Open it on Cal.com",
+    "cardsPrev": "Previous",
+    "cardsNext": "Next"
   },
   "about": {
     "h1": "About Vitali Kosyrau",

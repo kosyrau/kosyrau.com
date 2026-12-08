@@ -540,6 +540,7 @@
     "open": "Interroger le consultant IA",
     "bar": "Posez votre question au consultant IA…",
     "expand": "Ouvrir le chat",
+    "resume": "Reprendre la conversation",
     "title": "Consultant IA",
     "hello": "Bonjour, je suis l'assistant IA de Vitali. Posez-moi vos questions sur les services, les prix ou le déroulement d'un projet. Pour un devis ferme, il vous faudra quand même Vitali.",
     "placeholder": "Écrivez votre question",
@@ -574,7 +575,9 @@
     "book": "Choisissez un créneau pour un appel avec Vitali.",
     "booked": "Appel réservé : {when}. L’invitation arrive par e-mail.",
     "calLoading": "Chargement du calendrier…",
-    "calPage": "Ouvrir sur Cal.com"
+    "calPage": "Ouvrir sur Cal.com",
+    "cardsPrev": "Précédent",
+    "cardsNext": "Suivant"
   },
   "about": {
     "h1": "À propos de Vitali Kosyrau",

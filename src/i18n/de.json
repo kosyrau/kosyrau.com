@@ -540,6 +540,7 @@
     "open": "KI-Berater fragen",
     "bar": "Fragen Sie den KI-Berater, was Sie möchten…",
     "expand": "Chat öffnen",
+    "resume": "Gespräch fortsetzen",
     "title": "KI-Berater",
     "hello": "Hallo, ich bin Vitalis KI-Assistent. Fragen Sie mich nach Leistungen, Preisen oder dem Ablauf eines Projekts. Für ein verbindliches Angebot brauchen Sie allerdings Vitali selbst.",
     "placeholder": "Ihre Frage eingeben",
@@ -574,7 +575,9 @@
     "book": "Wählen Sie eine Zeit für ein Gespräch mit Vitali.",
     "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail.",
     "calLoading": "Kalender wird geladen…",
-    "calPage": "Auf Cal.com öffnen"
+    "calPage": "Auf Cal.com öffnen",
+    "cardsPrev": "Zurück",
+    "cardsNext": "Weiter"
   },
   "about": {
     "h1": "Über Vitali Kosyrau",
