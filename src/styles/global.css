@@ -150,7 +150,7 @@ a.card:hover .shot img { scale: 1.03; }
 .drop summary, .theme { list-style: none; cursor: pointer; font: 500 0.8125rem/1 var(--font); color: var(--muted); height: 36px; min-width: 36px; padding: 0 10px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: var(--r-s); transition: color 0.15s, border-color 0.15s; }
 .drop summary::-webkit-details-marker { display: none; }
 .drop summary:hover, .drop[open] summary, .theme:hover { color: var(--text); border-color: var(--line-2); }
-.menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; display: grid; gap: 2px; padding: 8px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-m); box-shadow: 0 18px 40px color-mix(in srgb, #000 22%, transparent); }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; max-width: calc(100vw - 2 * var(--gutter)); max-height: calc(100dvh - 90px); overflow-y: auto; display: grid; gap: 2px; padding: 8px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-m); box-shadow: 0 18px 40px color-mix(in srgb, #000 22%, transparent); }
 .menu a { padding: 9px 10px; border-radius: 4px; }
 .menu a:hover { background: var(--line); }
 .burger { display: none; }
@@ -165,7 +165,10 @@ a.card:hover .shot img { scale: 1.03; }
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .burger { display: block; }
-  .nav-end { margin-left: auto; }
+  /* the hidden links no longer push the controls over: they go to the right corner */
+  .nav-links + .nav-end { margin-left: auto; position: relative; }
+  /* every popup of the header opens from its right corner, so none runs off the left edge */
+  .nav-end .drop { position: static; }
 }
 @media (max-width: 480px) { .nav-end > .btn { display: none; } }
 
