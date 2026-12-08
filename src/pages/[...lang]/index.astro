@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
-import Words from '../../components/Words.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
@@ -30,7 +29,7 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     <div class="wrap hero-text">
       <p class="eyebrow">{t.home.eyebrow}</p>
       {/* --n: the headline's length, so a longer language gets smaller type and the same two lines */}
-      <h1 class="display" style={`--n:${t.home.h1.length}`}><Words text={t.home.h1} /></h1>
+      <h1 class="display" style={`--n:${t.home.h1.length}`}>{t.home.h1}</h1>
       <div class="hero-foot">
         <p class="lead">{t.home.sub}</p>
         <div class="row">

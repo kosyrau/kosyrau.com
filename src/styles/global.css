@@ -416,10 +416,6 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
 .legal { margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
 
-/* a headline's words (Words.astro): each in its own box that hides it until it comes up */
-.w { display: inline-block; vertical-align: top; overflow: hidden; padding: 0.06em 0.05em 0.16em; margin: -0.06em -0.05em -0.16em; }
-.w > span { display: inline-block; }
-
 /* what answers the pointer */
 .btn:active { translate: 0 1px; scale: 0.985; }
 .nav-links a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; padding-bottom: 3px; transition: color 0.15s, background-size 0.35s var(--out); }
@@ -457,14 +453,14 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
 
   /* the first paint of a page: the print is pulled through the press, once */
   .hero-art, .page-hero .art { animation: ink 1.5s var(--out) backwards; }
-  /* every heading and text comes in as it reaches the screen, word after word, and one piece after another:
-     a heading's words come up from under their line, a text's words surface out of a blur. The script in
-     Base.astro splits the words (.w for headings, .tw for text), sets data-reveal, and on screen data-in with
-     --d, the wait for the pieces before it. Without the script nothing is split and nothing is hidden. */
-  [data-reveal] .w > span { translate: 0 118%; transition: translate 1s var(--out) calc(var(--d, 0s) + var(--i) * 0.05s); }
+  /* every heading and text comes in as it reaches the screen, word after word and one piece after another:
+     each word surfaces out of a blur. The script in Base.astro splits the words (.tw), sets data-reveal, and on
+     screen data-in with --d, the wait for the pieces before it (the page's headline goes first). Without the
+     script nothing is split and nothing is hidden. Headings step slower and blur by their size. */
   [data-reveal] span.tw { display: inline-block; }
-  [data-reveal] .tw { opacity: 0; filter: blur(8px); translate: 0 0.35em; transition: opacity 0.8s var(--out), filter 0.8s var(--out), translate 0.8s var(--out); transition-delay: calc(var(--d, 0s) + var(--i) * 0.02s); }
-  [data-in] .w > span, [data-in] .tw { opacity: 1; filter: none; translate: none; }
+  [data-reveal] .tw { opacity: 0; filter: blur(0.45em); translate: 0 0.35em; transition: opacity 0.8s var(--out), filter 0.8s var(--out), translate 0.8s var(--out); transition-delay: calc(var(--d, 0s) + var(--i) * 0.02s); }
+  :is(h1, h2, h3, h4)[data-reveal] .tw { filter: blur(0.14em); transition-duration: 1s; transition-delay: calc(var(--d, 0s) + var(--i) * 0.06s); }
+  [data-reveal][data-in] .tw { opacity: 1; filter: none; translate: none; }
   /* the mask lives only in the keyframes, so the finished print is not masked while its details move */
   @keyframes ink {
     from { mask: linear-gradient(100deg, #000 55%, transparent 68%) 100% 0 / 340% 100% no-repeat; }
