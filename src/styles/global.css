@@ -447,10 +447,11 @@ ai-box { display: grid; gap: 12px; }
 .cc-bar input::placeholder { color: var(--muted); }
 .cc-bar-field:has(input:placeholder-shown) .ai-send { opacity: 0.4; } /* nothing typed: the button just opens the chat */
 /* the three questions: over the field while it is pointed at or typed in; the gap under them is theirs, so the pointer can cross it */
-.cc-bar-q { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; justify-items: start; gap: 8px; padding: 0 12px 12px; }
+.cc-bar-q { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; justify-items: start; gap: 8px; padding: 0 12px 12px; pointer-events: none; } /* closed, the page under it takes the clicks */
 .cc-bar-q[hidden] { display: none; } /* starter questions switched off in the CRM */
 .cc-bar-q button { max-width: 100%; padding: 11px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--text); font: 400 0.9375rem/1.35 var(--font); text-align: left; cursor: pointer; box-shadow: 0 8px 24px color-mix(in srgb, #000 16%, transparent); opacity: 0; translate: 0 8px; visibility: hidden; transition: opacity 0.18s 0.12s, translate 0.18s 0.12s, visibility 0s 0.3s, border-color 0.15s; }
 .cc-bar-q button:hover { border-color: var(--ink); }
+.cc-bar:is(:hover, :has(input:focus), :has(:focus-visible)) .cc-bar-q { pointer-events: auto; }
 .cc-bar:is(:hover, :has(input:focus), :has(:focus-visible)) .cc-bar-q button { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 0.22s calc(var(--i) * 50ms), translate 0.22s calc(var(--i) * 50ms) var(--out), visibility 0s, border-color 0.15s; }
 /* the conversation has begun: the field goes on with it, the questions to start with are done */
 body:has(#chat .ai-user) .cc-bar-q { display: none; }
