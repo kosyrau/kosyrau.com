@@ -2,7 +2,7 @@
 // Deal card: the stage bar, fields and contact, tasks, and the feed with notes, letters and Telegram messages.
 import Crm from '../../../layouts/Crm.astro';
 import Lost from '../../../components/crm/Lost.astro';
-import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, type Event } from '../../../lib/db';
+import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, CHAT, type Event } from '../../../lib/db';
 import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill, calLink } from '../../../lib/crm';
 import { str } from '../../../lib/http';
 import { bookingLink } from '../../../lib/cal';
@@ -95,11 +95,12 @@ const line = (e: Event) => {
 ---
 
 <Crm title={lead.name}>
-  <p><a class="muted" href="/crm">← Pipeline</a></p>
+  <p>{lead.status === CHAT ? <a class="muted" href="/crm/list?status=chat">← Website chats</a> : <a class="muted" href="/crm">← Pipeline</a>}</p>
   <div class="crm-head" style="margin:8px 0 0">
     <h1>{lead.name}{lead.company && <span class="muted"> · {lead.company}</span>}</h1>
     <span class="chips">{lead.service && <span class="chip">{serviceName(lead.service)}</span>}{tagsOf(lead.tags).map((t) => <span class="chip">{t}</span>)}</span>
   </div>
+  {lead.status === CHAT && <p class="note">A website chat without a contact: it is not in the pipeline yet. Pick a stage to take it in.</p>}
   <form method="post" class="steps" aria-label="Deal stage">
     <input type="hidden" name="do" value="move" />
     {stages.map((s, i) => (
@@ -167,7 +168,7 @@ const line = (e: Event) => {
     <div class="grid">
       <div class="card">
         <h2>Tasks</h2>
-        {tasks.length === 0 && <p class="due" data-state="none">No tasks: the deal may get lost.</p>}
+        {tasks.length === 0 && lead.status !== CHAT && <p class="due" data-state="none">No tasks: the deal may get lost.</p>}
         {tasks.map((t) => {
           const d = due(t.due, t.time);
           return (

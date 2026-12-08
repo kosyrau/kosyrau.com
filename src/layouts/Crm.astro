@@ -17,9 +17,11 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 const dueNow = nav ? store.dueCount() : 0;
 const unread = nav ? store.unreadCount() : 0;
 const under = (...roots: string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
+const chats = path === '/crm/list' && Astro.url.searchParams.get('status') === 'chat';
 const links = [
   { url: '/crm/desk', label: 'Desk' },
-  { url: '/crm', label: 'Pipeline', on: path === '/crm' || under('/crm/list', '/crm/lead'), badge: unread, hint: 'Deals with an unread client message' },
+  { url: '/crm', label: 'Pipeline', on: !chats && (path === '/crm' || under('/crm/list', '/crm/lead')), badge: unread, hint: 'Deals with an unread client message' },
+  { url: '/crm/list?status=chat', label: 'Chats', on: chats },
   { url: '/crm/tasks', label: 'Tasks', badge: dueNow, hint: 'Tasks due today and overdue' },
   { url: '/crm/clients', label: 'Contacts' },
   { url: '/crm/stats', label: 'Analytics' },

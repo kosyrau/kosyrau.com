@@ -12,7 +12,7 @@
     "astro": "astro",
     "check": "astro check",
     "test": "node --test src/lib/*.test.ts && node scripts/art.mjs --test && node scripts/blog-art.mjs --test && node scripts/logo.mjs --test && node scripts/draw.mjs --test",
-    "start": "node ./dist/server/entry.mjs"
+    "start": "node scripts/start.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

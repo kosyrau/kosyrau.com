@@ -1,7 +1,11 @@
 // The one CRM store of the running server, plus what the pages and API routes share: labels, channels and automation.
 import { createHmac, randomUUID } from 'node:crypto';
+import { readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, IMAP_HOST } from 'astro:env/server';
-import { createStore, day, type Filter, type Lead, type Rule, type Task, type Field } from './db';
+import { createStore, day, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram } from './inbox';
@@ -71,12 +75,13 @@ export const fill = (text: string, l: Lead) =>
 const mail: MailCfg | undefined = MAIL_USER && MAIL_PASS ? { user: MAIL_USER, pass: MAIL_PASS, smtp: SMTP_HOST, port: SMTP_PORT, send: SMTP_USER && SMTP_PASS ? { user: SMTP_USER, pass: SMTP_PASS } : undefined, imap: IMAP_HOST, from: MAIL_FROM || `${site.name} <${MAIL_USER}>` } : undefined;
 export const channels = { mail: !!mail, tg: !!TELEGRAM_BOT_TOKEN, hook: !!LEAD_WEBHOOK_URL };
 
+/** A call to the bot's API; a form body carries a file. */
 async function tg(method: string, body: object) {
+  const file = body instanceof FormData;
   const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10_000),
+    ...(file ? { body } : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+    signal: AbortSignal.timeout(file ? 60_000 : 10_000),
   });
   const data = (await res.json()) as { ok: boolean; result?: { username?: string }; description?: string };
   if (!data.ok) throw new Error(data.description ?? `Telegram ${res.status}`);
@@ -182,6 +187,8 @@ export async function move(id: number, status: string, reason = '') {
 /** A deal that came from outside the CRM (site form, payment): the first stage's rules run and the owner hears about it. */
 export function arrived(id: number, what: string) {
   const l = store.lead(id)!;
+  // a website chat without a contact is not a request yet: it waits in the chats list, and the owner hears when it gets a contact
+  if (l.status === CHAT) return;
   void runRules();
   void alertOwner(`${what} · ${[l.name, l.company].filter(Boolean).join(', ')}${l.message && `\n${l.message}`}`, `/crm/lead/${id}`);
 }
@@ -208,9 +215,36 @@ function digest() {
   if (n) void alertOwner(`Tasks due today and overdue: ${n}`, '/crm/tasks');
 }
 
-// shortcut: the timers start with the first server-rendered request after a restart (static pages do not load this module);
-// move them to a worker process if idle rules and the inbox must run while nobody opens /crm, /api or /checkout.
+/**
+ * once a night after 3:00: a copy of the whole database, gzipped, to the alerts chat. The way back if the server's disk is lost;
+ * it holds every contact and letter, so it goes only to the owner's own chat.
+ */
+async function backup() {
+  const today = day();
+  const chat = store.kv('tg_owner');
+  if (new Date().getHours() < 3 || !TELEGRAM_BOT_TOKEN || !chat || store.kv('backup') === today) return;
+  // one try a night: a failure is reported, not repeated every ten minutes
+  store.setKv('backup', today);
+  const file = join(tmpdir(), `crm-${randomUUID()}.db`);
+  try {
+    store.backup(file);
+    const form = new FormData();
+    form.set('chat_id', chat);
+    form.set('caption', `CRM backup · ${today}. To restore: stop the app, unzip this file to ${CRM_DB_PATH} and delete the -wal and -shm files next to it.`);
+    // shortcut: a bot can send files up to 50 MB; move the copy to object storage once the zipped database nears that
+    form.set('document', new Blob([gzipSync(readFileSync(file))]), `crm-${today}.db.gz`);
+    await tg('sendDocument', form);
+  } catch (err) {
+    console.error('[backup]', String(err));
+    void alertOwner(`CRM backup failed: ${err instanceof Error ? err.message : String(err)}`);
+  } finally {
+    rmSync(file, { force: true });
+  }
+}
+
+// The timers start when this module loads: on the first server-rendered request, which scripts/start.mjs makes
+// (/api/health) as soon as the server is up.
 const g = globalThis as { crmTimers?: NodeJS.Timeout[] };
 g.crmTimers?.forEach(clearInterval); // dev: a reloaded module must not leave the old timers running
-g.crmTimers = [setInterval(() => (void runRules(), digest()), 600_000), setInterval(pullMail, 120_000)];
+g.crmTimers = [setInterval(() => (void runRules(), digest(), void backup()), 600_000), setInterval(pullMail, 120_000)];
 g.crmTimers.forEach((t) => t.unref());

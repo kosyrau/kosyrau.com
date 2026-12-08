@@ -219,6 +219,62 @@ test('crm rules run once per stay in a stage, on entry or after idle days', asyn
   assert.equal(crm.rules().length, 1, 'rules of a deleted stage and moves into it are gone');
 });
 
+test('a reminder to the client waits while the client has the last word; giving up says why', async () => {
+  const crm = createStore(':memory:');
+  for (const r of crm.rules()) crm.deleteRule(r.id);
+  crm.addRule({ stage: 'new', days: 3, action: 'mail', arg: '1', due: 1 });
+  crm.addRule({ stage: 'new', days: 3, action: 'task', arg: 'Check in', due: 0 });
+  crm.addRule({ stage: 'new', days: 7, action: 'move', arg: 'lost', due: 1 });
+  const id = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
+  crm.say(id, 'mail_out', 'Here is the quote');
+  crm.say(id, 'mail_in', 'Thanks, one question');
+  const later = (days: number) => new Date(Date.now() + days * 86_400_000);
+  sent.length = 0;
+  await crm.runRules(send, later(4));
+  await crm.runRules(send, later(8));
+  assert.deepEqual(sent, [], 'no reminder to a client who is waiting for an answer');
+  assert.equal(crm.lead(id)!.status, 'new', 'nor is the deal given up');
+  assert.deepEqual(crm.tasks(id).map((t) => t.text), ['Check in'], 'the owner still gets the task');
+
+  crm.say(id, 'mail_out', 'The answer');
+  await crm.runRules(send, later(4));
+  assert.deepEqual(sent, ['mail:1:Ann'], 'once the owner has answered, the reminder goes');
+  await crm.runRules(send, later(8));
+  assert.deepEqual([crm.lead(id)!.status, crm.lead(id)!.lost_reason], ['lost', 'Automation: no activity for 7 days'], 'a deal the rules give up on says why');
+});
+
+test('crm takes a copy of itself while it works', () => {
+  const crm = createStore(':memory:');
+  crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
+  const file = join(mkdtempSync(join(tmpdir(), 'crm-')), "it's.db");
+  crm.backup(file);
+  assert.deepEqual(createStore(file).clients().map((c) => c.email), ['ann@example.com']);
+});
+
+test('crm moves website chats without a contact out of the first stage', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'crm-')), 'crm.db');
+  createStore(file);
+  const db = new DatabaseSync(file);
+  // what a release before the chats list left: every dialog a deal in the first stage, with the task its rule gave it
+  db.exec(`
+    PRAGMA user_version = 3;
+    INSERT INTO clients (id, email, name, phone, company, created_at) VALUES
+      (1, NULL, 'Chat visitor', '', '', '2026-12-01'), (2, 'bob@example.com', 'Bob', '', '', '2026-12-01'), (3, NULL, 'Chat visitor', '', '', '2026-12-01'), (4, NULL, 'Eve', '+1 555', '', '2026-12-01');
+    INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
+      (1, 1, '2026-12-01', '2026-12-01', 'chat', 'new'), (2, 2, '2026-12-01', '2026-12-01', 'chat', 'new'), (3, 3, '2026-12-01', '2026-12-01', 'chat', 'lost'), (4, 4, '2026-12-01', '2026-12-01', 'chat', 'new');
+    INSERT INTO stage_log (lead_id, stage, at) VALUES (1, 'new', '2026-12-01'), (2, 'new', '2026-12-01'), (3, 'lost', '2026-12-01'), (4, 'new', '2026-12-01');
+    INSERT INTO tasks (lead_id, due, text) VALUES (1, '2026-12-02', 'Contact the client'), (1, '2026-12-03', 'Ask what bot they need'), (2, '2026-12-02', 'Contact the client');
+  `);
+  db.close();
+  const crm = createStore(file);
+  assert.deepEqual([1, 2, 3, 4].map((id) => crm.lead(id)!.status), ['chat', 'new', 'lost', 'new'], 'only a nameless chat in the first stage moves; a closed one and one with a phone stay');
+  assert.deepEqual([crm.tasks(1).map((t) => t.text), crm.tasks(2).length], [['Ask what bot they need'], 1], "a rule's task closes, one added by hand stays");
+  assert.deepEqual(crm.leads().map((l) => l.id).sort(), [2, 3, 4], 'chats are not in the pipeline');
+  assert.deepEqual(crm.leads({ status: 'chat' }).map((l) => l.id), [1]);
+  assert.deepEqual([crm.stats().total, crm.stats().chats, crm.report().kpi.created], [3, 1, 3]);
+  assert.deepEqual(crm.clients().map((c) => c.name).sort(), ['Bob', 'Chat visitor', 'Eve'], 'a contact with only a chat is not listed');
+});
+
 test('crm upgrades a database of the first release without losing data', async () => {
   const file = join(mkdtempSync(join(tmpdir(), 'crm-')), 'crm.db');
   const v1 = new DatabaseSync(file);
@@ -264,7 +320,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
     UPDATE stages SET name = CASE key WHEN 'new' THEN 'Новая заявка' WHEN 'contacted' THEN 'Звонок' WHEN 'proposal' THEN 'Предложение' WHEN 'won' THEN 'Сделка' ELSE 'Отказ' END;
     UPDATE rules SET arg = 'Связаться с клиентом' WHERE stage = 'new';
     INSERT INTO clients VALUES (1, NULL, 'Посетитель чата', '', '', '2026-12-01T10:00:00.000Z', NULL), (2, NULL, 'Боб', '', '', '2026-12-01T10:00:00.000Z', NULL);
-    INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES (1, 1, '2026-12-01', '2026-12-01', 'chat', 'new');
+    INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES (1, 1, '2026-12-01', '2026-12-01', 'form', 'new');
     INSERT INTO tasks (lead_id, due, text) VALUES (1, '2026-12-02', 'Связаться с клиентом'), (1, '2026-12-03', 'Позвонить');
     INSERT INTO events (lead_id, at, kind, text) VALUES
       (1, '1', 'status', 'Новая заявка → Сделка'), (1, '2', 'status', 'Звонок → Отказ · Сделка сорвалась'), (1, '3', 'status', 'Сделка закрыта → Предложение'),
