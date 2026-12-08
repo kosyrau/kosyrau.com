@@ -541,11 +541,9 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 .byline dt { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .byline dd { margin: 0; }
 .byline dd::before, .tree li::before { content: '└'; font-family: var(--mono); color: var(--line-2); margin-right: 0.6em; }
-/* the contents read as a file tree: ├ for a branch with more below it, └ for the last, the sections numbered */
-.toc nav .tree li:not(:last-child)::before, .toc-mini .tree li:not(:last-child)::before { content: '├'; }
-.toc nav .tree, .toc-mini .tree { counter-reset: sec; }
-.toc nav .tree > li > a, .toc-mini .tree > li > a { display: grid; grid-template-columns: 2.1em 1fr; align-items: baseline; }
-.toc nav .tree > li > a::before, .toc-mini .tree > li > a::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); font: 500 0.75em/1 var(--mono); letter-spacing: 0.04em; color: var(--muted); }
+@property --mark { syntax: '<length>'; inherits: false; initial-value: 0px; }
+/* the contents: plain titles, subsections indented, no tree marks (the share links keep theirs) */
+:is(.toc nav, .toc-mini) .tree li::before { content: none; }
 
 /* an article: beside the text on a wide screen a sticky column with its title, the contents as a tree (the
    section being read stands out), how much is read, and the share links; on a narrow one the column dissolves,
@@ -567,13 +565,19 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 .tree li::before { flex: none; }
 .tree a, .tree button { flex: 1; min-width: 0; padding: 4px 8px; border-radius: var(--r-s); color: var(--muted); line-height: 1.35; text-decoration: none; text-align: left; font: inherit; background: none; border: 0; cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .tree button[data-done-on] { color: var(--text); }
-.tree a:hover, .tree button:hover { color: var(--text); background: var(--surface); }
+.tree a:hover, .tree button:hover { color: var(--text); }
+/* the section being read stays bright and the rest fade back, as the blog list does on hover; its branch is inked */
+.toc nav a, .toc-mini a { transition: color 0.2s, opacity 0.25s var(--out); }
+:is(.toc nav, .toc-mini):has([aria-current]) a { opacity: 0.45; }
+:is(.toc nav, .toc-mini) li:has(ol [aria-current]) > a { opacity: 0.75; }
+:is(.toc nav, .toc-mini) a:is([aria-current], :hover, :focus-visible) { opacity: 1; color: var(--text); }
+:is(.toc nav, .toc-mini) li:has(> a[aria-current])::before, :is(.toc nav, .toc-mini) a[aria-current]::before { color: var(--ink); }
 /* the section being read: ink on a pale plate, with an ink tick, so it shows in light and dark alike */
 
-/* how much is read: an engraver's hatch, dense where read and faint ahead */
+/* how much is read: a fine ink line over a faint one */
 .meter { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.bar { flex: 1; height: 12px; position: relative; background: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 4px); outline: 1px solid var(--line); }
-.bar i { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 3.5px); transform-origin: 0 0; scale: var(--read, 0) 1; }
+.bar { flex: 1; height: 2px; position: relative; background: var(--line); }
+.bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 0; scale: var(--read, 0) 1; }
 .pct { font: 600 0.875rem/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
 /* the narrow screen's bar under the header: the section being read and the percent, a hatched line for the
    reading along its foot, and the contents dropping down from it */
@@ -585,9 +589,8 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 .toc-mini summary::after { content: '▾'; color: var(--muted); transition: rotate 0.2s; }
 .toc-mini[open] summary::after { rotate: 180deg; }
 .toc-mini-now { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.toc-mini-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 3.5px); transform-origin: 0 0; scale: var(--read, 0) 1; }
-.toc-mini > ol { max-height: 60dvh; overflow-y: auto; padding: 4px var(--gutter) 16px; border-top: 1px solid var(--line); }
-.toc-mini a[aria-current] { color: var(--text); font-weight: 600; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
+.toc-mini-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform-origin: 0 0; scale: var(--read, 0) 1; }
+.toc-mini > ol { max-height: 60dvh; overflow-y: auto; padding: 8px var(--gutter) 16px calc(var(--gutter) - 8px); border-top: 1px solid var(--line); }
 .toc-mini li > ol { display: none; }
 .toc-mini li:has([aria-current]) > ol { display: block; }
 a.pill { text-decoration: none; transition: color 0.2s, border-color 0.2s; }
@@ -599,12 +602,12 @@ a.pill:hover { color: var(--text); border-color: var(--ink); }
   .toc > nav, .toc > .share { order: 0; }
   /* a long contents scrolls inside itself, so the progress and the share links stay in view */
   .toc > nav { min-height: 0; display: flex; flex-direction: column; }
-  .toc > nav > ol { min-height: 0; overflow-y: auto; mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent); padding-block: 6px; }
+  /* a long contents scrolls inside itself; down its left side runs a rule, inked from the top down to the end
+     of the section being read (--mark, set by the article page's script; a background, so it scrolls with the list) */
+  .toc > nav > ol { min-height: 0; overflow-y: auto; padding: 2px 0 2px 16px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 3px var(--mark) no-repeat local, linear-gradient(var(--line-2), var(--line-2)) 1px 0 / 1px 100% no-repeat local; transition: --mark 0.35s var(--out); mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent); }
   .toc-title { display: block; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
   .toc > .progress { display: block; }
   .toc nav li:has([aria-current]) > ol { display: block; }
-  /* the section being read: ink on a pale plate, with an ink tick, so it shows in light and dark alike */
-  .toc nav a[aria-current] { color: var(--text); font-weight: 600; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
 }
 .video { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: var(--r-m); background: var(--surface); margin-bottom: 32px; }
 

@@ -184,12 +184,16 @@ const ld = [
     const hash = own[i]?.hash;
     links.forEach((a) => (a.hash === hash ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
     if (now) now.textContent = own[i]?.textContent ?? label;
-    // keep the section being read in view when the contents scroll inside the sticky column
     const a = own[i];
-    if (a && list && list.scrollHeight > list.clientHeight) list.scrollTop += a.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
+    if (!a || !list) return list?.style.setProperty('--mark', '0px');
+    // the rule beside the contents is inked down to the end of the section being read
+    const box = list.getBoundingClientRect();
+    list.style.setProperty('--mark', `${Math.round(a.getBoundingClientRect().bottom - box.top + list.scrollTop)}px`);
+    // and that section is kept in view when the contents scroll inside the sticky column
+    if (list.scrollHeight > list.clientHeight) list.scrollTop += a.getBoundingClientRect().top - box.top - list.clientHeight / 3;
   };
   addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
+  addEventListener('resize', () => { last = -2; mark(); });
   mark();
   // a chosen section closes the bar's contents; so does a tap outside them
   mini?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) mini.open = false; });
