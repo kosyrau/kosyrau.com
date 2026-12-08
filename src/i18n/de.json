@@ -307,7 +307,17 @@
       "prototype": "Prototyp"
     },
     "back": "Alle Projekte ansehen",
-    "next": "Ähnliches Projekt besprechen"
+    "next": "Ähnliches Projekt besprechen",
+    "did": "Was ich gemacht habe",
+    "direction": "Bereich",
+    "links": "Links",
+    "how": "So läuft ein solches Projekt",
+    "howSub": "Die Leistung, zu der diese Arbeit gehört: Preis, Dauer und die Schritte des Frameworks, die sie abdeckt.",
+    "service": "Zur Leistung",
+    "written": "Artikel zu diesem Projekt",
+    "more": "Ähnliche Projekte",
+    "prev": "Vorheriges Projekt",
+    "nextCase": "Nächstes Projekt"
   },
   "projects": {
     "accountant-ai": {

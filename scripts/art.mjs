@@ -7,7 +7,7 @@
 //
 //   node scripts/art.mjs <in> <out.webp> [--cells 400] [--dot 4] [--contrast 1.15] [--gamma 1] [--invert]
 //   node scripts/art.mjs <in> <out.webp> --line [--width 1600] [--contrast 1.6] [--blank x,y,w,h] [--around] [--close 6]
-//   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60]
+//   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60] [--opaque]
 //   node scripts/art.mjs <in> <out.webp> --cut [--box x,y,w,h] [--width 200]
 //   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h [--quality 82] [--mend cx,cy,x1,y1,x2,y2,...]
 //   node scripts/art.mjs --test
@@ -18,6 +18,7 @@
 // --line    no dots: an engraving or line drawing keeps its own lines; its paper is cleaned to pure white
 // --screen  a halftone: round dots --period pixels apart that grow with the tone until they join, so a
 //           photograph keeps its whole range (a portrait: cut the figure onto white paper first, then --around)
+// --opaque  the whole picture is body, no empty paper (a screenshot of a website: at night it is one lit page)
 // --fade    from this % of its height down, the print dissolves into the page, ink and body alike (a bust
 //           that the photograph cuts at the chest ends softly instead of on a straight line)
 // --blank   with --line: this box of the output is left as empty paper (its subject moves, see --cut)
@@ -198,10 +199,11 @@ if (process.argv.includes('--test')) {
     const W = info.width * (own ? 1 : dot), H = info.height * (own ? 1 : dot);
     // the body, its edge softened by a pixel; every pixel that holds ink stays whole, so the day print is untouched
     const body = await sharp(Buffer.from(matte(grey, W, H, arg('close', 6), process.argv.includes('--around'))), { raw: { width: W, height: H, channels: 1 } }).blur(0.8).toColourspace('b-w').raw().toBuffer();
+    const opaque = process.argv.includes('--opaque');
     const both = Buffer.alloc(W * H * 2), fade = (H * arg('fade', 100)) / 100; // the row where the print starts to dissolve
     for (let i = 0; i < W * H; i++) {
       const t = Math.min(1, (H - ((i / W) | 0)) / (H - fade || 1)); // 1 above that row, 0 at the bottom edge; eased, so neither end shows as a line
-      (both[i * 2] = grey[i]), (both[i * 2 + 1] = (grey[i] < 232 ? 255 : body[i]) * t * t * (3 - 2 * t));
+      (both[i * 2] = grey[i]), (both[i * 2 + 1] = opaque ? 255 : (grey[i] < 232 ? 255 : body[i]) * t * t * (3 - 2 * t));
     }
     // lossless: this is the master in src/assets/art, the site's <Picture> makes the sizes and formats from it
     await sharp(both, { raw: { width: W, height: H, channels: 2 } }).webp({ lossless: true, effort: 6 }).toFile(out);

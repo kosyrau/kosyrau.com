@@ -307,7 +307,17 @@
       "prototype": "Prototype"
     },
     "back": "Voir tous les projets",
-    "next": "Discuter d'un projet similaire"
+    "next": "Discuter d'un projet similaire",
+    "did": "Ce que j’ai fait",
+    "direction": "Domaine",
+    "links": "Liens",
+    "how": "Le déroulement d’un tel projet",
+    "howSub": "Le service dont relève ce travail : son prix, sa durée et les étapes de la méthode qu’il couvre.",
+    "service": "Voir le service",
+    "written": "Articles sur ce projet",
+    "more": "Projets similaires",
+    "prev": "Projet précédent",
+    "nextCase": "Projet suivant"
   },
   "projects": {
     "accountant-ai": {
