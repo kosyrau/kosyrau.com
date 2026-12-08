@@ -8,7 +8,7 @@ import { CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS
 import { createStore, day, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
-import { onMail, onTelegram } from './inbox';
+import { onMail, onTelegram, onOwner, dealButtons, today, type Button } from './inbox';
 import { bookingLink } from './cal';
 import { settings } from './assistant';
 import { site } from '../data/site';
@@ -98,19 +98,47 @@ export function tgOwnerLink() {
   if (!store.kv('tg_code')) store.setKv('tg_code', randomUUID().replaceAll('-', ''));
   return `https://t.me/${store.kv('tg_bot')}?start=owner-${store.kv('tg_code')}`;
 }
-/** Points the bot at this site: Telegram will POST every message to /api/tg. */
+/** what the webhook asks Telegram for; a bot connected with less is connected again when the server starts */
+const UPDATES = ['message', 'callback_query'];
+/** Points the bot at this site: Telegram will POST every message and every button press to /api/tg. */
 export async function tgConnect(origin: string) {
   const me = await tg('getMe', {});
-  await tg('setWebhook', { url: `${origin}/api/tg`, secret_token: tgSecret(), allowed_updates: ['message'] });
+  await tg('setWebhook', { url: `${origin}/api/tg`, secret_token: tgSecret(), allowed_updates: UPDATES });
   store.setKv('tg_bot', me?.username ?? '');
+  store.setKv('tg_updates', UPDATES.join());
+}
+if (TELEGRAM_BOT_TOKEN && store.kv('tg_bot') && store.kv('tg_updates') !== UPDATES.join())
+  tgConnect(import.meta.env.SITE).catch((err) => console.error('[telegram] webhook not updated:', String(err)));
+
+/** Where Telegram delivers the bot's updates, and its last failure there: why nothing may be arriving. */
+export async function tgDelivery() {
+  try {
+    const r = (await tg('getWebhookInfo', {})) as { url?: string; last_error_message?: string; last_error_date?: number };
+    return { url: r.url ?? '', error: r.last_error_message ?? '', at: r.last_error_date ? new Date(r.last_error_date * 1000) : undefined };
+  } catch (err) {
+    return { url: '', error: `Telegram did not answer: ${err instanceof Error ? err.message : String(err)}`, at: undefined };
+  }
 }
 
-/** A notice to the owner's Telegram chat, with a link into the CRM. false when the bot or the chat is not set up, or Telegram refused. */
-export async function alertOwner(text: string, path = '') {
+/** Telegram's form of the buttons under a message */
+const keyboard = (rows: Button[][]) =>
+  rows.length ? { inline_keyboard: rows.map((r) => r.map((b) => ('url' in b ? { text: b.text, url: b.url } : { text: b.text, callback_data: b.data }))) } : undefined;
+
+/**
+ * A notice to the owner's Telegram chat, with a link into the CRM. One about a deal gets its buttons, and a reply to it
+ * goes to the client. false when the bot or the chat is not set up, or Telegram refused.
+ */
+export async function alertOwner(text: string, path = '', buttons?: Button[][]) {
   const chat = store.kv('tg_owner');
   if (!TELEGRAM_BOT_TOKEN || !chat) return false;
+  const deal = Number(/^\/crm\/lead\/(\d+)$/.exec(path)?.[1]);
   try {
-    await tg('sendMessage', { chat_id: chat, text: `${text.slice(0, 3500)}${path && `\n${import.meta.env.SITE}${path}`}`, link_preview_options: { is_disabled: true } });
+    await tg('sendMessage', {
+      chat_id: chat,
+      text: `${text.slice(0, 3500)}${deal ? '\n↩ Reply to this message to write to the client.' : ''}${path && `\n${import.meta.env.SITE}${path}`}`,
+      link_preview_options: { is_disabled: true },
+      reply_markup: keyboard(buttons ?? (deal ? dealButtons(store, deal, import.meta.env.SITE) : [])),
+    });
     return true;
   } catch (err) {
     console.error('[telegram] notice not sent:', String(err));
@@ -133,12 +161,78 @@ export async function tgTo(l: Lead, text: string) {
   store.say(l.id, 'tg_out', text);
 }
 
-type TgUpdate = { message?: { chat?: { id: number; type: string }; from?: { first_name?: string; last_name?: string; username?: string; language_code?: string }; text?: string; caption?: string } };
-/** One update from Telegram's webhook: into the deal's feed, an answer to the sender, a notice to the owner. */
+type TgButton = { text: string; url?: string; callback_data?: string };
+type TgUpdate = {
+  message?: {
+    chat?: { id: number; type: string };
+    from?: { first_name?: string; last_name?: string; username?: string; language_code?: string };
+    text?: string;
+    caption?: string;
+    reply_to_message?: { text?: string; caption?: string };
+  };
+  callback_query?: { id: string; data?: string; message?: { message_id: number; chat: { id: number }; text?: string; reply_markup?: { inline_keyboard: TgButton[][] } } };
+};
+
+/** What the owner writes in the alerts chat: a reply to an alert goes to that client, commands answer there. */
+async function ownerSays(chat: string, text: string, to?: { text?: string; caption?: string }) {
+  const r = onOwner(store, { text, replyTo: to && (to.text ?? to.caption ?? '') }, import.meta.env.SITE);
+  let reply = r.reply;
+  if (r.send) {
+    const l = store.lead(r.send.lead)!;
+    try {
+      if (r.send.via === 'tg') await tgTo(l, r.send.text);
+      else await mailTo(l, r.send.subject, r.send.text);
+      reply = `Sent to ${l.name} by ${r.send.via === 'tg' ? 'Telegram' : 'email'}.`;
+    } catch (err) {
+      reply = `Not sent: ${err instanceof Error ? err.message : String(err)}`;
+    }
+  }
+  await tg('sendMessage', { chat_id: chat, text: reply.slice(0, 4096), link_preview_options: { is_disabled: true }, reply_markup: keyboard(r.buttons ?? []) });
+}
+
+/** A press on a button in the alerts chat (dealButtons, today): the action, a short answer, and the message keeps a line of it. */
+async function ownerPressed(q: NonNullable<TgUpdate['callback_query']>) {
+  const msg = q.message;
+  // buttons live only in the owner's chat: a press from anywhere else does nothing
+  if (!msg || String(msg.chat.id) !== store.kv('tg_owner')) return;
+  const [kind, a, b] = (q.data ?? '').split(':');
+  const l = store.lead(Number(a));
+  let done = '';
+  let no = 'Nothing to do';
+  // a move only while it is still the deal's next step: an old alert must not reopen a deal closed since
+  const next = l && dealButtons(store, l.id, '').flat().some((x) => 'data' in x && x.data === q.data);
+  if (kind === 'mv' && l && !next) no = `${l.name} is no longer at that stage: open the deal`;
+  else if (kind === 'mv' && l) {
+    await move(l.id, b);
+    done = `${l.name}: moved to ${stageNames()[b]}`;
+  } else if (kind === 'tk' && l) {
+    store.addTask(l.id, 'Follow up', day(1));
+    done = `${l.name}: task for tomorrow`;
+  } else if (kind === 'dn') {
+    store.doneTask(Number(a));
+    done = 'Task done';
+  }
+  await tg('answerCallbackQuery', { callback_query_id: q.id, text: done || no });
+  if (!done) return;
+  // the pressed button goes, the others stay
+  const rows = (msg.reply_markup?.inline_keyboard ?? []).map((r) => r.filter((x) => x.callback_data !== q.data)).filter((r) => r.length);
+  await tg('editMessageText', {
+    chat_id: msg.chat.id,
+    message_id: msg.message_id,
+    text: `${msg.text ?? ''}\n✓ ${done}`.slice(0, 4096),
+    link_preview_options: { is_disabled: true },
+    reply_markup: rows.length ? { inline_keyboard: rows } : undefined,
+  });
+}
+
+/** One update from Telegram's webhook: a client's message into their deal's feed, or the owner's message or button press. */
 export async function telegramUpdate(u: TgUpdate) {
+  if (u.callback_query) return ownerPressed(u.callback_query);
   const m = u.message;
   if (!m?.chat || m.chat.type !== 'private') return;
   const text = m.text ?? m.caption;
+  const owner = store.kv('tg_owner');
+  if (owner && String(m.chat.id) === owner) return ownerSays(owner, text ?? '', m.reply_to_message);
   const lang = m.from?.language_code;
   const name = [m.from?.first_name, m.from?.last_name].filter(Boolean).join(' ') || m.from?.username || 'Telegram';
   const r = onTelegram(store, { chat: String(m.chat.id), name, lang, text: text ?? '[a file without text: the bot did not save it]' }, tgSign);
@@ -206,13 +300,13 @@ async function pullMail() {
     console.error('[mail] inbox not read:', String(err));
   }
 }
-/** once a day after 9:00: how many tasks wait today */
+/** once a day after 9:00: the day's tasks with their Done buttons, and who waits for an answer */
 function digest() {
-  const today = day();
-  if (new Date().getHours() < 9 || store.kv('digest') === today) return;
-  store.setKv('digest', today);
-  const n = store.dueCount();
-  if (n) void alertOwner(`Tasks due today and overdue: ${n}`, '/crm/tasks');
+  const date = day();
+  if (new Date().getHours() < 9 || store.kv('digest') === date) return;
+  store.setKv('digest', date);
+  const t = today(store, import.meta.env.SITE);
+  if (!t.empty) void alertOwner(t.text, '', t.buttons);
 }
 
 /**
@@ -220,19 +314,19 @@ function digest() {
  * it holds every contact and letter, so it goes only to the owner's own chat.
  */
 async function backup() {
-  const today = day();
+  const date = day();
   const chat = store.kv('tg_owner');
-  if (new Date().getHours() < 3 || !TELEGRAM_BOT_TOKEN || !chat || store.kv('backup') === today) return;
+  if (new Date().getHours() < 3 || !TELEGRAM_BOT_TOKEN || !chat || store.kv('backup') === date) return;
   // one try a night: a failure is reported, not repeated every ten minutes
-  store.setKv('backup', today);
+  store.setKv('backup', date);
   const file = join(tmpdir(), `crm-${randomUUID()}.db`);
   try {
     store.backup(file);
     const form = new FormData();
     form.set('chat_id', chat);
-    form.set('caption', `CRM backup · ${today}. To restore: stop the app, unzip this file to ${CRM_DB_PATH} and delete the -wal and -shm files next to it.`);
+    form.set('caption', `CRM backup · ${date}. To restore: stop the app, unzip this file to ${CRM_DB_PATH} and delete the -wal and -shm files next to it.`);
     // shortcut: a bot can send files up to 50 MB; move the copy to object storage once the zipped database nears that
-    form.set('document', new Blob([gzipSync(readFileSync(file))]), `crm-${today}.db.gz`);
+    form.set('document', new Blob([gzipSync(readFileSync(file))]), `crm-${date}.db.gz`);
     await tg('sendDocument', form);
   } catch (err) {
     console.error('[backup]', String(err));

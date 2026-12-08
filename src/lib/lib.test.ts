@@ -9,7 +9,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createStore, day } from './db.ts';
-import { onTelegram, onMail, reply, plainOf } from './inbox.ts';
+import { onTelegram, onMail, reply, plainOf, onOwner, alertDeal, dealButtons, today } from './inbox.ts';
 import { sendMail } from './mail.ts';
 import { issue, valid, same } from './auth.ts';
 
@@ -355,7 +355,6 @@ test('incoming Telegram messages and letters find their deal', () => {
   assert.equal(say('7', '/start owner-wrong').reply, 'Hi! Write your question here and Vitali will reply in this chat.');
   assert.match(say('7', '/start owner-abc').reply!, /CRM alerts/);
   assert.deepEqual([crm.kv('tg_owner'), crm.kv('tg_code')], ['7', '']);
-  assert.equal(say('7', 'hello').lead, undefined, 'the owner writing to the bot is not a client');
 
   // a contact opens their link; a forged one is just a greeting
   assert.equal(say('42', `/start c${client}-forged`).lead, undefined);
@@ -379,6 +378,51 @@ test('incoming Telegram messages and letters find their deal', () => {
   assert.equal(won < open, true);
   assert.equal(reply('Да, подходит\n\nпн, 7 дек. 2026 г. в 10:00, Vitali <v@kosyrau.com>:\n> Привет'), 'Да, подходит');
   assert.equal(reply('> only a quote'), '> only a quote', 'nothing above the quote: keep the text');
+});
+
+test('the alerts chat: a reply to an alert reaches the client, buttons and commands act on deals', () => {
+  const crm = createStore(':memory:');
+  const base = 'https://example.com';
+  const tg = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'telegram', tg: '42', company: 'Acme' });
+  const mail = crm.addLead({ name: 'Bob', email: 'bob@example.com', source: 'form' });
+  const nobody = crm.addLead({ name: 'Cy', source: 'manual' });
+  const alert = (id: number, text = 'New request') => `${text}\n↩ Reply to this message to write to the client.\n${base}/crm/lead/${id}`;
+
+  // the deal is the alert's last line, even after lines of what was done; a link the client typed does not count
+  assert.equal(alertDeal(alert(tg, `Telegram · Ann: see ${base}/crm/lead/${mail}`)), tg);
+  assert.equal(alertDeal(`${alert(tg)}\n✓ Ann: moved to In progress`), tg);
+  assert.equal(alertDeal(`Tasks for today: 1\n\n${base}/crm/desk`), undefined);
+  assert.equal(alertDeal(onOwner(crm, { text: '/find example.com' }, base).reply), undefined, 'a reply to a list of deals goes to nobody');
+
+  // a reply goes by the way the client last wrote, with the letter's subject
+  assert.deepEqual(onOwner(crm, { text: 'Friday works', replyTo: alert(tg) }, base).send, { lead: tg, via: 'tg', subject: 'Your request', text: 'Friday works' });
+  crm.say(tg, 'mail_in', 'About the quote', 'Quote');
+  assert.deepEqual(onOwner(crm, { text: 'Sure', replyTo: alert(tg) }, base).send, { lead: tg, via: 'mail', subject: 'Re: Quote', text: 'Sure' });
+  assert.equal(onOwner(crm, { text: 'Hi', replyTo: alert(mail) }, base).send?.via, 'mail');
+  assert.deepEqual([onOwner(crm, { text: 'Hi', replyTo: alert(nobody) }, base).send, onOwner(crm, { text: 'Hi', replyTo: alert(nobody) }, base).reply], [undefined, 'Cy has no Telegram or email yet: nothing to send to. The message was not saved.']);
+  assert.equal(onOwner(crm, { text: 'Hi', replyTo: 'Tasks for today: 1' }, base).send, undefined, 'a reply to a message about no deal sends nothing');
+
+  // /note writes to the deal; /find; anything else is the help
+  assert.equal(onOwner(crm, { text: '/note asked for a discount', replyTo: alert(mail) }, base).reply, 'Note added to Bob.');
+  assert.deepEqual([crm.events(mail)[0].kind, crm.events(mail)[0].text], ['note', 'asked for a discount']);
+  assert.match(onOwner(crm, { text: '/find acme' }, base).reply, /^• Ann, Acme · New request · https:\/\/example\.com\/crm\/lead\/\d+$/);
+  assert.match(onOwner(crm, { text: 'hello' }, base).reply, /^This is your CRM alerts chat/);
+
+  // buttons: open, a task, the next open stage; none to a closing stage; a chat's next stage is the first one
+  assert.deepEqual(dealButtons(crm, mail, base), [[{ text: 'Open', url: `${base}/crm/lead/${mail}` }, { text: 'Task for tomorrow', data: `tk:${mail}` }, { text: '→ In progress', data: `mv:${mail}:contacted` }]]);
+  crm.move(mail, 'proposal');
+  assert.equal(dealButtons(crm, mail, base)[0].length, 2, 'no one-tap win');
+  const chat = crm.addLead({ name: 'Chat visitor', source: 'chat', status: 'chat' });
+  assert.deepEqual(dealButtons(crm, chat, base)[0][2], { text: '→ New request', data: `mv:${chat}:new` });
+
+  // the day: tasks due with their Done buttons, and who waits for an answer
+  crm.addTask(nobody, 'Call back', day(-1), 'call', '10:00');
+  const t = today(crm, base);
+  assert.equal(t.empty, false);
+  assert.match(t.text, /^Tasks for today: \d+\n1\. Overdue · 10:00 Call back · Cy/);
+  assert.match(t.text, /Awaiting your answer: 1\n• Ann, Acme/);
+  assert.deepEqual(t.buttons, [[{ text: '✓ 1. Call back', data: `dn:${crm.tasks(nobody)[0].id}` }]]);
+  assert.deepEqual(onOwner(crm, { text: '/today' }, base).buttons, t.buttons);
 });
 
 test('a letter that came as HTML only is read as text', () => {

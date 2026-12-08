@@ -1,5 +1,6 @@
-// What comes into the CRM from outside: Telegram messages and letters. No network here: the caller sends the replies.
-import type { Store } from './db';
+// What comes into the CRM from outside: Telegram messages and letters, and what the owner writes or presses in the
+// alerts chat. No network here: the caller sends the replies.
+import { day, isClosed, type Store } from './db.ts';
 
 export type TgMessage = { chat: string; name: string; text: string; lang?: string };
 
@@ -11,7 +12,8 @@ const texts = {
 
 /**
  * One message to the bot. Returns what to answer the sender, what to tell the owner and the deal it concerns.
- *   /start owner-<code>   the owner's chat for CRM notices (the one-time code is shown in the CRM settings)
+ *   /start owner-<code>   the owner's chat for CRM notices (the one-time code is shown in the CRM settings); the owner's
+ *                         messages after that go to onOwner
  *   /start c<id>-<sig>    a contact opened their personal link: the chat is bound to that contact
  *   anything else         goes to the feed of the sender's deal; an unknown sender becomes a new deal
  */
@@ -24,9 +26,8 @@ export function onTelegram(store: Store, m: TgMessage, sign: (client: number) =>
   if (code && arg === `owner-${code}`) {
     store.setKv('tg_owner', m.chat);
     store.setKv('tg_code', ''); // the link works once
-    return { reply: 'Done: CRM alerts will come to this chat.' };
+    return { reply: `Done: CRM alerts will come to this chat.\n\n${HELP}` };
   }
-  if (m.chat === store.kv('tg_owner')) return { reply: 'This is the CRM alerts chat. Reply to clients from the deal page.' };
 
   const [, id, sig] = /^c(\d+)-(\w+)$/.exec(arg) ?? [];
   if (id && sig === sign(Number(id)) && store.linkTg(Number(id), m.chat)) {
@@ -87,4 +88,93 @@ export function onMail(store: Store, m: { from: string; subject: string; text: s
   const lead = store.dealOf('email', m.from);
   if (lead) store.say(lead, 'mail_in', reply(m.text), m.subject.slice(0, 300));
   return lead;
+}
+
+// ── the owner's alerts chat ───────────────────────────────────────────────
+/** A button under a message in the alerts chat: a link, or an action the bot runs (callback data, at most 64 bytes). */
+export type Button = { text: string; url: string } | { text: string; data: string };
+
+const HELP = [
+  'This is your CRM alerts chat.',
+  '• Reply to an alert to write to that client: by Telegram or email, the way they last wrote.',
+  '• Reply to an alert with /note and text to add a note to the deal.',
+  '• /today: tasks for today and who is waiting for your answer.',
+  '• /find and a name, email or company: find a deal.',
+].join('\n');
+
+/**
+ * The deal an alert is about: the alert's last line is that deal's link alone (lines of what was done since then aside).
+ * Lists (/find, /today) end their lines with links too, but never with a bare one: a reply to a list goes to nobody.
+ */
+export const alertDeal = (text = '') => Number(/^https?:\/\/\S+\/crm\/lead\/(\d+)$/.exec(text.split('\n').filter((l) => !l.startsWith('✓ ')).at(-1)?.trim() ?? '')?.[1]) || undefined;
+
+/** Under an alert about a deal: open it, a task for tomorrow, the next open stage (never a closing one in one tap). */
+export function dealButtons(store: Store, id: number, base: string): Button[][] {
+  const l = store.lead(id);
+  if (!l) return [];
+  const stages = store.stages();
+  // a website chat is before the first stage: its next stage is the first one
+  const next = isClosed(l.status) ? undefined : stages[stages.findIndex((s) => s.key === l.status) + 1];
+  return [[
+    { text: 'Open', url: `${base}/crm/lead/${id}` },
+    { text: 'Task for tomorrow', data: `tk:${id}` },
+    ...(next && !isClosed(next.key) ? [{ text: `→ ${next.name}`, data: `mv:${id}:${next.key}` }] : []),
+  ]];
+}
+
+/** The owner's day: tasks due today or overdue, each with a Done button, and the deals whose client waits for an answer. */
+export function today(store: Store, base: string) {
+  const now = day();
+  const due = store.tasks().filter((t) => t.due <= now);
+  const tasks = due.slice(0, 10);
+  const waiting = store.leads({ unread: true });
+  const deal = (id: number) => `${base}/crm/lead/${id}`;
+  const lines = [
+    ...(due.length ? [`Tasks for today: ${due.length}`, ...tasks.map((t, i) => `${i + 1}. ${t.due < now ? 'Overdue · ' : ''}${t.time && `${t.time} `}${t.text} · ${t.name} ${deal(t.lead_id)}`)] : []),
+    ...(due.length > tasks.length ? [`…and ${due.length - tasks.length} more`] : []),
+    ...(waiting.length ? [...(due.length ? [''] : []), `Awaiting your answer: ${waiting.length}`, ...waiting.slice(0, 10).map((l) => `• ${l.name}${l.company && `, ${l.company}`} ${deal(l.id)}`)] : []),
+  ];
+  return {
+    empty: !lines.length,
+    text: lines.length ? [...lines, '', `${base}/crm/desk`].join('\n') : 'Nothing due today, and nobody is waiting for your answer.',
+    buttons: tasks.map((t, i): Button[] => [{ text: `✓ ${i + 1}. ${t.text}`.slice(0, 60), data: `dn:${t.id}` }]),
+  };
+}
+
+export type OwnerReply = { reply: string; buttons?: Button[][]; send?: { lead: number; via: 'tg' | 'mail'; subject: string; text: string } };
+/**
+ * A message the owner writes in the alerts chat. `replyTo` is the text of the message it replies to.
+ * A reply to an alert is a message to that client (sent by the caller), or with /note a note in the deal.
+ */
+export function onOwner(store: Store, m: { text: string; replyTo?: string }, base: string): OwnerReply {
+  const text = m.text.trim();
+  const id = alertDeal(m.replyTo);
+  const l = id ? store.lead(id) : undefined;
+  const [, cmd = '', rest = ''] = /^\/(\w+)(?:@\w+)?\s*([\s\S]*)$/.exec(text) ?? [];
+  if (cmd === 'note') {
+    if (!l) return { reply: 'Reply to an alert about a deal with /note and the text.' };
+    if (!rest.trim()) return { reply: 'Write the note after /note.' };
+    store.say(l.id, 'note', rest.trim());
+    return { reply: `Note added to ${l.name}.` };
+  }
+  if (cmd === 'today') {
+    const t = today(store, base);
+    return { reply: t.text, buttons: t.buttons };
+  }
+  if (cmd === 'find') {
+    const q = rest.trim();
+    if (!q) return { reply: 'Write a name, email or company after /find.' };
+    const stage = Object.fromEntries(store.stages().map((s) => [s.key, s.name]));
+    const found = store.leads({ q }).slice(0, 5);
+    return { reply: found.length ? found.map((x) => `• ${x.name}${x.company && `, ${x.company}`} · ${stage[x.status] ?? x.status} · ${base}/crm/lead/${x.id}`).join('\n') : `Nothing found for “${q}”.` };
+  }
+  if (!l || cmd || !text) return { reply: m.replyTo !== undefined && !l && !cmd ? `That message is not about a deal: reply to an alert that ends with a link to one.\n\n${HELP}` : HELP };
+
+  // the channel the client last wrote from; else Telegram if they connected it, else email
+  const last = store.events(l.id).find((e) => e.kind === 'tg_in' || e.kind === 'mail_in')?.kind;
+  const mail = !!l.email && !l.email.endsWith('.invalid');
+  const via = l.tg && (last !== 'mail_in' || !mail) ? 'tg' : mail ? 'mail' : undefined;
+  if (!via) return { reply: `${l.name} has no Telegram or email yet: nothing to send to. The message was not saved.` };
+  const subject = store.events(l.id).find((e) => (e.kind === 'mail_in' || e.kind === 'mail_out') && e.subject)?.subject;
+  return { reply: '', send: { lead: l.id, via, subject: !subject ? 'Your request' : /^re:/i.test(subject) ? subject : `Re: ${subject}`, text } };
 }

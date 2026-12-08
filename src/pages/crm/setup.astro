@@ -3,7 +3,7 @@
 import { MAIL_USER } from 'astro:env/server';
 import Crm from '../../layouts/Crm.astro';
 import { FIELD_KINDS, isFieldKind, isClosed } from '../../lib/db';
-import { store, fieldLabel, channels, tgConnect, tgOwnerLink } from '../../lib/crm';
+import { store, fieldLabel, channels, tgConnect, tgOwnerLink, tgDelivery } from '../../lib/crm';
 import { str } from '../../lib/http';
 
 export const prerender = false;
@@ -42,6 +42,9 @@ const open = stages.filter((s) => !isClosed(s.key));
 const fields = store.fields();
 const bot = store.kv('tg_bot');
 const owner = store.kv('tg_owner');
+const hook = channels.tg && bot ? await tgDelivery() : undefined;
+const here = `${Astro.url.origin}/api/tg`;
+const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 ---
 
 <Crm title="Settings">
@@ -116,6 +119,12 @@ const owner = store.kv('tg_owner');
               <button class="btn btn-s" name="do" value="tg-connect">{bot ? 'Reconnect' : 'Connect bot'}</button>
               <span class="note">Telegram will start sending the bot's messages to this site.</span>
             </form>
+            {hook && hook.url !== here && (
+              <p class="status" data-state="err">Telegram delivers this bot's messages to {hook.url || 'nowhere'}, not to this site, so nothing from the bot reaches the CRM. Reconnect points it here; a service that used this bot elsewhere then stops getting its messages.</p>
+            )}
+            {hook && hook.url === here && hook.error && (!hook.at || Date.now() - +hook.at < 86_400_000) && (
+              <p class="status" data-state="err">A delivery from Telegram failed in the last day{hook.at && ` (${when.format(hook.at)})`}: {hook.error}</p>
+            )}
             {bot && (
               <>
                 <label>Bot link for clients: for the website or an email signature<input readonly value={`https://t.me/${bot}`} onfocus="this.select()" /></label>
