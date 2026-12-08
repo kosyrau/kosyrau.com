@@ -392,6 +392,7 @@ test('the alerts chat: a reply to an alert reaches the client, buttons and comma
   assert.equal(alertDeal(alert(tg, `Telegram · Ann: see ${base}/crm/lead/${mail}`)), tg);
   assert.equal(alertDeal(`${alert(tg)}\n✓ Ann: moved to In progress`), tg);
   assert.equal(alertDeal(`Tasks for today: 1\n\n${base}/crm/desk`), undefined);
+  assert.equal(alertDeal(onOwner(crm, { text: '/find example.com' }, base).reply), undefined, 'a reply to a list of deals goes to nobody');
 
   // a reply goes by the way the client last wrote, with the letter's subject
   assert.deepEqual(onOwner(crm, { text: 'Friday works', replyTo: alert(tg) }, base).send, { lead: tg, via: 'tg', subject: 'Your request', text: 'Friday works' });

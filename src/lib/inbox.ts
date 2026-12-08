@@ -102,8 +102,11 @@ const HELP = [
   '• /find and a name, email or company: find a deal.',
 ].join('\n');
 
-/** The deal an alert is about: its link is the alert's last line (lines of what was done since then aside). */
-export const alertDeal = (text = '') => Number(/\/crm\/lead\/(\d+)$/.exec(text.split('\n').filter((l) => !l.startsWith('✓ ')).at(-1)?.trim() ?? '')?.[1]) || undefined;
+/**
+ * The deal an alert is about: the alert's last line is that deal's link alone (lines of what was done since then aside).
+ * Lists (/find, /today) end their lines with links too, but never with a bare one: a reply to a list goes to nobody.
+ */
+export const alertDeal = (text = '') => Number(/^https?:\/\/\S+\/crm\/lead\/(\d+)$/.exec(text.split('\n').filter((l) => !l.startsWith('✓ ')).at(-1)?.trim() ?? '')?.[1]) || undefined;
 
 /** Under an alert about a deal: open it, a task for tomorrow, the next open stage (never a closing one in one tap). */
 export function dealButtons(store: Store, id: number, base: string): Button[][] {

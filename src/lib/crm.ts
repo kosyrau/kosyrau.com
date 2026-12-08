@@ -198,7 +198,11 @@ async function ownerPressed(q: NonNullable<TgUpdate['callback_query']>) {
   const [kind, a, b] = (q.data ?? '').split(':');
   const l = store.lead(Number(a));
   let done = '';
-  if (kind === 'mv' && l && stageNames()[b]) {
+  let no = 'Nothing to do';
+  // a move only while it is still the deal's next step: an old alert must not reopen a deal closed since
+  const next = l && dealButtons(store, l.id, '').flat().some((x) => 'data' in x && x.data === q.data);
+  if (kind === 'mv' && l && !next) no = `${l.name} is no longer at that stage: open the deal`;
+  else if (kind === 'mv' && l) {
     await move(l.id, b);
     done = `${l.name}: moved to ${stageNames()[b]}`;
   } else if (kind === 'tk' && l) {
@@ -208,7 +212,7 @@ async function ownerPressed(q: NonNullable<TgUpdate['callback_query']>) {
     store.doneTask(Number(a));
     done = 'Task done';
   }
-  await tg('answerCallbackQuery', { callback_query_id: q.id, text: done || 'Nothing to do' });
+  await tg('answerCallbackQuery', { callback_query_id: q.id, text: done || no });
   if (!done) return;
   // the pressed button goes, the others stay
   const rows = (msg.reply_markup?.inline_keyboard ?? []).map((r) => r.filter((x) => x.callback_data !== q.data)).filter((r) => r.length);
