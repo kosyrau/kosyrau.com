@@ -14,7 +14,6 @@ test('chat blocks: the model names things, the site data fills them, anything el
   // cards: known ids of the named kind, once each, four at most; the price is the catalogue's, whatever the model sends
   assert.deepEqual(toBlock('show_cards', { kind: 'service', ids: ['audit', 'care', 'audit', 'nope', 'consult'], price: '$1' }, cat), {
     type: 'cards',
-    kind: 'service',
     items: [cat.cards.service.audit, cat.cards.service.consult],
     note: '[cards shown: Audit, Session]',
   });

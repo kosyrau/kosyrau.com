@@ -352,29 +352,15 @@ const assistants = [
     </script>
 
 
-    <!-- AI Command Center: a dialog in the middle of the screen, the conversation on one side and the workspace with what the assistant shows on the other.
+    <!-- AI Command Center: the conversation in a window in the middle of the screen; cards, forms and tools stand in the conversation itself.
          A modal <dialog> keeps the keyboard inside, closes on Esc and makes the page under it inert. The conversation lives on per tab. -->
     <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><span>{t.chat.open}</span></button>
-    <dialog class="cc" id="chat" aria-labelledby="cc-title" data-view="talk">
+    <dialog class="cc" id="chat" aria-labelledby="cc-title">
       <div class="cc-head">
         <span id="cc-title">{t.chat.title}</span>
-        {/* on a phone there is room for one side at a time */}
-        <div class="cc-views" role="group">
-          <button type="button" data-view="talk" aria-pressed="true">{t.chat.views.talk}</button>
-          <button type="button" data-view="desk" aria-pressed="false">{t.chat.views.desk}<i hidden /></button>
-        </div>
         <button type="button" id="chat-close" aria-label={t.chat.close}>×</button>
       </div>
-      <div class="cc-talk">
-        <AiBox mode="consultant" lang={lang} chat desk="cc-desk" hello={t.chat.hello} placeholder={t.chat.placeholder} run={t.chat.send} />
-      </div>
-      <section class="cc-desk" id="cc-desk" aria-label={t.chat.desk} data-opened={t.chat.opened} data-tabs={JSON.stringify(t.chat.tabs)}>
-        <div class="cc-tabs" role="tablist" aria-label={t.chat.desk} hidden />
-        <div class="cc-empty">
-          <p>{t.chat.deskHello}</p>
-          <div class="cc-tools">{t.chat.tools.map((x) => <button type="button" data-ask={x.ask}>{x.label}</button>)}</div>
-        </div>
-      </section>
+      <AiBox mode="consultant" lang={lang} chat hello={t.chat.hello} placeholder={t.chat.placeholder} run={t.chat.send} />
     </dialog>
 
     <script>
@@ -427,17 +413,7 @@ const assistants = [
           dialog.open ? close() : open(fab);
         }
       });
-      // a phone shows one side at a time: the chat or the workspace (the buttons in the head; the assistant's "opened" line)
-      const dot = dialog.querySelector<HTMLElement>('.cc-views i')!;
-      const view = (v: string) => {
-        dialog.dataset.view = v;
-        dialog.querySelectorAll<HTMLElement>('.cc-views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-        if (v === 'desk') dot.hidden = true;
-      };
-      dialog.querySelectorAll<HTMLElement>('.cc-views button').forEach((b) => b.addEventListener('click', () => view(b.dataset.view!)));
-      dialog.addEventListener('cc-view', (e) => view((e as CustomEvent<string>).detail));
-      dialog.addEventListener('desk-new', () => dialog.dataset.view === 'talk' && (dot.hidden = false));
-      // a link in the workspace leads to a page: the window gets out of the way
+      // a card's link leads to a page: the window gets out of the way
       dialog.addEventListener('click', (e) => (e.target as Element).closest('a[href]:not([target])') && dialog.close());
 
       // close the nav dropdowns when clicking elsewhere

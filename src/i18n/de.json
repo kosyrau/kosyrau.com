@@ -555,37 +555,6 @@
       "hours": "Stunden pro Woche für Routineaufgaben",
       "team": "Personen im Team",
       "budget": "Budget, USD"
-    },
-    "desk": "Arbeitsbereich",
-    "deskHello": "Hier erscheinen Projekte, Preise und Formulare, die der Assistent öffnet. Stellen Sie eine Frage oder beginnen Sie hier:",
-    "tools": [
-      {
-        "label": "Projekte zeigen",
-        "ask": "Zeigen Sie mir Beispiele Ihrer Projekte"
-      },
-      {
-        "label": "Kosten schätzen",
-        "ask": "Was kostet die Zusammenarbeit mit Ihnen?"
-      },
-      {
-        "label": "Mein Geschäft analysieren",
-        "ask": "Was lässt sich in meinem Unternehmen automatisieren?"
-      },
-      {
-        "label": "Gespräch buchen",
-        "ask": "Ich möchte ein Gespräch buchen"
-      }
-    ],
-    "tabs": {
-      "service": "Leistungen",
-      "plan": "Pakete",
-      "project": "Projekte",
-      "form": "Anfrage"
-    },
-    "opened": "Im Arbeitsbereich geöffnet",
-    "views": {
-      "talk": "Chat",
-      "desk": "Arbeitsbereich"
     }
   },
   "about": {

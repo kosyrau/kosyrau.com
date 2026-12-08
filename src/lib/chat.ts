@@ -9,7 +9,7 @@ export type Card = { title: string; text: string; price: string; href: string; c
 export type Slider = { label: string; min: number; max: number; step: number; value: number };
 /** `note` is the line that stands for the block where only text can go: the model's later turns and the CRM feed */
 export type Block = { note: string } & (
-  | { type: 'cards'; kind: keyof Catalog['cards']; items: Card[] }
+  | { type: 'cards'; items: Card[] }
   | { type: 'form'; service: string; need: string }
   | ({ type: 'slider' } & Slider)
   | { type: 'suggest'; items: string[] }
@@ -24,7 +24,7 @@ export function toBlock(name: string, input: unknown, cat: Catalog): Block | nul
   if (name === 'show_cards') {
     const of = Object.hasOwn(cat.cards, String(i.kind)) ? cat.cards[i.kind as keyof Catalog['cards']] : {};
     const ids = [...new Set(Array.isArray(i.ids) ? i.ids : [])].filter((id): id is string => typeof id === 'string' && Object.hasOwn(of, id)).slice(0, 4);
-    return ids.length ? { type: 'cards', kind: i.kind as keyof Catalog['cards'], items: ids.map((id) => of[id]), note: `[cards shown: ${ids.map((id) => of[id].title).join(', ')}]` } : null;
+    return ids.length ? { type: 'cards', items: ids.map((id) => of[id]), note: `[cards shown: ${ids.map((id) => of[id].title).join(', ')}]` } : null;
   }
   if (name === 'show_form') {
     const service = typeof i.service === 'string' && (Object.hasOwn(cat.cards.service, i.service) || Object.hasOwn(cat.cards.plan, i.service)) ? i.service : '';

@@ -555,37 +555,6 @@
       "hours": "Heures par semaine consacrées aux tâches répétitives",
       "team": "Personnes dans l'équipe",
       "budget": "Budget, USD"
-    },
-    "desk": "Espace de travail",
-    "deskHello": "Les projets, prix et formulaires ouverts par l’assistant s’affichent ici. Posez une question ou commencez par :",
-    "tools": [
-      {
-        "label": "Voir les projets",
-        "ask": "Montrez-moi des exemples de vos projets"
-      },
-      {
-        "label": "Estimer le coût",
-        "ask": "Combien coûterait une collaboration avec vous ?"
-      },
-      {
-        "label": "Analyser mon activité",
-        "ask": "Que peut-on automatiser dans mon entreprise ?"
-      },
-      {
-        "label": "Réserver un appel",
-        "ask": "Je veux réserver un appel"
-      }
-    ],
-    "tabs": {
-      "service": "Services",
-      "plan": "Formules",
-      "project": "Projets",
-      "form": "Demande"
-    },
-    "opened": "Ouvert dans l’espace de travail",
-    "views": {
-      "talk": "Chat",
-      "desk": "Espace"
     }
   },
   "about": {

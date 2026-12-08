@@ -14,12 +14,10 @@ interface Props {
   examples?: { label: string; text: string }[];
   /** a button under the answer that copies it */
   copy?: boolean;
-  /** id of the workspace beside the chat (the Command Center): cards and forms open there as tabs */
-  desk?: string;
   /** where an error sends the visitor instead: the contact page */
   contact?: string;
 }
-const { mode, lang, chat, desk, hello, placeholder, run, examples, copy, contact } = Astro.props;
+const { mode, lang, chat, hello, placeholder, run, examples, copy, contact } = Astro.props;
 const t = useT(lang).lab;
 // the site's consultant has more than text: questions to start with, a request form and a slider it can show (lib/chat.ts)
 const c = mode === 'consultant' ? useT(lang) : undefined;
@@ -30,7 +28,6 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   data-mode={mode}
   data-lang={lang}
   data-chat={chat ? '' : undefined}
-  data-desk={desk}
   data-tool={t.toolCall}
   data-offline={t.offline}
   data-limit={t.limit}
