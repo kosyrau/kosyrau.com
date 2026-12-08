@@ -175,6 +175,45 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     </header>
 
     <main id="main" tabindex="-1"><slot /></main>
+    <script is:inline>
+      // headings and the text under them come in as they reach the screen (the data-reveal rules in global.css).
+      // Inline, so the words are split before the first paint; under reduced motion nothing is touched.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const main = document.getElementById('main');
+        const seen = new IntersectionObserver((all) => all.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.setAttribute('data-in', '');
+          seen.unobserve(e.target);
+        }), { rootMargin: '0px 0px -10% 0px' });
+        main.querySelectorAll(':is(.head > h2, .era-lines, .chapter-name, .close-in > h2):not(:has(.w))').forEach((h) => {
+          // each word of each text node in its own box (.w, as Words.astro makes for h1), links and spans kept
+          let i = 0;
+          const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walk.nextNode()) nodes.push(walk.currentNode);
+          nodes.forEach((n) => {
+            const out = document.createDocumentFragment();
+            n.data.split(/(\s+)/).forEach((w) => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) return out.append(w);
+              const box = document.createElement('span'), word = document.createElement('span');
+              box.className = 'w';
+              word.style.setProperty('--i', i++);
+              word.textContent = w;
+              box.append(word);
+              out.append(box);
+            });
+            n.replaceWith(out);
+          });
+          h.setAttribute('data-reveal', '');
+          seen.observe(h);
+        });
+        main.querySelectorAll(':is(.head > p, .era-sub, .chapter-hook, .chapter-d, .close-in > p):not(.page-hero *)').forEach((p) => {
+          p.setAttribute('data-reveal', '');
+          seen.observe(p);
+        });
+      }
+    </script>
 
     <footer>
       <div class="wrap">

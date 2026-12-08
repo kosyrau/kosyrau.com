@@ -445,7 +445,7 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
      press. Tied to the scroll itself, in browsers that can (elsewhere everything simply stands in place),
      so no script can leave anything hidden. :where keeps these weaker than any rule of a piece's own. */
   @supports (animation-timeline: view()) {
-    :where(body:not(.crm)) :where(.head, .card, .chapter-text, .era-lines > span, .era-sub, .faq details, .tools > li, .prose > *, .foot > *, .legal) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
+    :where(body:not(.crm)) :where(.head > :not(h2, p), .page-hero .head, .card, .chapter-text > :not(.chapter-name, .chapter-hook, .chapter-d), .faq details, .tools > li, .prose > *, .foot > *, .legal) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
     /* neighbours in a row arrive one after another */
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 2)) { animation-range: entry 0% entry 29vh; }
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 3)) { animation-range: entry 0% entry 34vh; }
@@ -457,13 +457,19 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
 
   /* the first paint of a page: the headline's words come up one after another, the rest rises, and the
      print is pulled through the press, once */
-  .w > span { animation: word 1s var(--out) backwards; animation-delay: calc(var(--i) * 0.055s + 0.05s); }
+  h1 .w > span { animation: word 1s var(--out) backwards; animation-delay: calc(var(--i) * 0.055s + 0.05s); }
   @keyframes word { from { translate: 0 118%; } }
   .hero-text > *, .page-hero .head { animation: rise 0.9s var(--out) backwards; }
   .hero-text > :nth-child(2) { animation: none; }
   .hero-text > :nth-child(3) { animation-delay: 0.3s; }
   .hero-art, .page-hero .art { animation: ink 1.5s var(--out) backwards; }
   @keyframes rise { from { opacity: 0; translate: 0 0.5em; } }
+  /* further down, a heading's words come up from under their line one after another as it enters the screen,
+     and the text under it surfaces out of a blur. data-reveal is set by the script in Base.astro only once it
+     has split the words, so nothing is hidden without it; data-in when the piece is on screen. */
+  [data-reveal] .w > span { translate: 0 118%; transition: translate 1.1s var(--out) calc(var(--i) * 0.05s); }
+  [data-reveal]:not(:has(.w)) { opacity: 0; filter: blur(10px); translate: 0 0.6em; transition: opacity 1s var(--out) 0.2s, filter 1s var(--out) 0.2s, translate 1s var(--out) 0.2s; }
+  [data-reveal][data-in] .w > span, [data-reveal][data-in]:not(:has(.w)) { opacity: 1; filter: none; translate: none; }
   /* the mask lives only in the keyframes, so the finished print is not masked while its details move */
   @keyframes ink {
     from { mask: linear-gradient(100deg, #000 55%, transparent 68%) 100% 0 / 340% 100% no-repeat; }
