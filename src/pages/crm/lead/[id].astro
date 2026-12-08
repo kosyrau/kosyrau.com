@@ -3,7 +3,9 @@
 import Crm from '../../../layouts/Crm.astro';
 import Lost from '../../../components/crm/Lost.astro';
 import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, CHAT, type Event } from '../../../lib/db';
-import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill, calLink } from '../../../lib/crm';
+import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill, calLink, readDeal, heatLabel, payLink, usd } from '../../../lib/crm';
+import { briefOf } from '../../../lib/brief';
+import { MODELS, settings } from '../../../lib/assistant';
 import { str } from '../../../lib/http';
 import { bookingLink } from '../../../lib/cal';
 import { site } from '../../../data/site';
@@ -44,6 +46,12 @@ if (Astro.request.method === 'POST') {
     else error = 'A task needs text and a date.';
   } else if (act === 'done') {
     store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
+  } else if (act === 'ai') {
+    try {
+      await readDeal(id);
+    } catch (err) {
+      error = `The AI could not read the deal: ${err instanceof Error ? err.message : String(err)}`;
+    }
   } else if (act === 'merge') {
     // the contact picked in the list: "Name · email · #id"
     const other = Number(/#(\d+)\s*$/.exec(str(f.get('other'), 400))?.[1]);
@@ -78,6 +86,8 @@ const link = tgLink(lead.client_id);
 const booking = bookingLink(store, calLink(), lead);
 const mailOff = !channels.mail ? 'email is not connected (Settings → Channels)' : !lead.email || lead.email.endsWith('.invalid') ? 'the contact has no email' : '';
 const tgOff = !channels.tg ? 'the bot is not connected (Settings → Channels)' : !lead.tg ? 'the client has not messaged the bot yet' : '';
+const ai = briefOf(lead);
+const model = MODELS.find((m) => m.id === settings(store).model)?.name;
 const namesakes = store.namesakes(lead.client_id);
 const others = store.clients().filter((c) => c.id !== lead.client_id);
 const pick = (c: { id: number; name: string; email: string | null; tg: string | null }) => `${c.name}${c.email ? ` · ${c.email}` : c.tg ? ' · Telegram' : ''} · #${c.id}`;
@@ -179,6 +189,13 @@ const line = (e: Event) => {
           <input readonly value={booking} aria-label="Booking link for the client" onfocus="this.select()" />
         </div>
       )}
+      {lead.amount > 0 && lead.status !== CHAT && (
+        <div class="card">
+          <h2>Pay link</h2>
+          <p class="note">The client pays the budget, {usd.format(lead.amount)}, with PayPal on this page, in their language. When the money arrives, the deal moves to Won and you get an alert. In letters and rules it is {'{pay}'}.</p>
+          <input readonly value={payLink(lead)} aria-label="Pay link for the client" onfocus="this.select()" />
+        </div>
+      )}
       <form method="post" onsubmit="return confirm('Delete the deal with its feed and tasks? This cannot be undone.')">
         <input type="hidden" name="do" value="delete" />
         <button class="x" type="submit">Delete deal</button>
@@ -186,6 +203,34 @@ const line = (e: Event) => {
     </div>
 
     <div class="grid">
+      {(channels.ai || ai) && (
+        <div class="card brief">
+          <div class="crm-head">
+            <h2>AI read</h2>
+            {ai && <span class="chip" data-heat={ai.hot}>{heatLabel[ai.hot]}</span>}
+          </div>
+          {ai ? (
+            <>
+              <p class="lead-text">{ai.summary}</p>
+              {ai.why && <p class="note">{ai.why}</p>}
+              {ai.next && <p><b>Next step.</b> {ai.next}</p>}
+              <details>
+                <summary>Draft reply</summary>
+                {ai.subject && <b>{ai.subject}</b>}
+                <p class="draft">{ai.reply}</p>
+              </details>
+            </>
+          ) : (
+            <p class="note">The AI reads the request and the feed: what the client needs, how hot the deal is, the next step, and a reply in the client's language. New requests are read when they arrive.</p>
+          )}
+          <form method="post" class="row" data-ai>
+            <input type="hidden" name="do" value="ai" />
+            {ai && <button class="btn btn-s" type="button" id="use-draft" data-subject={ai.subject} data-body={ai.reply}>Put the draft in the message box</button>}
+            <button class={ai ? 'btn btn-ghost btn-s' : 'btn btn-s'} type="submit" disabled={!channels.ai}>{ai ? 'Read again' : 'Read the deal'}</button>
+            <span class="note">{!channels.ai ? 'The Anthropic API key is not set.' : ai ? `Read ${when.format(new Date(ai.at))}${model ? ` · ${model}` : ''}` : model && `${model}, set in the AI Center`}</span>
+          </form>
+        </div>
+      )}
       <div class="card">
         <h2>Tasks</h2>
         {tasks.length === 0 && lead.status !== CHAT && <p class="due" data-state="none">No tasks: the deal may get lost.</p>}
@@ -255,6 +300,24 @@ const line = (e: Event) => {
   document.querySelector('.steps [value=lost]:not([aria-current])')?.addEventListener('click', (e) => {
     e.preventDefault();
     lost.showModal();
+  });
+  // reading takes a few seconds: say so on the button
+  document.querySelector('form[data-ai]')?.addEventListener('submit', (e) => {
+    const b = (e.currentTarget as HTMLFormElement).querySelector<HTMLButtonElement>('[type=submit]')!;
+    b.textContent = 'Reading…';
+    b.disabled = true;
+  });
+  // the AI's draft goes into the composer on the client's channel: email when it can go, else Telegram
+  document.querySelector<HTMLButtonElement>('#use-draft')?.addEventListener('click', (e) => {
+    const d = (e.currentTarget as HTMLButtonElement).dataset;
+    const form = document.querySelector<HTMLFormElement>('form.composer')!;
+    const ch = ['mail', 'tg', 'note'].map((v) => form.querySelector<HTMLInputElement>(`[name=ch][value=${v}]`)!).find((r) => !r.disabled)!;
+    ch.checked = true;
+    (form.elements.namedItem('subject') as HTMLInputElement).value = d.subject ?? '';
+    const text = form.elements.namedItem('text') as HTMLTextAreaElement;
+    text.value = d.body ?? '';
+    text.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    text.focus({ preventScroll: true });
   });
   // a template fills the subject and the text, ready to edit before sending
   const tpl = document.querySelector<HTMLSelectElement>('#tpl');

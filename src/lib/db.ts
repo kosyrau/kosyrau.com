@@ -10,9 +10,12 @@ const oneOf = <T extends string>(list: readonly T[]) => (v: unknown): v is T => 
 export const TASK_KINDS = ['todo', 'call', 'meet', 'mail'] as const;
 export const FIELD_KINDS = ['text', 'number', 'date', 'list'] as const;
 export const ACTIONS = ['task', 'mail', 'tg', 'tag', 'move', 'hook', 'alert'] as const;
+/** what starts a rule besides time in a stage: the client wrote (email, Telegram), a call was booked (Cal.com) */
+export const EVENTS = ['reply', 'booked'] as const;
 export const isTaskKind = oneOf(TASK_KINDS);
 export const isFieldKind = oneOf(FIELD_KINDS);
 export const isAction = oneOf(ACTIONS);
+export const isEvent = oneOf(EVENTS);
 
 export type Stage = { key: string; name: string; pos: number };
 export type Lead = {
@@ -20,6 +23,8 @@ export type Lead = {
   source: string; service: string; lang: string; message: string;
   /** where the visitor first came from ("google.com", "linkedin · launch", "direct") and the first page they opened; '' when not known */
   origin: string; landing: string;
+  /** the AI's last read of the deal (brief.ts) as JSON; '' until asked */
+  ai: string;
   status: string; amount: number; tags: string; lost_reason: string;
   /** custom field values as JSON: { [field id]: value } */
   extra: string;
@@ -42,8 +47,11 @@ export type Event = { id: number; lead_id: number; at: string; kind: EventKind; 
 export type Task = { id: number; lead_id: number; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
 export type Field = { id: number; name: string; kind: (typeof FIELD_KINDS)[number]; options: string };
 export type Template = { id: number; name: string; subject: string; body: string };
-/** In `stage`, after `days` without activity (0 = on entry), do `action` with `arg`; `due` is the new task's deadline in days. */
-export type Rule = { id: number; stage: string; days: number; action: (typeof ACTIONS)[number]; arg: string; due: number };
+/**
+ * In `stage`, after `days` without activity (0 = on entry), or when `event` happens there, do `action` with `arg`;
+ * `due` is the new task's deadline in days.
+ */
+export type Rule = { id: number; stage: string; days: number; event: '' | (typeof EVENTS)[number]; action: (typeof ACTIONS)[number]; arg: string; due: number };
 export type Filter = { status?: string; client?: number; q?: string; source?: string; tag?: string; task?: 'none' | 'late' | 'today'; since?: string; unread?: boolean };
 export type Store = ReturnType<typeof createStore>;
 
@@ -132,6 +140,9 @@ const MIGRATIONS = [
   // 5: where a deal's visitor came from
   `ALTER TABLE leads ADD COLUMN origin TEXT NOT NULL DEFAULT '';
    ALTER TABLE leads ADD COLUMN landing TEXT NOT NULL DEFAULT ''`,
+  // 6: rules started by an event, and the AI's read of a deal
+  `ALTER TABLE rules ADD COLUMN event TEXT NOT NULL DEFAULT '';
+   ALTER TABLE leads ADD COLUMN ai TEXT NOT NULL DEFAULT ''`,
 ];
 
 export function createStore(path: string) {
@@ -194,6 +205,21 @@ export function createStore(path: string) {
     if (status === 'lost') run(`UPDATE tasks SET done_at = ? WHERE lead_id = ? AND done_at IS NULL`, at, id);
     log(id, 'status', `${from === CHAT ? 'Website chat' : (names[from] ?? from)} → ${names[status]}${status === 'lost' && reason ? ` · ${reason}` : ''}`);
     return from;
+  };
+
+  type Send = (rule: Rule, lead: Lead) => Promise<string>;
+  /** One rule for one deal. Tasks, tags and moves happen here; `send` does what leaves the CRM and returns a line for the feed. */
+  const act = async (r: Rule, id: number, logId: number, send: Send) => {
+    // claimed before it runs: a rule that fails is reported in the feed, not repeated every ten minutes
+    if (run(`INSERT OR IGNORE INTO rule_runs VALUES (?, ?)`, r.id, logId).changes !== 1) return;
+    try {
+      if (r.action === 'task') addTask(id, r.arg, day(r.due));
+      else if (r.action === 'move') move(id, r.arg, r.arg !== 'lost' ? '' : r.days ? `Automation: no activity for ${r.days} days` : 'Automation');
+      else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(id)!.tags), r.arg])].join(', '), id);
+      else log(id, 'auto', await send(r, lead(id)!));
+    } catch (err) {
+      log(id, 'auto', `Rule failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
   };
 
   return {
@@ -378,23 +404,28 @@ export function createStore(path: string) {
     },
 
     rules: () => all<Rule>(`SELECT * FROM rules ORDER BY id`),
-    /** A new rule works for deals that enter the stage after it: a rule must not write to everyone who is already there. */
-    addRule(r: Omit<Rule, 'id'>) {
-      const { id } = one<{ id: number }>(`INSERT INTO rules (stage, days, action, arg, due) VALUES (?, ?, ?, ?, ?) RETURNING id`, r.stage, r.days, r.action, r.arg, r.due)!;
-      run(`INSERT INTO rule_runs SELECT ?, id FROM stage_log WHERE stage = ? AND left_at IS NULL`, id, r.stage);
+    /**
+     * A new rule works for deals that enter the stage after it: a rule must not write to everyone who is already there.
+     * A rule started by an event waits for the next one, so it holds for the deals there now.
+     */
+    addRule(r: Omit<Rule, 'id' | 'event'> & { event?: Rule['event'] }) {
+      const { id } = one<{ id: number }>(
+        `INSERT INTO rules (stage, days, event, action, arg, due) VALUES (?, ?, ?, ?, ?, ?) RETURNING id`, r.stage, r.event ? 0 : r.days, r.event ?? '', r.action, r.arg, r.due,
+      )!;
+      if (!r.event) run(`INSERT INTO rule_runs SELECT ?, id FROM stage_log WHERE stage = ? AND left_at IS NULL`, id, r.stage);
     },
     deleteRule: (id: number) => void run(`DELETE FROM rules WHERE id = ?`, id),
     /**
      * Runs every rule that is due, once per stay of a deal in a stage. Tasks, tags and moves happen here;
      * `send` does what leaves the CRM (letter, Telegram, webhook, notice to the owner) and returns a line for the feed.
      */
-    async runRules(send: (rule: Rule, lead: Lead) => Promise<string>, at?: Date) {
+    async runRules(send: Send, at?: Date) {
       // a move makes the next stage's rules due, so look again; the cap stops rules that move a deal in a circle
       for (let pass = 0; pass < 10; pass++) {
         const due = all<Rule & { lead_id: number; log_id: number }>(
           `SELECT r.*, l.id AS lead_id, g.id AS log_id FROM rules r
            JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
-           WHERE (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
+           WHERE r.event = '' AND (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
              AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id)
              -- a reminder to the client, or giving up on them, waits while the client's own message is the last word in the feed
              AND NOT (r.days > 0 AND r.action IN ('mail', 'tg', 'move') AND COALESCE((
@@ -404,20 +435,19 @@ export function createStore(path: string) {
           (at ?? new Date()).toISOString(),
         );
         if (!due.length) return;
-        for (const r of due) {
-          // claimed before it runs: a rule that fails is reported in the feed, not repeated every ten minutes
-          if (run(`INSERT OR IGNORE INTO rule_runs VALUES (?, ?)`, r.id, r.log_id).changes !== 1) continue;
-          try {
-            if (r.action === 'task') addTask(r.lead_id, r.arg, day(r.due));
-            else if (r.action === 'move') move(r.lead_id, r.arg, r.arg !== 'lost' ? '' : r.days ? `Automation: no activity for ${r.days} days` : 'Automation');
-            else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(r.lead_id)!.tags), r.arg])].join(', '), r.lead_id);
-            else log(r.lead_id, 'auto', await send(r, lead(r.lead_id)!));
-          } catch (err) {
-            log(r.lead_id, 'auto', `Rule failed: ${err instanceof Error ? err.message : String(err)}`);
-          }
-        }
+        for (const r of due) await act(r, r.lead_id, r.log_id, send);
       }
     },
+    /** The rules of the deal's stage that `event` starts: once per stay in the stage, like the others. */
+    async fire(id: number, event: Rule['event'], send: Send) {
+      const due = all<Rule & { log_id: number }>(
+        `SELECT r.*, g.id AS log_id FROM rules r JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
+         WHERE l.id = ? AND r.event = ? AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id) ORDER BY r.id`,
+        id, event,
+      );
+      for (const r of due) await act(r, id, r.log_id, send);
+    },
+    setAi: (id: number, ai: string) => void run(`UPDATE leads SET ai = ? WHERE id = ?`, ai, id),
 
     /** a consistent copy of the whole database into a new file, taken while the CRM keeps working */
     backup: (file: string) => void db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`),

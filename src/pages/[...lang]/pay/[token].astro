@@ -1,0 +1,95 @@
+---
+// A deal's own pay link, sent from the CRM as {pay}: the client pays the deal's budget at PayPal, and the deal moves
+// to Won. Rendered on the server: the amount is read from the CRM, and this is the page PayPal sends the client back to.
+import { PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_ENV } from 'astro:env/server';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PayForm from '../../../components/PayForm.astro';
+import { isLang, useT, href, money, type Lang } from '../../../i18n';
+import { allow } from '../../../lib/limit';
+import { store, notify, move, alertOwner } from '../../../lib/crm';
+import { dealOfToken } from '../../../lib/chat';
+import { captureOrder, dealRef } from '../../../lib/paypal';
+
+export const prerender = false;
+
+const { lang: param, token: link } = Astro.params;
+const id = dealOfToken(store, link);
+// an empty 404 response makes Astro serve the site's 404 page
+if (!id || (param !== undefined && (!isLang(param) || param === 'en'))) return new Response(null, { status: 404 });
+const lang: Lang = param ?? 'en';
+const t = useT(lang);
+const c = t.checkout;
+const q = Astro.url.searchParams;
+const on = !!(PAYPAL_CLIENT_ID && PAYPAL_SECRET);
+
+/** Takes the money for an order the client approved at PayPal and marks the deal it was made for as paid and won. */
+async function settle(orderId: string): Promise<'paid' | 'cancelled' | 'failed'> {
+  if (!allow(`pay:${Astro.clientAddress}`, 20)) return 'failed';
+  // an order from a second tab, once the first one paid this amount: not taken, so PayPal lets it lapse
+  if (store.kv(`paid:${id}`) === String(Math.round(store.lead(id!)!.amount * 100))) return 'paid';
+  try {
+    const r = await captureOrder({ clientId: PAYPAL_CLIENT_ID!, secret: PAYPAL_SECRET!, env: PAYPAL_ENV }, orderId, (ref) => dealRef(ref)?.price);
+    // a second visit to the same address: the first one took the payment and recorded it
+    if (!r.ok) return r.issue === 'ORDER_ALREADY_CAPTURED' ? 'paid' : r.issue === 'ORDER_NOT_APPROVED' ? 'cancelled' : 'failed';
+    // The money is already taken and recorded by PayPal; a CRM hiccup must not turn that into an error page.
+    try {
+      // the deal named in the order, which is this page's deal unless someone swapped the address
+      const deal = store.lead(dealRef(r.service)!.id);
+      if (deal) {
+        store.setKv(`paid:${deal.id}`, String(Math.round(Number(r.amount) * 100)));
+        store.say(deal.id, 'note', `Paid online by the pay link: ${r.amount} USD. PayPal order ${orderId}, capture ${r.captureId} (${r.captureStatus}). Payer: ${[r.payerName, r.payerEmail].filter(Boolean).join(', ')}`);
+        void alertOwner(`Payment ${r.amount} USD · ${deal.name}`, `/crm/lead/${deal.id}`);
+        await move(deal.id, 'won');
+      } else console.error('[paypal] paid for a deal that was deleted:', orderId);
+    } catch (err) {
+      console.error('[paypal] paid but not saved to CRM:', String(err), orderId);
+    }
+    notify({ type: 'payment', orderId, at: new Date().toISOString(), ...r });
+    return 'paid';
+  } catch (err) {
+    console.error('[paypal]', String(err));
+    return 'failed';
+  }
+}
+
+const here = href(lang, `/pay/${link}`);
+const token = q.get('token');
+// back from PayPal: take the payment, then leave this address, so a reload cannot ask for it again
+if (on && token && !q.has('cancelled')) return Astro.redirect(`${here}?${await settle(token)}=1`, 303);
+
+const l = store.lead(id)!;
+const cents = Math.round(l.amount * 100);
+// paid once for this amount: a new budget on the deal opens the link again
+const paid = q.has('paid') || store.kv(`paid:${id}`) === String(cents);
+const open = cents > 0 && l.status !== 'lost';
+const state = (['cancelled', 'failed'] as const).find((s) => q.has(s));
+const it = t.services.items[l.service as keyof typeof t.services.items] ?? t.plans.items[l.service as keyof typeof t.plans.items];
+---
+
+<Base lang={lang} path={`/pay/${link}`} title={c.h1} noindex>
+  <PageHero title={c.h1} sub={it?.name} />
+  <section>
+    <div class="wrap grid cols-2">
+      <div class="card svc">
+        {/* what is paid for: the service, or else whom the link was made for */}
+        <h2>{it?.name ?? (l.company || l.name)}</h2>
+        {it && 'd' in it && <p>{it.d}</p>}
+        {/* the form names the total next to its button; without the form the price stands here */}
+        {(paid || !on || !open) && cents > 0 && <p class="price"><small>{c.total}: </small>{money(lang, cents / 100)}</p>}
+      </div>
+      <div class:list={['card', paid && 'svc']}>
+        {paid ? (
+          <h2>{c.paid}</h2>
+        ) : on && open ? (
+          <PayForm lang={lang} deal={link} price={money(lang, cents / 100)} state={state} />
+        ) : (
+          <>
+            <p>{on ? c.inactive : c.unavailable}</p>
+            <a class="btn" href={href(lang, '/contact')} style="align-self:flex-start">{c.contact}</a>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

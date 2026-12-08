@@ -4,7 +4,8 @@ import Crm from '../../layouts/Crm.astro';
 import Filters from '../../components/crm/Filters.astro';
 import Lost from '../../components/crm/Lost.astro';
 import { isClosed, tagsOf } from '../../lib/db';
-import { store, serviceName, usd, due, daysSince, move, runRules, filterOf } from '../../lib/crm';
+import { store, serviceName, usd, due, daysSince, move, runRules, filterOf, heatLabel } from '../../lib/crm';
+import { briefOf } from '../../lib/brief';
 import { str } from '../../lib/http';
 
 export const prerender = false;
@@ -71,13 +72,15 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
           <div class="deals">
             {shown.map((l) => {
               const task = due(l.next_due);
+              const heat = briefOf(l);
               return (
                 <a class="deal" href={`/crm/lead/${l.id}`} draggable="true" data-id={l.id} data-unread={l.unread ? '' : undefined}>
                   <span class="deal-top"><b>{l.name}</b>{l.amount > 0 && <span>{usd.format(l.amount)}</span>}</span>
                   {l.company && <span class="muted">{l.company}</span>}
-                  {(!!l.unread || l.service || l.tags) && (
+                  {(!!l.unread || l.service || l.tags || heat) && (
                     <span class="chips">
                       {!!l.unread && <span class="chip hot">Awaiting reply</span>}
+                      {heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}
                       {l.service && <span class="chip">{serviceName(l.service)}</span>}
                       {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
                     </span>

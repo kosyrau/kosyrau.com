@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { roi, horizon, leaks, type Leak } from './roi.ts';
 import { allow } from './limit.ts';
-import { createOrder, captureOrder, type PayPalCfg } from './paypal.ts';
+import { createOrder, captureOrder, dealRef, type PayPalCfg } from './paypal.ts';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { createStore, day } from './db.ts';
 import { onTelegram, onMail, reply, plainOf, onOwner, alertDeal, dealButtons, today, firstTouch } from './inbox.ts';
 import { sendMail } from './mail.ts';
+import { brief, briefOf, dealText, parse } from './brief.ts';
 import { issue, valid, same } from './auth.ts';
 
 const cfg: PayPalCfg = { clientId: 'id', secret: 'secret', env: 'sandbox' };
@@ -243,6 +244,32 @@ test('a reminder to the client waits while the client has the last word; giving 
   assert.deepEqual([crm.lead(id)!.status, crm.lead(id)!.lost_reason], ['lost', 'Automation: no activity for 7 days'], 'a deal the rules give up on says why');
 });
 
+test('rules started by an event: the client wrote or booked a call while the deal is in the stage, once per stay', async () => {
+  const crm = createStore(':memory:');
+  const sent: string[] = [];
+  const send = async (r: { action: string; arg: string }) => (sent.push(r.arg), 'sent');
+  for (const r of crm.rules()) crm.deleteRule(r.id); // the default task rules
+  const id = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
+  crm.move(id, 'proposal');
+  // added while the deal is already in the stage: an event rule still holds for it
+  crm.addRule({ stage: 'proposal', days: 5, event: 'reply', action: 'move', arg: 'contacted', due: 0 });
+  crm.addRule({ stage: 'contacted', days: 0, event: 'booked', action: 'task', arg: 'Prepare for the call', due: 0 });
+  crm.addRule({ stage: 'contacted', days: 0, event: 'reply', action: 'alert', arg: 'Answer', due: 0 });
+  assert.equal(crm.rules()[0].days, 0, 'an event rule has no days');
+
+  await crm.runRules(send);
+  assert.equal(crm.lead(id)!.status, 'proposal', 'time alone does not start an event rule');
+  await crm.fire(id, 'booked', send);
+  assert.equal(crm.tasks(id).length, 0, 'a rule of another stage does not run');
+  await crm.fire(id, 'reply', send);
+  assert.equal(crm.lead(id)!.status, 'contacted');
+  await crm.fire(id, 'reply', send);
+  await crm.fire(id, 'reply', send);
+  assert.deepEqual(sent, ['Answer'], 'once per stay in the stage');
+  await crm.fire(id, 'booked', send);
+  assert.deepEqual(crm.tasks(id).map((t) => t.text), ['Prepare for the call']);
+});
+
 test('crm takes a copy of itself while it works', () => {
   const crm = createStore(':memory:');
   crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
@@ -258,7 +285,7 @@ test('crm moves website chats without a contact out of the first stage', () => {
   // what a release before the chats list left: every dialog a deal in the first stage, with the task its rule gave it
   db.exec(`
     PRAGMA user_version = 3;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; -- what migration 5 adds comes back with it
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; -- later migrations add them back
     INSERT INTO clients (id, email, name, phone, company, created_at) VALUES
       (1, NULL, 'Chat visitor', '', '', '2026-12-01'), (2, 'bob@example.com', 'Bob', '', '', '2026-12-01'), (3, NULL, 'Chat visitor', '', '', '2026-12-01'), (4, NULL, 'Eve', '+1 555', '', '2026-12-01');
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
@@ -318,7 +345,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
   // the state a release before English left: its default texts, plus the owner's own
   db.exec(`
     PRAGMA user_version = 2;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; -- what migration 5 adds comes back with it
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; -- later migrations add them back
     UPDATE stages SET name = CASE key WHEN 'new' THEN 'Новая заявка' WHEN 'contacted' THEN 'Звонок' WHEN 'proposal' THEN 'Предложение' WHEN 'won' THEN 'Сделка' ELSE 'Отказ' END;
     UPDATE rules SET arg = 'Связаться с клиентом' WHERE stage = 'new';
     INSERT INTO clients VALUES (1, NULL, 'Посетитель чата', '', '', '2026-12-01T10:00:00.000Z', NULL), (2, NULL, 'Боб', '', '', '2026-12-01T10:00:00.000Z', NULL);
@@ -471,6 +498,42 @@ test('analytics: channels and pages, the first reply, the chance of each stage; 
   assert.equal(crm.clients().filter((x) => x.name === 'Ann').length, 1);
   assert.equal(crm.mergeClients(tgAnn, ann), false, 'the merged contact is gone');
   assert.equal(crm.addLead({ name: 'Ann again', email: 'ANN@example.com', source: 'form' }) && crm.clients().filter((x) => x.email === 'ann@example.com').length, 1, 'her email still finds her');
+});
+
+test("the AI's read of a deal: it sees the request and the feed oldest first, and answers a brief or an error", async () => {
+  const s = createStore(join(mkdtempSync(join(tmpdir(), 'crm-')), 'crm.db'));
+  const id = s.addLead({ name: 'Ann', email: 'ann@x.com', company: 'Acme', service: 'site', message: 'Need a site by May', source: 'form', lang: 'de' });
+  s.say(id, 'mail_out', 'Hello Ann', 'Your request');
+  s.say(id, 'mail_in', 'Budget is 3000');
+  const text = dealText(s.lead(id)!, s.events(id), { stage: 'New', service: 'Website' });
+  assert.match(text, /Client: Ann, Acme\nStage: New\nService asked about: Website/);
+  assert.match(text, /Their request:\nNeed a site by May/);
+  assert.ok(text.indexOf('Vitali, email (Your request): Hello Ann') < text.indexOf('Client, email: Budget is 3000'), 'oldest first');
+  assert.doesNotMatch(text, /created/i, 'the "deal created" line is not part of the talk');
+
+  const ok = { summary: 'Wants a site by May for $3000.', hot: 'hot', why: 'Clear need and budget.', next: 'Send a quote.', subject: 'Ihre Website', reply: 'Hallo Ann, ...' };
+  const sent: any[] = [];
+  const fake = (answer: object) => ({ beta: { messages: { create: async (p: unknown) => (sent.push(p), answer) } } }) as any;
+  const o = { model: 'claude-opus-5-5', effort: 'low' as const, fallback: true, knowledge: 'Websites from $1000', deal: text };
+  assert.deepEqual(await brief(fake({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(ok) }] }), o), ok);
+  assert.equal(sent[0].output_config.format.type, 'json_schema');
+  assert.equal(sent[0].fallbacks, 'default');
+  assert.match(sent[0].system, /Websites from \$1000/);
+  await brief(fake({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(ok) }] }), { ...o, fallback: false });
+  assert.equal(sent[1].fallbacks, undefined, 'a model without a fallback asks for none');
+  await assert.rejects(brief(fake({ stop_reason: 'refusal', content: [] }), o), /declined/);
+  assert.throws(() => parse(JSON.stringify({ ...ok, hot: 'boiling' })), /did not answer/);
+  assert.throws(() => parse('not json'));
+
+  s.setAi(id, JSON.stringify({ at: 'now', ...ok }));
+  assert.equal(briefOf(s.lead(id)!)?.hot, 'hot');
+  assert.equal(briefOf({ ai: '' }), undefined);
+  assert.equal(briefOf({ ai: '{broken' }), undefined);
+});
+
+test("a pay link's order names its deal and the amount in cents; anything else is no deal", () => {
+  assert.deepEqual(dealRef('deal-12-150050'), { id: 12, price: 1500.5 });
+  for (const junk of ['deal-12-0', 'deal-x-100', 'site', 'deal-1-100-2', undefined, 7]) assert.equal(dealRef(junk), undefined, String(junk));
 });
 
 test('a letter that came as HTML only is read as text', () => {

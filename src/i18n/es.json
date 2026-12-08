@@ -612,6 +612,7 @@
     "next": "Le escribiré por correo para programar el trabajo.",
     "failed": "El pago no se completó. No se le ha cobrado nada.",
     "unavailable": "El pago en línea todavía no está conectado. Envíe una solicitud y le haré llegar la factura.",
+    "inactive": "Este enlace de pago no está activo. Escríbame y le enviaré uno nuevo.",
     "contact": "Enviar una solicitud",
     "secure": "PayPal procesa el pago. Los datos de la tarjeta nunca llegan a este sitio.",
     "details": "Sus datos",

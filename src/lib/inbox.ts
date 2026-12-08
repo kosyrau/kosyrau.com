@@ -11,13 +11,14 @@ const texts = {
 };
 
 /**
- * One message to the bot. Returns what to answer the sender, what to tell the owner and the deal it concerns.
+ * One message to the bot. Returns what to answer the sender, what to tell the owner and the deal it concerns;
+ * `wrote` when a known client wrote to their deal (rules started by a reply run then).
  *   /start owner-<code>   the owner's chat for CRM notices (the one-time code is shown in the CRM settings); the owner's
  *                         messages after that go to onOwner
  *   /start c<id>-<sig>    a contact opened their personal link: the chat is bound to that contact
  *   anything else         goes to the feed of the sender's deal; an unknown sender becomes a new deal
  */
-export function onTelegram(store: Store, m: TgMessage, sign: (client: number) => string): { reply?: string; alert?: string; lead?: number } {
+export function onTelegram(store: Store, m: TgMessage, sign: (client: number) => string): { reply?: string; alert?: string; lead?: number; wrote?: boolean } {
   const t = (key: keyof typeof texts) => texts[key][m.lang?.startsWith('ru') ? 1 : 0];
   const start = /^\/start(?:\s+(\S+))?$/.exec(m.text.trim());
   const arg = start?.[1] ?? '';
@@ -40,7 +41,7 @@ export function onTelegram(store: Store, m: TgMessage, sign: (client: number) =>
   const known = store.dealOf('tg', m.chat);
   if (known) {
     store.say(known, 'tg_in', m.text);
-    return { alert: `Telegram · ${m.name}: ${m.text}`, lead: known };
+    return { alert: `Telegram · ${m.name}: ${m.text}`, lead: known, wrote: true };
   }
   const lead = store.addLead({ name: m.name, message: m.text, source: 'telegram', tg: m.chat, lang: m.lang?.slice(0, 2) });
   return { reply: t('got'), alert: `New request from Telegram · ${m.name}: ${m.text}`, lead };

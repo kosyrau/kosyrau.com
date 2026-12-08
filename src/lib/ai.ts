@@ -17,7 +17,7 @@ const style = (language: string) =>
 
 // Everything the consultant may say comes from this block — the same data the pages are built from,
 // less what the owner keeps out of the chat (the AI Command Center settings in the CRM).
-const knowledgeOf = (hidden: Set<string>) => {
+export const knowledgeOf = (hidden: Set<string>) => {
   const shown = { services: services.filter((s) => !hidden.has(s.id)), plans: plans.filter((p) => !hidden.has(p.id)), projects: projects.filter((p) => !hidden.has(p.slug)) };
   return [
   `Vitali Kosyrau — ${en.meta.role}. ${en.about.lead}`,

@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { CAL_WEBHOOK_SECRET } from 'astro:env/server';
 import { json } from '../../lib/http';
-import { store, arrived } from '../../lib/crm';
+import { store, arrived, fire } from '../../lib/crm';
 import { booked, signed } from '../../lib/cal';
 
 export const prerender = false;
@@ -20,6 +20,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const r = body && typeof body === 'object' ? booked(store, body as Record<string, unknown>) : null;
     if (r) arrived(r.id, r.fresh ? 'New Cal.com booking' : r.what);
+    if (r?.what === 'Call booked') void fire(r.id, 'booked');
     // anything else (a ping, another trigger) is acknowledged and ignored
     return json(200);
   } catch (err) {

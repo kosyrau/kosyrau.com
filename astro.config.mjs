@@ -7,7 +7,7 @@ const secret = () => envField.string({ context: 'server', access: 'secret', opti
 
 export default defineConfig({
   site: 'https://kosyrau.com',
-  // Pages are prerendered to static HTML; only /api/*, /checkout and /crm run on the server.
+  // Pages are prerendered to static HTML; only /api/*, /checkout, /pay and /crm run on the server.
   // The CRM keeps its data in a SQLite file, so the site needs a Node host with a persistent disk
   // (VPS, Coolify, Docker volume) — not a serverless platform.
   adapter: node({ mode: 'standalone' }),
@@ -18,7 +18,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', de: 'de', fr: 'fr', ru: 'ru' } },
-      filter: (page) => !page.includes('/checkout/'),
+      filter: (page) => !page.includes('/checkout/') && !page.includes('/pay/'),
     }),
   ],
   fonts: [
