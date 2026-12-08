@@ -415,7 +415,17 @@
     "back": "Ver todos los artículos",
     "watch": "Ver el video",
     "contents": "Contenido",
-    "share": "Compartir"
+    "share": "Compartir",
+    "author": "Autor",
+    "category": "Categoría",
+    "tags": "Etiquetas",
+    "published": "Publicado",
+    "minRead": "{n} min de lectura",
+    "progress": "Leído",
+    "email": "Correo",
+    "copyUrl": "Copiar enlace",
+    "copyMd": "Copiar markdown",
+    "copied": "Copiado"
   },
   "lab": {
     "h1": "Herramientas y demos de IA para probar",

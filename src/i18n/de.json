@@ -415,7 +415,17 @@
     "back": "Alle Artikel ansehen",
     "watch": "Video ansehen",
     "contents": "Inhalt",
-    "share": "Teilen"
+    "share": "Teilen",
+    "author": "Autor",
+    "category": "Kategorie",
+    "tags": "Tags",
+    "published": "Veröffentlicht",
+    "minRead": "{n} Min. Lesezeit",
+    "progress": "Gelesen",
+    "email": "E-Mail",
+    "copyUrl": "Link kopieren",
+    "copyMd": "Markdown kopieren",
+    "copied": "Kopiert"
   },
   "lab": {
     "h1": "KI-Tools und Demos zum Testen",
