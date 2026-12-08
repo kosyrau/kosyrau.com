@@ -29,7 +29,7 @@ export const WIDGETS = [
   },
   {
     id: 'calculator', tool: 'show_calculator', name: 'Cost calculator',
-    shows: 'The visitor ticks services and plans and sees the one-off total, the monthly total and the payback.',
+    shows: 'The visitor ticks services and plans and sees the one-off total, the monthly total and the payback. The hours slider starts at the hours the visitor named.',
     when: 'when the visitor asks what it would cost, wants to estimate a budget or compare services and plans. It lists the services and plans at the site prices; tick the ones that fit what the visitor said. The visitor ticks and unticks and sees the total and the payback. Do not repeat prices or totals in your text.',
   },
   {
@@ -89,7 +89,7 @@ export type Settings = {
 };
 
 const KEY = 'assistant';
-export const LIMITS = { role: 4000, rules: 4000, when: 1000, hello: 300, starter: 90, starters: 4, hours: [1, 80], rate: [5, 200] } as const;
+export const LIMITS = { role: 4000, rules: 4000, when: 1000, hello: 300, starter: 90, starters: 3, hours: [1, 80], rate: [5, 200] } as const;
 export const isCalLink = (v: string) => /^[\w.-]{1,60}\/[\w.-]{1,80}$/.test(v);
 
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
@@ -223,6 +223,7 @@ export function consultantTools(s: Settings, ids: Shown): Anthropic.Beta.BetaToo
     on('calculator') && ids.calc.length &&
       tool('show_calculator', 'Show the cost calculator: services and monthly plans at the site prices, with a payback estimate. You choose which start ticked.', {
         picked: { type: 'array', items: { type: 'string', enum: ids.calc }, description: 'Services and plans that fit what the visitor said; empty when unclear' },
+        hours: { type: 'integer', description: 'Hours a week of routine work the visitor named, for the whole team; 0 when they did not say' },
       }),
     on('checklist') &&
       tool('show_checklist', 'Show the checklist of ten typical places where a small team loses hours on manual work. The visitor ticks what is familiar and gets hours a week and the service that fits.', {}),

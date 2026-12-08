@@ -358,6 +358,14 @@ class AiBox extends HTMLElement {
       save();
     });
 
+    // a question from the bar at the foot of the page (Base.astro); while an answer still comes it waits in the field
+    this.addEventListener('ask', (e) => {
+      const q = (e as CustomEvent<string>).detail;
+      if (!busy) return void ask(q);
+      field.value = q;
+      grow();
+    });
+
     this.addEventListener('reset', () => {
       turn++;
       stop?.abort();

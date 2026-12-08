@@ -55,8 +55,8 @@ const widgetsOn = WIDGETS.filter((w) => s.widgets[w.id].on).length;
     <section class="card" id="chat">
       <h2>Chat on the site</h2>
       <label class="check big"><input type="checkbox" name="on" value="1" checked={s.on} /> Show the AI chat on the site</label>
-      <p class="note"><b>Affects:</b> the “{en.chat.open}” button in the corner of every page and on the home page, Ctrl/⌘+K, and the chat’s answers.</p>
-      <p class="note"><b>Off:</b> those buttons disappear from every page and the chat stops answering; “{en.nav.cta}” buttons open your Cal.com page instead. Conversations already in the CRM stay.</p>
+      <p class="note"><b>Affects:</b> the chat bar “{en.chat.bar}” at the foot of every page, the “{en.chat.open}” buttons on the home page and in the footer, Ctrl/⌘+K, and the chat’s answers.</p>
+      <p class="note"><b>Off:</b> the bar and those buttons disappear from every page and the chat stops answering; “{en.nav.cta}” buttons open your Cal.com page instead. Conversations already in the CRM stay.</p>
     </section>
 
     <section class="card" id="model">
@@ -115,7 +115,7 @@ const widgetsOn = WIDGETS.filter((w) => s.widgets[w.id].on).length;
         <div class="w-top">
           <label class="check"><input type="checkbox" name="starters" value="1" checked={s.starters} /> <b>Starter questions</b></label>
         </div>
-        <p class="note">Four buttons in an empty chat, such as “{en.chat.starters[0]}”, under the greeting “{en.chat.hello}”</p>
+        <p class="note">Three questions, such as “{en.chat.starters[0]}”: over the chat bar at the foot of every page when the visitor points at it or taps it, and in an empty chat, under the greeting. A question picked from the bar opens the chat with it asked. Off: no questions over the bar or in the chat.</p>
         <details class="langs" open={Object.keys(s.texts).length > 0}>
           <summary>Your own greeting and questions{Object.keys(s.texts).length > 0 && <span class="chip">Edited: {Object.keys(s.texts).join(', ')}</span>}</summary>
           <p class="note">Each language has its own words. An empty field keeps the site’s translation, shown in grey.</p>
@@ -158,7 +158,7 @@ const widgetsOn = WIDGETS.filter((w) => s.widgets[w.id].on).length;
             )}
             {w.id === 'calculator' && (
               <div class="pair">
-                <label>Routine hours a week, where the slider starts<input type="number" name="hours" min={LIMITS.hours[0]} max={LIMITS.hours[1]} step="1" value={s.calc.hours} required /></label>
+                <label>Routine hours a week, where the slider starts (when the visitor named their hours, it starts there)<input type="number" name="hours" min={LIMITS.hours[0]} max={LIMITS.hours[1]} step="1" value={s.calc.hours} required /></label>
                 <label>Cost of an hour of that work, USD, where the slider starts<input type="number" name="rate" min={LIMITS.rate[0]} max={LIMITS.rate[1]} step="5" value={s.calc.rate} required /></label>
               </div>
             )}

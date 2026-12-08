@@ -538,6 +538,8 @@
   },
   "chat": {
     "open": "Interroger le consultant IA",
+    "bar": "Posez votre question au consultant IA…",
+    "expand": "Ouvrir le chat",
     "title": "Consultant IA",
     "hello": "Bonjour, je suis l'assistant IA de Vitali. Posez-moi vos questions sur les services, les prix ou le déroulement d'un projet. Pour un devis ferme, il vous faudra quand même Vitali.",
     "placeholder": "Écrivez votre question",
@@ -546,8 +548,7 @@
     "starters": [
       "Que peut-on automatiser dans mon entreprise ?",
       "Combien ça coûte ?",
-      "Montrez-moi des exemples de projets",
-      "Je souhaite réserver un appel"
+      "Montrez-moi des exemples de projets"
     ],
     "legal": "En utilisant le chat, vous acceptez la <privacy>politique de confidentialité</privacy>.",
     "agree": "J'ai lu et j'accepte la <privacy>Politique de confidentialité</privacy>.",
