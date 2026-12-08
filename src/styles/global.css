@@ -160,6 +160,11 @@ a.card:hover .shot img, .linked:hover .shot img { scale: 1.03; }
 .drop summary:hover, .drop[open] summary, .theme:hover { color: var(--text); border-color: var(--line-2); }
 .menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; max-width: calc(100vw - 2 * var(--gutter)); max-height: calc(100dvh - 90px); overflow-y: auto; display: grid; gap: 2px; padding: 8px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-m); box-shadow: 0 18px 40px color-mix(in srgb, #000 22%, transparent); }
 .menu a { padding: 9px 10px; border-radius: 4px; }
+/* a popup unfolds from the button that opened it */
+@media (prefers-reduced-motion: no-preference) {
+  .menu { transform-origin: 100% 0; transition: opacity 0.18s, scale 0.28s var(--out), translate 0.28s var(--out); }
+  @starting-style { .drop[open] .menu { opacity: 0; scale: 0.96; translate: 0 -6px; } }
+}
 .menu a:hover { background: var(--line); }
 .burger { display: none; }
 /* the theme button: a sun whose rays fold away as a bite turns it into a moon */
@@ -514,23 +519,17 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 [data-theme='dark'] .art:not([data-lens]):hover::after { opacity: 0.9; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Down the page: each piece comes into place as it enters the screen, and a print is pulled through the
-     press. Tied to the scroll itself, in browsers that can (elsewhere everything simply stands in place),
-     so no script can leave anything hidden. :where keeps these weaker than any rule of a piece's own. */
+  /* Down the page, a code block or a table (the pieces the reveal script below leaves whole and unhidden) slides
+     into place as it enters the screen, tied to the scroll itself where the browser can. Everything else comes
+     in through the script, once: a card or a column no longer slides while its words surface. */
   @supports (animation-timeline: view()) {
-    :where(body:not(.crm)) :where(.head > :not(h1, h2, h3, p), .card, .chapter-text > :is(.num, .link), .tools > li, .prose > :not(h2, h3, h4, p, ul, ol, blockquote), .foot > *, .foot-ask, .legal) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
-    /* neighbours in a row arrive one after another */
-    :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 2)) { animation-range: entry 0% entry 29vh; }
-    :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 3)) { animation-range: entry 0% entry 34vh; }
-    :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 4)) { animation-range: entry 0% entry 39vh; }
-    :where(.art) { animation: ink linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60vh; }
+    :where(body:not(.crm)) :where(.prose > :is(pre, table)) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
     @keyframes enter { from { opacity: 0; translate: 0 32px; } }
   }
 
-  /* the first paint of a page: the print is pulled through the press, once */
-  .hero-art, .page-hero .art { animation: ink 1.5s var(--out) backwards; }
   /* every heading, text and element comes in as it reaches the screen, one piece after another (the page's
-     headline first): text word by word, buttons, figures, icons, pictures and forms whole, each out of a blur.
+     headline first): text word by word, buttons, figures and forms whole, each out of a blur; prints, icons and
+     pictures are drawn in from the top, their edge crumbling like ink catching the paper (.rp).
      The script in Base.astro splits the words (.tw), marks whole elements .rv, sets data-reveal, and on screen
      data-in with --d, the wait for the pieces before it. Without the script nothing is hidden; on paper neither. */
   @media screen {
@@ -546,12 +545,16 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
       transition: opacity 0.55s var(--out), filter 0.55s var(--out), translate 0.55s var(--out); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.01s);
     }
     :is(h1, h2, h3, h4)[data-reveal][data-in] .tw { transition-duration: 0.7s; transition-delay: calc(var(--d, 0s) + var(--i) * 0.03s); }
+    .rp[data-reveal]:not([data-in]) { opacity: 0; }
+    .rp[data-reveal][data-in] { mask: var(--draw-mask); animation: draw 1.2s cubic-bezier(0.3, 0, 0.35, 1) var(--d, 0s) backwards; }
+    .art.rp[data-reveal][data-in] { animation-duration: 2.2s; }
   }
-  /* the mask lives only in the keyframes, so the finished print is not masked while its details move */
-  @keyframes ink {
-    from { mask: linear-gradient(100deg, #000 55%, transparent 68%) 100% 0 / 340% 100% no-repeat; }
-    to { mask: linear-gradient(100deg, #000 55%, transparent 68%) 0 0 / 340% 100% no-repeat; }
-  }
+  /* --draw runs 0 to 1: the solid part grows down, the crumbling edge (public/art/draw.png, made by
+     scripts/draw.mjs, 40% of the picture's height) rides under it and leaves at the bottom. Drawn in, the mask
+     covers the whole picture (the script then takes it off). Never cropped: it only hides. */
+  @property --draw { syntax: '<number>'; inherits: false; initial-value: 1; }
+  @keyframes draw { from { --draw: 0; } }
+  .rp { --draw-mask: linear-gradient(#000 0 0) 0 0 / 100% calc((var(--draw) * 1.4 - 0.4) * 100%) no-repeat, url(/art/draw.png) 0 calc((var(--draw) * 1.4 - 0.4) / 0.6 * 100%) / auto 40% repeat-x; }
   /* leaving the first screen, the headline and its lead move off faster than the print under them */
   @supports (animation-timeline: scroll()) {
     .hero-text > :nth-child(2) { animation: lift linear both; animation-timeline: scroll(); animation-range: 0 100vh; --lift: -9vh; }
