@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { services } from '../../../data/services';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import Art from '../../../components/Art.astro';
+import Tags from '../../../components/Tags.astro';
 
 export const getStaticPaths = () =>
   locales.flatMap((l) =>
@@ -68,7 +69,7 @@ const next = cases[(at + 1) % cases.length];
           </div>
         )}
         <dl class="meta">
-          <dt>{t.work.category}</dt><dd>{p.tags}</dd>
+          <dt>{t.work.category}</dt><dd><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></dd>
           <dt>{t.work.direction}</dt><dd>{t.pillars[p.pillar].name}</dd>
           {text.market && <><dt>{t.work.market}</dt><dd>{text.market}</dd></>}
           {p.status && <><dt>{t.work.status}</dt><dd><span class:list={['case-status', p.status]}>{t.work.statuses[p.status]}</span></dd></>}
@@ -110,14 +111,15 @@ const next = cases[(at + 1) % cases.length];
         <div class="head"><h2>{t.work.written}</h2></div>
         <div class="posts">
           {posts.map((post) => (
-            <a class="card post" href={href(lang, `/blog/${post.id.split('/')[0]}`)}>
+            <div class="card post linked">
               <div class="post-text">
                 <h3>{post.data.title}</h3>
                 <p>{post.data.description}</p>
-                <span class="tag">{post.data.tags.join(' · ')}</span>
+                <span class="tag"><Tags tags={post.data.tags} to={href(lang, '/blog')} /></span>
               </div>
               {post.data.cover && <Art src={post.data.cover} class="post-art" sizes="320px" />}
-            </a>
+              <a class="cover" href={href(lang, `/blog/${post.id.split('/')[0]}`)} aria-label={post.data.title} />
+            </div>
           ))}
         </div>
       </div>

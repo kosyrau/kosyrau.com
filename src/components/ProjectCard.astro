@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { href, useT, type Lang } from '../i18n';
 import { shot, type Project } from '../data/projects';
+import Tags from './Tags.astro';
 
 interface Props {
   p: Project;
@@ -15,13 +16,13 @@ const text = (t.projects as Record<string, { d: string } | undefined>)[p.slug];
 const img = shot(p.slug);
 // projects with a written case open it; the rest link straight to the live site
 const url = p.detailed ? href(lang, `/work/${p.slug}`) : p.url;
-const Tag = url ? 'a' : 'div';
 const external = !p.detailed && url ? { rel: 'noopener', target: '_blank' } : {};
 // on the home page the cards stand under a section's h2; on the Work and Products pages straight under the h1
 const Title = wide ? 'h3' : 'h2';
 ---
 
-<Tag class="card" href={url} data-pillar={p.pillar} {...external}>
+<!-- the card's link lies over the whole card; the tags are links of their own above it -->
+<div class:list={['card', { linked: url }]} data-pillar={p.pillar} data-tags={p.tags}>
   <span class="shot">
     {img ? (
       <Image src={img} alt={p.name} widths={[400, 800, 1280]} sizes={`${wide ? '(max-width: 950px) 100vw, (max-width: 1400px) 46vw, 640px' : '(max-width: 700px) 100vw, 400px'}`} />
@@ -32,5 +33,6 @@ const Title = wide ? 'h3' : 'h2';
   </span>
   <Title>{p.name}</Title>
   <p>{text?.d ?? t.work.websiteProject}</p>
-  <span class="tag">{p.tags}</span>
-</Tag>
+  <span class="tag"><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></span>
+  {url && <a class="cover" href={url} aria-label={p.name} {...external} />}
+</div>

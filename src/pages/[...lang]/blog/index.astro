@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Art from '../../../components/Art.astro';
+import Tags from '../../../components/Tags.astro';
 import { langPaths, langFrom, useT, href } from '../../../i18n';
 
 export const getStaticPaths = langPaths;
@@ -25,18 +26,44 @@ const ld = [{
 <Base lang={lang} path="/blog" title={t.blog.h1} description={t.blog.sub} ld={ld}>
   <PageHero title={t.blog.h1} sub={t.blog.sub} art="desk" />
   <section>
-    <div class="wrap posts">
+    <div class="wrap posts" id="filters">
+      {/* shown only for a tag from an article (?tag=): all articles, and the tag pressed */}
+      <div class="filters" hidden>
+        <button type="button" aria-pressed="false">{t.work.all}</button>
+        <button type="button" aria-pressed="true"></button>
+      </div>
       {posts.map((post) => (
-        <a class="card post" href={at(post)}>
+        <div class="card post linked" data-tags={post.data.tags.join('|')}>
           <div class="post-text">
             <span class="tag"><time datetime={post.data.date.toISOString()}>{date.format(post.data.date)}</time></span>
             <h2>{post.data.title}</h2>
             <p>{post.data.description}</p>
-            <span class="tag">{post.data.tags.join(' · ')}</span>
+            <span class="tag"><Tags tags={post.data.tags} to={href(lang, '/blog')} /></span>
           </div>
           {post.data.cover && <Art src={post.data.cover} class="post-art" sizes="320px" />}
-        </a>
+          <a class="cover" href={at(post)} aria-label={post.data.title} />
+        </div>
       ))}
     </div>
   </section>
 </Base>
+
+<script>
+  const tag = new URLSearchParams(location.search).get('tag');
+  const posts = document.querySelectorAll<HTMLElement>('.posts > [data-tags]');
+  const has = (p: HTMLElement) => p.dataset.tags!.split('|').includes(tag!);
+  if (tag && [...posts].some(has)) {
+    const row = document.querySelector<HTMLElement>('.posts > .filters')!;
+    const [all, on] = row.querySelectorAll('button');
+    on.textContent = `${tag} ×`;
+    row.hidden = false;
+    posts.forEach((p) => (p.hidden = !has(p)));
+    const reset = () => {
+      row.hidden = true;
+      posts.forEach((p) => (p.hidden = false));
+      history.replaceState(null, '', location.pathname + location.hash);
+    };
+    all.addEventListener('click', reset);
+    on.addEventListener('click', reset);
+  }
+</script>
