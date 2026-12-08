@@ -256,11 +256,11 @@ const assistants = [
     <script is:inline>
       // every heading, text and element comes in as it reaches the screen, one piece after another (the data-reveal
       // rules in global.css). Inline, so the words are split before the first paint; under reduced motion nothing
-      // is touched. Left alone: the How it works route (it measures its words), the prints (they have their own).
+      // is touched. Left alone: the How it works route (it measures its words), the prints and printed screenshots (they have their own).
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         const TEXT = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, summary';
         const WHOLE = '.btn, .link, button, .num, .price, .tag, .pill, .chip, .icon, img, form, .ai-box, input, select, textarea';
-        const SKIP = '.how, .art, [aria-hidden="true"]';
+        const SKIP = '.how, .art, .shot, .case-shot, [aria-hidden="true"]';
         // how long a piece holds the next one back, in seconds
         const cost = (el) => (el.classList.contains('rv') ? 0.05 : Math.min(el.dataset.reveal * (/^H\d$/.test(el.tagName) ? 0.03 : 0.01), 0.45));
         let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.5 s at most
