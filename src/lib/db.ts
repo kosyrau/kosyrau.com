@@ -121,11 +121,12 @@ const MIGRATIONS = [
      ['chat_in', 'Форма в чате · ', 'Form in chat · '],
    ].map(([kind, ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = '${kind}' AND substr(text, 1, ${ru.length}) = '${ru}';`).join('\n   ')}
    UPDATE events SET text = 'Automation: sent template “' || substr(text, 34, length(text) - 34) || '”' WHERE kind = 'auto' AND text LIKE 'Автоматизация: отправлен шаблон «%»'`,
-  // 4: website chats without a contact leave the first stage for the chats list; the tasks its rules gave them close
+  // 4: website chats without a contact leave the first stage for the chats list; the tasks the rules gave them close, a task added by hand stays
   `UPDATE leads SET status = '${CHAT}' WHERE source = 'chat' AND status = (SELECT key FROM stages ORDER BY pos LIMIT 1)
      AND client_id IN (SELECT id FROM clients WHERE email IS NULL AND tg IS NULL AND phone = '');
    UPDATE stage_log SET stage = '${CHAT}' WHERE left_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}');
-   UPDATE tasks SET done_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE done_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}')`,
+   UPDATE tasks SET done_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE done_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}')
+     AND text IN (SELECT arg FROM rules WHERE action = 'task')`,
 ];
 
 export function createStore(path: string) {

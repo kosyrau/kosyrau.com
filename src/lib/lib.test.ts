@@ -263,12 +263,12 @@ test('crm moves website chats without a contact out of the first stage', () => {
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
       (1, 1, '2026-12-01', '2026-12-01', 'chat', 'new'), (2, 2, '2026-12-01', '2026-12-01', 'chat', 'new'), (3, 3, '2026-12-01', '2026-12-01', 'chat', 'lost'), (4, 4, '2026-12-01', '2026-12-01', 'chat', 'new');
     INSERT INTO stage_log (lead_id, stage, at) VALUES (1, 'new', '2026-12-01'), (2, 'new', '2026-12-01'), (3, 'lost', '2026-12-01'), (4, 'new', '2026-12-01');
-    INSERT INTO tasks (lead_id, due, text) VALUES (1, '2026-12-02', 'Contact the client'), (2, '2026-12-02', 'Contact the client');
+    INSERT INTO tasks (lead_id, due, text) VALUES (1, '2026-12-02', 'Contact the client'), (1, '2026-12-03', 'Ask what bot they need'), (2, '2026-12-02', 'Contact the client');
   `);
   db.close();
   const crm = createStore(file);
   assert.deepEqual([1, 2, 3, 4].map((id) => crm.lead(id)!.status), ['chat', 'new', 'lost', 'new'], 'only a nameless chat in the first stage moves; a closed one and one with a phone stay');
-  assert.deepEqual([crm.tasks(1).length, crm.tasks(2).length], [0, 1]);
+  assert.deepEqual([crm.tasks(1).map((t) => t.text), crm.tasks(2).length], [['Ask what bot they need'], 1], "a rule's task closes, one added by hand stays");
   assert.deepEqual(crm.leads().map((l) => l.id).sort(), [2, 3, 4], 'chats are not in the pipeline');
   assert.deepEqual(crm.leads({ status: 'chat' }).map((l) => l.id), [1]);
   assert.deepEqual([crm.stats().total, crm.stats().chats, crm.report().kpi.created], [3, 1, 3]);
