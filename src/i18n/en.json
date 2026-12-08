@@ -532,7 +532,9 @@
     "note": "The demos run on Claude by Anthropic. Do not enter confidential data.",
     "offline": "The AI demo is not connected on this server yet.",
     "limit": "Too many requests. Try again in an hour.",
-    "failed": "Something went wrong. Try again."
+    "failed": "Something went wrong. Try again.",
+    "stop": "Stop",
+    "retry": "Try again"
   },
   "chat": {
     "open": "Ask the AI consultant",
@@ -555,7 +557,8 @@
       "hours": "Hours a week spent on routine work",
       "team": "People in the team",
       "budget": "Budget, USD"
-    }
+    },
+    "reset": "New conversation"
   },
   "about": {
     "h1": "About Vitali Kosyrau",

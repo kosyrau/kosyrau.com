@@ -352,37 +352,77 @@ const assistants = [
     </script>
 
 
-    <!-- AI consultant: closed by default, opens on demand, remembers the conversation per tab -->
-    <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-expanded="false"><span>{t.chat.open}</span></button>
-    <aside class="chat-panel" id="chat" aria-label={t.chat.title} hidden>
-      <div class="chat-head">
-        <span>{t.chat.title}</span>
-        <button type="button" id="chat-close" aria-label={t.chat.close}>×</button>
+    <!-- AI Command Center: the conversation in a window in the middle of the screen; cards, forms and tools stand in the conversation itself.
+         A modal <dialog> keeps the keyboard inside, closes on Esc and makes the page under it inert. The conversation lives on per tab. -->
+    <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><span>{t.chat.open}</span></button>
+    <dialog class="cc" id="chat" aria-labelledby="cc-title">
+      <div class="cc-head">
+        <span id="cc-title">{t.chat.title}</span>
+        {/* a clean sheet: shown once there is a conversation to put away */}
+        <button type="button" id="chat-reset" class="cc-icon" aria-label={t.chat.reset} title={t.chat.reset}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5M14.5 3l2.5 2.5-6.5 6.5H8V9.5z" /></svg>
+        </button>
+        <button type="button" id="chat-close" class="cc-icon" aria-label={t.chat.close} title={t.chat.close}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
+        </button>
       </div>
       <AiBox mode="consultant" lang={lang} chat hello={t.chat.hello} placeholder={t.chat.placeholder} run={t.chat.send} />
-    </aside>
+    </dialog>
 
     <script>
-      const panel = document.getElementById('chat')!;
-      const open = document.getElementById('chat-open')!;
-      const toggle = (show: boolean) => {
-        panel.hidden = !show;
-        open.hidden = show;
-        open.setAttribute('aria-expanded', String(show));
-        sessionStorage.setItem('chat-open', show ? '1' : '');
-        if (show) {
-          panel.querySelector<HTMLElement>('[name=q]')?.focus();
-          // a dialog restored from an earlier page opens at its latest lines
-          const log = panel.querySelector('.ai-log')!;
-          log.scrollTop = log.scrollHeight;
-        }
-        else open.focus(); // back to where the keyboard was
+      const dialog = document.getElementById('chat') as HTMLDialogElement;
+      const fab = document.getElementById('chat-open')!;
+      const still = () => document.documentElement.hasAttribute('data-still');
+      let from: HTMLElement = fab;
+      // the window grows out of the button that opened it and goes back into it: one view transition name passed between the two
+      const name = (node: HTMLElement, on: boolean) => (node.style.viewTransitionName = on ? 'cc' : '');
+      const morph = (swap: () => void, opening: boolean) => {
+        if (still() || !document.startViewTransition) return swap();
+        if (opening) name(from, true);
+        document.documentElement.dataset.cc = '';
+        document.startViewTransition(() => {
+          name(from, !opening);
+          name(dialog, opening);
+          swap();
+        }).finished.finally(() => {
+          delete document.documentElement.dataset.cc;
+          if (!opening) name(from, false);
+        });
       };
-      open.addEventListener('click', () => toggle(true));
-      document.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => toggle(true)));
-      document.getElementById('chat-close')!.addEventListener('click', () => toggle(false));
-      panel.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
-      if (sessionStorage.getItem('chat-open')) toggle(true);
+      const open = (by: HTMLElement) => {
+        if (dialog.open) return;
+        from = by;
+        morph(() => {
+          dialog.showModal();
+          fab.hidden = true;
+          const log = dialog.querySelector('.ai-log')!;
+          log.scrollTop = log.scrollHeight; // a dialog from an earlier page opens at its latest lines
+          dialog.querySelector<HTMLElement>('[name=q]')?.focus();
+        }, true);
+      };
+      const close = () => morph(() => dialog.close(), false);
+      fab.addEventListener('click', () => open(fab));
+      document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+      document.getElementById('chat-close')!.addEventListener('click', close);
+      document.getElementById('chat-reset')!.addEventListener('click', () => dialog.querySelector('ai-box')!.dispatchEvent(new Event('reset')));
+      dialog.addEventListener('cancel', (e) => (e.preventDefault(), close())); // Esc
+      dialog.addEventListener('click', (e) => e.target === dialog && close()); // a click on the backdrop
+      // focus goes back to what opened the window
+      dialog.addEventListener('close', () => {
+        fab.hidden = false;
+        name(dialog, false);
+        if (from.isConnected) from.focus();
+      });
+      // Ctrl+K / Cmd+K opens it from anywhere
+      addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.altKey) {
+          e.preventDefault();
+          dialog.open ? close() : open(fab);
+        }
+      });
+      // a card's link leads to a page: the window gets out of the way
+      dialog.addEventListener('click', (e) => (e.target as Element).closest('a[href]:not([target])') && dialog.close());
+
       // close the nav dropdowns when clicking elsewhere
       document.addEventListener('click', (e) => {
         document.querySelectorAll<HTMLDetailsElement>('details.drop[open]').forEach((d) => {
@@ -393,8 +433,7 @@ const assistants = [
       // day and night: the new theme comes down over the page (the turn keyframes in global.css)
       const root = document.documentElement;
       // still: nothing moves by itself, by the system's reduced-motion setting
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      root.toggleAttribute('data-still', still);
+      root.toggleAttribute('data-still', matchMedia('(prefers-reduced-motion: reduce)').matches);
       // iOS Safari shows :active (a pressed button or card) only on a page that listens to touches
       document.addEventListener('touchstart', () => {}, { passive: true });
       document.getElementById('theme')!.addEventListener('click', () => {
@@ -405,7 +444,7 @@ const assistants = [
           localStorage.setItem('theme', next);
           document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = next === 'dark' ? '#0a0d14' : '#e6dbc7';
         };
-        if (still || !document.startViewTransition) return set();
+        if (still() || !document.startViewTransition) return set();
         root.dataset.turn = next;
         document.startViewTransition(set).finished.finally(() => delete root.dataset.turn);
       });
