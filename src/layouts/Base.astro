@@ -73,21 +73,13 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
 // the footer: the slogan's second sentence goes in the second, paler line
 const slogan = t.footer.tagline.split(/(?<=[.!?])\s+/);
 const page = Object.fromEntries(links.map((l, i) => [(['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const)[i], l]));
+// four columns; Work shows five cases and the way to all of them; the current page is marked
 const columns = [
   { ...page.services, title: t.nav.services, links: services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })) },
-  { ...page.work, title: t.nav.work, links: projects.filter((p) => p.featured && p.detailed).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
+  { ...page.work, title: t.nav.work, more: `${t.work.all} · ${projects.length}`, links: projects.filter((p) => p.featured && p.detailed).slice(0, 5).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
   { ...page.lab, title: t.nav.lab, links: [['roi', t.lab.roi.title], ['leaks', t.lab.leaks.name], ...Object.entries(t.lab.tools).map(([id, x]) => [id, x.name])].map(([id, label]) => ({ label, url: `${page.lab.url}#${id}` })) },
-  {
-    title: site.domain,
-    url: href(lang),
-    links: [
-      ...(['about', 'products', 'blog', 'contact'] as const).map((k) => page[k]),
-      ...(site.portalUrl ? [{ label: t.footer.portal, url: site.portalUrl }] : []),
-      { label: t.footer.terms, url: href(lang, '/terms') },
-      { label: t.footer.privacy, url: href(lang, '/privacy') },
-    ],
-  },
-];
+  { title: site.domain, url: href(lang), links: [...(['about', 'products', 'blog', 'contact'] as const).map((k) => page[k]), ...(site.portalUrl ? [{ label: t.footer.portal, url: site.portalUrl }] : [])] },
+].map((c) => ({ ...c, here: Astro.url.pathname.replace(/\/$/, '') }));
 // "ask an assistant about this site": each opens with the question already typed in
 const ask = encodeURIComponent(t.footer.prompt);
 const assistants = [
@@ -213,14 +205,17 @@ const assistants = [
           <h2 class="foot-line">{slogan.map((x, i) => (i ? <span>{x}</span> : x))}</h2>
           <div class="row foot-cta">
             <a class="btn" href={cta}>{t.nav.cta}</a>
-            <button class="btn btn-ghost" type="button" data-chat>{t.chat.open}</button>
+            <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
           </div>
         </div>
         <div class="foot">
           {columns.map((c) => (
             <nav aria-label={`kosyrau.com: ${c.title}`}>
               <a class="foot-h" href={c.url}>{c.title}</a>
-              {c.links.map((l) => <a href={l.url}>{l.label}</a>)}
+              <ul>
+                {c.links.map((l) => <li><a href={l.url} aria-current={l.url.replace(/\/$/, '') === c.here ? 'page' : undefined}>{l.label}</a></li>)}
+                {'more' in c && <li><a class="foot-all" href={c.url}>{c.more}</a></li>}
+              </ul>
             </nav>
           ))}
         </div>
@@ -244,6 +239,10 @@ const assistants = [
             <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
             <span>{t.footer.art}</span>
             <span>{t.footer.trademarks}</span>
+            <span class="row">
+              <a class="quiet" href={href(lang, '/terms')}>{t.footer.terms}</a>
+              <a class="quiet" href={href(lang, '/privacy')}>{t.footer.privacy}</a>
+            </span>
           </div>
           <nav aria-label={t.contact.socialTitle}>
             <ul class="marks">
@@ -346,7 +345,7 @@ const assistants = [
         else open.focus(); // back to where the keyboard was
       };
       open.addEventListener('click', () => toggle(true));
-      document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', () => toggle(true)));
+      document.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => toggle(true)));
       document.getElementById('chat-close')!.addEventListener('click', () => toggle(false));
       panel.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
       if (sessionStorage.getItem('chat-open')) toggle(true);

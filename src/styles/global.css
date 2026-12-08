@@ -403,15 +403,21 @@ footer > .wrap { position: relative; z-index: 1; }
 footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp(28px, 3.4vw, 44px); }
 .foot-top { display: grid; gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding-bottom: clamp(32px, 4vw, 56px); }
 .foot-top .logo { color: var(--text); font-size: 1.75rem; }
-.foot-line { color: var(--text); font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
-.foot-line span { display: block; color: var(--muted); }
-@media (min-width: 1000px) { .foot-top { grid-template-columns: auto minmax(0, 1fr) auto; } }
+.foot-line { color: var(--text); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
+.foot-line span { display: block; color: color-mix(in srgb, var(--text) 50%, transparent); }
+@media (max-width: 600px) { .foot-cta { display: grid; width: 100%; } }
+@media (min-width: 1000px) { .foot-top { grid-template-columns: auto minmax(0, 1fr) auto; } .foot-cta { display: grid; } }
 .foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(20px, 2.4vw, 32px); }
-.foot nav { display: grid; gap: 10px; align-content: start; }
-.foot a { color: var(--text); text-decoration: none; transition: color 0.15s; }
-.foot a:hover { color: var(--muted); }
-.foot a.foot-h { color: var(--muted); margin-bottom: 6px; }
+.foot nav { display: grid; gap: 16px; align-content: start; }
+.foot ul { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.foot a { color: var(--text); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; padding-bottom: 2px; transition: color 0.15s, background-size 0.35s var(--out); }
+.foot ul a:hover, .foot a[aria-current] { background-size: 100% 1px; }
+.foot a.foot-h { justify-self: start; color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .foot a.foot-h:hover { color: var(--text); }
+.foot a.foot-all { color: var(--muted); }
+.foot a.foot-all::after { content: '→'; display: inline-block; margin-left: 0.4em; transition: translate 0.25s var(--out); }
+.foot a.foot-all:hover { color: var(--text); background-size: 0 1px; }
+.foot a.foot-all:hover::after { translate: 4px 0; }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } }
 .foot-ask { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
 .foot-ask .row { gap: 14px; align-items: center; }
@@ -427,10 +433,9 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 /* reduced motion: every loop holds where it is */
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-.legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; max-width: 60rem; }
-/* on a wide screen the print comes up under the legal line: its text keeps to the sky left of the balloon */
-footer > .art { margin-top: 8px; }
-@media (min-width: 1100px) { footer > .art { margin-top: clamp(-150px, -9vw, -40px); } .legal > div { max-width: 40vw; } }
+.legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; max-width: 60rem; text-wrap: pretty; }
+/* the print starts below the legal line, so no star or rope crosses the text */
+footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 
 /* what answers the pointer */
 .btn:active { translate: 0 1px; scale: 0.985; }
