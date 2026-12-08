@@ -283,6 +283,10 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   @media (min-width: 900px) {
     .hero-foot { width: 46%; margin-left: auto; }
   }
+  /* narrow: the text fills the width, so the sky with its gulls goes below the buttons instead of under them */
+  @media (max-width: 899px) {
+    .hero-art { margin-top: 8px; }
+  }
 
   /* three lines that take ink as they come up the page */
   .era { padding-block: clamp(72px, 11vw, 184px); }
