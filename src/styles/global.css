@@ -65,9 +65,13 @@ body {
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-/* a link inside text, all over the site: underlined and a step bolder than the words around it */
-:is(.prose, .ai-agree, .ai-legal, .pay-agree, .plate, .legal) a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.15s, text-decoration-thickness 0.15s; }
-:is(.prose, .ai-agree, .ai-legal, .pay-agree, .plate, .legal) a:hover { text-decoration-thickness: 2.5px; }
+/* links inside text: underlined where a reader must spot them among words. In reading text and the footer's
+   legal line bold, as Vitali asked; in fine print (consents) only underlined; in the home plate's table a faint rule,
+   since every cell there is a link and bold would turn it into a wall */
+:is(.prose, .legal, .ai-agree, .ai-legal, .pay-agree, .plate) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.15s, text-decoration-color 0.15s, text-decoration-thickness 0.15s; }
+:is(.prose, .legal) a { font-weight: 600; text-decoration-thickness: 1.5px; }
+.plate a { text-decoration-color: var(--line-2); }
+:is(.prose, .legal, .ai-agree, .ai-legal, .pay-agree, .plate) a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; }
