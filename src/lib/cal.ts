@@ -1,6 +1,7 @@
 // Cal.com webhook → the CRM. A booking made in the chat carries the dialog's token (metadata "chat") and lands in that
 // dialog's deal; any other goes to the guest's own deal (by email), or opens a new one. Each booked call is an open task
 // of the deal at its time; a reschedule moves it, a cancellation closes it. Everything is logged in the deal's feed.
+// Cal.com resends a delivery it got no answer to: each event of a booking counts once.
 import { createHmac } from 'node:crypto';
 import { same } from './auth.ts';
 import { chatDeal, dealOfToken, dealToken } from './chat.ts';
@@ -35,12 +36,15 @@ function local(iso: unknown, tz: string) {
 const TASK = 'Call (Cal.com)';
 const EVENTS = { BOOKING_CREATED: 'Call booked', BOOKING_RESCHEDULED: 'Call rescheduled', BOOKING_CANCELLED: 'Call cancelled' } as const;
 
-/** What a webhook call means for the CRM: the deal it went to, or null for a call that is not about a booking. */
+/** What a webhook call means for the CRM: the deal it went to, or null for a call that is not about a booking or was already handled. */
 export function booked(store: Store, body: Record<string, unknown>): { id: number; fresh: boolean; what: string } | null {
   const p = (body.payload && typeof body.payload === 'object' ? body.payload : {}) as Record<string, any>;
   const event = text(body.triggerEvent, 40) as keyof typeof EVENTS;
   const what = EVENTS[event];
   if (!what) return null;
+  const uid = text(p.uid, 100);
+  const seen = `cal:${event}:${uid}`;
+  if (uid && store.kv(seen)) return null;
   const guest = (Array.isArray(p.attendees) ? p.attendees[0] : null) ?? {};
   const name = text(guest.name, 120) || 'Cal.com guest';
   const email = text(guest.email, 200);
@@ -58,9 +62,17 @@ export function booked(store: Store, body: Record<string, unknown>): { id: numbe
   const fresh = !id;
   id ??= store.addLead({ name, email, message: notes || `${what} · ${title}`, source: 'cal' });
 
-  store.say(id, 'auto', [`${what} · ${title}`, at?.line, `${name}${email ? `, ${email}` : ''}`, notes, reason && `Reason: ${reason}`, text(p.uid, 100) && `Cal.com booking ${text(p.uid, 100)}`].filter(Boolean).join('\n'));
-  // the call as a task: one open call task per deal, moved on a reschedule, closed on a cancellation
-  if (event !== 'BOOKING_CREATED') for (const t of store.tasks(id)) if (t.text.startsWith(TASK)) store.doneTask(t.id, event === 'BOOKING_CANCELLED' ? 'cancelled' : 'rescheduled');
-  if (event !== 'BOOKING_CANCELLED' && at) store.addTask(id, `${TASK}: ${title} · ${name}`, at.date, 'call', at.time);
+  store.say(id, 'auto', [`${what} · ${title}`, at?.line, `${name}${email ? `, ${email}` : ''}`, notes, reason && `Reason: ${reason}`, uid && `Cal.com booking ${uid}`].filter(Boolean).join('\n'));
+  // the call as a task, kept by its booking: a reschedule (a new booking; rescheduleUid is the old one) closes the old
+  // booking's task and opens one at the new time, a cancellation closes it; the deal's other calls stay
+  const task = (booking: string) => `cal:task:${booking}`;
+  const old = event === 'BOOKING_CANCELLED' ? uid : event === 'BOOKING_RESCHEDULED' ? text(p.rescheduleUid, 100) : '';
+  const open = old && store.kv(task(old));
+  if (open) store.doneTask(+open, event === 'BOOKING_CANCELLED' ? 'cancelled' : 'rescheduled');
+  if (event !== 'BOOKING_CANCELLED' && at) {
+    const t = store.addTask(id, `${TASK}: ${title} · ${name}`, at.date, 'call', at.time);
+    if (uid) store.setKv(task(uid), String(t));
+  }
+  if (uid) store.setKv(seen, '1');
   return { id, fresh, what };
 }
