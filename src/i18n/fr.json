@@ -575,7 +575,9 @@
     "book": "Choisissez un créneau pour un appel avec Vitali.",
     "booked": "Appel réservé : {when}. L’invitation arrive par e-mail.",
     "calLoading": "Chargement du calendrier…",
-    "calPage": "Ouvrir sur Cal.com"
+    "calPage": "Ouvrir sur Cal.com",
+    "cardsPrev": "Précédent",
+    "cardsNext": "Suivant"
   },
   "about": {
     "h1": "À propos de Vitali Kosyrau",

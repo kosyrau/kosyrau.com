@@ -138,14 +138,31 @@ class AiBox extends HTMLElement {
     const show = (b: Block, of: Msg) => {
       let node: HTMLElement;
       if (b.type === 'cards') {
-        node = el('div', 'ai-cards');
-        node.setAttribute('role', 'list');
+        const list = el('div', 'ai-cards');
+        list.setAttribute('role', 'list');
         for (const c of b.items) {
           const card = el('div', 'ai-card');
           card.setAttribute('role', 'listitem');
           card.append(el('strong', '', c.title), el('span', 'ai-price', c.price), el('p', '', c.text), Object.assign(el('a', 'btn btn-ghost btn-s', c.cta), { href: c.href }));
-          node.append(card);
+          list.append(card);
         }
+        // in the window the cards slide sideways, the next one peeking in; arrows for a mouse (a finger or a trackpad swipes)
+        node = el('div', 'ai-slide');
+        const go = [-1, 1].map((to) => {
+          const btn = Object.assign(el('button', 'ai-slide-go'), { type: 'button' });
+          btn.setAttribute('aria-label', (to < 0 ? this.dataset.cardsPrev : this.dataset.cardsNext) ?? '');
+          btn.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${to < 0 ? 'M12 4.5 6.5 10l5.5 5.5' : 'M8 4.5l5.5 5.5L8 15.5'}"/></svg>`;
+          const still = document.documentElement.hasAttribute('data-still');
+          btn.addEventListener('click', () => list.scrollBy({ left: to * list.firstElementChild!.clientWidth, behavior: still ? 'instant' : 'smooth' }));
+          return btn;
+        });
+        const ends = () => {
+          go[0].disabled = list.scrollLeft < 2;
+          go[1].disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 2;
+        };
+        list.addEventListener('scroll', ends, { passive: true });
+        new ResizeObserver(ends).observe(list);
+        node.append(list, ...go);
       } else if (b.type === 'suggest') {
         node = el('div', 'ai-chips');
         node.append(...b.items.map((q) => Object.assign(el('button', '', q), { type: 'button' })));

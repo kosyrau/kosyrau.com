@@ -575,7 +575,9 @@
     "book": "Elija una hora para una llamada con Vitali.",
     "booked": "Llamada reservada: {when}. La invitación llegará a su correo.",
     "calLoading": "Cargando el calendario…",
-    "calPage": "Abrir en Cal.com"
+    "calPage": "Abrir en Cal.com",
+    "cardsPrev": "Anterior",
+    "cardsNext": "Siguiente"
   },
   "about": {
     "h1": "Sobre Vitali Kosyrau",

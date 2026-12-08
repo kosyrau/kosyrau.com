@@ -469,6 +469,8 @@ body:has(.cc-bar:not([hidden])) footer { padding-bottom: 88px; }
 .cc { width: min(780px, calc(100vw - 48px)); height: min(820px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
+:root:not([data-theme='dark']) .cc { background: #fff; } /* by day the window is white paper; the page keeps its cream around it */
+:root:not([data-theme='dark']) .cc > * { --bg: #fff; --surface: color-mix(in srgb, var(--ink) 6%, #fff); --surface-2: color-mix(in srgb, var(--ink) 11%, #fff); --accent-ink: #fff; }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
 .cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
 .cc-head > span { flex: 1; }
@@ -479,8 +481,22 @@ html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays whe
 .cc ai-box { padding: 16px clamp(16px, 3vw, 28px); min-height: 0; overflow: hidden; grid-template-rows: minmax(0, 1fr) auto auto; }
 .cc .ai-log { max-height: none; padding: 5px; margin: -5px; } /* room for the focus rings of the buttons and fields it holds */
 /* cards in the conversation: a grid of small sheets, two abreast where there is room */
-.cc .ai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
-.cc .ai-cards:has(> :nth-child(2)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); } /* two or three share the row */
+.ai-slide-go { display: none; }
+/* a row that slides sideways: two cards and a fifth of the next on a computer, one and a fifth on a phone */
+.cc .ai-slide { position: relative; min-width: 0; } /* the row never widens the conversation */
+.cc .ai-cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 20px) / 2.2); gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cc .ai-cards::-webkit-scrollbar { display: none; }
+.cc .ai-cards:not(:has(> :nth-child(3))) { grid-auto-columns: calc((100% - 10px) / 2); } /* two share the row */
+.cc .ai-cards:not(:has(> :nth-child(2))) { grid-auto-columns: 100%; }
+.cc .ai-card { scroll-snap-align: start; }
+@media (hover: hover) {
+  .cc .ai-slide-go { position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%; background: var(--bg); color: var(--text); box-shadow: 0 6px 18px color-mix(in srgb, #000 18%, transparent); cursor: pointer; translate: 0 -50%; transition: opacity 0.15s, border-color 0.15s; }
+  .cc .ai-slide-go:hover { border-color: var(--ink); }
+  .cc .ai-slide-go:first-of-type { left: 8px; }
+  .cc .ai-slide-go:last-of-type { right: 8px; }
+  .cc .ai-slide-go:disabled { opacity: 0; pointer-events: none; }
+  .cc .ai-slide-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
 .cc .ai-card, .cc .ai-card:last-child { align-content: start; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
 .cc .ai-card .btn { align-self: end; margin-top: 8px; }
 /* before the first question: the greeting and the questions to start with stand over the field, as cards */
@@ -521,6 +537,7 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
   .cc-bar input { font-size: 1rem; } /* 16px: iOS does not zoom into the field */
   .cc-bar-q { padding-inline: 4px; }
   .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; }
+  .cc .ai-cards:has(> :nth-child(2)) { grid-auto-columns: calc((100% - 10px) / 1.2); }
 }
 
 /* prose (blog, case text) */

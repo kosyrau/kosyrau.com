@@ -575,7 +575,9 @@
     "book": "Wählen Sie eine Zeit für ein Gespräch mit Vitali.",
     "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail.",
     "calLoading": "Kalender wird geladen…",
-    "calPage": "Auf Cal.com öffnen"
+    "calPage": "Auf Cal.com öffnen",
+    "cardsPrev": "Zurück",
+    "cardsNext": "Weiter"
   },
   "about": {
     "h1": "Über Vitali Kosyrau",
