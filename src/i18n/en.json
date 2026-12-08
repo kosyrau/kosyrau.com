@@ -555,6 +555,37 @@
       "hours": "Hours a week spent on routine work",
       "team": "People in the team",
       "budget": "Budget, USD"
+    },
+    "desk": "Workspace",
+    "deskHello": "Projects, prices and forms the assistant opens appear here. Ask a question or start with one of these:",
+    "tools": [
+      {
+        "label": "Show projects",
+        "ask": "Show me examples of your projects"
+      },
+      {
+        "label": "Estimate the cost",
+        "ask": "How much would it cost to work with you?"
+      },
+      {
+        "label": "Analyse my business",
+        "ask": "What could be automated in my business?"
+      },
+      {
+        "label": "Book a call",
+        "ask": "I want to book a call"
+      }
+    ],
+    "tabs": {
+      "service": "Services",
+      "plan": "Plans",
+      "project": "Projects",
+      "form": "Request"
+    },
+    "opened": "Opened in the workspace",
+    "views": {
+      "talk": "Chat",
+      "desk": "Workspace"
     }
   },
   "about": {

@@ -41,6 +41,87 @@ class AiBox extends HTMLElement {
     };
     const copyOf = (name: string) => this.querySelector<HTMLTemplateElement>(`template[data-block=${name}]`)!.content.firstElementChild!.cloneNode(true) as HTMLElement;
 
+    // ── the workspace beside the chat (the Command Center): cards and request forms open there, a tab each ──
+    const desk = this.dataset.desk ? document.getElementById(this.dataset.desk) : null;
+    const tabs = desk?.querySelector<HTMLElement>('[role=tablist]');
+    const names: Record<string, string> = desk ? JSON.parse(desk.dataset.tabs!) : {};
+    const view = (v: 'talk' | 'desk') => desk!.dispatchEvent(new CustomEvent('cc-view', { detail: v, bubbles: true }));
+    let tabNo = 0;
+    let first = true; // an answer that opens several tabs shows its first one
+    const pick = (tab: HTMLElement, focus = false) => {
+      tabs!.querySelectorAll<HTMLElement>('[role=tab]').forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    /** Puts a block into a new tab of the workspace and leaves a line in the chat that leads to it. */
+    const open = (node: HTMLElement, label: string) => {
+      const id = `cc-tab-${++tabNo}`;
+      const tab = Object.assign(el('button', '', label), { type: 'button', id });
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', `${id}-panel`);
+      const panel = el('div', 'cc-panel');
+      Object.assign(panel, { id: `${id}-panel`, tabIndex: 0 });
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', id);
+      panel.append(node);
+      tabs!.append(tab);
+      desk!.append(panel);
+      // six tabs at most: the oldest goes
+      const all = tabs!.querySelectorAll<HTMLElement>('[role=tab]');
+      if (all.length > 6) close(all[0]);
+      tabs!.hidden = false;
+      desk!.querySelector<HTMLElement>('.cc-empty')!.hidden = true;
+      pick(first ? tab : (tabs!.querySelector<HTMLElement>('[aria-selected=true]') ?? tab));
+      first = false;
+      const line = Object.assign(el('button', 'ai-opened', `${desk!.dataset.opened}: ${label}`), { type: 'button' });
+      line.dataset.tab = id;
+      line.addEventListener('click', () => {
+        pick(tab);
+        view('desk');
+      });
+      log.append(line);
+      desk!.dispatchEvent(new CustomEvent('desk-new', { bubbles: true }));
+      return tab;
+    };
+    const close = (tab: HTMLElement) => {
+      const next = (tab.previousElementSibling ?? tab.nextElementSibling) as HTMLElement | null;
+      document.getElementById(tab.getAttribute('aria-controls')!)?.remove();
+      log.querySelector(`[data-tab=${tab.id}]`)?.setAttribute('disabled', ''); // its line in the chat leads nowhere now
+      tab.remove();
+      if (next) pick(next);
+      else {
+        tabs!.hidden = true;
+        desk!.querySelector<HTMLElement>('.cc-empty')!.hidden = false;
+      }
+    };
+    if (tabs) {
+      // the tabs pattern of ARIA: arrows, Home and End move between tabs
+      tabs.addEventListener('click', (e) => {
+        const t = (e.target as Element).closest<HTMLElement>('[role=tab]');
+        if (t) pick(t);
+      });
+      tabs.addEventListener('keydown', (e) => {
+        const all = [...tabs.querySelectorAll<HTMLElement>('[role=tab]')];
+        const i = all.indexOf(document.activeElement as HTMLElement);
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+        if (i < 0 || to === undefined) return;
+        e.preventDefault();
+        pick(all[(to + all.length) % all.length], true);
+      });
+      // the workspace's own starting points ask the assistant; on a phone the chat comes back to show the answer
+      desk!.addEventListener('click', (e) => {
+        const hit = (e.target as Element).closest<HTMLElement>('[data-ask]');
+        if (!hit) return;
+        view('talk');
+        field.focus(); // the pressed button goes with the empty workspace
+        ask(hit.dataset.ask || hit.textContent!);
+      });
+    }
+
     /** A block of an answer, under its text. `of` is the answer it belongs to: a form that was sent leaves it. */
     const show = (b: Block, of: Msg) => {
       let node: HTMLElement;
@@ -98,18 +179,24 @@ class AiBox extends HTMLElement {
           }
           // sent: the form gives way to a line of the dialog, which the consultant reads too
           of.blocks = of.blocks?.filter((x) => x !== b);
-          lead.remove();
+          const tab = lead.dataset.tab && document.getElementById(lead.dataset.tab);
+          if (tab) close(tab);
+          else lead.remove();
           history.push({ role: 'assistant', content: lead.dataset.sent! });
           add('ai-bot', lead.dataset.sent!);
           field.focus(); // the pressed button went with the form
           save();
         });
       }
-      log.append(node);
+      if (desk && (b.type === 'cards' || b.type === 'form')) {
+        const tab = open(node, names[b.type === 'cards' ? b.kind : 'form'] ?? '');
+        node.dataset.tab = tab.id;
+      } else log.append(node);
       down();
     };
 
     history.forEach((m) => {
+      first = true;
       if (m.content) add(m.role === 'user' ? 'ai-user' : 'ai-bot', m.content);
       m.blocks?.forEach((b) => show(b, m));
     });
@@ -157,6 +244,7 @@ class AiBox extends HTMLElement {
         log.replaceChildren();
         history = [];
       }
+      first = true;
       const asked: Msg = { role: 'user', content: q };
       history.push(asked);
 

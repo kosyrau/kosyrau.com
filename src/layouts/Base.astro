@@ -352,37 +352,94 @@ const assistants = [
     </script>
 
 
-    <!-- AI consultant: closed by default, opens on demand, remembers the conversation per tab -->
-    <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-expanded="false"><span>{t.chat.open}</span></button>
-    <aside class="chat-panel" id="chat" aria-label={t.chat.title} hidden>
-      <div class="chat-head">
-        <span>{t.chat.title}</span>
+    <!-- AI Command Center: a dialog in the middle of the screen, the conversation on one side and the workspace with what the assistant shows on the other.
+         A modal <dialog> keeps the keyboard inside, closes on Esc and makes the page under it inert. The conversation lives on per tab. -->
+    <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><span>{t.chat.open}</span></button>
+    <dialog class="cc" id="chat" aria-labelledby="cc-title" data-view="talk">
+      <div class="cc-head">
+        <span id="cc-title">{t.chat.title}</span>
+        {/* on a phone there is room for one side at a time */}
+        <div class="cc-views" role="group">
+          <button type="button" data-view="talk" aria-pressed="true">{t.chat.views.talk}</button>
+          <button type="button" data-view="desk" aria-pressed="false">{t.chat.views.desk}<i hidden /></button>
+        </div>
         <button type="button" id="chat-close" aria-label={t.chat.close}>×</button>
       </div>
-      <AiBox mode="consultant" lang={lang} chat hello={t.chat.hello} placeholder={t.chat.placeholder} run={t.chat.send} />
-    </aside>
+      <div class="cc-talk">
+        <AiBox mode="consultant" lang={lang} chat desk="cc-desk" hello={t.chat.hello} placeholder={t.chat.placeholder} run={t.chat.send} />
+      </div>
+      <section class="cc-desk" id="cc-desk" aria-label={t.chat.desk} data-opened={t.chat.opened} data-tabs={JSON.stringify(t.chat.tabs)}>
+        <div class="cc-tabs" role="tablist" aria-label={t.chat.desk} hidden />
+        <div class="cc-empty">
+          <p>{t.chat.deskHello}</p>
+          <div class="cc-tools">{t.chat.tools.map((x) => <button type="button" data-ask={x.ask}>{x.label}</button>)}</div>
+        </div>
+      </section>
+    </dialog>
 
     <script>
-      const panel = document.getElementById('chat')!;
-      const open = document.getElementById('chat-open')!;
-      const toggle = (show: boolean) => {
-        panel.hidden = !show;
-        open.hidden = show;
-        open.setAttribute('aria-expanded', String(show));
-        sessionStorage.setItem('chat-open', show ? '1' : '');
-        if (show) {
-          panel.querySelector<HTMLElement>('[name=q]')?.focus();
-          // a dialog restored from an earlier page opens at its latest lines
-          const log = panel.querySelector('.ai-log')!;
-          log.scrollTop = log.scrollHeight;
-        }
-        else open.focus(); // back to where the keyboard was
+      const dialog = document.getElementById('chat') as HTMLDialogElement;
+      const fab = document.getElementById('chat-open')!;
+      const still = () => document.documentElement.hasAttribute('data-still');
+      let from: HTMLElement = fab;
+      // the window grows out of the button that opened it and goes back into it: one view transition name passed between the two
+      const name = (node: HTMLElement, on: boolean) => (node.style.viewTransitionName = on ? 'cc' : '');
+      const morph = (swap: () => void, opening: boolean) => {
+        if (still() || !document.startViewTransition) return swap();
+        if (opening) name(from, true);
+        document.documentElement.dataset.cc = '';
+        document.startViewTransition(() => {
+          name(from, !opening);
+          name(dialog, opening);
+          swap();
+        }).finished.finally(() => {
+          delete document.documentElement.dataset.cc;
+          if (!opening) name(from, false);
+        });
       };
-      open.addEventListener('click', () => toggle(true));
-      document.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => toggle(true)));
-      document.getElementById('chat-close')!.addEventListener('click', () => toggle(false));
-      panel.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
-      if (sessionStorage.getItem('chat-open')) toggle(true);
+      const open = (by: HTMLElement) => {
+        if (dialog.open) return;
+        from = by;
+        morph(() => {
+          dialog.showModal();
+          fab.hidden = true;
+          const log = dialog.querySelector('.ai-log')!;
+          log.scrollTop = log.scrollHeight; // a dialog from an earlier page opens at its latest lines
+          dialog.querySelector<HTMLElement>('[name=q]')?.focus();
+        }, true);
+      };
+      const close = () => morph(() => dialog.close(), false);
+      fab.addEventListener('click', () => open(fab));
+      document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+      document.getElementById('chat-close')!.addEventListener('click', close);
+      dialog.addEventListener('cancel', (e) => (e.preventDefault(), close())); // Esc
+      dialog.addEventListener('click', (e) => e.target === dialog && close()); // a click on the backdrop
+      // focus goes back to what opened the window
+      dialog.addEventListener('close', () => {
+        fab.hidden = false;
+        name(dialog, false);
+        if (from.isConnected) from.focus();
+      });
+      // Ctrl+K / Cmd+K opens it from anywhere
+      addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.altKey) {
+          e.preventDefault();
+          dialog.open ? close() : open(fab);
+        }
+      });
+      // a phone shows one side at a time: the chat or the workspace (the buttons in the head; the assistant's "opened" line)
+      const dot = dialog.querySelector<HTMLElement>('.cc-views i')!;
+      const view = (v: string) => {
+        dialog.dataset.view = v;
+        dialog.querySelectorAll<HTMLElement>('.cc-views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+        if (v === 'desk') dot.hidden = true;
+      };
+      dialog.querySelectorAll<HTMLElement>('.cc-views button').forEach((b) => b.addEventListener('click', () => view(b.dataset.view!)));
+      dialog.addEventListener('cc-view', (e) => view((e as CustomEvent<string>).detail));
+      dialog.addEventListener('desk-new', () => dialog.dataset.view === 'talk' && (dot.hidden = false));
+      // a link in the workspace leads to a page: the window gets out of the way
+      dialog.addEventListener('click', (e) => (e.target as Element).closest('a[href]:not([target])') && dialog.close());
+
       // close the nav dropdowns when clicking elsewhere
       document.addEventListener('click', (e) => {
         document.querySelectorAll<HTMLDetailsElement>('details.drop[open]').forEach((d) => {
@@ -393,8 +450,7 @@ const assistants = [
       // day and night: the new theme comes down over the page (the turn keyframes in global.css)
       const root = document.documentElement;
       // still: nothing moves by itself, by the system's reduced-motion setting
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      root.toggleAttribute('data-still', still);
+      root.toggleAttribute('data-still', matchMedia('(prefers-reduced-motion: reduce)').matches);
       // iOS Safari shows :active (a pressed button or card) only on a page that listens to touches
       document.addEventListener('touchstart', () => {}, { passive: true });
       document.getElementById('theme')!.addEventListener('click', () => {
@@ -405,7 +461,7 @@ const assistants = [
           localStorage.setItem('theme', next);
           document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = next === 'dark' ? '#0a0d14' : '#e6dbc7';
         };
-        if (still || !document.startViewTransition) return set();
+        if (still() || !document.startViewTransition) return set();
         root.dataset.turn = next;
         document.startViewTransition(set).finished.finally(() => delete root.dataset.turn);
       });

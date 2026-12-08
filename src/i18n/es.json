@@ -555,6 +555,37 @@
       "hours": "Horas a la semana dedicadas a tareas rutinarias",
       "team": "Personas en el equipo",
       "budget": "Presupuesto, USD"
+    },
+    "desk": "Espacio de trabajo",
+    "deskHello": "Aquí aparecen los proyectos, precios y formularios que abre el asistente. Haga una pregunta o empiece por aquí:",
+    "tools": [
+      {
+        "label": "Ver proyectos",
+        "ask": "Muéstreme ejemplos de sus proyectos"
+      },
+      {
+        "label": "Estimar el coste",
+        "ask": "¿Cuánto costaría trabajar con usted?"
+      },
+      {
+        "label": "Analizar mi negocio",
+        "ask": "¿Qué se puede automatizar en mi negocio?"
+      },
+      {
+        "label": "Reservar una llamada",
+        "ask": "Quiero reservar una llamada"
+      }
+    ],
+    "tabs": {
+      "service": "Servicios",
+      "plan": "Planes",
+      "project": "Proyectos",
+      "form": "Solicitud"
+    },
+    "opened": "Abierto en el espacio de trabajo",
+    "views": {
+      "talk": "Chat",
+      "desk": "Espacio"
     }
   },
   "about": {

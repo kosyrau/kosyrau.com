@@ -407,17 +407,70 @@ ai-box { display: grid; gap: 12px; }
 .chat-fab::after { content: none; }
 .chat-fab::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { scale: 0.55; opacity: 0.6; } }
-.chat-panel { position: fixed; right: 20px; bottom: 20px; z-index: 31; width: min(400px, calc(100vw - 24px)); max-height: min(620px, calc(100dvh - 40px)); display: grid; grid-template-rows: auto 1fr; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 30px 80px color-mix(in srgb, #000 35%, transparent); }
-.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 500; }
-.chat-head button { background: none; border: 0; color: var(--muted); font-size: 1.25rem; cursor: pointer; padding: 4px 8px; }
-.chat-panel ai-box { padding: 14px; overflow: hidden; grid-template-rows: 1fr auto; }
-.chat-panel .ai-log { max-height: none; padding: 5px; margin: -5px; } /* room for the focus rings of the fields, buttons and slider it holds */
+
+/* AI Command Center: a window in the middle of the screen, the conversation on the left, the workspace on the right */
+.cc { width: min(1120px, calc(100vw - 48px)); height: min(760px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
+.cc[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(320px, 2fr) minmax(0, 3fr); }
+.cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
+html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
+.cc-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.cc-head > span { flex: 1; }
+#chat-close { background: none; border: 0; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 6px 10px; border-radius: var(--r-s); }
+#chat-close:hover { color: var(--text); }
+.cc-views { display: none; }
+.cc .ai-log [data-starters] { display: none; } /* beside the workspace its own starting points stand for them; a phone shows them (below) */
+.cc-talk { display: grid; min-height: 0; }
+.cc-talk ai-box { padding: 16px; min-height: 0; overflow: hidden; grid-template-rows: minmax(0, 1fr) auto auto; }
+.cc-talk .ai-log { max-height: none; padding: 5px; margin: -5px; } /* room for the focus rings of the buttons and slider it holds */
+.ai-opened { justify-self: start; padding: 6px 12px; border: 1px dashed var(--line-2); border-radius: 999px; background: none; color: var(--muted); font: 400 0.875rem/1.35 var(--font); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.ai-opened::after { content: ' →'; }
+.ai-opened:hover:not(:disabled) { color: var(--text); border-color: var(--ink); }
+.ai-opened:disabled { cursor: default; opacity: 0.55; }
+.ai-opened:disabled::after { content: none; }
+/* the workspace: on a faint sheet of the paper, with the assistant's tabs along its top */
+.cc-desk { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 clamp(16px, 2.2vw, 28px) 24px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 40%, var(--bg)); }
+.cc-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 4px; overflow-x: auto; margin-inline: calc(-1 * clamp(16px, 2.2vw, 28px)); padding: 10px clamp(16px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--line); background: inherit; scrollbar-width: none; }
+.cc-tabs[hidden] { display: none; }
+.cc-tabs button { flex: none; padding: 8px 12px 10px; border: 0; background: none; color: var(--muted); font: 500 0.875rem/1 var(--font); cursor: pointer; box-shadow: inset 0 -2px 0 transparent; transition: color 0.15s, box-shadow 0.2s; }
+.cc-tabs button:hover { color: var(--text); }
+.cc-tabs button[aria-selected='true'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.cc-panel { padding-top: 18px; }
+.cc-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cc-panel .ai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.cc-panel .ai-card { align-content: start; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--bg); }
+.cc-panel .ai-card:last-child { border-bottom: 1px solid var(--line-2); }
+.cc-panel .ai-card .btn { align-self: end; margin-top: 8px; }
+.cc-panel .ai-lead { max-width: 520px; padding: 0; border: 0; }
+.cc-empty { display: grid; align-content: center; gap: 18px; min-height: 100%; max-width: 520px; margin-inline: auto; padding-block: 24px; }
+.cc-empty[hidden] { display: none; }
+.cc-empty p { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.cc-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.cc-tools button { padding: 18px 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--bg); color: var(--text); font: 500 1rem/1.3 var(--font); text-align: left; cursor: pointer; transition: border-color 0.15s, translate 0.15s; }
+.cc-tools button::after { content: ' →'; color: var(--muted); }
+.cc-tools button:hover { border-color: var(--ink); translate: 0 -1px; }
+.cc-tools button:active { translate: 0 1px; scale: 0.98; }
+/* it opens out of the button that was pressed and folds back into it (Base.astro) */
+html[data-cc]::view-transition-old(root) { animation: none; } /* the page stays, the backdrop fades over it */
+::view-transition-group(cc) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(cc), ::view-transition-new(cc) { height: 100%; object-fit: cover; object-position: 50% 0; }
+/* a phone: the whole screen, the chat or the workspace at a time */
+@media (max-width: 760px) {
+  .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .cc[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .cc[data-view='talk'] .cc-desk, .cc[data-view='desk'] .cc-talk { display: none; }
+  .cc-desk { border-left: 0; }
+  .cc .ai-log [data-starters] { display: flex; }
+  .cc-head { padding-left: 16px; }
+  .cc-views { display: flex; border: 1px solid var(--line-2); border-radius: var(--r-s); overflow: hidden; }
+  .cc-views button { position: relative; padding: 7px 12px; border: 0; background: none; color: var(--muted); font: 500 0.8125rem/1 var(--font); cursor: pointer; }
+  .cc-views button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .cc-views i { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+}
 /* on a phone the button is a small "AI" square, so it covers less of the page; its full name stays for screen readers */
 @media (max-width: 480px) {
   .chat-fab { right: 12px; bottom: 12px; padding-inline: 14px; }
   .chat-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   button.chat-fab::after { content: 'AI'; translate: none; }
-  .chat-panel { right: 12px; bottom: 12px; }
 }
 
 /* prose (blog, case text) */
