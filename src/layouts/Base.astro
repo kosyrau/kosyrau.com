@@ -256,31 +256,35 @@ const assistants = [
     <script is:inline>
       // every heading, text and element comes in as it reaches the screen, one piece after another (the data-reveal
       // rules in global.css). Inline, so the words are split before the first paint; under reduced motion nothing
-      // is touched. Left alone: the How it works route (it measures its words), the prints and printed screenshots (they have their own).
+      // is touched. Left alone: the How it works route (it measures its words).
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         const TEXT = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, summary';
-        const WHOLE = '.btn, .link, button, .num, .price, .tag, .pill, .chip, .icon, img, form, .ai-box, input, select, textarea';
-        const SKIP = '.how, .art, .shot, .case-shot, [aria-hidden="true"]';
+        const WHOLE = '.btn, .link, button, .num, .price, .tag, .pill, .chip, .art, .icon, img, form, .ai-box, input, select, textarea';
+        const DRAW = '.art, .icon, img'; // pictures are drawn in (.rp), the rest comes out of a blur (.rv)
+        const SKIP = '.how, [aria-hidden="true"]';
         // how long a piece holds the next one back, in seconds
-        const cost = (el) => (el.classList.contains('rv') ? 0.05 : Math.min(el.dataset.reveal * (/^H\d$/.test(el.tagName) ? 0.03 : 0.01), 0.45));
-        let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.5 s at most
+        const cost = (el) => (el.classList.contains('rp') ? 0.15 : el.classList.contains('rv') ? 0.05 : Math.min(el.dataset.reveal * (/^H\d$/.test(el.tagName) ? 0.03 : 0.01), 0.45));
+        let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.35 s at most
         // the page's headline goes before whatever reaches the screen with it
         const seen = new IntersectionObserver((all) => all.filter((e) => e.isIntersecting).sort((a, b) => (b.target.tagName === 'H1') - (a.target.tagName === 'H1')).forEach((e) => {
-          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 0.5));
+          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 0.35));
           el.style.setProperty('--d', (start - now).toFixed(2) + 's');
           clock = start + cost(el) + 0.02;
           el.setAttribute('data-in', '');
           seen.unobserve(el);
           // once in, whole elements and links get their own hover and press motion back
           setTimeout(() => {
-            if (el.classList.contains('rv')) { el.classList.remove('rv'); el.removeAttribute('data-reveal'); }
+            if (el.matches('.rv, .rp')) { el.classList.remove('rv', 'rp'); el.removeAttribute('data-reveal'); }
             el.querySelectorAll('a.tw').forEach((a) => a.classList.remove('tw'));
-          }, (start - now + cost(el) + 0.8) * 1000);
-        }), { rootMargin: '0px 0px -6% 0px' });
+          }, (start - now + cost(el) + (el.matches('.art') ? 2.3 : 1.3)) * 1000);
+        }), { rootMargin: '0px 0px -2% 0px' });
         document.querySelectorAll(`:is(#main, footer) :is(${TEXT}, ${WHOLE})`).forEach((el) => {
-          if (el.parentElement.closest(TEXT + ',' + WHOLE) || el.closest(SKIP)) return;
+          // a picture comes in on its own even inside a text (a step's icon); an icon hides itself from screen
+          // readers, but not from sight
+          const pic = el.matches(DRAW);
+          if (el.parentElement.closest(pic ? WHOLE : TEXT + ',' + WHOLE) || (el.matches('.icon') ? el.parentElement : el).closest(SKIP)) return;
           if (el.matches(WHOLE)) {
-            el.classList.add('rv');
+            el.classList.add(pic ? 'rp' : 'rv');
             el.dataset.reveal = 1;
             return seen.observe(el);
           }

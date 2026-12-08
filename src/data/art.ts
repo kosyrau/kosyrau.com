@@ -13,7 +13,7 @@ const at = (x: number, y: number, w?: number): Vars => ({ x: `${x}%`, y: `${y}%`
 const el = (cls: string, v: Vars, inner = '') => `<span class="life ${cls}" style="${css(v)}">${inner}</span>`;
 // pixel sizes of the cut-outs, so the browser knows each one's shape before it loads
 const sizes: Record<string, string> = { balloon: 'width="291" height="437"', puff: 'width="120" height="148"', sail: 'width="160" height="151"', shuttle: 'width="181" height="33"', fall: 'width="49" height="55"' };
-const pic = (img: string, size = sizes[img]) => `<img src="/art/life/${img}.webp" alt="" ${size} loading="lazy" decoding="async">`;
+const pic = (img: string, size = sizes[img], cls = '') => `<img${cls && ` class="${cls}"`} src="/art/life/${img}.webp" alt="" ${size} loading="lazy" decoding="async">`;
 
 /** A part of the machine that moves: a patch of the print (`node scripts/art.mjs <print> public/art/life/<img>.webp
  *  --patch x,y,w,h`), laid over its own place. Its box and outline are in pixels of the 1536 x 1024 print. */
@@ -109,7 +109,8 @@ export const life: Record<string, string> = {
   balloon:
     stars([2, 3, 98, 46], 44) +
     flock({ ...at(-16, 30, 14), dx: '128cqw', dy: '-9cqw', t: '52s' }, [[0, 40, 17], [36, 8, 20], [72, 46, 15]]) +
-    el('life-float', at(46.35, 1.76, 18.95), pic('balloon')) +
+    // its rigging is bare lines: drawn in ink by day (balloon-day), lit like the land by night (balloon)
+    el('life-float', at(46.35, 1.76, 18.95), pic('balloon-day', sizes.balloon, 'life-day') + pic('balloon', sizes.balloon, 'life-night')) +
     el('life-sail', { ...at(44, 76.5, 5.4), dx: '30cqw', t: '110s' }, pic('sail')) +
     el('life-beam life-night', { ...at(93.1, 53, 34), t: '10s' }) +
     el('life-glow life-night', { ...at(93.1, 53, 7), t: '2.5s' }) +
