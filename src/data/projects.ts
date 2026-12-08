@@ -68,6 +68,8 @@ export const projects: Project[] = [
 export const featured = projects.filter((p) => p.featured);
 export const ownProducts = projects.filter((p) => p.kind === 'own' || p.kind === 'joint');
 
-// Real screenshots, captured from the live sites. A project without a file simply shows no picture.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.jpg', { eager: true });
-export const shot = (slug: string) => shots[`../assets/shots/${slug}.jpg`]?.default;
+// Real screenshots, captured from the live sites (src/assets/shots/<slug>.jpg), shown as the site's print:
+//   node scripts/art.mjs src/assets/shots/<slug>.jpg src/assets/shots/print/<slug>.webp --screen --width 1440 --period 5 --opaque
+// A project without a print simply shows no picture.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/print/*.webp', { eager: true });
+export const shot = (slug: string) => shots[`../assets/shots/print/${slug}.webp`]?.default;
