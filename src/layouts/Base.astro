@@ -264,10 +264,10 @@ const assistants = [
         const SKIP = '.how, [aria-hidden="true"]';
         // how long a piece holds the next one back, in seconds
         const cost = (el) => (el.classList.contains('rp') ? 0.15 : el.classList.contains('rv') ? 0.05 : Math.min(el.dataset.reveal * (/^H\d$/.test(el.tagName) ? 0.03 : 0.01), 0.45));
-        let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.5 s at most
+        let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.35 s at most
         // the page's headline goes before whatever reaches the screen with it
         const seen = new IntersectionObserver((all) => all.filter((e) => e.isIntersecting).sort((a, b) => (b.target.tagName === 'H1') - (a.target.tagName === 'H1')).forEach((e) => {
-          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 0.5));
+          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 0.35));
           el.style.setProperty('--d', (start - now).toFixed(2) + 's');
           clock = start + cost(el) + 0.02;
           el.setAttribute('data-in', '');
@@ -277,7 +277,7 @@ const assistants = [
             if (el.matches('.rv, .rp')) { el.classList.remove('rv', 'rp'); el.removeAttribute('data-reveal'); }
             el.querySelectorAll('a.tw').forEach((a) => a.classList.remove('tw'));
           }, (start - now + cost(el) + (el.matches('.art') ? 2.3 : 1.3)) * 1000);
-        }), { rootMargin: '0px 0px -6% 0px' });
+        }), { rootMargin: '0px 0px -2% 0px' });
         document.querySelectorAll(`:is(#main, footer) :is(${TEXT}, ${WHOLE})`).forEach((el) => {
           // a picture comes in on its own even inside a text (a step's icon); an icon hides itself from screen
           // readers, but not from sight
