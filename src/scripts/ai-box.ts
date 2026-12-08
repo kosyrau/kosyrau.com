@@ -30,7 +30,9 @@ class AiBox extends HTMLElement {
     // start, with no jump back at its end); a reader who scrolled meanwhile is left where they are
     let anchor = Infinity;
     let put = -1;
+    let mark: HTMLElement | null = null; // the question, measured once the window shows (one asked from the bar comes before it opens)
     const down = () => {
+      if (mark && log.clientHeight) (anchor = log.scrollTop + mark.getBoundingClientRect().top - log.getBoundingClientRect().top - 8), (mark = null);
       if (put >= 0 && Math.abs(log.scrollTop - put) > 4) return;
       log.scrollTop = Math.min(anchor, log.scrollHeight);
       if (anchor < Infinity) put = log.scrollTop;
@@ -325,7 +327,7 @@ class AiBox extends HTMLElement {
     let turn = 0; // a new conversation leaves the answer still coming behind
     const setBusy = (on: boolean) => {
       busy = on;
-      if (!on) (anchor = Infinity), (put = -1);
+      if (!on) (anchor = Infinity), (put = -1), (mark = null);
       if (!stoppable) return void (submit.disabled = on);
       submit.toggleAttribute('data-busy', on);
       submit.setAttribute('aria-label', on ? submit.dataset.stop! : submit.dataset.run!);
@@ -409,7 +411,7 @@ class AiBox extends HTMLElement {
         history.forEach((m) => m.blocks && (m.blocks = m.blocks.filter((b) => b.type !== 'suggest' && b.type !== 'slider')));
         if (held && !log.contains(document.activeElement)) log.focus({ preventScroll: true }); // the pressed button is gone: the keyboard stays in the chat
         mine = add('ai-user', q);
-        anchor = log.scrollTop + mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+        mark = mine;
       } else {
         log.replaceChildren();
         history = [];
