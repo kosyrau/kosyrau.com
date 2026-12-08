@@ -9,7 +9,7 @@
 //   node scripts/art.mjs <in> <out.webp> --line [--width 1600] [--contrast 1.6] [--blank x,y,w,h] [--around] [--close 6]
 //   node scripts/art.mjs <in> <out.webp> --screen [--width 1600] [--period 8] [--contrast 1.15] [--around] [--close 6] [--fade 60]
 //   node scripts/art.mjs <in> <out.webp> --cut [--box x,y,w,h] [--width 200]
-//   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h [--quality 82]
+//   node scripts/art.mjs <print.webp> <out.webp> --patch x,y,w,h [--quality 82] [--mend cx,cy,x1,y1,x2,y2,...]
 //   node scripts/art.mjs --test
 //
 // --cells   dots across the picture   --dot  size of one dot cell in pixels (out width = cells * dot)
@@ -29,6 +29,8 @@
 //           clear around it, trimmed to its own edges; prints where it sits, in % of the picture
 // --patch   a piece of a finished print, its pixels untouched (in pixels of the print): water that flows
 //           is the print's own strokes sliding over their place (life-flow in src/styles/art.css)
+// --mend    with --patch, for a wheel: what lies inside the outline x1,y1,... (the water falling over its lower half)
+//           is taken from the other side of the hub cx,cy, so turning the wheel brings round spokes, not water
 import sharp from 'sharp';
 
 // 8x8 Bayer matrix: the threshold of each cell, so greys become even dot patterns instead of noise
@@ -99,6 +101,21 @@ export const matte = (grey, w, h, r = 6, around = false, paper = 232) => {
   return outside.map((v, i) => (v && grey[i] >= paper ? 0 : 255));
 };
 
+/** pixels (rgba, w wide) inside polygon `pts` take the pixel mirrored through (cx, cy); all in the patch's pixels */
+export const mend = (px, w, h, cx, cy, pts) => {
+  const inside = (x, y) => pts.reduce((v, [ax, ay], i) => {
+    const [bx, by] = pts[(i + 1) % pts.length];
+    return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !v : v;
+  }, false);
+  const out = Uint8Array.from(px);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!inside(x + 0.5, y + 0.5)) continue;
+    const [mx, my] = [Math.round(2 * cx - x), Math.round(2 * cy - y)];
+    if (mx >= 0 && my >= 0 && mx < w && my < h) out.set(px.subarray((my * w + mx) * 4, (my * w + mx) * 4 + 4), (y * w + x) * 4);
+  }
+  return out;
+};
+
 const box = (name) => {
   const i = process.argv.indexOf(`--${name}`);
   return i < 0 ? null : process.argv[i + 1].split(',').map(Number);
@@ -125,12 +142,21 @@ if (process.argv.includes('--test')) {
   const room = [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 255, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255];
   assert.deepEqual([...matte(Uint8Array.from(room), 5, 5, 1)], room.map((_, i) => (i < 10 || i === 12 ? 0 : 255)), 'matte: the sky stops at the lines, gap or not');
   assert.deepEqual([...matte(Uint8Array.from(room), 5, 5, 0)], room.map((v) => (v ? 0 : 255)), 'matte: an open gap lets the sky in');
+  // a 3x1 strip, red | grey | blue: the right pixel, inside the outline, takes the left one through the middle
+  const strip = Uint8Array.from([255, 0, 0, 255, 9, 9, 9, 255, 0, 0, 255, 255]);
+  assert.deepEqual([...mend(strip, 3, 1, 1, 0, [[2, -1], [3, -1], [3, 2], [2, 2]])], [255, 0, 0, 255, 9, 9, 9, 255, 255, 0, 0, 255], 'mend mirrors through the hub');
   console.log('art.mjs: ok');
 } else if (box('patch')) {
   const [src, out] = process.argv.slice(2), [left, top, width, height] = box('patch'), m = await sharp(src).metadata(), pc = (v, of) => ((v / of) * 100).toFixed(3);
   // --quality: a part that moves (a wheel, a band) can be lossy, the page shows the print itself as lossy AVIF anyway
-  const q = arg('quality', 0);
-  await sharp(src).extract({ left, top, width, height }).webp(q ? { quality: q, alphaQuality: 90, effort: 6 } : { lossless: true, effort: 6 }).toFile(out);
+  const q = arg('quality', 0), fix = box('mend');
+  let part = sharp(src).extract({ left, top, width, height });
+  if (fix) {
+    const [cx, cy, ...xy] = fix, pts = xy.reduce((a, v, i) => (i % 2 ? a : [...a, [v - left, xy[i + 1] - top]]), []);
+    const px = await part.ensureAlpha().raw().toBuffer();
+    part = sharp(mend(px, width, height, cx - left, cy - top, pts), { raw: { width, height, channels: 4 } });
+  }
+  await part.webp(q ? { quality: q, alphaQuality: 90, effort: 6 } : { lossless: true, effort: 6 }).toFile(out);
   console.log(`${out}: ${width}x${height}, patch; left ${pc(left, m.width)}% top ${pc(top, m.height)}% width ${pc(width, m.width)}% of the picture`);
 } else {
   const [src, out] = process.argv.slice(2);
