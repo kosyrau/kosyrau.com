@@ -98,7 +98,8 @@ test('a chat dialog is a deal: the first message opens it, the token continues i
   assert.deepEqual([store.events(first.id)[0].text, store.tasks(first.id).map((t) => t.text)], ['Website chat → New request', ['Contact the client']]);
 
   // a visitor who is already a contact: the dialog joins their deals, and their other deals stay theirs
-  const again = hear(store, { text: 'Me again', lang: 'en', page: '/' });
+  const again = hear(store, { text: 'Me again', lang: 'en', page: '/', first: JSON.stringify({ ref: 'https://t.co', page: '/blog/a?utm_source=x' }) });
+  assert.deepEqual([store.lead(again.id)!.origin, store.lead(again.id)!.landing], ['x', '/blog/a'], 'the dialog keeps where its visitor came from');
   store.identify(again.id, { name: 'Ann B', email: 'ann@example.com', message: 'One more thing' });
   assert.equal(store.lead(again.id)!.client_id, store.lead(formDeal)!.client_id);
   assert.equal(store.lead(formDeal)!.name, 'Ann B');

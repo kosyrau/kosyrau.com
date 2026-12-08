@@ -1,7 +1,7 @@
 ---
 title: Politique de confidentialité
 description: "Quelles données personnelles kosyrau.com collecte, à quoi elles servent, qui les reçoit et comment les faire supprimer."
-updated: "Dernière mise à jour : 7 décembre 2026"
+updated: "Dernière mise à jour : 9 décembre 2026"
 ---
 
 Cette politique explique quelles données personnelles kosyrau.com collecte, à quoi elles servent et ce que vous pouvez me demander d'en faire.
@@ -17,7 +17,7 @@ Entrepreneur individuel Vitali Kosyrau, enregistré en Géorgie (Batoumi), numé
 - **Consultant IA et outils du Lab.** Le texte que vous saisissez est envoyé au fournisseur d'IA pour produire la réponse. Une conversation avec le consultant IA est enregistrée avec mes dossiers clients, avec la page où elle a commencé et sa langue, afin que je puisse la lire et y donner suite ; si vous envoyez le formulaire du chat, votre nom et votre adresse e-mail sont enregistrés avec elle. Ce que vous saisissez dans les outils du Lab n'est pas enregistré sur mon serveur.
 - **Correspondance.** Si vous m'écrivez par e-mail ou via une messagerie, je conserve les messages avec votre demande.
 - **Données techniques.** Votre adresse IP et les informations sur votre navigateur sont traitées pour diffuser les pages, limiter le nombre de requêtes et protéger le site web. Elles peuvent apparaître dans les journaux du serveur et du fournisseur de réseau.
-- **Stockage de votre navigateur.** Le site web conserve dans votre navigateur votre thème, votre réglage d'animation et l'état du Consultant IA. Il n'utilise ni cookies publicitaires ou d'analyse, ni traceurs. Le fournisseur de réseau peut déposer un cookie technique dont il a besoin pour protéger le site web.
+- **Stockage de votre navigateur.** Le site web conserve dans votre navigateur votre thème, votre réglage d'animation et l'état du Consultant IA. Pendant 90 jours, il y conserve aussi l'adresse du site qui vous a amené et la première page que vous avez ouverte, avec les balises de campagne du lien s'il en avait ; elles ne sont envoyées qu'avec une demande ou un message dans le chat, pour que je sache où les clients me trouvent. Il n'utilise ni cookies publicitaires ou d'analyse, ni traceurs. Le fournisseur de réseau peut déposer un cookie technique dont il a besoin pour protéger le site web.
 
 ## 3. À quoi elles servent
 

@@ -44,6 +44,10 @@ if (Astro.request.method === 'POST') {
     else error = 'A task needs text and a date.';
   } else if (act === 'done') {
     store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
+  } else if (act === 'merge') {
+    // the contact picked in the list: "Name · email · #id"
+    const other = Number(/#(\d+)\s*$/.exec(str(f.get('other'), 400))?.[1]);
+    if (!other || !store.mergeClients(lead.client_id, other)) error = 'Pick another contact from the list.';
   } else if (act === 'save') {
     const name = str(f.get('name'), 120);
     const email = str(f.get('email'), 200);
@@ -74,6 +78,9 @@ const link = tgLink(lead.client_id);
 const booking = bookingLink(store, calLink(), lead);
 const mailOff = !channels.mail ? 'email is not connected (Settings → Channels)' : !lead.email || lead.email.endsWith('.invalid') ? 'the contact has no email' : '';
 const tgOff = !channels.tg ? 'the bot is not connected (Settings → Channels)' : !lead.tg ? 'the client has not messaged the bot yet' : '';
+const namesakes = store.namesakes(lead.client_id);
+const others = store.clients().filter((c) => c.id !== lead.client_id);
+const pick = (c: { id: number; name: string; email: string | null; tg: string | null }) => `${c.name}${c.email ? ` · ${c.email}` : c.tg ? ' · Telegram' : ''} · #${c.id}`;
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' });
 const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const bubble: Partial<Record<Event['kind'], [dir: string, label: string]>> = {
@@ -139,11 +146,24 @@ const line = (e: Event) => {
         <div class="row"><button class="btn btn-s" type="submit">Save</button><a class="note" href="/crm/setup">Set up fields</a></div>
         <p class="note">
           Received {date.format(new Date(lead.created_at))} · {sourceLabel[lead.source] ?? lead.source}{lead.lang && ` · ${lead.lang.toUpperCase()}`}.{' '}
+          {lead.origin && <>Came from {lead.origin}{lead.landing && <>, first page {lead.landing}</>}. </>}
           {lead.lost_reason && <>Reason for loss: {lead.lost_reason}. </>}
           <a href={`/crm/list?client=${lead.client_id}`}>All of the contact's deals</a>.
           {site.portalUrl && <> The project and the client's invite are in <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>.</>}
         </p>
       </form>
+      {others.length > 0 && (
+        <details class="card" open={namesakes.length > 0}>
+          <summary>{namesakes.length ? `Same person as another ${namesakes[0].name}?` : 'Merge with another contact'}</summary>
+          <form method="post" class="form" style="margin-top:8px" onsubmit="return confirm('Merge the contacts? The deals, email and Telegram of the other contact come to this one, and the other contact is removed. This cannot be undone.')">
+            <input type="hidden" name="do" value="merge" />
+            <p class="note">For one person who wrote through two channels. The other contact's deals, email and Telegram come to this contact, which keeps the name {lead.name}.</p>
+            <label>Other contact<input name="other" list="others" maxlength="400" required placeholder="Name, email or Telegram" value={namesakes[0] && pick(namesakes[0])} /></label>
+            <datalist id="others">{others.map((c) => <option value={pick(c)} />)}</datalist>
+            <div class="row"><button class="btn btn-s" type="submit">Merge into this contact</button></div>
+          </form>
+        </details>
+      )}
       {lead.message && <div class="card"><h2>Client's message</h2><p style="white-space:pre-wrap;color:var(--text)">{lead.message}</p></div>}
       {link && !lead.tg && (
         <div class="card">

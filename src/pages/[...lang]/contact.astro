@@ -65,8 +65,12 @@ const c = t.contact;
     status.dataset.state = '';
     status.textContent = form.dataset.sending!;
     let ok = false;
+    let first = null; // the visit that brought the visitor (Base.astro); storage may be blocked, the request still goes
     try {
-      const body = { ...Object.fromEntries(new FormData(form)), lang: form.dataset.lang, page: document.referrer };
+      first = localStorage.getItem('first');
+    } catch {}
+    try {
+      const body = { ...Object.fromEntries(new FormData(form)), lang: form.dataset.lang, first };
       ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok;
     } catch {}
     status.dataset.state = ok ? 'ok' : 'err';

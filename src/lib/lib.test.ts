@@ -9,7 +9,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createStore, day } from './db.ts';
-import { onTelegram, onMail, reply, plainOf, onOwner, alertDeal, dealButtons, today } from './inbox.ts';
+import { onTelegram, onMail, reply, plainOf, onOwner, alertDeal, dealButtons, today, firstTouch } from './inbox.ts';
 import { sendMail } from './mail.ts';
 import { issue, valid, same } from './auth.ts';
 
@@ -171,7 +171,7 @@ test('crm keeps one contact per email, logs stage moves and filters deals', asyn
   const report = crm.report();
   assert.deepEqual({ ...report.kpi, cycle: 0 }, { created: 4, won: 2, lost: 1, sum: 4450, cycle: 0 });
   assert.deepEqual(report.reached.map((s) => [s.key, s.n]), [['new', 4], ['contacted', 2], ['proposal', 2], ['won', 2]], 'a deal dragged past a stage counts as having passed it');
-  assert.deepEqual({ ...report.sources.find((r) => r.source === 'form') }, { source: 'form', n: 1, won: 1, sum: 3500 });
+  assert.deepEqual({ ...report.sources.find((r) => r.key === 'form') }, { key: 'form', n: 1, won: 1, sum: 3500 });
   assert.deepEqual(report.lost.map((r) => ({ ...r })), [{ reason: '', n: 1 }]);
   assert.equal(crm.report('2999-01-01').kpi.created, 0, 'nothing after a future date');
 
@@ -258,6 +258,7 @@ test('crm moves website chats without a contact out of the first stage', () => {
   // what a release before the chats list left: every dialog a deal in the first stage, with the task its rule gave it
   db.exec(`
     PRAGMA user_version = 3;
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; -- what migration 5 adds comes back with it
     INSERT INTO clients (id, email, name, phone, company, created_at) VALUES
       (1, NULL, 'Chat visitor', '', '', '2026-12-01'), (2, 'bob@example.com', 'Bob', '', '', '2026-12-01'), (3, NULL, 'Chat visitor', '', '', '2026-12-01'), (4, NULL, 'Eve', '+1 555', '', '2026-12-01');
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
@@ -317,6 +318,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
   // the state a release before English left: its default texts, plus the owner's own
   db.exec(`
     PRAGMA user_version = 2;
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; -- what migration 5 adds comes back with it
     UPDATE stages SET name = CASE key WHEN 'new' THEN 'Новая заявка' WHEN 'contacted' THEN 'Звонок' WHEN 'proposal' THEN 'Предложение' WHEN 'won' THEN 'Сделка' ELSE 'Отказ' END;
     UPDATE rules SET arg = 'Связаться с клиентом' WHERE stage = 'new';
     INSERT INTO clients VALUES (1, NULL, 'Посетитель чата', '', '', '2026-12-01T10:00:00.000Z', NULL), (2, NULL, 'Боб', '', '', '2026-12-01T10:00:00.000Z', NULL);
@@ -423,6 +425,52 @@ test('the alerts chat: a reply to an alert reaches the client, buttons and comma
   assert.match(t.text, /Awaiting your answer: 1\n• Ann, Acme/);
   assert.deepEqual(t.buttons, [[{ text: '✓ 1. Call back', data: `dn:${crm.tasks(nobody)[0].id}` }]]);
   assert.deepEqual(onOwner(crm, { text: '/today' }, base).buttons, t.buttons);
+});
+
+test('where a visitor came from: a tagged link, the site that sent them, or direct; junk is nothing', () => {
+  const v = (ref: string, page: string) => firstTouch(JSON.stringify({ ref, page, at: 1 }));
+  assert.deepEqual(v('https://www.google.com', '/blog/x?utm_source=LinkedIn&utm_campaign=Launch%20week'), { origin: 'linkedin · launch week', landing: '/blog/x' });
+  assert.deepEqual(v('https://www.google.com', '/ru/services'), { origin: 'google.com', landing: '/ru/services' });
+  assert.deepEqual(v('', '/'), { origin: 'direct', landing: '/' });
+  for (const junk of [undefined, 'not json', 'null', '7', '{"page":"//evil.com/x"}', '{"page":"/\\\\evil.com/x"}', '{"page":"/\\\\["}', '{"page":"https://evil.com"}', JSON.stringify({ ref: 'not a url', page: 5 })])
+    assert.deepEqual(firstTouch(junk), { origin: '', landing: '' });
+  assert.equal(v('not a url', '/').origin, 'direct', 'a broken referrer is no referrer');
+});
+
+test('analytics: channels and pages, the first reply, the chance of each stage; one person in two contacts becomes one', () => {
+  const crm = createStore(':memory:');
+  const t = (lead: number) => crm.events(lead)[0].at; // when the last event of the deal happened
+  const a = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form', service: 'audit', origin: 'google.com', landing: '/blog/x' });
+  const b = crm.addLead({ name: 'Bob', email: 'bob@example.com', source: 'form', origin: 'google.com', landing: '/' });
+  const c = crm.addLead({ name: 'Ann', source: 'telegram', tg: '42' });
+  crm.addLead({ name: 'Paid', email: 'p@example.com', source: 'payment', status: 'won', amount: 900 });
+  crm.say(a, 'mail_out', 'Hello', 'Hi');
+  assert.ok(t(a) >= crm.lead(a)!.created_at);
+
+  const r = crm.report();
+  assert.deepEqual(r.origins.map((x) => [x.key, x.n]), [['', 2], ['google.com', 2]]);
+  assert.deepEqual(r.landings.map((x) => x.key), ['/', '/blog/x'], 'deals with no page are left out');
+  assert.deepEqual(r.services.find((x) => x.key === 'audit')?.n, 1);
+  assert.equal(r.replies.length, 3, 'the form and Telegram requests; not the payment');
+  assert.deepEqual([r.replies.filter((d) => d === null).length, r.replies.filter((d) => d !== null && d < 0.01).length], [2, 1]);
+
+  // chances: of the closed deals that got as far as a stage, the share won; a payment that came in won is no evidence
+  assert.deepEqual(r.chances.map((x) => [x.stage, x.closed, x.won]), [['new', 0, 0], ['contacted', 0, 0], ['proposal', 0, 0]]);
+  crm.move(a, 'proposal');
+  crm.move(a, 'won');
+  crm.move(b, 'lost');
+  assert.deepEqual(crm.report().chances.map((x) => [x.stage, x.closed, x.won]), [['new', 2, 1], ['contacted', 1, 1], ['proposal', 1, 1]]);
+
+  // the Telegram Ann is the email Ann: one contact with both, her deals together, the merge in each moved deal's feed
+  const [ann, tgAnn] = [crm.lead(a)!.client_id, crm.lead(c)!.client_id];
+  assert.deepEqual(crm.namesakes(tgAnn).map((x) => x.id), [ann]);
+  assert.equal(crm.mergeClients(tgAnn, tgAnn), false);
+  assert.equal(crm.mergeClients(tgAnn, ann), true);
+  assert.deepEqual([crm.lead(a)!.client_id, crm.lead(a)!.email, crm.lead(a)!.tg], [tgAnn, 'ann@example.com', '42']);
+  assert.equal(crm.events(a)[0].text, 'Contacts merged: Ann (ann@example.com) and Ann are one contact now');
+  assert.equal(crm.clients().filter((x) => x.name === 'Ann').length, 1);
+  assert.equal(crm.mergeClients(tgAnn, ann), false, 'the merged contact is gone');
+  assert.equal(crm.addLead({ name: 'Ann again', email: 'ANN@example.com', source: 'form' }) && crm.clients().filter((x) => x.email === 'ann@example.com').length, 1, 'her email still finds her');
 });
 
 test('a letter that came as HTML only is read as text', () => {

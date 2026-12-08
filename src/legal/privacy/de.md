@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: "Welche personenbezogenen Daten kosyrau.com erhebt, wofür sie verwendet werden, wer sie erhält und wie Sie sie löschen lassen können."
-updated: "Stand: 7. Dezember 2026"
+updated: "Stand: 9. Dezember 2026"
 ---
 
 Diese Erklärung erläutert, welche personenbezogenen Daten kosyrau.com erhebt, wofür sie verwendet werden und worum Sie mich in Bezug auf diese Daten bitten können.
@@ -17,7 +17,7 @@ Einzelunternehmer Vitali Kosyrau, registriert in Georgien (Batumi), Identifikati
 - **KI-Berater und Tools im Lab.** Der Text, den Sie eingeben, wird an den KI-Anbieter gesendet, um die Antwort zu erzeugen. Ein Gespräch mit dem KI-Berater wird bei meinen Kundendaten gespeichert, zusammen mit der Seite, auf der es begonnen hat, und seiner Sprache, damit ich es lesen und darauf antworten kann; wenn Sie das Formular im Chat absenden, werden Ihr Name und Ihre E-Mail-Adresse dazu gespeichert. Was Sie in die Tools im Lab eingeben, wird nicht auf meinem Server gespeichert.
 - **Korrespondenz.** Wenn Sie mir per E-Mail oder in einem Messenger schreiben, bewahre ich die Nachrichten zusammen mit Ihrer Anfrage auf.
 - **Technische Daten.** Ihre IP-Adresse und Angaben zu Ihrem Browser werden verarbeitet, um die Seiten auszuliefern, die Zahl der Anfragen zu begrenzen und die Website zu schützen. Diese Daten können in den Protokollen des Servers und des Netzwerkanbieters erscheinen.
-- **Speicher Ihres Browsers.** Die Website speichert Ihr Farbschema, Ihre Animationseinstellung und den Zustand des KI-Beraters in Ihrem Browser. Sie verwendet keine Werbe- oder Analyse-Cookies und keine Tracker. Der Netzwerkanbieter kann ein technisches Cookie setzen, das er zum Schutz der Website benötigt.
+- **Speicher Ihres Browsers.** Die Website speichert Ihr Farbschema, Ihre Animationseinstellung und den Zustand des KI-Beraters in Ihrem Browser. 90 Tage lang speichert sie dort auch die Adresse der Website, über die Sie gekommen sind, und die erste Seite, die Sie geöffnet haben, mit den Kampagnen-Tags des Links, falls er welche hatte; beides wird nur mit einer Anfrage oder einer Chatnachricht gesendet, damit ich sehe, wo Kunden mich finden. Sie verwendet keine Werbe- oder Analyse-Cookies und keine Tracker. Der Netzwerkanbieter kann ein technisches Cookie setzen, das er zum Schutz der Website benötigt.
 
 ## 3. Wofür sie verwendet werden
 

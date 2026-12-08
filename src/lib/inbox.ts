@@ -178,3 +178,27 @@ export function onOwner(store: Store, m: { text: string; replyTo?: string }, bas
   const subject = store.events(l.id).find((e) => (e.kind === 'mail_in' || e.kind === 'mail_out') && e.subject)?.subject;
   return { reply: '', send: { lead: l.id, via, subject: !subject ? 'Your request' : /^re:/i.test(subject) ? subject : `Re: ${subject}`, text } };
 }
+
+// ── where a visitor came from ─────────────────────────────────────────────
+/**
+ * The visitor's first visit as the site's pages kept it in their browser (Base.astro: the referrer and the first page,
+ * UTM tags included) → the deal's channel and landing page. A tagged link names its channel ("linkedin · launch"),
+ * else the site that sent them ("google.com"), else "direct". The browser sends it, so it is only trusted as text.
+ */
+export function firstTouch(v: unknown): { origin: string; landing: string } {
+  // whatever the browser sent, a request is saved: a broken value only loses where the visitor came from
+  try {
+    const f: unknown = typeof v === 'string' ? JSON.parse(v.slice(0, 2000)) : null;
+    const { ref, page: path } = (f && typeof f === 'object' ? f : {}) as { ref?: unknown; page?: unknown };
+    const page = typeof path === 'string' && /^\/(?![/\\])/.test(path) ? new URL(path, 'https://kosyrau.com') : undefined;
+    if (!page) return { origin: '', landing: '' };
+    const utm = (k: string) => (page.searchParams.get(`utm_${k}`) ?? '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
+    let from = '';
+    try {
+      if (typeof ref === 'string' && ref) from = new URL(ref).hostname.replace(/^www\./, '');
+    } catch {}
+    return { origin: (utm('source') ? [utm('source'), utm('campaign')].filter(Boolean).join(' · ') : from || 'direct').slice(0, 100), landing: page.pathname.slice(0, 200) };
+  } catch {
+    return { origin: '', landing: '' };
+  }
+}

@@ -254,6 +254,17 @@ const assistants = [
       <Art name="balloon" sizes="100vw" />
     </footer>
     <script is:inline>
+      // The visit that brought this visitor: the site that sent them and the first page, with its UTM tags. Kept 90 days
+      // in this browser and sent only with a request or a chat message, so the CRM shows which channels bring clients.
+      try {
+        const f = JSON.parse(localStorage.getItem('first') || 'null');
+        if (!f || !(Date.now() - f.at < 7776e6)) {
+          const ref = document.referrer ? new URL(document.referrer).origin : '';
+          localStorage.setItem('first', JSON.stringify({ ref: ref === location.origin ? '' : ref, page: location.pathname + location.search, at: Date.now() }));
+        }
+      } catch {}
+    </script>
+    <script is:inline>
       // every heading, text and element comes in as it reaches the screen, one piece after another (the data-reveal
       // rules in global.css), in three tiers: headings word by word out of a blur; paragraphs, list items and the
       // like whole, with what sits in them (a tag, a price, a button); pictures drawn in. Inline, so it is set up

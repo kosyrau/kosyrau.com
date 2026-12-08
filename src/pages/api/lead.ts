@@ -4,6 +4,7 @@ import { allow } from '../../lib/limit';
 import { json, readJson, str } from '../../lib/http';
 import { store, notify, arrived } from '../../lib/crm';
 import { chatDeal } from '../../lib/chat';
+import { firstTouch } from '../../lib/inbox';
 
 export const prerender = false;
 
@@ -32,7 +33,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       store.identify(chat, lead);
       store.say(chat, 'chat_in', `Form in chat · ${lead.name}, ${lead.email}\n${lead.message}`);
     }
-    const id = chat ?? store.addLead({ ...lead, source: b.chat ? 'chat' : 'form' });
+    const id = chat ?? store.addLead({ ...lead, source: b.chat ? 'chat' : 'form', ...firstTouch(b.first) });
     notify({ type: 'lead', id, ...lead });
     arrived(id, chat ? 'Request from chat' : 'New request from the website');
     return json(200);
