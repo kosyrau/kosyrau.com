@@ -447,20 +447,29 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 3)) { animation-range: entry 0% entry 34vh; }
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 4)) { animation-range: entry 0% entry 39vh; }
     :where(.art) { animation: ink linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60vh; }
-    :where(.icon) { animation: ink linear backwards; animation-timeline: view(); animation-range: entry 10% cover 34%; }
     @keyframes enter { from { opacity: 0; translate: 0 32px; } }
   }
 
   /* the first paint of a page: the print is pulled through the press, once */
   .hero-art, .page-hero .art { animation: ink 1.5s var(--out) backwards; }
-  /* every heading and text comes in as it reaches the screen, word after word and one piece after another:
-     each word surfaces out of a blur. The script in Base.astro splits the words (.tw), sets data-reveal, and on
-     screen data-in with --d, the wait for the pieces before it (the page's headline goes first). Without the
-     script nothing is split and nothing is hidden. Headings step slower and blur by their size. */
-  [data-reveal] span.tw { display: inline-block; }
-  [data-reveal] .tw { opacity: 0; filter: blur(0.45em); translate: 0 0.35em; transition: opacity 0.8s var(--out), filter 0.8s var(--out), translate 0.8s var(--out); transition-delay: calc(var(--d, 0s) + var(--i) * 0.02s); }
-  :is(h1, h2, h3, h4)[data-reveal] .tw { filter: blur(0.14em); transition-duration: 1s; transition-delay: calc(var(--d, 0s) + var(--i) * 0.06s); }
-  [data-reveal][data-in] .tw { opacity: 1; filter: none; translate: none; }
+  /* every heading, text and element comes in as it reaches the screen, one piece after another (the page's
+     headline first): text word by word, buttons, figures, icons, pictures and forms whole, each out of a blur.
+     The script in Base.astro splits the words (.tw), marks whole elements .rv, sets data-reveal, and on screen
+     data-in with --d, the wait for the pieces before it. Without the script nothing is hidden; on paper neither. */
+  @media screen {
+    [data-reveal] span.tw { display: inline-block; }
+    /* hiding is instant and only coming in moves: an element marked after its style was first worked out
+       (a link, a button) would otherwise start fading out just as it is told to come in */
+    [data-reveal] .tw, .rv[data-reveal] { opacity: 0; filter: blur(0.4em); translate: 0 0.3em; }
+    :is(h1, h2, h3, h4)[data-reveal] .tw { filter: blur(0.14em); }
+    .rv[data-reveal] { filter: blur(6px); translate: 0 10px; }
+    li[data-reveal]::before { opacity: 0; }
+    [data-reveal][data-in] .tw, .rv[data-reveal][data-in], li[data-reveal][data-in]::before {
+      opacity: 1; filter: none; translate: none;
+      transition: opacity 0.55s var(--out), filter 0.55s var(--out), translate 0.55s var(--out); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.01s);
+    }
+    :is(h1, h2, h3, h4)[data-reveal][data-in] .tw { transition-duration: 0.7s; transition-delay: calc(var(--d, 0s) + var(--i) * 0.03s); }
+  }
   /* the mask lives only in the keyframes, so the finished print is not masked while its details move */
   @keyframes ink {
     from { mask: linear-gradient(100deg, #000 55%, transparent 68%) 100% 0 / 340% 100% no-repeat; }

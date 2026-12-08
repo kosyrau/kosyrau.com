@@ -176,24 +176,37 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
 
     <main id="main" tabindex="-1"><slot /></main>
     <script is:inline>
-      // every heading and text comes in as it reaches the screen, word after word and piece after piece (the
-      // data-reveal rules in global.css). Inline, so the words are split before the first paint; under reduced
-      // motion nothing is touched. Left alone: the How it works route (it measures its words), forms and the chat.
+      // every heading, text and element comes in as it reaches the screen, one piece after another (the data-reveal
+      // rules in global.css). Inline, so the words are split before the first paint; under reduced motion nothing
+      // is touched. Left alone: the How it works route (it measures its words), the prints (they have their own).
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-        const SEL = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, summary';
-        const SKIP = '.how, form, .ai-box, nav, [aria-hidden="true"]';
-        const step = (el) => (/^H\d$/.test(el.tagName) ? 0.06 : 0.02);
-        let clock = 0; // when the pieces already started will have shown their last word, in seconds; a piece waits 1.2 s at most
+        const TEXT = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, summary';
+        const WHOLE = '.btn, .link, button, .num, .price, .tag, .pill, .chip, .icon, img, form, .ai-box, input, select, textarea';
+        const SKIP = '.how, .art, [aria-hidden="true"]';
+        // how long a piece holds the next one back, in seconds
+        const cost = (el) => (el.classList.contains('rv') ? 0.05 : Math.min(el.dataset.reveal * (/^H\d$/.test(el.tagName) ? 0.03 : 0.01), 0.45));
+        let clock = 0; // when the pieces already started will have shown their last word; a piece waits 0.5 s at most
         // the page's headline goes before whatever reaches the screen with it
         const seen = new IntersectionObserver((all) => all.filter((e) => e.isIntersecting).sort((a, b) => (b.target.tagName === 'H1') - (a.target.tagName === 'H1')).forEach((e) => {
-          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 1.2));
+          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 0.5));
           el.style.setProperty('--d', (start - now).toFixed(2) + 's');
-          clock = start + Math.min(el.dataset.reveal * step(el), 0.7) + 0.08;
+          clock = start + cost(el) + 0.02;
           el.setAttribute('data-in', '');
           seen.unobserve(el);
-        }), { rootMargin: '0px 0px -8% 0px' });
-        document.getElementById('main').querySelectorAll(SEL).forEach((el) => {
-          if (el.parentElement.closest(SEL) || el.closest(SKIP) || !el.textContent.trim()) return;
+          // once in, whole elements and links get their own hover and press motion back
+          setTimeout(() => {
+            if (el.classList.contains('rv')) { el.classList.remove('rv'); el.removeAttribute('data-reveal'); }
+            el.querySelectorAll('a.tw').forEach((a) => a.classList.remove('tw'));
+          }, (start - now + cost(el) + 0.8) * 1000);
+        }), { rootMargin: '0px 0px -6% 0px' });
+        document.getElementById('main').querySelectorAll(TEXT + ',' + WHOLE).forEach((el) => {
+          if (el.parentElement.closest(TEXT + ',' + WHOLE) || el.closest(SKIP)) return;
+          if (el.matches(WHOLE)) {
+            el.classList.add('rv');
+            el.dataset.reveal = 1;
+            return seen.observe(el);
+          }
+          if (!el.textContent.trim()) return;
           let i = 0;
           const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
           while (walk.nextNode()) nodes.push(walk.currentNode);
