@@ -186,16 +186,19 @@ export function onOwner(store: Store, m: { text: string; replyTo?: string }, bas
  * else the site that sent them ("google.com"), else "direct". The browser sends it, so it is only trusted as text.
  */
 export function firstTouch(v: unknown): { origin: string; landing: string } {
-  let f: { ref?: unknown; page?: unknown } = {};
+  // whatever the browser sent, a request is saved: a broken value only loses where the visitor came from
   try {
-    f = typeof v === 'string' ? JSON.parse(v.slice(0, 2000)) : {};
-  } catch {}
-  const page = typeof f.page === 'string' && /^\/(?!\/)/.test(f.page) ? new URL(f.page, 'https://kosyrau.com') : undefined;
-  if (!page) return { origin: '', landing: '' };
-  const utm = (k: string) => (page.searchParams.get(`utm_${k}`) ?? '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
-  let ref = '';
-  try {
-    if (typeof f.ref === 'string' && f.ref) ref = new URL(f.ref).hostname.replace(/^www\./, '');
-  } catch {}
-  return { origin: (utm('source') ? [utm('source'), utm('campaign')].filter(Boolean).join(' · ') : ref || 'direct').slice(0, 100), landing: page.pathname.slice(0, 200) };
+    const f: unknown = typeof v === 'string' ? JSON.parse(v.slice(0, 2000)) : null;
+    const { ref, page: path } = (f && typeof f === 'object' ? f : {}) as { ref?: unknown; page?: unknown };
+    const page = typeof path === 'string' && /^\/(?![/\\])/.test(path) ? new URL(path, 'https://kosyrau.com') : undefined;
+    if (!page) return { origin: '', landing: '' };
+    const utm = (k: string) => (page.searchParams.get(`utm_${k}`) ?? '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
+    let from = '';
+    try {
+      if (typeof ref === 'string' && ref) from = new URL(ref).hostname.replace(/^www\./, '');
+    } catch {}
+    return { origin: (utm('source') ? [utm('source'), utm('campaign')].filter(Boolean).join(' · ') : from || 'direct').slice(0, 100), landing: page.pathname.slice(0, 200) };
+  } catch {
+    return { origin: '', landing: '' };
+  }
 }

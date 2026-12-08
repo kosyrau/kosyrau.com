@@ -432,7 +432,7 @@ test('where a visitor came from: a tagged link, the site that sent them, or dire
   assert.deepEqual(v('https://www.google.com', '/blog/x?utm_source=LinkedIn&utm_campaign=Launch%20week'), { origin: 'linkedin · launch week', landing: '/blog/x' });
   assert.deepEqual(v('https://www.google.com', '/ru/services'), { origin: 'google.com', landing: '/ru/services' });
   assert.deepEqual(v('', '/'), { origin: 'direct', landing: '/' });
-  for (const junk of [undefined, 'not json', '{"page":"//evil.com/x"}', '{"page":"https://evil.com"}', JSON.stringify({ ref: 'not a url', page: 5 })])
+  for (const junk of [undefined, 'not json', 'null', '7', '{"page":"//evil.com/x"}', '{"page":"/\\\\evil.com/x"}', '{"page":"/\\\\["}', '{"page":"https://evil.com"}', JSON.stringify({ ref: 'not a url', page: 5 })])
     assert.deepEqual(firstTouch(junk), { origin: '', landing: '' });
   assert.equal(v('not a url', '/').origin, 'direct', 'a broken referrer is no referrer');
 });

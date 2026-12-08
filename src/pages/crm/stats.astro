@@ -20,9 +20,10 @@ const short = new Intl.NumberFormat('en', { notation: 'compact', maximumFraction
 const span = (d: number) => (d * 24 < 1 ? 'under an hour' : d < 1 ? `${Math.round(d * 24)} h` : `${Math.round(d)} d`);
 // in the pipeline's order, not the database's
 const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage === s.key).map((x) => ({ ...x, name: s.name })));
-// the first reply: the middle one of those answered, and how many of all got one within a day
+// the first reply: the median of those answered, and how many of all got one within a day
 const answered = r.replies.filter((d): d is number => d !== null).sort((a, b) => a - b);
-const median = answered.length ? answered[Math.floor((answered.length - 1) / 2)] : null;
+const mid = answered.length / 2;
+const median = !answered.length ? null : answered.length % 2 ? answered[Math.floor(mid)] : (answered[mid - 1] + answered[mid]) / 2;
 // what the open deals should bring: each stage's money times the share of closed deals from there that were won
 const board = store.stats();
 const names = Object.fromEntries(store.stages().map((s) => [s.key, s.name]));
