@@ -236,8 +236,8 @@ async function backup() {
   }
 }
 
-// The timers start when this module loads: on the first server-rendered request, which the container's health check
-// (/api/health) makes right after a deploy.
+// The timers start when this module loads: on the first server-rendered request, which scripts/start.mjs makes
+// (/api/health) as soon as the server is up.
 const g = globalThis as { crmTimers?: NodeJS.Timeout[] };
 g.crmTimers?.forEach(clearInterval); // dev: a reloaded module must not leave the old timers running
 g.crmTimers = [setInterval(() => (void runRules(), digest(), void backup()), 600_000), setInterval(pullMail, 120_000)];

@@ -1,4 +1,4 @@
-# Coolify: build pack "Dockerfile", port 4321, persistent storage mounted at /data, health check path /api/health.
+# Coolify: build pack "Dockerfile", port 4321, persistent storage mounted at /data; a health check, if on, at /api/health.
 FROM node:26-alpine AS build
 WORKDIR /app
 RUN npm install -g pnpm@9
@@ -14,8 +14,7 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321 CRM_DB_PATH=/data/crm.db TZ=Asia/
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./
+COPY --from=build /app/scripts/start.mjs ./scripts/
 VOLUME /data
 EXPOSE 4321
-# also starts the CRM's timers right after a deploy; with Coolify's own health check on, give it the path /api/health
-HEALTHCHECK --interval=60s --timeout=5s --start-period=20s CMD wget -qO /dev/null http://127.0.0.1:4321/api/health || exit 1
-CMD ["node", "./dist/server/entry.mjs"]
+CMD ["node", "scripts/start.mjs"]

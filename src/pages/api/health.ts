@@ -1,5 +1,5 @@
-// GET /api/health — the container's health check. Loading the CRM here starts its timers (rules, inbox, digest, backup)
-// right after a deploy instead of at the first visit to the CRM.
+// GET /api/health — for a health check. Loading the CRM here starts its timers (rules, inbox, digest, backup):
+// scripts/start.mjs calls it once the server is up, so they run right after a deploy.
 import type { APIRoute } from 'astro';
 import { json } from '../../lib/http';
 import { store } from '../../lib/crm';
