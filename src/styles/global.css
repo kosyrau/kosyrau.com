@@ -443,17 +443,14 @@ ai-box { display: grid; gap: 12px; }
 .toc > .share { order: 1; }
 .toc-label { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .toc ol a { display: block; padding: 7px 0 7px 16px; border-left: 1px solid var(--line-2); color: var(--muted); line-height: 1.35; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
-.toc ol a:hover, .toc ol a[aria-current] { color: var(--text); border-color: var(--ink); }
-/* the article read so far: an ink line runs down the contents beside it (.article names the timeline for both) */
-.article { timeline-scope: --read; }
-.article .prose { view-timeline: --read block; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .toc ol { position: relative; }
-    .toc ol::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; translate: -0.5px 0; background: var(--ink); transform-origin: 0 0; pointer-events: none; animation: read linear both; animation-timeline: --read; animation-range: contain 0% contain 100%; }
-    @keyframes read { from { scale: 1 0; } }
-  }
-}
+.toc ol a:hover { color: var(--text); border-color: var(--ink); }
+.toc ol a[aria-current] { color: var(--text); font-weight: 600; }
+/* how much of the article is read (--read, 0 to 1, set by the article page's script): an ink line down the
+   contents beside the text, and on a narrow screen, where the contents stay above it, a bar along the top */
+.toc ol { position: relative; }
+.toc ol::before, .read-bar { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; translate: -0.5px 0; background: var(--ink); transform-origin: 0 0; scale: 1 var(--read, 0); pointer-events: none; }
+.read-bar { position: fixed; inset: 0 0 auto; width: auto; height: 3px; translate: none; z-index: 30; scale: var(--read, 0) 1; }
+@media (min-width: 1100px) { .read-bar { display: none; } }
 a.pill { text-decoration: none; transition: color 0.2s, border-color 0.2s; }
 a.pill:hover { color: var(--text); border-color: var(--ink); }
 @media (min-width: 1100px) {
