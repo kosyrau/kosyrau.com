@@ -23,8 +23,9 @@ export const projects: Project[] = [
   { slug: 'vernu', name: 'Vernu', url: 'https://vernu.by/', tags: 'B2B SaaS · Document automation', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
   { slug: 'belcert', name: 'BelCert', url: 'https://belcert.by/', tags: 'B2B · AI · Compliance', pillar: 'automate', kind: 'own', status: 'live', featured: true, detailed: true },
   {
-    slug: 'master-wang', name: 'Master One / Master Wang', tags: 'EdTech · Mobile apps', pillar: 'build', kind: 'joint', status: 'live', featured: true, detailed: true,
+    slug: 'master-wang', name: 'Master Wang', url: 'https://masterwang.by/', tags: 'EdTech · Mobile apps', pillar: 'build', kind: 'joint', status: 'live', featured: true, detailed: true,
     links: [
+      { label: 'masterwang.app', url: 'https://masterwang.app/' },
       { label: 'App Store', url: 'https://apps.apple.com/app/id6832190602' },
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=app.masterwang' },
       { label: 'Product Hunt', url: 'https://www.producthunt.com/posts/master-wang' },
