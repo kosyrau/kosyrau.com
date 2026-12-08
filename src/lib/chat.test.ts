@@ -39,12 +39,15 @@ test('chat blocks: the model names things, the site data fills them, anything el
   assert.equal(toBlock('run_shell', { cmd: 'ls' }, cat), null);
 });
 
-test('a chat dialog is a deal: the first message opens it, the token continues it, the form gives it a contact', () => {
+test('a chat dialog is a deal: the first message opens it, the token continues it, the form gives it a contact', async () => {
   const store = createStore(':memory:');
   const first = hear(store, { text: 'What does an audit cost?', lang: 'en', page: '/services' });
   assert.equal(first.fresh, true);
   const deal = store.lead(first.id)!;
-  assert.deepEqual([deal.source, deal.lang, deal.message, deal.email, deal.unread], ['chat', 'en', 'What does an audit cost?', null, 1]);
+  assert.deepEqual([deal.source, deal.lang, deal.message, deal.email, deal.unread, deal.status], ['chat', 'en', 'What does an audit cost?', null, 1, 'chat']);
+  // without a contact it waits outside the pipeline: no stage, no rules, not counted as a message to answer
+  await store.runRules(async () => '');
+  assert.deepEqual([store.leads().length, store.tasks(first.id).length, store.unreadCount()], [0, 0, 0]);
 
   // the consultant's answer is in the feed and does not mark the dialog as answered by the owner
   store.say(first.id, 'chat_bot', 'It costs $950.\n[cards shown: AI Business Audit]');
@@ -72,13 +75,13 @@ test('a chat dialog is a deal: the first message opens it, the token continues i
     ],
   );
 
-  // the form in the chat: the same deal, now with a contact, the request text and the service; the nameless contact is gone
-  const contacts = store.clients().length;
+  // the form in the chat: the same deal, now with a contact, the request text and the service, in the first stage with its rules
   store.identify(first.id, { name: 'Bob', email: 'Bob@Example.com', message: 'A call about invoices', service: 'audit' });
+  await store.runRules(async () => '');
   const named = store.lead(first.id)!;
-  assert.deepEqual([named.name, named.email, named.message, named.service, named.source], ['Bob', 'bob@example.com', 'A call about invoices', 'audit', 'chat']);
-  assert.equal(store.clients().length, contacts);
-  assert.equal(store.events(first.id).length, 5);
+  assert.deepEqual([named.name, named.email, named.message, named.service, named.source, named.status], ['Bob', 'bob@example.com', 'A call about invoices', 'audit', 'chat', 'new']);
+  assert.deepEqual(store.clients().map((c) => c.name).sort(), ['Ann', 'Bob'], 'the nameless contact is gone, a chat still without one is not listed');
+  assert.deepEqual([store.events(first.id)[0].text, store.tasks(first.id).map((t) => t.text)], ['Website chat → New request', ['Contact the client']]);
 
   // a visitor who is already a contact: the dialog joins their deals, and their other deals stay theirs
   const again = hear(store, { text: 'Me again', lang: 'en', page: '/' });

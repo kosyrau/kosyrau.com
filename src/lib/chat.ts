@@ -3,7 +3,7 @@
 // site's own data (the catalogue built in ai.ts), and each block is checked here before it is shown.
 import { createHmac, randomUUID } from 'node:crypto';
 import { same } from './auth.ts';
-import type { Store } from './db';
+import { CHAT, type Store } from './db.ts';
 
 export type Card = { title: string; text: string; price: string; href: string; cta: string };
 export type Slider = { label: string; min: number; max: number; step: number; value: number };
@@ -52,12 +52,12 @@ export function chatDeal(store: Store, token: unknown) {
   return Number.isSafeInteger(id) && same(token as string, chatToken(store, id)) && store.lead(id)?.source === 'chat' ? id : undefined;
 }
 
-/** A visitor's message to the consultant goes to the feed of the dialog's deal; the first one opens the deal. */
+/** A visitor's message to the consultant goes to the feed of the dialog's deal; the first one opens the deal, outside the pipeline until the visitor leaves a contact. */
 export function hear(store: Store, m: { token?: unknown; text: string; lang: string; page: string }) {
   let id = chatDeal(store, m.token);
   const fresh = !id;
   if (!id) {
-    id = store.addLead({ name: 'Chat visitor', message: m.text, source: 'chat', lang: m.lang });
+    id = store.addLead({ name: 'Chat visitor', message: m.text, source: 'chat', lang: m.lang, status: CHAT });
     store.say(id, 'auto', `Conversation with the AI consultant · page ${m.page}`);
   }
   store.say(id, 'chat_in', m.text);

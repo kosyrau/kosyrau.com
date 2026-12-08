@@ -121,7 +121,7 @@ const owner = store.kv('tg_owner');
                 <label>Bot link for clients: for the website or an email signature<input readonly value={`https://t.me/${bot}`} onfocus="this.select()" /></label>
                 {owner ? (
                   <form method="post" class="row">
-                    <span class="note">Alerts about requests, messages and tasks come to your chat with the bot.</span>
+                    <span class="note">Alerts about requests, messages and tasks come to your chat with the bot, and every night after 3:00 a backup copy of the CRM.</span>
                     <button class="x" name="do" value="tg-owner">Unlink chat</button>
                   </form>
                 ) : (

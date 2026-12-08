@@ -31,6 +31,8 @@ export type Lead = {
   /** when the deal entered its current stage */
   stage_at: string;
 };
+/** A website chat whose visitor has left no contact yet: its deal waits outside the pipeline in this status, which is not a stage. */
+export const CHAT = 'chat';
 export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; created_at: string; leads: number; paid: number; last_at: string };
 /** chat_in is the visitor's line in the site's AI chat, chat_bot the consultant's answer */
 export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'chat_in' | 'chat_bot' | 'auto';
@@ -119,6 +121,11 @@ const MIGRATIONS = [
      ['chat_in', 'Форма в чате · ', 'Form in chat · '],
    ].map(([kind, ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = '${kind}' AND substr(text, 1, ${ru.length}) = '${ru}';`).join('\n   ')}
    UPDATE events SET text = 'Automation: sent template “' || substr(text, 34, length(text) - 34) || '”' WHERE kind = 'auto' AND text LIKE 'Автоматизация: отправлен шаблон «%»'`,
+  // 4: website chats without a contact leave the first stage for the chats list; the tasks its rules gave them close
+  `UPDATE leads SET status = '${CHAT}' WHERE source = 'chat' AND status = (SELECT key FROM stages ORDER BY pos LIMIT 1)
+     AND client_id IN (SELECT id FROM clients WHERE email IS NULL AND tg IS NULL AND phone = '');
+   UPDATE stage_log SET stage = '${CHAT}' WHERE left_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}');
+   UPDATE tasks SET done_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE done_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}')`,
 ];
 
 export function createStore(path: string) {
@@ -179,7 +186,7 @@ export function createStore(path: string) {
     run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
     // a lost deal has nothing left to do: its open tasks must not stay in "overdue" forever
     if (status === 'lost') run(`UPDATE tasks SET done_at = ? WHERE lead_id = ? AND done_at IS NULL`, at, id);
-    log(id, 'status', `${names[from] ?? from} → ${names[status]}${status === 'lost' && reason ? ` · ${reason}` : ''}`);
+    log(id, 'status', `${from === CHAT ? 'Website chat' : (names[from] ?? from)} → ${names[status]}${status === 'lost' && reason ? ` · ${reason}` : ''}`);
     return from;
   };
 
@@ -188,7 +195,7 @@ export function createStore(path: string) {
     addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string }) {
       const at = now();
       const list = stages();
-      const status = list.some((s) => s.key === input.status) ? input.status! : list[0].key;
+      const status = input.status === CHAT || list.some((s) => s.key === input.status) ? input.status! : list[0].key;
       const client = contact(input, at);
       const { id } = one<{ id: number }>(
         `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
@@ -207,6 +214,7 @@ export function createStore(path: string) {
         params[key] = f[key]!;
       }
       if (f.unread) where.push('l.unread = 1');
+      if (!f.status) where.push(`l.status != '${CHAT}'`);
       const rows = db.prepare(`${select} ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY l.created_at DESC LIMIT 2000`).all(params) as Lead[];
       // shortcut: search, tag and task filters scan the latest 2000 deals in memory (SQLite LIKE ignores case only for Latin letters), move to FTS5 beyond that
       const q = f.q?.trim().toLowerCase();
@@ -237,16 +245,18 @@ export function createStore(path: string) {
      * it goes to the contact with that email, an existing one included, and the nameless contact it began with is removed.
      */
     identify(id: number, p: { name: string; email: string; company?: string; message: string; service?: string }) {
-      const was = one<{ client_id: number }>(`SELECT client_id FROM leads WHERE id = ?`, id);
+      const was = one<{ client_id: number; status: string }>(`SELECT client_id, status FROM leads WHERE id = ?`, id);
       if (!was) return;
       const at = now();
       run(`UPDATE leads SET client_id = ?, message = ?, service = CASE WHEN ? != '' THEN ? ELSE service END, updated_at = ? WHERE id = ?`, contact(p, at).id, p.message, p.service ?? '', p.service ?? '', at, id);
       run(`DELETE FROM clients WHERE id = ? AND email IS NULL AND tg IS NULL AND NOT EXISTS (SELECT 1 FROM leads WHERE client_id = ?)`, was.client_id, was.client_id);
+      // a chat with a contact is a request: it joins the pipeline at the first stage, and that stage's rules take it from there
+      if (was.status === CHAT) move(id, stages()[0].key);
     },
     deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
     /** the deal was opened: the client's message is read */
     seen: (id: number) => void run(`UPDATE leads SET unread = 0 WHERE id = ?`, id),
-    unreadCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE unread = 1`)!.n,
+    unreadCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE unread = 1 AND status != '${CHAT}'`)!.n,
     /** values the filters offer */
     tags: () => [...new Set(all<{ tags: string }>(`SELECT DISTINCT tags FROM leads WHERE tags != ''`).flatMap((r) => tagsOf(r.tags)))].sort(),
     sources: () => all<{ source: string }>(`SELECT DISTINCT source FROM leads ORDER BY source`).map((r) => r.source),
@@ -286,7 +296,8 @@ export function createStore(path: string) {
     clients: () =>
       all<Client>(
         `SELECT c.*, COUNT(l.id) AS leads, COALESCE(SUM(CASE WHEN l.status = 'won' THEN l.amount END), 0) AS paid, COALESCE(MAX(l.created_at), c.created_at) AS last_at
-         FROM clients c LEFT JOIN leads l ON l.client_id = c.id GROUP BY c.id ORDER BY last_at DESC LIMIT 2000`,
+         FROM clients c LEFT JOIN leads l ON l.client_id = c.id GROUP BY c.id
+         HAVING COUNT(l.id) = 0 OR SUM(l.status != '${CHAT}') > 0 ORDER BY last_at DESC LIMIT 2000`,
       ),
 
     stages,
@@ -346,6 +357,10 @@ export function createStore(path: string) {
            JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
            WHERE (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
              AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id)
+             -- a reminder to the client, or giving up on them, waits while the client's own message is the last word in the feed
+             AND NOT (r.days > 0 AND r.action IN ('mail', 'tg', 'move') AND COALESCE((
+               SELECT kind FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_in', 'tg_in', 'chat_in', 'mail_out', 'tg_out') ORDER BY e.id DESC LIMIT 1
+             ), '') IN ('mail_in', 'tg_in', 'chat_in'))
            ORDER BY r.id`,
           (at ?? new Date()).toISOString(),
         );
@@ -355,7 +370,7 @@ export function createStore(path: string) {
           if (run(`INSERT OR IGNORE INTO rule_runs VALUES (?, ?)`, r.id, r.log_id).changes !== 1) continue;
           try {
             if (r.action === 'task') addTask(r.lead_id, r.arg, day(r.due));
-            else if (r.action === 'move') move(r.lead_id, r.arg);
+            else if (r.action === 'move') move(r.lead_id, r.arg, r.arg !== 'lost' ? '' : r.days ? `Automation: no activity for ${r.days} days` : 'Automation');
             else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(r.lead_id)!.tags), r.arg])].join(', '), r.lead_id);
             else log(r.lead_id, 'auto', await send(r, lead(r.lead_id)!));
           } catch (err) {
@@ -365,6 +380,9 @@ export function createStore(path: string) {
       }
     },
 
+    /** a consistent copy of the whole database into a new file, taken while the CRM keeps working */
+    backup: (file: string) => void db.exec(`VACUUM INTO '${file.replaceAll("'", "''")}'`),
+
     /** small settings the CRM keeps for itself: the owner's Telegram chat, the last letter read */
     kv: (k: string) => one<{ v: string }>(`SELECT v FROM kv WHERE k = ?`, k)?.v,
     setKv: (k: string, v: string) => void run(`INSERT INTO kv VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`, k, v),
@@ -373,7 +391,8 @@ export function createStore(path: string) {
     stats() {
       const rows = all<{ status: string; n: number; sum: number }>(`SELECT status, COUNT(*) AS n, SUM(amount) AS sum FROM leads GROUP BY status`);
       const of = (key: 'n' | 'sum') => Object.fromEntries(stages().map((s) => [s.key, rows.find((r) => r.status === s.key)?.[key] ?? 0]));
-      return { count: of('n'), sum: of('sum'), total: rows.reduce((a, r) => a + r.n, 0) };
+      const chats = rows.find((r) => r.status === CHAT)?.n ?? 0;
+      return { count: of('n'), sum: of('sum'), total: rows.reduce((a, r) => a + r.n, 0) - chats, chats };
     },
     /** Analytics since a moment (ISO string; '' = all time): deals count by when they were created, wins and losses by when they closed. */
     report(since = '') {
@@ -386,7 +405,7 @@ export function createStore(path: string) {
       );
       return {
         kpi: one<{ created: number; won: number; lost: number; sum: number; cycle: number | null }>(
-          `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1) AS created,
+          `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1 AND status != '${CHAT}') AS created,
              COALESCE(SUM(status = 'won'), 0) AS won, COALESCE(SUM(status = 'lost'), 0) AS lost,
              COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum,
              AVG(CASE WHEN status = 'won' THEN julianday(closed_at) - julianday(created_at) END) AS cycle
@@ -401,7 +420,7 @@ export function createStore(path: string) {
           now(), since,
         ),
         sources: all<{ source: string; n: number; won: number; sum: number }>(
-          `SELECT source, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum FROM leads WHERE created_at >= ? GROUP BY source ORDER BY n DESC`,
+          `SELECT source, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum FROM leads WHERE created_at >= ? AND status != '${CHAT}' GROUP BY source ORDER BY n DESC`,
           since,
         ),
         lost: all<{ reason: string; n: number }>(`SELECT lost_reason AS reason, COUNT(*) AS n FROM leads WHERE status = 'lost' AND closed_at >= ? GROUP BY reason ORDER BY n DESC`, since),
