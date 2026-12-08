@@ -4,7 +4,6 @@ import Art from '../../components/Art.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
-import Close from '../../components/Close.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -169,7 +168,6 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     </section>
   )}
 
-  <Close lang={lang} />
 </Base>
 
 <script>
@@ -311,7 +309,6 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   .plate > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 16px; padding-block: 10px; border-bottom: 1px solid var(--line-2); }
   .plate dt { color: var(--muted); }
   .plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; }
-  .plate a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   @media (max-width: 420px) { .plate > div { grid-template-columns: 1fr; } }
   @media (min-width: 900px) {
     .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -327,7 +324,7 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   .how-nib { fill: var(--accent); stroke: none; }
   .how-from { max-width: 18ch; margin-bottom: clamp(64px, 8vw, 120px); }
   .how .steps { gap: 56px 28px; grid-template-columns: 1fr; }
-  .how .steps li { z-index: 1; padding: 22px 24px 26px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg); transition: border-color 0.5s var(--out), background-color 0.5s var(--out), translate 0.5s var(--out); }
+  .how .steps li { z-index: 1; padding: 22px 24px 26px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg); transition: border-color 0.5s var(--out), background-color 0.5s var(--out), box-shadow 0.5s var(--out), translate 0.5s var(--out); }
   .how .steps li > * { transition: opacity 0.5s var(--out); }
   .how .steps .icon { right: 20px; top: 18px; }
   .how .steps h3 { margin-top: clamp(24px, 2.6vw, 40px); }
@@ -335,7 +332,19 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   /* while the line is drawn: a step waits pale until the ink reaches it, the sentence ends as the last lines arrive */
   .how[data-live] .steps li:not([data-lit]) { border-color: var(--line); translate: 0 6px; }
   .how[data-live] .steps li:not([data-lit]) > *, .how[data-live] .steps li:not([data-lit])::before { opacity: 0.32; }
-  .how[data-live] .steps li[data-lit] { background: var(--surface); border-color: var(--accent); }
+  /* a lit step is a fresh sheet pulled off the press: lighter paper, a rule as heavy as the ink line, its number set
+     as a filled stamp; on paper it lifts off a printed offset, on the dark screen it takes a glow of the accent */
+  .how { --sheet: color-mix(in srgb, #fffaf0 55%, var(--bg)); --lift: 0 0 #0000; --hatch: 1; }
+  [data-theme='dark'] .how { --sheet: color-mix(in srgb, var(--accent) 7%, var(--surface)); --lift: 0 24px 48px -24px color-mix(in srgb, var(--accent) 40%, transparent); --hatch: 0; }
+  /* the offset on paper is hatched like the shadows in the engravings: a 6px strip along the right and bottom edges */
+  .how .steps li::after { content: ''; position: absolute; inset: 6px -6px -6px 6px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--out);
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 4px);
+    mask: linear-gradient(#000 0 0) right / 6px 100% no-repeat, linear-gradient(#000 0 0) bottom / 100% 6px no-repeat; }
+  .how[data-live] .steps li[data-lit]::after { opacity: calc(0.55 * var(--hatch)); }
+  .how .steps li::before { justify-self: start; margin-left: -10px; padding: 5px 10px; border-radius: 99px; line-height: 1; transition: opacity 0.5s var(--out), background-color 0.5s var(--out), color 0.5s var(--out); }
+  .how[data-live] .steps li[data-lit] { background: var(--sheet); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), var(--lift); translate: -2px -2px; }
+  .how[data-live] .steps li[data-lit]::before { background: var(--accent); color: var(--accent-ink); }
+  .how[data-live] .steps li[data-lit] p { color: var(--text); }
   .how[data-live] .how-to { opacity: calc(0.16 + 0.84 * var(--q, 0)); }
   @media (min-width: 640px) { .how .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1000px) { .how .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 36px; } }

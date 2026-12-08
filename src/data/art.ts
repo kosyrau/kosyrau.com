@@ -4,7 +4,7 @@
 // Every place here was read off the print itself: a detail that sits beside its chimney or window is a mistake.
 // The prints' bodies (see scripts/art.mjs) use the defaults, except bridge (--close 16) and telegraph (--around --close 1).
 // vitali is a photograph: its figure cut onto white paper, then --screen --width 1536 --contrast 1 --around --close 5 --fade 58.
-// The light theme is the day (gulls, glints on water), the dark theme is the night (stars, lamps, lit windows).
+// The light theme is the day (gulls), the dark theme is the night (stars, lamps, lit windows).
 type Vars = Record<string, string | number>;
 type Pt = [x: number, y: number];
 const css = (v: Vars) => Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';');
@@ -37,8 +37,10 @@ const wheel = (img: string, box: Box, [cx, cy, rx, ry, tilt, hx = cx, hy = cy]: 
 /** a patch that is nudged by (dx, dy) cqw and back, on the beat of `kind` (a keyframes rule in art.css) */
 /** what runs along a band (punched cards, paper tape): the patch slides (dx, dy) cqw a cycle inside the band's outline,
  *  as flow() does with water */
-const band = (img: string, box: Box, dx: number, dy: number, pts: Pt[], t: number, across = false) =>
-  el('life-flow life-band', { ...place(box), dx: `${dx}cqw`, dy: `${dy}cqw`, t: `${t}s`, clip: outline(box, pts), ...(across ? { fade: '90deg' } : {}) }, part(img, box) + part(img, box));
+const band = (img: string, box: Box, dx: number, dy: number, pts: Pt[], t: number, across = false) => stream(img, box, dx, dy, pts, t, across, 'life-band');
+/** water running over a stretch of the print: as band(), with the copies crossing all the way, as flow() does */
+const stream = (img: string, box: Box, dx: number, dy: number, pts: Pt[], t: number, across = false, cls = '') =>
+  el(`life-flow ${cls}`, { ...place(box), dx: `${dx}cqw`, dy: `${dy}cqw`, t: `${t}s`, clip: outline(box, pts), ...(across ? { fade: '90deg' } : {}) }, part(img, box) + part(img, box));
 
 const nudge = (img: string, box: Box, kind: string, v: Vars) => el(`life-nudge life-${kind}`, { ...place(box), ...v }, part(img, box));
 /** water that flows: a patch of the print itself (`node scripts/art.mjs <print> <out> --patch`, which prints its place),
@@ -62,8 +64,8 @@ const scatter = (n: number, [x0, y0, x1, y1]: number[], seed = 1): Pt[] => {
   return Array.from({ length: n }, () => [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]);
 };
 
-/** many small marks (stars, lights, glints, motes) in `groups` that pulse out of step; t = seconds of one pulse */
-const dots = (kind: 'stars' | 'lights' | 'glints' | 'motes', pts: Pt[], t: number, cls = '', groups = 3) => {
+/** many small marks (stars, lights, motes) in `groups` that pulse out of step; t = seconds of one pulse */
+const dots = (kind: 'stars' | 'lights' | 'motes', pts: Pt[], t: number, cls = '', groups = 3) => {
   // a lit window is given by its middle (half of the mark's 0.3 x 0.4cqw is taken off), the other marks by their corner
   const [mx, my] = kind === 'lights' ? [0.15, 0.2] : [0, 0];
   return Array.from({ length: groups }, (_, g) =>
@@ -80,7 +82,7 @@ const stars = (box: number[], n = 36) => dots('stars', scatter(n, box, n), 4, 'l
 const pebbles = (x: number, y: number, dx: number) => [0, 1, 2, 3].map((i) => el('life-pebble', { ...at(x + (i % 2) * 0.8, y + (i % 3) * 0.6), w: `${0.24 + (i % 3) * 0.09}cqw`, dx: `${dx * (0.5 + i * 0.3)}cqw`, t: `${6.5 + i * 2.3}s`, d: `${-i * 3.1}s` })).join('');
 
 export const life: Record<string, string> = {
-  // the mill's water falls, the river glints, the train and the mill smoke;
+  // the mill's wheel turns and its water falls, the river runs over the stones, the train and the mill smoke;
   // by day gulls cross the valley, by night the stars come out and the town lights its windows
   surveyor:
     stars([2, 3, 98, 38]) +
@@ -89,19 +91,26 @@ export const life: Record<string, string> = {
     steam(40.4, 55.5, 1.5, -7.6, -1.3, 5, 6, true) +
     // the mill's chimney
     steam(87.4, 65.4, 2.2, 2.4, -3.8, 4, 8) +
+    // the mill wheel turns, the water falling from it stays (the patch has the fall's place filled with spokes from above
+    // the hub: --mend 1270,838,1262,846,1283,845,1278,880,1312,890,1312,900,1228,900,1236,872,1250,853)
+    wheel('mill-wheel', [1236, 784, 68, 108], [1270, 838, 27, 49, 12], 16, { clip: outline([1236, 784, 68, 108], [[1296, 844], [1294, 851], [1292, 858], [1289, 865], [1285, 871], [1281, 876], [1277, 878], [1281, 848], [1262, 846], [1245, 866], [1243, 862], [1242, 855], [1242, 847], [1242, 840], [1244, 832], [1246, 825], [1248, 818], [1251, 811], [1255, 805], [1259, 800], [1263, 796], [1267, 793], [1272, 791], [1276, 790], [1280, 790], [1284, 792], [1288, 794], [1291, 798], [1294, 803], [1296, 808], [1297, 814], [1298, 821], [1298, 829], [1298, 836]]) }) +
     // the tail-race leaves the wheel at its hub (81.7-83.4% across, 82.7% down) and arcs down-left into the foam (80.5-82.6%, 87.3%)
     flow('fall', 80.404, 82.422, 3.19, -0.52, 1.7, [[40, 7], [22, 33], [11, 63], [4, 87], [70, 96], [71, 83], [76, 53], [84, 25], [95, 3]]) +
-    dots('glints', [...scatter(4, [74.6, 65.6, 78, 68.6], 2), ...scatter(7, [56, 78, 77, 82.5], 3), ...scatter(9, [69, 85, 96, 93], 4)], 3.4, 'life-day') +
+    // the river runs: the pool by the mill and the reach in front drift left, the little falls between the stones drop
+    stream('river-pool', [880, 840, 340, 62], -0.45, 0.04, [[885, 845], [970, 842], [1000, 855], [1060, 862], [1110, 872], [1160, 880], [1210, 888], [1215, 900], [960, 900], [935, 882], [885, 872]], 3.2, true) +
+    stream('river-run', [1040, 928, 450, 56], -0.5, 0.05, [[1050, 937], [1170, 937], [1195, 932], [1265, 932], [1270, 930], [1400, 928], [1455, 935], [1482, 955], [1462, 975], [1295, 980], [1262, 962], [1195, 954], [1120, 956], [1050, 956]], 2.6, true) +
+    stream('river-falls', [1040, 900, 215, 40], -0.1, 0.32, [[1045, 905], [1102, 905], [1102, 934], [1045, 934]], 1.2) +
+    stream('river-falls', [1040, 900, 215, 40], -0.1, 0.32, [[1192, 908], [1252, 904], [1254, 934], [1192, 934]], 1.4) +
+    stream('river-rapids', [1250, 970, 180, 40], -0.15, 0.32, [[1312, 980], [1420, 978], [1424, 1006], [1312, 1006]], 1.3) +
     // windows of the town, then of the mill
     dots('lights', [[72.9, 61.4], [74.1, 61.5], [78.3, 61.6], [79.3, 61.6], [78.8, 62.8], [82.1, 60.6], [87.5, 59.5], [88.2, 62.2], [88.2, 63.4], [91.2, 58.6], [90.2, 63.9], [91.2, 63.9], [81.05, 75], [84.95, 75], [86.85, 74.9], [91.2, 73.9], [91.2, 70.2], [97.9, 76.1]], 6, 'life-night', 2),
-  // the balloon wanders over the harbour, a boat sails out and back, the sea glints and gulls pass behind the balloon;
+  // the balloon wanders over the harbour, a boat sails out and back and gulls pass behind the balloon;
   // by night the lighthouse turns its beam and the town is lit
   balloon:
     stars([2, 3, 98, 46], 44) +
     flock({ ...at(-16, 30, 14), dx: '128cqw', dy: '-9cqw', t: '52s' }, [[0, 40, 17], [36, 8, 20], [72, 46, 15]]) +
     el('life-float', at(46.35, 1.76, 18.95), pic('balloon')) +
     el('life-sail', { ...at(44, 76.5, 5.4), dx: '30cqw', t: '110s' }, pic('sail')) +
-    dots('glints', [...scatter(8, [47, 80, 78, 86], 5), ...scatter(8, [50, 88, 76, 96], 6), ...scatter(5, [60, 73.6, 80, 76.6], 7)], 3.2, 'life-day') +
     el('life-beam life-night', { ...at(93.1, 53, 34), t: '10s' }) +
     el('life-glow life-night', { ...at(93.1, 53, 7), t: '2.5s' }) +
     // windows along the quay, on the hill, in the keeper's house and up the lighthouse

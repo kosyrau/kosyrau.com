@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import ThemeBoot from '../components/ThemeBoot.astro';
 import '../styles/art.css';
@@ -7,6 +8,10 @@ import { locales, langNames, href, useT, type Lang } from '../i18n';
 import { site } from '../data/site';
 import AiBox from '../components/AiBox.astro';
 import Logo from '../components/Logo.astro';
+import Art from '../components/Art.astro';
+import { marks } from '../data/marks';
+import { services } from '../data/services';
+import { projects } from '../data/projects';
 import { fit } from '../lib/seo';
 
 interface Props {
@@ -66,6 +71,25 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
   url: href(lang, `/${k}`),
   current: path === `/${k}` || path.startsWith(`/${k}/`),
 }));
+// the footer: the slogan's second sentence goes in the second, paler line
+const slogan = t.footer.tagline.split(/(?<=[.!?])\s+/);
+const page = Object.fromEntries(links.map((l, i) => [(['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const)[i], l]));
+// four columns; Work and Blog show five (the latest articles) and the way to all of them; the current page is marked
+const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
+const columns = [
+  { ...page.services, title: t.nav.services, links: services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })) },
+  { ...page.work, title: t.nav.work, more: `${t.work.all} · ${projects.length}`, links: projects.filter((p) => p.featured && p.detailed).slice(0, 5).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
+  { ...page.lab, title: t.nav.lab, links: [['roi', t.lab.roi.title], ['leaks', t.lab.leaks.name], ...Object.entries(t.lab.tools).map(([id, x]) => [id, x.name])].map(([id, label]) => ({ label, url: `${page.lab.url}#${id}` })) },
+  { ...page.blog, title: t.nav.blog, more: `${t.work.all} · ${posts.length}`, links: posts.slice(0, 5).map((p) => ({ label: p.data.title, url: `${page.blog.url}/${p.id.split('/')[0]}` })) },
+].map((c) => ({ ...c, here: Astro.url.pathname.replace(/\/$/, '') }));
+// "ask an assistant about this site": each opens with the question already typed in
+const ask = encodeURIComponent(t.footer.prompt);
+const assistants = [
+  { name: 'ChatGPT', mark: 'chatgpt', url: `https://chatgpt.com/?q=${ask}` },
+  { name: 'Claude', mark: 'claude', url: `https://claude.ai/new?q=${ask}` },
+  { name: 'Perplexity', mark: 'perplexity', url: `https://www.perplexity.ai/search?q=${ask}` },
+  { name: 'Google AI Mode', mark: 'google', url: `https://www.google.com/search?udm=50&q=${ask}` },
+];
 ---
 
 <!doctype html>
@@ -175,6 +199,60 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
     </header>
 
     <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap">
+        {/* the last word and the way to act on it, as on the reference: name, slogan in two lines, the two ways in */}
+        <div class="foot-top">
+          <Logo href={href(lang)} />
+          <h2 class="foot-line">{slogan.map((x, i) => (i ? <span>{x}</span> : x))}</h2>
+          <div class="row foot-cta">
+            <a class="btn" href={cta}>{t.nav.cta}</a>
+            <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
+          </div>
+        </div>
+        <div class="foot">
+          {columns.map((c) => (
+            <nav aria-label={`kosyrau.com: ${c.title}`}>
+              <a class="foot-h" href={c.url}>{c.title}</a>
+              <ul>
+                {c.links.map((l) => <li><a href={l.url} aria-current={l.url.replace(/\/$/, '') === c.here ? 'page' : undefined}>{l.label}</a></li>)}
+                {'more' in c && <li><a class="foot-all" href={c.url}>{c.more}</a></li>}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div class="foot-ask">
+          <div class="row">
+            <span>{t.footer.ask}</span>
+            <ul class="marks">
+              {assistants.map((x) => (
+                <li><a href={x.url} target="_blank" rel="noopener" aria-label={`${t.footer.ask}: ${x.name}`} title={x.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks[x.mark]} /></svg></a></li>
+              ))}
+            </ul>
+          </div>
+          {site.google && (
+            <a class="badge" href={site.google.url} rel="noopener">
+              <span class="stars" aria-hidden="true">★★★★★</span> {site.google.rating.toFixed(1)} · {t.home.testimonialsGoogle}
+            </a>
+          )}
+        </div>
+        <div class="legal">
+          <div>
+            <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
+            <a href={href(lang, '/terms')}>{t.footer.terms}</a>
+            <a href={href(lang, '/privacy')}>{t.footer.privacy}</a>
+          </div>
+          <nav aria-label={t.contact.socialTitle}>
+            <ul class="marks">
+              {site.socials.map((x) => (
+                <li><a href={x.url} rel="me noopener" aria-label={x.label} title={x.label}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks[x.label.toLowerCase()]} /></svg></a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <Art name="balloon" sizes="100vw" />
+    </footer>
     <script is:inline>
       // every heading, text and element comes in as it reaches the screen, one piece after another (the data-reveal
       // rules in global.css). Inline, so the words are split before the first paint; under reduced motion nothing
@@ -200,7 +278,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
             el.querySelectorAll('a.tw').forEach((a) => a.classList.remove('tw'));
           }, (start - now + cost(el) + (el.matches('.art') ? 2.3 : 1.3)) * 1000);
         }), { rootMargin: '0px 0px -6% 0px' });
-        document.getElementById('main').querySelectorAll(TEXT + ',' + WHOLE).forEach((el) => {
+        document.querySelectorAll(`:is(#main, footer) :is(${TEXT}, ${WHOLE})`).forEach((el) => {
           // a picture comes in on its own even inside a text (a step's icon); an icon hides itself from screen
           // readers, but not from sight
           const pic = el.matches(DRAW);
@@ -241,33 +319,6 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
       }
     </script>
 
-    <footer>
-      <div class="wrap">
-        <div class="foot">
-          <div>
-            <Logo href={href(lang)} />
-            <p>{t.footer.tagline}</p>
-          </div>
-          {/* its own name, so a screen reader's list of landmarks tells it from the menu in the header */}
-          <nav aria-label={`kosyrau.com: ${t.nav.menu}`}>
-            {links.map((l) => <a href={l.url}>{l.label}</a>)}
-            {site.portalUrl && <a href={site.portalUrl}>{t.footer.portal}</a>}
-          </nav>
-          <nav aria-label={t.contact.socialTitle}>
-            {site.socials.map((s) => <a href={s.url} rel="me noopener">{s.label}</a>)}
-          </nav>
-        </div>
-        <div class="legal">
-          <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
-          <span>{t.footer.art}</span>
-          <span>{t.footer.trademarks}</span>
-          <span class="row">
-            <a class="quiet" href={href(lang, '/terms')}>{t.footer.terms}</a>
-            <a class="quiet" href={href(lang, '/privacy')}>{t.footer.privacy}</a>
-          </span>
-        </div>
-      </div>
-    </footer>
 
     <!-- AI consultant: closed by default, opens on demand, remembers the conversation per tab -->
     <button class="btn chat-fab" type="button" id="chat-open" aria-controls="chat" aria-expanded="false"><span>{t.chat.open}</span></button>
@@ -296,6 +347,7 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
         else open.focus(); // back to where the keyboard was
       };
       open.addEventListener('click', () => toggle(true));
+      document.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => toggle(true)));
       document.getElementById('chat-close')!.addEventListener('click', () => toggle(false));
       panel.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
       if (sessionStorage.getItem('chat-open')) toggle(true);
