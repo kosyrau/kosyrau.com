@@ -610,6 +610,7 @@
     "next": "Je vous écrirai par e-mail pour planifier les travaux.",
     "failed": "Le paiement n'a pas abouti. Aucun montant n'a été prélevé.",
     "unavailable": "Le paiement en ligne n'est pas encore disponible. Envoyez une demande et je vous adresserai une facture.",
+    "inactive": "Ce lien de paiement n'est pas actif. Écrivez-moi et je vous en enverrai un nouveau.",
     "contact": "Envoyer une demande",
     "secure": "Le paiement est traité par PayPal. Les données de votre carte ne passent jamais par ce site.",
     "details": "Vos coordonnées",

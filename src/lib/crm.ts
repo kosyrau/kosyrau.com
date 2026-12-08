@@ -3,14 +3,20 @@ import { createHmac, randomUUID } from 'node:crypto';
 import { readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
 import { gzipSync } from 'node:zlib';
-import { CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, IMAP_HOST } from 'astro:env/server';
-import { createStore, day, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
+import Anthropic from '@anthropic-ai/sdk';
+import { ANTHROPIC_API_KEY, CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, IMAP_HOST } from 'astro:env/server';
+import { createStore, day, isClosed, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram, onOwner, dealButtons, today, type Button } from './inbox';
 import { bookingLink } from './cal';
-import { settings } from './assistant';
+import { dealToken } from './chat';
+import { href, isLang } from '../i18n';
+import { settings, MODELS } from './assistant';
+import { knowledgeOf } from './ai';
+import { brief, dealText, type Brief } from './brief';
 import { site } from '../data/site';
 import en from '../i18n/en.json';
 
@@ -65,15 +71,18 @@ export function filterOf(p: URLSearchParams): Filter {
   };
 }
 
-/** {name}, {company}, {service}, {amount} in a template → the deal's values */
+/** The deal's own pay link: the client pays its budget at PayPal, in the language they wrote in (pages/[...lang]/pay). */
+export const payLink = (l: Pick<Lead, 'id' | 'lang'>) => `${import.meta.env.SITE}${href(isLang(l.lang) ? l.lang : 'en', `/pay/${dealToken(store, l.id)}`)}`;
+
+/** {name}, {company}, {service}, {amount}, {booking}, {pay} in a template → the deal's values */
 export const fill = (text: string, l: Lead) =>
-  text.replace(/\{(name|company|service|amount|booking)\}/g, (_, k: string) =>
-    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, calLink(), l) : l[k as 'name' | 'company'],
+  text.replace(/\{(name|company|service|amount|booking|pay)\}/g, (_, k: string) =>
+    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, calLink(), l) : k === 'pay' ? payLink(l) : l[k as 'name' | 'company'],
   );
 
 // ── channels ───────────────────────────────────────────────────────────────
 const mail: MailCfg | undefined = MAIL_USER && MAIL_PASS ? { user: MAIL_USER, pass: MAIL_PASS, smtp: SMTP_HOST, port: SMTP_PORT, send: SMTP_USER && SMTP_PASS ? { user: SMTP_USER, pass: SMTP_PASS } : undefined, imap: IMAP_HOST, from: MAIL_FROM || `${site.name} <${MAIL_USER}>` } : undefined;
-export const channels = { mail: !!mail, tg: !!TELEGRAM_BOT_TOKEN, hook: !!LEAD_WEBHOOK_URL };
+export const channels = { mail: !!mail, tg: !!TELEGRAM_BOT_TOKEN, hook: !!LEAD_WEBHOOK_URL, ai: !!ANTHROPIC_API_KEY };
 
 /** A call to the bot's API; a form body carries a file. */
 async function tg(method: string, body: object) {
@@ -239,7 +248,8 @@ export async function telegramUpdate(u: TgUpdate) {
   // the bot keeps text only: a file must not vanish silently
   const reply = text === undefined && r.lead ? (lang?.startsWith('ru') ? 'Здесь я читаю только текст. Файл, пожалуйста, пришлите письмом.' : 'I can only read text here. Please send the file by email.') : r.reply;
   // first what must happen even if the answer to the sender fails
-  void runRules();
+  if (r.wrote && r.lead) void fire(r.lead, 'reply');
+  else void runRules();
   if (r.alert) void alertOwner(r.alert, r.lead ? `/crm/lead/${r.lead}` : '');
   if (reply) await tg('sendMessage', { chat_id: m.chat.id, text: reply });
 }
@@ -269,6 +279,9 @@ async function send(r: Rule, l: Lead) {
 }
 /** Runs the rules that are due. Never throws: a visitor's form must not fail because a letter did not go out. */
 export const runRules = () => store.runRules(send).catch((err) => console.error('[rules]', String(err)));
+/** The rules an event starts for a deal (the client wrote, a call was booked), then whatever a move made due. Never throws. */
+export const fire = (id: number, event: Rule['event']) =>
+  store.fire(id, event, send).then(runRules, (err) => console.error('[rules]', String(err)));
 
 /** Moves a deal to a stage and runs that stage's rules; a won deal lets the outgoing hook invite the client to Kitchen.co. */
 export async function move(id: number, status: string, reason = '') {
@@ -278,13 +291,42 @@ export async function move(id: number, status: string, reason = '') {
   await runRules();
 }
 
-/** A deal that came from outside the CRM (site form, payment): the first stage's rules run and the owner hears about it. */
+// ── AI ─────────────────────────────────────────────────────────────────────
+export const heatLabel: Record<Brief['hot'], string> = { hot: 'Hot', warm: 'Warm', cold: 'Cold' };
+
+/** The AI reads the deal on the model set in the AI Center and keeps its brief on the deal. Throws with a reason the owner can read. */
+export async function readDeal(id: number) {
+  if (!ANTHROPIC_API_KEY) throw new Error('the Anthropic API key is not set');
+  const l = store.lead(id);
+  if (!l) throw new Error('the deal was deleted');
+  const set = settings(store);
+  const r = await brief(new Anthropic({ apiKey: ANTHROPIC_API_KEY }), {
+    model: set.model,
+    effort: set.effort,
+    fallback: MODELS.find((m) => m.id === set.model)?.fallback !== false,
+    knowledge: knowledgeOf(new Set(set.hidden)),
+    deal: dealText(l, store.events(id), { stage: stageNames()[l.status] ?? l.status, service: serviceName(l.service) }),
+  });
+  const b: Brief = { at: new Date().toISOString(), ...r };
+  store.setAi(id, JSON.stringify(b));
+  return b;
+}
+
+/**
+ * A deal that came from outside the CRM (site form, payment): the first stage's rules run and the owner hears about it,
+ * with the AI's read when it comes within 25 seconds (a slower one still lands on the deal).
+ */
 export function arrived(id: number, what: string) {
   const l = store.lead(id)!;
   // a website chat without a contact is not a request yet: it waits in the chats list, and the owner hears when it gets a contact
   if (l.status === CHAT) return;
   void runRules();
-  void alertOwner(`${what} · ${[l.name, l.company].filter(Boolean).join(', ')}${l.message && `\n${l.message}`}`, `/crm/lead/${id}`);
+  void (async () => {
+    // a paid order arrives won: nothing left to read
+    const ai = channels.ai && !isClosed(l.status) ? await Promise.race([readDeal(id).catch((err) => void console.error('[ai] deal not read:', String(err))), wait(25_000, undefined, { ref: false })]) : undefined;
+    const read = ai ? `\nAI: ${heatLabel[ai.hot]}. ${ai.why}\nNext: ${ai.next}` : '';
+    await alertOwner(`${what} · ${[l.name, l.company].filter(Boolean).join(', ')}${read}${l.message && `\n${l.message}`}`, `/crm/lead/${id}`);
+  })();
 }
 
 async function pullMail() {
@@ -293,7 +335,9 @@ async function pullMail() {
     const { cursor, letters } = await fetchMail(mail, store.kv('imap'), (from) => !!store.dealOf('email', from));
     for (const m of letters) {
       const lead = onMail(store, m);
-      if (lead) void alertOwner(`Email · ${store.lead(lead)!.name}: ${m.subject}`, `/crm/lead/${lead}`);
+      if (!lead) continue;
+      void fire(lead, 'reply');
+      void alertOwner(`Email · ${store.lead(lead)!.name}: ${m.subject}`, `/crm/lead/${lead}`);
     }
     store.setKv('imap', cursor);
   } catch (err) {

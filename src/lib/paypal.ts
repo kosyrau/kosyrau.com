@@ -91,3 +91,9 @@ export async function captureOrder(cfg: PayPalCfg, orderId: string, priceOf: (se
     ref: (unit.custom_id ?? capture.custom_id) as string | undefined,
   };
 }
+
+/** The deal and the amount in a pay link's order reference ("deal-<id>-<cents>", made by /api/paypal/order). */
+export function dealRef(ref: unknown) {
+  const m = typeof ref === 'string' ? /^deal-(\d{1,12})-(\d{1,12})$/.exec(ref) : null;
+  return m && Number(m[2]) > 0 ? { id: Number(m[1]), price: Number(m[2]) / 100 } : undefined;
+}

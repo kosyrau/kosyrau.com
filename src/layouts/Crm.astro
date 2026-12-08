@@ -108,6 +108,17 @@ const links = [
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
   .chip { font: 500 0.6875rem/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--text); white-space: nowrap; }
   .chip.hot { background: var(--accent); color: var(--accent-ink); }
+  /* the AI's read of a deal: a dot shows how hot it is */
+  .chip[data-heat]::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; background: var(--muted); }
+  .chip[data-heat='hot']::before { background: var(--err); }
+  .chip[data-heat='warm']::before { background: color-mix(in srgb, var(--err) 45%, var(--muted)); }
+  .brief .crm-head { margin-bottom: 10px; }
+  .brief h2 { margin-right: auto; }
+  .brief .lead-text, .brief .draft { color: var(--text); }
+  .brief .draft { white-space: pre-wrap; margin-top: 6px; }
+  .brief details { margin: 12px 0; }
+  .brief summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
+  .brief p + p { margin-top: 8px; }
   .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .check input { width: auto; }
   .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r-s); overflow: hidden; }
@@ -192,6 +203,7 @@ const links = [
   .ruleform:has([name='action'] [value='tg']:checked) [data-for~='tg'], .ruleform:has([name='action'] [value='tag']:checked) [data-for~='tag'],
   .ruleform:has([name='action'] [value='move']:checked) [data-for~='move'], .ruleform:has([name='action'] [value='hook']:checked) [data-for~='hook'],
   .ruleform:has([name='action'] [value='alert']:checked) [data-for~='alert'] { display: grid; }
+  .ruleform:has([name='when'] [value='']:not(:checked)) [data-when] { display: none; }
 
   /* desk and analytics */
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }

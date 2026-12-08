@@ -610,6 +610,7 @@
     "next": "I will email you to schedule the work.",
     "failed": "The payment did not go through. You have not been charged.",
     "unavailable": "Online payment is not connected yet. Send a request and I will invoice you.",
+    "inactive": "This payment link is not active. Write to me and I will send a new one.",
     "contact": "Send a request",
     "secure": "The payment is processed by PayPal. Card details never reach this site.",
     "details": "Your details",

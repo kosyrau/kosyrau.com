@@ -610,6 +610,7 @@
     "next": "Ich melde mich per E-Mail, um die Arbeit zu planen.",
     "failed": "Die Zahlung ist nicht durchgegangen. Es wurde nichts abgebucht.",
     "unavailable": "Die Online-Zahlung ist noch nicht angebunden. Senden Sie eine Anfrage, und ich stelle Ihnen eine Rechnung.",
+    "inactive": "Dieser Zahlungslink ist nicht aktiv. Schreiben Sie mir, und ich sende Ihnen einen neuen.",
     "contact": "Anfrage senden",
     "secure": "Die Zahlung wird von PayPal abgewickelt. Kartendaten gelangen nie auf diese Website.",
     "details": "Ihre Angaben",

@@ -1,8 +1,8 @@
 ---
-// Automation: rules "a deal is in a stage (for N days without activity) → do something",
+// Automation: rules "a deal is in a stage (for N days without activity, or when the client writes or books a call) → do something",
 // and the message templates that the rules and the deal card send.
 import Crm from '../../layouts/Crm.astro';
-import { ACTIONS, isAction, type Rule } from '../../lib/db';
+import { ACTIONS, isAction, isEvent, type Rule } from '../../lib/db';
 import { store, actionLabel, stageNames, channels } from '../../lib/crm';
 import { str } from '../../lib/http';
 
@@ -23,7 +23,7 @@ if (Astro.request.method === 'POST') {
       if (!arg) error = 'Fill in what exactly to do.';
       else if (action === 'hook' && !/^https?:\/\//.test(arg)) error = 'The webhook address must start with https://';
       else if (action === 'move' && (!stages[arg] || arg === stage)) error = 'Choose a different stage to move to.';
-      else store.addRule({ stage, days: days('days'), action, arg, due: days('due') });
+      else store.addRule({ stage, days: days('days'), event: isEvent(f.get('when')) ? (f.get('when') as Rule['event']) : '', action, arg, due: days('due') });
     }
   } else if (act === 'rule-del') store.deleteRule(Number(f.get('id')));
   else if (act === 'tpl') {
@@ -38,6 +38,7 @@ const stages = store.stages();
 const stage = stageNames();
 const templates = store.templates();
 const rules = store.rules();
+const when = (r: Rule) => (r.event === 'reply' ? 'the client writes' : r.event === 'booked' ? 'a call is booked' : r.days ? `${r.days} d without activity` : 'on entry');
 const tpl = (id: string) => templates.find((t) => t.id === Number(id))?.name ?? 'deleted';
 const what = (r: Rule) =>
   ({
@@ -59,11 +60,11 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'email not con
   <div class="grid cols-2">
     <div class="card">
       <h2>Pipeline rules</h2>
-      <p class="note">When a deal enters a stage or sits in it without activity, the CRM does the work itself. A rule fires once per stay of a deal in the stage and applies to deals that enter the stage after the rule is created.</p>
+      <p class="note">When a deal enters a stage, sits in it without activity, or the client writes or books a call while it is there, the CRM does the work itself. A rule fires once per stay of a deal in the stage. A rule on entry or on days applies to deals that enter the stage after it is created.</p>
       <div class="lines">
         {stages.flatMap((s) => rules.filter((r) => r.stage === s.key)).map((r) => (
           <form method="post">
-            <span><b>{stage[r.stage]}</b> · {r.days ? `${r.days} d without activity` : 'on entry'} → {what(r)}{off(r) && <span class="chip" style="margin-left:6px">{off(r)}</span>}</span>
+            <span><b>{stage[r.stage]}</b> · {when(r)} → {what(r)}{off(r) && <span class="chip" style="margin-left:6px">{off(r)}</span>}</span>
             <input type="hidden" name="id" value={r.id} />
             <button class="x" name="do" value="rule-del" aria-label="Delete rule">Delete</button>
           </form>
@@ -76,8 +77,15 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'email not con
         <h3>New rule</h3>
         <div class="pair">
           <label>Deal in stage<select name="stage">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select></label>
-          <label>Days without activity (0 = right away)<input type="number" name="days" min="0" max="365" value="0" /></label>
+          <label>When
+            <select name="when">
+              <option value="">On entry or after days</option>
+              <option value="reply">The client writes (email, Telegram)</option>
+              <option value="booked">A call is booked (Cal.com)</option>
+            </select>
+          </label>
         </div>
+        <label data-when="">Days without activity (0 = on entry)<input type="number" name="days" min="0" max="365" value="0" /></label>
         <label>What to do<select name="action">{ACTIONS.map((a) => <option value={a}>{actionLabel[a]}</option>)}</select></label>
         <div class="pair" data-for="task">
           <label>Task text<input name="text" maxlength="300" placeholder="Call the client" /></label>
@@ -97,7 +105,7 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'email not con
 
     <div class="card">
       <h2>Message templates</h2>
-      <p class="note">For email and Telegram, on the deal page and in rules. Placeholders: {'{name}'} for the name, {'{company}'} for the company, {'{service}'} for the service, {'{amount}'} for the budget, {'{booking}'} for the client's own Cal.com booking link.</p>
+      <p class="note">For email and Telegram, on the deal page and in rules. Placeholders: {'{name}'} for the name, {'{company}'} for the company, {'{service}'} for the service, {'{amount}'} for the budget, {'{booking}'} for the client's own Cal.com booking link, {'{pay}'} for a link where the client pays the budget with PayPal (the deal then moves to Won).</p>
       <div class="lines">
         {templates.map((t) => (
           <details>
