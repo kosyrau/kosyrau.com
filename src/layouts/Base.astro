@@ -176,41 +176,58 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
 
     <main id="main" tabindex="-1"><slot /></main>
     <script is:inline>
-      // headings and the text under them come in as they reach the screen (the data-reveal rules in global.css).
-      // Inline, so the words are split before the first paint; under reduced motion nothing is touched.
+      // every heading and text comes in as it reaches the screen, word after word and piece after piece (the
+      // data-reveal rules in global.css). Inline, so the words are split before the first paint; under reduced
+      // motion nothing is touched. Left alone: the How it works route (it measures its words), forms and the chat.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-        const main = document.getElementById('main');
+        const SEL = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, summary';
+        const SKIP = '.how, form, .ai-box, nav, [aria-hidden="true"]';
+        const STEP = { w: 0.05, tw: 0.02 };
+        let clock = 0; // when the pieces already started will have shown their last word, in seconds; a piece waits 1.2 s at most
         const seen = new IntersectionObserver((all) => all.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.setAttribute('data-in', '');
-          seen.unobserve(e.target);
-        }), { rootMargin: '0px 0px -10% 0px' });
-        main.querySelectorAll(':is(.head > h2, .era-lines, .chapter-name, .close-in > h2):not(:has(.w))').forEach((h) => {
-          // each word of each text node in its own box (.w, as Words.astro makes for h1), links and spans kept
-          let i = 0;
-          const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-          const nodes = [];
-          while (walk.nextNode()) nodes.push(walk.currentNode);
-          nodes.forEach((n) => {
-            const out = document.createDocumentFragment();
-            n.data.split(/(\s+)/).forEach((w) => {
-              if (!w) return;
-              if (/^\s+$/.test(w)) return out.append(w);
-              const box = document.createElement('span'), word = document.createElement('span');
-              box.className = 'w';
-              word.style.setProperty('--i', i++);
-              word.textContent = w;
-              box.append(word);
-              out.append(box);
+          const el = e.target, now = performance.now() / 1000, start = Math.max(now, Math.min(clock, now + 1.2));
+          el.style.setProperty('--d', (start - now).toFixed(2) + 's');
+          clock = start + Math.min(el.dataset.reveal * STEP[el.dataset.kind], 0.7) + 0.08;
+          el.setAttribute('data-in', '');
+          seen.unobserve(el);
+        }), { rootMargin: '0px 0px -8% 0px' });
+        document.getElementById('main').querySelectorAll(SEL).forEach((el) => {
+          if (el.parentElement.closest(SEL) || el.closest(SKIP) || !el.textContent.trim()) return;
+          const kind = /^H\d$/.test(el.tagName) ? 'w' : 'tw';
+          // the h1 comes already split by Words.astro
+          let i = el.querySelectorAll('.w').length;
+          if (!i) {
+            const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+            while (walk.nextNode()) nodes.push(walk.currentNode);
+            nodes.forEach((n) => {
+              // a link's words stay together: words in boxes would lose its underline, so the link itself fades in
+              const a = kind === 'tw' && n.parentElement.closest('a');
+              if (a && el.contains(a)) {
+                if (!a.classList.contains('tw')) { a.classList.add('tw'); a.style.setProperty('--i', i++); }
+                return;
+              }
+              const out = document.createDocumentFragment();
+              // in a flex or grid box every word would become an item of its own: the text moves as one piece
+              const whole = /flex|grid/.test(getComputedStyle(n.parentElement).display);
+              (whole ? [n.data] : n.data.split(/(\s+)/)).forEach((w) => {
+                if (!w) return;
+                if (!w.trim()) return out.append(w);
+                const word = document.createElement('span');
+                word.style.setProperty('--i', i++);
+                word.textContent = w;
+                if (kind === 'tw') { word.className = 'tw'; return out.append(word); }
+                const box = document.createElement('span');
+                box.className = 'w';
+                box.append(word);
+                out.append(box);
+              });
+              n.replaceWith(out);
             });
-            n.replaceWith(out);
-          });
-          h.setAttribute('data-reveal', '');
-          seen.observe(h);
-        });
-        main.querySelectorAll(':is(.head > p, .era-sub, .chapter-hook, .chapter-d, .close-in > p):not(.page-hero *)').forEach((p) => {
-          p.setAttribute('data-reveal', '');
-          seen.observe(p);
+          }
+          el.dataset.kind = kind;
+          el.dataset.reveal = i;
+          seen.observe(el);
         });
       }
     </script>
