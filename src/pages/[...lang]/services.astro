@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Plans from '../../components/Plans.astro';
 import Framework from '../../components/Framework.astro';
-import Close from '../../components/Close.astro';
 import PaySheet from '../../components/PaySheet.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { services } from '../../data/services';
@@ -91,6 +90,5 @@ const ld = [
     </div>
   </section>
 
-  <Close lang={lang} />
   <PaySheet lang={lang} />
 </Base>

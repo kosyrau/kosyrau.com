@@ -2,7 +2,6 @@
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
-import Close from '../../../components/Close.astro';
 import { langPaths, langFrom, useT } from '../../../i18n';
 import { projects } from '../../../data/projects';
 
@@ -27,7 +26,6 @@ const filters = [
       <div class="grid cols-3" id="projects">{projects.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
     </div>
   </section>
-  <Close lang={lang} />
 </Base>
 
 <script>

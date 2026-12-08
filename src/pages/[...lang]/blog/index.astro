@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import Close from '../../../components/Close.astro';
 import Art from '../../../components/Art.astro';
 import Tags from '../../../components/Tags.astro';
 import { langPaths, langFrom, useT, href } from '../../../i18n';
@@ -47,7 +46,6 @@ const ld = [{
       ))}
     </div>
   </section>
-  <Close lang={lang} />
 </Base>
 
 <script>
