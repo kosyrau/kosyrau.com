@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Close from '../../../components/Close.astro';
 import Art from '../../../components/Art.astro';
+import Tags from '../../../components/Tags.astro';
 import PageHero from '../../../components/PageHero.astro';
 import { site } from '../../../data/site';
 import { faq } from '../../../lib/seo';
@@ -71,7 +72,7 @@ const ld = [
       <p class="eyebrow" slot="before">
         <time datetime={date.toISOString()}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(date)}</time>
         {' · '}<a rel="author" href={href(lang, '/about')}>{site.name}</a>
-        {tags.length > 0 && ` · ${tags.join(' · ')}`}
+        {tags.length > 0 && <>{' · '}<Tags tags={tags} to={href(lang, '/blog')} /></>}
       </p>
       {cover && <Art slot="media" src={cover} alt={coverAlt} eager sizes="(min-width: 900px) 45vw, 100vw" />}
     </PageHero>

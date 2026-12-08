@@ -118,11 +118,16 @@ section { padding-block: clamp(64px, 9vw, 136px); }
 
 /* cards: no boxes. A hairline above; on a linked card the line is redrawn in full ink on hover */
 .card { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid var(--line-2); text-decoration: none; }
-a.card::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--ink); scale: 0 1; transform-origin: 0 50%; transition: scale 0.5s var(--out); }
-a.card:hover::before { scale: 1 1; }
+a.card::before, .linked::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--ink); scale: 0 1; transform-origin: 0 50%; transition: scale 0.5s var(--out); }
+a.card:hover::before, .linked:hover::before { scale: 1 1; }
 .card p { color: var(--muted); font-size: 1rem; }
 .card .tag { margin-top: auto; padding-top: 8px; }
 .tag { color: var(--muted); }
+/* a card's link covers it (ProjectCard, the blog list); its line of tags lies above the cover */
+.cover { position: absolute; inset: 0; }
+.card .tag:has(.tag-link) { position: relative; z-index: 1; align-self: flex-start; }
+.tag-link { text-decoration: none; text-underline-offset: 3px; transition: color 0.15s; }
+.tag-link:hover { color: var(--text); text-decoration: underline; }
 .pill { display: inline-block; font: 500 0.8125rem/1 var(--font); padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); white-space: nowrap; }
 .pill-on { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .num { font: 400 0.9375rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--muted); }
@@ -132,7 +137,7 @@ a.card:hover::before { scale: 1 1; }
 /* real screenshots */
 .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); margin-bottom: 8px; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale 0.6s var(--out); }
-a.card:hover .shot img { scale: 1.03; }
+a.card:hover .shot img, .linked:hover .shot img { scale: 1.03; }
 /* no public screenshot yet: the name set as the picture */
 .shot-name { display: flex; align-items: flex-end; height: 100%; padding: clamp(16px, 2vw, 24px); font: 500 clamp(1.75rem, 3vw, 2.75rem)/0.95 var(--font); letter-spacing: -0.05em; color: var(--ink); text-wrap: balance; }
 
@@ -426,7 +431,7 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
 .svc-row::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--ink); scale: 0 1; transform-origin: 0 50%; transition: scale 0.6s var(--out); }
 .svc-row:hover::before { scale: 1 1; }
 .svc-row h2, .card :is(h2, h3) { transition: translate 0.45s var(--out); }
-.svc-row:hover h2, a.card:hover :is(h2, h3) { translate: 8px 0; }
+.svc-row:hover h2, a.card:hover :is(h2, h3), .linked:hover :is(h2, h3) { translate: 8px 0; }
 .icon { transition: rotate 0.5s var(--out), scale 0.5s var(--out); }
 .card:hover .icon { rotate: -5deg; scale: 1.06; }
 /* an answer opens and closes at its own height */

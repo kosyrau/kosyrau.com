@@ -1,0 +1,11 @@
+---
+// Each tag opens its list page filtered to it (`?tag=`, read by that page's script), at the list (#filters).
+interface Props {
+  tags: string[];
+  /** the list page, e.g. href(lang, '/work') */
+  to: string;
+}
+const { tags, to } = Astro.props;
+---
+
+{tags.map((tag, i) => <>{i > 0 && ' · '}<a class="tag-link" href={`${to}?tag=${encodeURIComponent(tag)}#filters`}>{tag}</a></>)}

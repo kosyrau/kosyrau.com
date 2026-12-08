@@ -12,7 +12,7 @@ const tools = ['telescope', 'magnifier', 'compass', 'anvil', 'cogs', 'sapling'];
 
 <ol class="steps">
   {t.framework.map((s, i) => (
-    <li>
+    <li id={`step-${i + 1}`}>
       <Icon name={tools[i]} />
       <h3>{s.name}</h3>
       <p>{s.d}</p>

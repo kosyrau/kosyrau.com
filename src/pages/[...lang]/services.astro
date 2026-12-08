@@ -39,7 +39,7 @@ const ld = [
               <ul class="ticks" aria-label={s.includes}>{it.includes.map((x) => <li>{x}</li>)}</ul>
               <dl>
                 <div><dt>{s.duration}: </dt><dd>{it.duration}</dd></div>
-                <div><dt>{s.steps}: </dt><dd>{svc.steps.map((n) => t.framework[n - 1].name).join(' · ')}</dd></div>
+                <div><dt>{s.steps}: </dt><dd>{svc.steps.map((n, i) => <>{i > 0 && ' · '}<a class="tag-link" href={`#step-${n}`}>{t.framework[n - 1].name}</a></>)}</dd></div>
               </dl>
             </div>
             <div>

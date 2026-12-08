@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Close from '../../../components/Close.astro';
 import { locales, langFrom, useT, href } from '../../../i18n';
 import { projects, shot } from '../../../data/projects';
+import Tags from '../../../components/Tags.astro';
 
 export const getStaticPaths = () =>
   locales.flatMap((l) =>
@@ -35,7 +36,7 @@ const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.li
   <section>
     <div class="wrap">
       <dl class="meta">
-        <dt>{t.work.category}</dt><dd>{p.tags}</dd>
+        <dt>{t.work.category}</dt><dd><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></dd>
         {text.scope && <><dt>{t.work.scope}</dt><dd>{text.scope}</dd></>}
         {text.market && <><dt>{t.work.market}</dt><dd>{text.market}</dd></>}
         {p.status && <><dt>{t.work.status}</dt><dd>{t.work.statuses[p.status]}</dd></>}

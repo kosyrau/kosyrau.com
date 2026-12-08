@@ -21,6 +21,8 @@ const filters = [
     <div class="wrap">
       <div class="filters" id="filters">
         {filters.map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+        {/* a tag from a card (?tag=) shows here, pressed; pressing it again shows all */}
+        <button type="button" data-tag aria-pressed="true" hidden></button>
       </div>
       <div class="grid cols-3" id="projects">{projects.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
     </div>
@@ -29,12 +31,25 @@ const filters = [
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#filters button[data-filter]');
+  const tagButton = document.querySelector<HTMLButtonElement>('#filters [data-tag]')!;
   const cards = document.querySelectorAll<HTMLElement>('#projects > [data-pillar]');
+  const press = (b: HTMLElement) => buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      press(b);
+      tagButton.hidden = true;
+      if (location.search) history.replaceState(null, '', location.pathname + location.hash);
       cards.forEach((c) => (c.hidden = !!b.dataset.filter && c.dataset.pillar !== b.dataset.filter));
     }),
   );
+  tagButton.addEventListener('click', () => buttons[0].click());
+  const tag = new URLSearchParams(location.search).get('tag');
+  const has = (c: HTMLElement) => c.dataset.tags!.split(' · ').includes(tag!);
+  if (tag && [...cards].some(has)) {
+    tagButton.textContent = `${tag} ×`;
+    tagButton.hidden = false;
+    press(tagButton);
+    cards.forEach((c) => (c.hidden = !has(c)));
+  }
 </script>
