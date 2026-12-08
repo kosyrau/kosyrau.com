@@ -448,7 +448,11 @@ ai-box { display: grid; gap: 12px; }
 .cc-bar input { flex: 1; min-width: 0; padding: 10px 0; border: 0; border-radius: 0; background: none; color: var(--text); font: 400 1rem/1.4 var(--font); }
 .cc-bar input:focus-visible { outline: none; background: none; }
 .cc-bar input::placeholder { color: var(--muted); }
+.cc-bar input[readonly] { cursor: pointer; }
+.cc-bar input[readonly]::placeholder { color: var(--text); } /* "Continue the conversation": an action, not a hint */
+.cc-bar-field:has(input[readonly]) { cursor: pointer; }
 .cc-bar-field:has(input:placeholder-shown) .ai-send { opacity: 0.4; } /* nothing typed: the button just opens the chat */
+.cc-bar-field:has(input[readonly]) .ai-send { opacity: 1; } /* a conversation to go back to */
 /* the three questions: over the field while it is pointed at or typed in; the gap under them is theirs, so the pointer can cross it */
 .cc-bar-q { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; justify-items: start; gap: 8px; padding: 0 12px 12px; pointer-events: none; } /* closed, the page under it takes the clicks */
 .cc-bar-q[hidden] { display: none; } /* starter questions switched off in the CRM */
