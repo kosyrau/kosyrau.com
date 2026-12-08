@@ -46,7 +46,11 @@ export function toBlock(name: string, input: unknown, cat: Catalog): Block | nul
     // the visitor ticks and unticks; the model only chooses what starts ticked
     const known = new Map(cat.calc.items.map((x) => [x.id, x.title]));
     const picked = [...new Set(Array.isArray(i.picked) ? i.picked : [])].filter((id): id is string => typeof id === 'string' && known.has(id));
-    return { type: 'calc', ...cat.calc, picked, note: `[cost calculator shown${picked.length ? `: ${picked.map((id) => known.get(id)).join(', ')}` : ''}]` };
+    // the hours the visitor named start the hours slider (within its range); otherwise it starts where the CRM set it
+    const hours = Number.isInteger(i.hours) && (i.hours as number) >= 1 && (i.hours as number) <= 80 ? (i.hours as number) : 0;
+    const start = hours ? { ...cat.calc.start, hours } : cat.calc.start;
+    const said = [...picked.map((id) => known.get(id)), ...(hours ? [`${hours} h a week`] : [])];
+    return { type: 'calc', ...cat.calc, start, picked, note: `[cost calculator shown${said.length ? `: ${said.join(', ')}` : ''}]` };
   }
   if (name === 'show_booking') return cat.booking ? { type: 'booking', link: cat.booking, note: '[booking calendar shown]' } : null;
   if (name === 'show_checklist') return { type: 'leaks', ...cat.leaks, note: '[hours checklist shown]' };

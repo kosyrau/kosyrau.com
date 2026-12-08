@@ -45,6 +45,9 @@ test('chat blocks: the model names things, the site data fills them, anything el
 test('chat tools: the calculator starts with known items ticked, the checklist and the calendar come from the site', () => {
   assert.deepEqual(toBlock('show_calculator', { picked: ['care', 'nope', 'care', 7] }, cat), { type: 'calc', ...cat.calc, picked: ['care'], note: '[cost calculator shown: Care]' });
   assert.deepEqual(toBlock('show_calculator', {}, cat), { type: 'calc', ...cat.calc, picked: [], note: '[cost calculator shown]' });
+  // the hours the visitor named start the slider; none or out of range: it starts where the CRM set it
+  assert.deepEqual(toBlock('show_calculator', { picked: ['care'], hours: 15 }, cat), { type: 'calc', ...cat.calc, start: { ...cat.calc.start, hours: 15 }, picked: ['care'], note: '[cost calculator shown: Care, 15 h a week]' });
+  for (const hours of [0, 81, 2.5, '15']) assert.deepEqual(toBlock('show_calculator', { picked: [], hours }, cat), { type: 'calc', ...cat.calc, picked: [], note: '[cost calculator shown]' });
   assert.deepEqual(toBlock('show_checklist', {}, cat), { type: 'leaks', ...cat.leaks, note: '[hours checklist shown]' });
   assert.deepEqual(toBlock('show_booking', {}, cat), { type: 'booking', link: 'me/30min', note: '[booking calendar shown]' });
   assert.equal(toBlock('show_booking', {}, { ...cat, booking: '' }), null); // no calendar: the model is told it was not shown

@@ -538,6 +538,8 @@
   },
   "chat": {
     "open": "Ask the AI consultant",
+    "bar": "Ask the AI consultant anything…",
+    "expand": "Open the chat",
     "title": "AI consultant",
     "hello": "Hi, I'm Vitali's AI assistant. Ask me about services, prices or how a project runs. For a firm quote you will still need Vitali.",
     "placeholder": "Type your question",
@@ -546,8 +548,7 @@
     "starters": [
       "What can be automated in my business?",
       "How much does it cost?",
-      "Show me examples of work",
-      "I'd like to book a call"
+      "Show me examples of work"
     ],
     "legal": "By chatting, you agree to the <privacy>privacy policy</privacy>.",
     "agree": "I have read and agree to the <privacy>Privacy policy</privacy>.",

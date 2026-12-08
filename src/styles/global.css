@@ -434,11 +434,29 @@ ai-box { display: grid; gap: 12px; }
 .ai-sheet [hidden] { display: none; }
 .ai-cal { min-height: 420px; border: 1px solid var(--line-2); border-radius: var(--r-m); overflow: hidden; }
 
-/* floating AI consultant */
-.chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; box-shadow: 0 10px 30px color-mix(in srgb, #000 25%, transparent); }
-.chat-fab::after { content: none; }
-.chat-fab::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
+/* the way into the AI consultant: a field at the foot of the screen, in the middle (Base.astro) */
+.cc-bar { position: fixed; left: 50%; bottom: 20px; z-index: 30; width: min(600px, calc(100vw - 24px)); translate: -50% 0; }
+.cc-bar[hidden] { display: none; }
+.cc-bar-field { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); box-shadow: 0 14px 40px color-mix(in srgb, #000 22%, transparent); transition: border-color 0.15s; }
+.cc-bar-field:hover { border-color: var(--ink); }
+.cc-bar-field:has(input:focus) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cc-bar-dot { flex: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { scale: 0.55; opacity: 0.6; } }
+.cc-bar input { flex: 1; min-width: 0; padding: 10px 0; border: 0; border-radius: 0; background: none; color: var(--text); font: 400 1rem/1.4 var(--font); }
+.cc-bar input:focus-visible { outline: none; background: none; }
+.cc-bar input::placeholder { color: var(--muted); }
+.cc-bar-field:has(input:placeholder-shown) .ai-send { opacity: 0.4; } /* nothing typed: the button just opens the chat */
+/* the three questions: over the field while it is pointed at or typed in; the gap under them is theirs, so the pointer can cross it */
+.cc-bar-q { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; justify-items: start; gap: 8px; padding: 0 12px 12px; pointer-events: none; } /* closed, the page under it takes the clicks */
+.cc-bar-q[hidden] { display: none; } /* starter questions switched off in the CRM */
+.cc-bar-q button { max-width: 100%; padding: 11px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--text); font: 400 0.9375rem/1.35 var(--font); text-align: left; cursor: pointer; box-shadow: 0 8px 24px color-mix(in srgb, #000 16%, transparent); opacity: 0; translate: 0 8px; visibility: hidden; transition: opacity 0.18s 0.12s, translate 0.18s 0.12s, visibility 0s 0.3s, border-color 0.15s; }
+.cc-bar-q button:hover { border-color: var(--ink); }
+.cc-bar:is(:hover, :has(input:focus), :has(:focus-visible)) .cc-bar-q { pointer-events: auto; }
+.cc-bar:is(:hover, :has(input:focus), :has(:focus-visible)) .cc-bar-q button { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 0.22s calc(var(--i) * 50ms), translate 0.22s calc(var(--i) * 50ms) var(--out), visibility 0s, border-color 0.15s; }
+/* the conversation has begun: the field goes on with it, the questions to start with are done */
+body:has(#chat .ai-user) .cc-bar-q { display: none; }
+/* the page's last lines stay clear of the bar */
+body:has(.cc-bar:not([hidden])) footer { padding-bottom: 88px; }
 
 /* AI Command Center: the conversation in a window in the middle of the screen; cards, forms and tools stand in it */
 .cc { width: min(780px, calc(100vw - 48px)); height: min(820px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
@@ -460,7 +478,7 @@ html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays whe
 /* before the first question: the greeting and the questions to start with stand over the field, as cards */
 .cc .ai-log:has(> [data-starters]) { align-content: end; }
 .cc .ai-log > .ai-bot:has(+ [data-starters]) { max-width: 34em; padding: 0 2px 6px; background: none; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; }
-.cc [data-starters] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.cc [data-starters] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
 .cc [data-starters] button { padding: 14px 16px; border-radius: var(--r-m); font-size: 0.9375rem; }
 /* the request form in the conversation: a sheet of its own, name and email side by side where there is room */
 .cc .ai-lead { padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
@@ -478,11 +496,12 @@ html[data-cc]::view-transition-old(root) { animation: none; } /* the page stays,
   .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
   .cc-head { padding-left: 16px; }
 }
-/* on a phone the button is a small "AI" square, so it covers less of the page; its full name stays for screen readers */
 @media (max-width: 480px) {
-  .chat-fab { right: 12px; bottom: 12px; padding-inline: 14px; }
-  .chat-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  button.chat-fab::after { content: 'AI'; translate: none; }
+  .cc-bar { bottom: 12px; }
+  .cc-bar-field { padding-left: 14px; }
+  .cc-bar input { font-size: 1rem; } /* 16px: iOS does not zoom into the field */
+  .cc-bar-q { padding-inline: 4px; }
+  .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; }
 }
 
 /* prose (blog, case text) */
@@ -574,7 +593,7 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 .badge:hover { border-color: var(--ink); }
 .badge .stars { color: var(--accent); letter-spacing: 0.08em; }
 /* reduced motion: every loop holds where it is */
-html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
+html[data-still] :is(.life, .life *, .cc-bar-dot), html[data-still] :is(.life, .life *)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 .legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .legal a:hover { color: var(--text); }

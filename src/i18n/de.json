@@ -538,6 +538,8 @@
   },
   "chat": {
     "open": "KI-Berater fragen",
+    "bar": "Fragen Sie den KI-Berater, was Sie möchten…",
+    "expand": "Chat öffnen",
     "title": "KI-Berater",
     "hello": "Hallo, ich bin Vitalis KI-Assistent. Fragen Sie mich nach Leistungen, Preisen oder dem Ablauf eines Projekts. Für ein verbindliches Angebot brauchen Sie allerdings Vitali selbst.",
     "placeholder": "Ihre Frage eingeben",
@@ -546,8 +548,7 @@
     "starters": [
       "Was lässt sich in meinem Unternehmen automatisieren?",
       "Was kostet das?",
-      "Zeigen Sie mir Beispielprojekte",
-      "Ich möchte ein Gespräch buchen"
+      "Zeigen Sie mir Beispielprojekte"
     ],
     "legal": "Mit der Nutzung des Chats stimmen Sie der <privacy>Datenschutzerklärung</privacy> zu.",
     "agree": "Ich habe die <privacy>Datenschutzerklärung</privacy> gelesen.",

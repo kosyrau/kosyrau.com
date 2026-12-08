@@ -79,11 +79,11 @@ test('the site follows the settings: tools only for widgets that are on, only th
 
 test('own greeting and starter questions per language, and the Cal.com event chosen in the CRM', () => {
   const s = clean({ texts: { en: { hello: '  Hi\n  there ', starters: ['A', '', ' B ', 'C', 'D', 'E'] }, ru: { hello: '' }, '../x': { hello: 'no' } }, cal: 'https://cal.com/me/intro' });
-  assert.deepEqual(s.texts, { en: { hello: 'Hi there', starters: ['A', '', 'B', 'C'] } }); // an empty question keeps its place: the translation shows there
+  assert.deepEqual(s.texts, { en: { hello: 'Hi there', starters: ['A', '', 'B'] } }); // an empty question keeps its place: the translation shows there
   assert.equal(s.cal, 'me/intro');
   assert.deepEqual([clean({ cal: 'javascript:alert(1)' }).cal, clean({ cal: 'me' }).cal, clean({ cal: 'me/30 min' }).cal], ['', '', '']);
   // a page gets its own language's words, and the event that replaces the one in the code
-  assert.deepEqual(publicSettings(s, 'site/30min', 'en'), { on: true, starters: true, booking: true, cal: 'me/intro', hello: 'Hi there', questions: ['A', '', 'B', 'C'] });
+  assert.deepEqual(publicSettings(s, 'site/30min', 'en'), { on: true, starters: true, booking: true, cal: 'me/intro', hello: 'Hi there', questions: ['A', '', 'B'] });
   assert.deepEqual(publicSettings(s, 'site/30min', 'de'), { on: true, starters: true, booking: true, cal: 'me/intro' });
   assert.equal(publicSettings(clean({}), 'site/30min').cal, 'site/30min');
 
