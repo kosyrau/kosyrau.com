@@ -26,6 +26,8 @@ const on = !!(PAYPAL_CLIENT_ID && PAYPAL_SECRET);
 /** Takes the money for an order the client approved at PayPal and marks the deal it was made for as paid and won. */
 async function settle(orderId: string): Promise<'paid' | 'cancelled' | 'failed'> {
   if (!allow(`pay:${Astro.clientAddress}`, 20)) return 'failed';
+  // an order from a second tab, once the first one paid this amount: not taken, so PayPal lets it lapse
+  if (store.kv(`paid:${id}`) === String(Math.round(store.lead(id!)!.amount * 100))) return 'paid';
   try {
     const r = await captureOrder({ clientId: PAYPAL_CLIENT_ID!, secret: PAYPAL_SECRET!, env: PAYPAL_ENV }, orderId, (ref) => dealRef(ref)?.price);
     // a second visit to the same address: the first one took the payment and recorded it

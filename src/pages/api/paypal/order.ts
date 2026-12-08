@@ -27,7 +27,8 @@ export const POST: APIRoute = async ({ request, clientAddress, url, site }) => {
   if (b?.deal !== undefined) {
     const l = store.lead(dealOfToken(store, b.deal) ?? 0);
     const cents = Math.round((l?.amount ?? 0) * 100);
-    if (!l || b.agree !== true || cents <= 0 || l.status === 'lost') return json(400, { error: 'bad_request' });
+    // paid already for this amount: a second tab must not start a second order
+    if (!l || b.agree !== true || cents <= 0 || l.status === 'lost' || store.kv(`paid:${l.id}`) === String(cents)) return json(400, { error: 'bad_request' });
     try {
       const page = new URL(href(buyer.lang, `/pay/${b.deal}`), import.meta.env.DEV ? url : site).href;
       const order = await createOrder(
