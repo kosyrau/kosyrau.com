@@ -180,8 +180,10 @@ class AiBox extends HTMLElement {
           // sent: the form gives way to a line of the dialog, which the consultant reads too
           of.blocks = of.blocks?.filter((x) => x !== b);
           const tab = lead.dataset.tab && document.getElementById(lead.dataset.tab);
-          if (tab) close(tab);
-          else lead.remove();
+          if (tab) {
+            close(tab);
+            view('talk'); // a phone shows the chat, where the confirmation goes
+          } else lead.remove();
           history.push({ role: 'assistant', content: lead.dataset.sent! });
           add('ai-bot', lead.dataset.sent!);
           field.focus(); // the pressed button went with the form
@@ -189,7 +191,8 @@ class AiBox extends HTMLElement {
         });
       }
       if (desk && (b.type === 'cards' || b.type === 'form')) {
-        const tab = open(node, names[b.type === 'cards' ? b.kind : 'form'] ?? '');
+        // cards kept from before tabs had a kind are named by their first card
+        const tab = open(node, names[b.type === 'cards' ? b.kind : 'form'] ?? (b.type === 'cards' ? b.items[0]?.title : '') ?? '');
         node.dataset.tab = tab.id;
       } else log.append(node);
       down();
