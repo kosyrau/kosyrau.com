@@ -23,7 +23,7 @@ export const sendMail = (cfg: MailCfg, to: string, subject: string, text: string
     })
     .sendMail({ from: cfg.from, to, subject, text })
     .catch((err) => {
-      throw err?.command === 'CONN' ? new Error(`нет связи с ${cfg.smtp}:${cfg.port} — хостинг может закрывать исходящую почту (порты SMTP)`) : err;
+      throw err?.command === 'CONN' ? new Error(`cannot reach ${cfg.smtp}:${cfg.port}: the host may block outgoing mail (SMTP ports)`) : err;
     });
 
 /** the body part of this type that is not an attached file */
@@ -57,7 +57,7 @@ export async function fetchMail(cfg: MailCfg, cursor: string | undefined, wanted
         };
         // relays and some mail programs send HTML only, or leave the text part blank
         const text = (await body('text/plain', 200_000)).trim() || plainOf(await body('text/html', 500_000));
-        letters.push({ from, subject: m.envelope?.subject ?? '', text: text || '(В письме нет текста: откройте его в почте.)' });
+        letters.push({ from, subject: m.envelope?.subject ?? '', text: text || '(The email has no text: open it in your mailbox.)' });
       }
       return { cursor: `${box.uidValidity}:${Math.max(Number(last), ...fresh.map((m) => m.uid))}`, letters };
     } finally {

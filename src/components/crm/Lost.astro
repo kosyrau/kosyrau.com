@@ -8,13 +8,13 @@ import { store } from '../../lib/crm';
     <input type="hidden" name="do" value="move" />
     <input type="hidden" name="status" value="lost" />
     <input type="hidden" name="id" />
-    <h2>Причина отказа</h2>
-    <label>Почему сделка не состоялась<input name="reason" maxlength="200" list="reasons" placeholder="Дорого, выбрали другого, перестал отвечать" autofocus /></label>
+    <h2>Reason for loss</h2>
+    <label>Why the deal fell through<input name="reason" maxlength="200" list="reasons" placeholder="Too expensive, chose someone else, stopped replying" autofocus /></label>
     <datalist id="reasons">{store.lostReasons().map((r) => <option value={r} />)}</datalist>
-    <p class="note">Причины собираются в аналитике: видно, где теряются сделки.</p>
+    <p class="note">Reasons are collected in analytics, so you can see where deals are lost.</p>
     <div class="row">
-      <button class="btn btn-s" type="submit">Перенести в отказ</button>
-      <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Отмена</button>
+      <button class="btn btn-s" type="submit">Mark as lost</button>
+      <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button>
     </div>
   </form>
 </dialog>

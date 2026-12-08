@@ -11,31 +11,31 @@ const p = Astro.url.searchParams;
 const kept = Object.entries(keep).filter(([, v]) => v);
 const active = ['q', 'source', 'tag', 'task', 'days', 'unread'].some((k) => p.get(k));
 const on = (name: string) => (p.get(name) ? '' : undefined);
-const tasks = { none: 'Без задач', late: 'Задача просрочена', today: 'Задача на сегодня' };
-const periods = { 7: 'Созданы за 7 дней', 30: 'Созданы за 30 дней', 90: 'Созданы за 90 дней' };
+const tasks = { none: 'No tasks', late: 'Task overdue', today: 'Task due today' };
+const periods = { 7: 'Created in 7 days', 30: 'Created in 30 days', 90: 'Created in 90 days' };
 ---
 
 <form method="get" class="fbar" role="search">
   {kept.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
-  <input type="search" name="q" value={p.get('q')} placeholder="Поиск: имя, компания, тег, поле" aria-label="Поиск по сделкам" />
-  <select name="source" aria-label="Источник" data-on={on('source')}>
-    <option value="">Все источники</option>
+  <input type="search" name="q" value={p.get('q')} placeholder="Search: name, company, tag, field" aria-label="Search deals" />
+  <select name="source" aria-label="Source" data-on={on('source')}>
+    <option value="">All sources</option>
     {store.sources().map((s) => <option value={s} selected={p.get('source') === s}>{sourceLabel[s] ?? s}</option>)}
   </select>
-  <select name="tag" aria-label="Тег" data-on={on('tag')}>
-    <option value="">Все теги</option>
+  <select name="tag" aria-label="Tag" data-on={on('tag')}>
+    <option value="">All tags</option>
     {store.tags().map((t) => <option selected={p.get('tag') === t}>{t}</option>)}
   </select>
-  <select name="task" aria-label="Задачи" data-on={on('task')}>
-    <option value="">Любые задачи</option>
+  <select name="task" aria-label="Tasks" data-on={on('task')}>
+    <option value="">Any tasks</option>
     {Object.entries(tasks).map(([k, v]) => <option value={k} selected={p.get('task') === k}>{v}</option>)}
   </select>
-  <select name="days" aria-label="Период" data-on={on('days')}>
-    <option value="">За всё время</option>
+  <select name="days" aria-label="Period" data-on={on('days')}>
+    <option value="">All time</option>
     {Object.entries(periods).map(([k, v]) => <option value={k} selected={p.get('days') === k}>{v}</option>)}
   </select>
-  <label class="check"><input type="checkbox" name="unread" checked={p.has('unread')} />Ждут ответа</label>
-  {active && <a class="x" href={`${Astro.url.pathname}${kept.length ? `?${new URLSearchParams(kept.map(([k, v]) => [k, String(v)]))}` : ''}`}>Сбросить</a>}
+  <label class="check"><input type="checkbox" name="unread" checked={p.has('unread')} />Awaiting reply</label>
+  {active && <a class="x" href={`${Astro.url.pathname}${kept.length ? `?${new URLSearchParams(kept.map(([k, v]) => [k, String(v)]))}` : ''}`}>Reset</a>}
 </form>
 
 <script>

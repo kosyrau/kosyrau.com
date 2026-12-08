@@ -24,15 +24,15 @@ export function onTelegram(store: Store, m: TgMessage, sign: (client: number) =>
   if (code && arg === `owner-${code}`) {
     store.setKv('tg_owner', m.chat);
     store.setKv('tg_code', ''); // the link works once
-    return { reply: 'Готово: уведомления CRM будут приходить в этот чат.' };
+    return { reply: 'Done: CRM alerts will come to this chat.' };
   }
-  if (m.chat === store.kv('tg_owner')) return { reply: 'Это чат уведомлений CRM. Клиентам отвечайте из карточки сделки.' };
+  if (m.chat === store.kv('tg_owner')) return { reply: 'This is the CRM alerts chat. Reply to clients from the deal page.' };
 
   const [, id, sig] = /^c(\d+)-(\w+)$/.exec(arg) ?? [];
   if (id && sig === sign(Number(id)) && store.linkTg(Number(id), m.chat)) {
     const lead = store.dealOf('tg', m.chat);
-    if (lead) store.say(lead, 'auto', 'Клиент подключил Telegram: теперь ему можно писать из сделки.');
-    return { reply: t('linked'), alert: `${m.name} подключил Telegram`, lead };
+    if (lead) store.say(lead, 'auto', 'The client connected Telegram: you can now message them from the deal.');
+    return { reply: t('linked'), alert: `${m.name} connected Telegram`, lead };
   }
   if (start) return { reply: t('hello') };
 
@@ -42,7 +42,7 @@ export function onTelegram(store: Store, m: TgMessage, sign: (client: number) =>
     return { alert: `Telegram · ${m.name}: ${m.text}`, lead: known };
   }
   const lead = store.addLead({ name: m.name, message: m.text, source: 'telegram', tg: m.chat, lang: m.lang?.slice(0, 2) });
-  return { reply: t('got'), alert: `Новая заявка из Telegram · ${m.name}: ${m.text}`, lead };
+  return { reply: t('got'), alert: `New request from Telegram · ${m.name}: ${m.text}`, lead };
 }
 
 const QUOTE = [/^>/, /^On .+wrote:$/, /<\S+@\S+>:$/, /^-{2,} ?(Original Message|Исходное сообщение)/i, /^(From|От): .+/];

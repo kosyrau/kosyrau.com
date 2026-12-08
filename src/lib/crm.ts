@@ -10,38 +10,38 @@ import en from '../i18n/en.json';
 
 export const store = createStore(CRM_DB_PATH);
 
-export const sourceLabel: Record<string, string> = { form: 'Форма на сайте', payment: 'Оплата PayPal', manual: 'Добавлена вручную', telegram: 'Telegram', chat: 'Чат на сайте' };
-export const taskLabel: Record<Task['kind'], string> = { todo: 'Дело', call: 'Звонок', meet: 'Встреча', mail: 'Письмо' };
-export const fieldLabel: Record<Field['kind'], string> = { text: 'Текст', number: 'Число', date: 'Дата', list: 'Список' };
+export const sourceLabel: Record<string, string> = { form: 'Website form', payment: 'PayPal payment', manual: 'Added by hand', telegram: 'Telegram', chat: 'Website chat' };
+export const taskLabel: Record<Task['kind'], string> = { todo: 'To-do', call: 'Call', meet: 'Meeting', mail: 'Email' };
+export const fieldLabel: Record<Field['kind'], string> = { text: 'Text', number: 'Number', date: 'Date', list: 'List' };
 export const actionLabel: Record<Rule['action'], string> = {
-  task: 'Поставить задачу',
-  mail: 'Отправить письмо по шаблону',
-  tg: 'Написать в Telegram по шаблону',
-  tag: 'Добавить тег',
-  move: 'Перенести в этап',
-  hook: 'Вызвать вебхук',
-  alert: 'Уведомить меня в Telegram',
+  task: 'Create a task',
+  mail: 'Send an email from a template',
+  tg: 'Send a Telegram message from a template',
+  tag: 'Add a tag',
+  move: 'Move to a stage',
+  hook: 'Call a webhook',
+  alert: 'Alert me in Telegram',
 };
 /** stage key → its name, for a page that prints many */
 export const stageNames = () => Object.fromEntries(store.stages().map((s) => [s.key, s.name]));
 const names: Record<string, { name: string } | undefined> = { ...en.services.items, ...en.plans.items };
-/** a one-off service or a subscription plan (a plan shows as «Подписка …») */
-export const serviceName = (id: string) => (Object.hasOwn(en.plans.items, id) ? `Подписка ${names[id]!.name}` : (names[id]?.name ?? id));
-export const usd = new Intl.NumberFormat('ru', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+/** a one-off service or a subscription plan (a plan shows as “Subscription …”) */
+export const serviceName = (id: string) => (Object.hasOwn(en.plans.items, id) ? `Subscription ${names[id]!.name}` : (names[id]?.name ?? id));
+export const usd = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 /** whole days since a moment */
 export const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86_400_000));
 /** the moment `days` ago as the store's `since`; '' (all time) for 0 */
 export const since = (days: number) => (days > 0 ? new Date(Date.now() - days * 86_400_000).toISOString() : '');
 
-const shortDay = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'short' });
+const shortDay = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' });
 /** How a task's due date reads on a card. A deal in work without a task is the thing to notice. */
 export const due = (d: string | null, time = ''): { text: string; state: 'none' | 'late' | 'today' | 'later' } => {
-  if (!d) return { text: 'Нет задач', state: 'none' };
+  if (!d) return { text: 'No tasks', state: 'none' };
   const date = shortDay.format(new Date(`${d}T12:00`));
   const at = time && ` · ${time}`;
-  if (d < day()) return { text: `Просрочено · ${date}`, state: 'late' };
-  if (d === day()) return { text: `Сегодня${at}`, state: 'today' };
-  return { text: `${d === day(1) ? 'Завтра' : date}${at}`, state: 'later' };
+  if (d < day()) return { text: `Overdue · ${date}`, state: 'late' };
+  if (d === day()) return { text: `Today${at}`, state: 'today' };
+  return { text: `${d === day(1) ? 'Tomorrow' : date}${at}`, state: 'later' };
 };
 
 /** The deal filters of the board and the list, read from the page address. */
@@ -109,15 +109,15 @@ export async function alertOwner(text: string, path = '') {
 
 /** A letter to the deal's contact, kept in the feed. Throws with a reason the owner can read. */
 export async function mailTo(l: Lead, subject: string, text: string) {
-  if (!mail) throw new Error('почта не подключена');
-  if (!l.email || l.email.endsWith('.invalid')) throw new Error('у контакта нет email');
+  if (!mail) throw new Error('email is not connected');
+  if (!l.email || l.email.endsWith('.invalid')) throw new Error('the contact has no email');
   await sendMail(mail, l.email, subject, text);
   store.say(l.id, 'mail_out', text, subject);
 }
 /** A Telegram message to the deal's contact, kept in the feed. */
 export async function tgTo(l: Lead, text: string) {
-  if (!TELEGRAM_BOT_TOKEN) throw new Error('Telegram-бот не подключён');
-  if (!l.tg) throw new Error('клиент ещё не писал боту');
+  if (!TELEGRAM_BOT_TOKEN) throw new Error('the Telegram bot is not connected');
+  if (!l.tg) throw new Error('the client has not messaged the bot yet');
   await tg('sendMessage', { chat_id: l.tg, text });
   store.say(l.id, 'tg_out', text);
 }
@@ -130,7 +130,7 @@ export async function telegramUpdate(u: TgUpdate) {
   const text = m.text ?? m.caption;
   const lang = m.from?.language_code;
   const name = [m.from?.first_name, m.from?.last_name].filter(Boolean).join(' ') || m.from?.username || 'Telegram';
-  const r = onTelegram(store, { chat: String(m.chat.id), name, lang, text: text ?? '[файл без текста: бот его не сохранил]' }, tgSign);
+  const r = onTelegram(store, { chat: String(m.chat.id), name, lang, text: text ?? '[a file without text: the bot did not save it]' }, tgSign);
   // the bot keeps text only: a file must not vanish silently
   const reply = text === undefined && r.lead ? (lang?.startsWith('ru') ? 'Здесь я читаю только текст. Файл, пожалуйста, пришлите письмом.' : 'I can only read text here. Please send the file by email.') : r.reply;
   // first what must happen even if the answer to the sender fails
@@ -149,18 +149,18 @@ export const notify = (payload: Record<string, unknown>) => {
 async function send(r: Rule, l: Lead) {
   if (r.action === 'mail' || r.action === 'tg') {
     const t = store.templates().find((x) => x.id === Number(r.arg));
-    if (!t) throw new Error('шаблон удалён');
+    if (!t) throw new Error('the template was deleted');
     if (r.action === 'mail') await mailTo(l, fill(t.subject, l), fill(t.body, l));
     else await tgTo(l, fill(t.body, l));
-    return `Автоматизация: отправлен шаблон «${t.name}»`;
+    return `Automation: sent template “${t.name}”`;
   }
   if (r.action === 'hook') {
     const { id, name, email, phone, company, service, status, amount, tags } = l;
-    if (!(await postWebhook(r.arg, { type: 'rule', id, name, email, phone, company, service, status, amount, tags }))) throw new Error('вебхук не ответил');
-    return 'Автоматизация: вызван вебхук';
+    if (!(await postWebhook(r.arg, { type: 'rule', id, name, email, phone, company, service, status, amount, tags }))) throw new Error('the webhook did not respond');
+    return 'Automation: webhook called';
   }
-  if (!(await alertOwner(`${fill(r.arg, l)} · ${l.name}`, `/crm/lead/${l.id}`))) throw new Error('чат для уведомлений не подключён');
-  return 'Автоматизация: уведомление отправлено';
+  if (!(await alertOwner(`${fill(r.arg, l)} · ${l.name}`, `/crm/lead/${l.id}`))) throw new Error('the alerts chat is not connected');
+  return 'Automation: alert sent';
 }
 /** Runs the rules that are due. Never throws: a visitor's form must not fail because a letter did not go out. */
 export const runRules = () => store.runRules(send).catch((err) => console.error('[rules]', String(err)));
@@ -186,7 +186,7 @@ async function pullMail() {
     const { cursor, letters } = await fetchMail(mail, store.kv('imap'), (from) => !!store.dealOf('email', from));
     for (const m of letters) {
       const lead = onMail(store, m);
-      if (lead) void alertOwner(`Письмо · ${store.lead(lead)!.name}: ${m.subject}`, `/crm/lead/${lead}`);
+      if (lead) void alertOwner(`Email · ${store.lead(lead)!.name}: ${m.subject}`, `/crm/lead/${lead}`);
     }
     store.setKv('imap', cursor);
   } catch (err) {
@@ -199,7 +199,7 @@ function digest() {
   if (new Date().getHours() < 9 || store.kv('digest') === today) return;
   store.setKv('digest', today);
   const n = store.dueCount();
-  if (n) void alertOwner(`Задач на сегодня и просроченных: ${n}`, '/crm/tasks');
+  if (n) void alertOwner(`Tasks due today and overdue: ${n}`, '/crm/tasks');
 }
 
 // shortcut: the timers start with the first server-rendered request after a restart (static pages do not load this module);

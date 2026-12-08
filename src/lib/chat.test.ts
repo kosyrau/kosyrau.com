@@ -67,7 +67,7 @@ test('a chat dialog is a deal: the first message opens it, the token continues i
       ['chat_in', 'Book a call'],
       ['chat_bot', 'It costs $950.\n[cards shown: AI Business Audit]'],
       ['chat_in', 'What does an audit cost?'],
-      ['auto', 'Диалог с AI-консультантом · страница /services'],
+      ['auto', 'Conversation with the AI consultant · page /services'],
       ['created', 'chat'],
     ],
   );

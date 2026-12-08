@@ -14,7 +14,7 @@ const client = Number(p.get('client')) || undefined;
 const leads = store.leads({ ...filterOf(p), status, client });
 const stats = store.stats();
 const name = Object.fromEntries(stages.map((s) => [s.key, s.name]));
-const date = new Intl.DateTimeFormat('ru', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const date = new Intl.DateTimeFormat('en', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 /** the address of this list with another stage, the other filters kept */
 const withStage = (key?: string) => {
   const q = new URLSearchParams(p);
@@ -24,22 +24,22 @@ const withStage = (key?: string) => {
 };
 ---
 
-<Crm title="Список сделок">
+<Crm title="Deal list">
   <div class="crm-head">
-    <h1>{client && leads[0] ? `Сделки: ${leads[0].name}` : 'Воронка'}</h1>
-    <span class="muted">Найдено {leads.length}</span>
-    <span class="seg"><a href={`/crm${Astro.url.search}`}>Доска</a><a href={`/crm/list${Astro.url.search}`} aria-current="page">Список</a></span>
-    <a class="btn btn-ghost btn-s" href="/crm/export.csv">Экспорт CSV</a>
+    <h1>{client && leads[0] ? `Deals: ${leads[0].name}` : 'Pipeline'}</h1>
+    <span class="muted">Found {leads.length}</span>
+    <span class="seg"><a href={`/crm${Astro.url.search}`}>Board</a><a href={`/crm/list${Astro.url.search}`} aria-current="page">List</a></span>
+    <a class="btn btn-ghost btn-s" href="/crm/export.csv">Export CSV</a>
   </div>
   <Filters keep={{ status, client }} />
 
-  <nav class="filters" aria-label="Этап" style="margin-bottom:16px">
-    <a class="pill" class:list={{ 'pill-on': !status }} href={withStage()}>Все этапы · {stats.total}</a>
+  <nav class="filters" aria-label="Stage" style="margin-bottom:16px">
+    <a class="pill" class:list={{ 'pill-on': !status }} href={withStage()}>All stages · {stats.total}</a>
     {stages.map((s) => <a class="pill" class:list={{ 'pill-on': status === s.key }} href={withStage(s.key)}>{s.name} · {stats.count[s.key]}</a>)}
   </nav>
 
   {leads.length === 0 ? (
-    <p class="card muted">По этим фильтрам сделок нет.</p>
+    <p class="card muted">No deals match these filters.</p>
   ) : (
     <div class="table">
       {leads.map((l) => {
@@ -49,7 +49,7 @@ const withStage = (key?: string) => {
             <span class="mono-s muted">{date.format(new Date(l.created_at))}</span>
             <span><b>{l.name}</b>{l.company && <span class="muted"> · {l.company}</span>}<br /><span class="muted">{l.message.slice(0, 110) || sourceLabel[l.source] || l.source}</span></span>
             <span class="chips">
-              {!!l.unread && <span class="chip hot">Ждёт ответа</span>}
+              {!!l.unread && <span class="chip hot">Awaiting reply</span>}
               <span class="chip">{l.service ? serviceName(l.service) : (sourceLabel[l.source] ?? l.source)}</span>
               {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
             </span>

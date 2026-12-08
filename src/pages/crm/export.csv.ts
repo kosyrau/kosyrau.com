@@ -11,7 +11,7 @@ const columns = ['id', 'created_at', 'status', 'amount', 'name', 'email', 'phone
 export const GET: APIRoute = () => {
   const stage = stageNames();
   const rows = store.leads().map((l) => columns.map((c) => cell(c === 'status' ? (stage[l.status] ?? l.status) : l[c])).join(','));
-  // BOM so Excel reads Cyrillic as UTF-8
+  // BOM so Excel reads non-Latin text as UTF-8
   return new Response('﻿' + [columns.join(','), ...rows].join('\r\n'), {
     headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="deals.csv"', 'cache-control': 'no-store' },
   });
