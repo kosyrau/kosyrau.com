@@ -415,7 +415,17 @@
     "back": "See all articles",
     "watch": "Watch the video",
     "contents": "Contents",
-    "share": "Share"
+    "share": "Share",
+    "author": "Author",
+    "category": "Category",
+    "tags": "Tags",
+    "published": "Published",
+    "minRead": "{n} min read",
+    "progress": "Read",
+    "email": "Email",
+    "copyUrl": "Copy URL",
+    "copyMd": "Copy markdown",
+    "copied": "Copied"
   },
   "lab": {
     "h1": "AI tools and demos to try",
