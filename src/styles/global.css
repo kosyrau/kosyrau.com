@@ -395,29 +395,42 @@ a.pill:hover { color: var(--text); border-color: var(--ink); }
 /* a large line of the brand: the motto on the About page */
 .motto { margin-top: clamp(40px, 6vw, 88px); font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; max-width: 14ch; }
 
-/* closing band: the slogan in the sky of the harbour print */
-.close { position: relative; padding-block: clamp(56px, 8vw, 120px) 0; overflow: clip; }
-.close-in { position: relative; z-index: 1; }
-.close h2 { font-size: clamp(2.4rem, 6.6vw, 6.25rem); line-height: 0.98; letter-spacing: -0.045em; max-width: 12ch; }
-.close p { color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 30rem; margin-block: 24px 30px; }
-/* the print comes up under the slogan only where the sky beside the balloon is wide enough to keep the text clear */
-.close .art { margin-top: 8px; }
-@media (min-width: 1100px) { .close .art { margin-top: clamp(-240px, -15vw, -40px); } }
-
-/* footer: the links and the legal line, kept clear of the chat button below them */
-footer { padding-block: clamp(56px, 7vw, 96px) 96px; color: var(--muted); font-size: 0.9375rem; overflow: clip; }
-.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 32px); }
+/* footer, laid out after a reference: the slogan and the two ways in; four columns of links; the
+   assistants that can be asked about the site and the Google rating; the legal line and the profiles; then the
+   harbour print across the whole width, its sky under the last lines. Rows are ruled like a ledger. */
+footer { position: relative; padding-top: clamp(56px, 7vw, 96px); color: var(--muted); font-size: 0.9375rem; overflow: clip; }
+footer > .wrap { position: relative; z-index: 1; }
+footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp(28px, 3.4vw, 44px); }
+.foot-top { display: grid; gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding-bottom: clamp(32px, 4vw, 56px); }
+.foot-top .logo { color: var(--text); font-size: 1.75rem; }
+.foot-line { color: var(--text); font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
+.foot-line span { display: block; color: var(--muted); }
+@media (min-width: 1000px) { .foot-top { grid-template-columns: auto minmax(0, 1fr) auto; } }
+.foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(20px, 2.4vw, 32px); }
 .foot nav { display: grid; gap: 10px; align-content: start; }
-.foot a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
-.foot a:hover { color: var(--text); }
-.foot .logo { color: var(--text); font-size: 1.5rem; }
-.foot p { margin-top: 14px; max-width: 24rem; }
+.foot a { color: var(--text); text-decoration: none; transition: color 0.15s; }
+.foot a:hover { color: var(--muted); }
+.foot a.foot-h { color: var(--muted); margin-bottom: 6px; }
+.foot a.foot-h:hover { color: var(--text); }
+@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } }
+.foot-ask { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.foot-ask .row { gap: 14px; align-items: center; }
+.marks { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.marks a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: var(--r-s); color: var(--text); transition: border-color 0.2s, background 0.2s, translate 0.2s var(--out); }
+.marks a:hover { border-color: var(--ink); background: var(--surface); translate: 0 -1px; }
+.marks svg { width: 17px; height: 17px; fill: currentColor; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.875rem; transition: border-color 0.2s; }
+.badge:hover { border-color: var(--ink); }
+.badge .stars { color: var(--accent); letter-spacing: 0.08em; }
 .quiet { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .quiet:hover { color: var(--text); }
 /* reduced motion: every loop holds where it is */
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
-.legal { margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid var(--line-2); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
+.legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+.legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; max-width: 60rem; }
+/* on a wide screen the print comes up under the legal line: its text keeps to the sky left of the balloon */
+footer > .art { margin-top: 8px; }
+@media (min-width: 1100px) { footer > .art { margin-top: clamp(-150px, -9vw, -40px); } .legal > div { max-width: 40vw; } }
 
 /* what answers the pointer */
 .btn:active { translate: 0 1px; scale: 0.985; }
@@ -444,7 +457,7 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
      press. Tied to the scroll itself, in browsers that can (elsewhere everything simply stands in place),
      so no script can leave anything hidden. :where keeps these weaker than any rule of a piece's own. */
   @supports (animation-timeline: view()) {
-    :where(body:not(.crm)) :where(.head > :not(h1, h2, h3, p), .card, .chapter-text > :is(.num, .link), .tools > li, .prose > :not(h2, h3, h4, p, ul, ol, blockquote), .foot > *, .legal) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
+    :where(body:not(.crm)) :where(.head > :not(h1, h2, h3, p), .card, .chapter-text > :is(.num, .link), .tools > li, .prose > :not(h2, h3, h4, p, ul, ol, blockquote), .foot > *, .foot-ask, .legal) { animation: enter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 24vh; }
     /* neighbours in a row arrive one after another */
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 2)) { animation-range: entry 0% entry 29vh; }
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 3)) { animation-range: entry 0% entry 34vh; }

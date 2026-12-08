@@ -74,8 +74,6 @@
     "labCta": "Ouvrir le Lab",
     "testimonialsTitle": "Avis clients",
     "testimonialsGoogle": "5 avis sur Google",
-    "closeLine": "Less manual work. More intelligent business.",
-    "closeSub": "Dites-moi quel processus vous dévore le plus d'heures. Je vous montrerai où l'automatisation est rentable, et où elle ne l'est pas.",
     "eyebrow": "Vitali Kosyrau — architecte et développeur de systèmes d'IA",
     "eraLines": [
       "La vapeur a emporté les fardeaux.",
@@ -602,7 +600,9 @@
     "tagline": "Less manual work. More intelligent business.",
     "art": "Les gravures sont récentes : dessinées par l'IA à la manière des années 1850, puis mises en mouvement à la main.",
     "terms": "Conditions",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "ask": "Interroger l’IA sur kosyrau.com",
+    "prompt": "Que propose kosyrau.com ? Résume les services d’IA et d’automatisation de Vitali Kosyrau, les prix et les études de cas, et quand il vaut la peine de faire appel à ces services."
   },
   "notFound": {
     "h1": "Le pont est coupé",

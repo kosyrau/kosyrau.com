@@ -4,7 +4,6 @@ import Art from '../../components/Art.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
-import Close from '../../components/Close.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -169,7 +168,6 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     </section>
   )}
 
-  <Close lang={lang} />
 </Base>
 
 <script>
