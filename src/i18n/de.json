@@ -572,7 +572,9 @@
     },
     "checked": "In der Checkliste angekreuzt",
     "book": "Wählen Sie eine Zeit für ein Gespräch mit Vitali.",
-    "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail."
+    "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail.",
+    "calLoading": "Kalender wird geladen…",
+    "calPage": "Auf Cal.com öffnen"
   },
   "about": {
     "h1": "Über Vitali Kosyrau",

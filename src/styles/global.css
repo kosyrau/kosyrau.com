@@ -355,7 +355,7 @@ section:has(> .tool) { padding-block: clamp(36px, 4.5vw, 72px); }
 
 /* AI box: chat and one-shot tools share it */
 ai-box { display: grid; gap: 12px; }
-.ai-log { display: grid; gap: 10px; align-content: start; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; }
+.ai-log { display: grid; grid-auto-rows: max-content; gap: 10px; align-content: start; max-height: 420px; overflow-y: auto; overscroll-behavior: contain; } /* rows as tall as what they hold: a full log must not squeeze one down to its min-height (the calendar) */
 .ai-log:empty { display: none; }
 .ai-msg { padding: 10px 14px; border-radius: var(--r-m); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; max-width: 92%; }
 .ai-bot { background: var(--surface); justify-self: start; }
@@ -432,7 +432,10 @@ ai-box { display: grid; gap: 12px; }
 .ai-sum dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .ai-note { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .ai-sheet [hidden] { display: none; }
-.ai-cal { min-height: 420px; border: 1px solid var(--line-2); border-radius: var(--r-m); overflow: hidden; }
+.ai-cal { position: relative; min-height: 420px; border: 1px solid var(--line-2); border-radius: var(--r-m); overflow: clip; }
+.ai-cal > :not(.ai-cal-wait) { position: relative; z-index: 1; }
+.ai-cal-wait { position: absolute; inset: 0 0 auto; height: 420px; display: grid; place-content: center; justify-items: center; gap: 14px; font-size: 0.9375rem; }
+.ai-cal[data-ready] .ai-cal-wait { display: none; }
 
 /* the way into the AI consultant: a field at the foot of the screen, in the middle (Base.astro) */
 .cc-bar { position: fixed; left: 50%; bottom: 20px; z-index: 30; width: min(600px, calc(100vw - 24px)); translate: -50% 0; }
@@ -473,6 +476,7 @@ html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays whe
 .cc .ai-log { max-height: none; padding: 5px; margin: -5px; } /* room for the focus rings of the buttons and fields it holds */
 /* cards in the conversation: a grid of small sheets, two abreast where there is room */
 .cc .ai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.cc .ai-cards:has(> :nth-child(2)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); } /* two or three share the row */
 .cc .ai-card, .cc .ai-card:last-child { align-content: start; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
 .cc .ai-card .btn { align-self: end; margin-top: 8px; }
 /* before the first question: the greeting and the questions to start with stand over the field, as cards */
@@ -489,8 +493,18 @@ html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays whe
 .cc .ai-legal { text-align: center; }
 /* it opens out of the button that was pressed and folds back into it (Base.astro) */
 html[data-cc]::view-transition-old(root) { animation: none; } /* the page stays, the backdrop fades over it */
+html[data-cc]::view-transition-new(root) { mix-blend-mode: normal; } /* over it, not added to it: no glare mid-way */
 ::view-transition-group(cc) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-::view-transition-old(cc), ::view-transition-new(cc) { height: 100%; object-fit: cover; object-position: 50% 0; }
+/* held by their foot: the window's field grows out of the bar and goes back into it */
+::view-transition-old(cc), ::view-transition-new(cc) { height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* the bar keeps its own size (never blown up to the window's): it gives way at once and comes back at the very end */
+html[data-cc='open']::view-transition-old(cc), html[data-cc='close']::view-transition-new(cc) { object-fit: none; }
+html[data-cc='open']::view-transition-old(cc) { animation: cc-out 0.12s both; }
+html[data-cc='open']::view-transition-new(cc) { animation: cc-in 0.16s both; }
+html[data-cc='close']::view-transition-old(cc) { animation: cc-out 0.24s 0.08s both; }
+html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s both; }
+@keyframes cc-out { to { opacity: 0; } }
+@keyframes cc-in { from { opacity: 0; } }
 /* a phone: the whole screen */
 @media (max-width: 760px) {
   .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
@@ -498,7 +512,8 @@ html[data-cc]::view-transition-old(root) { animation: none; } /* the page stays,
 }
 @media (max-width: 480px) {
   .cc-bar { bottom: 12px; }
-  .cc-bar-field { padding-left: 14px; }
+  .cc-bar-field { padding-left: 16px; }
+  .cc-bar-dot { display: none; } /* the field's words fit in full */
   .cc-bar input { font-size: 1rem; } /* 16px: iOS does not zoom into the field */
   .cc-bar-q { padding-inline: 4px; }
   .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; }

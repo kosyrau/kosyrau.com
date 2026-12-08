@@ -572,7 +572,9 @@
     },
     "checked": "Marcado en la lista",
     "book": "Elija una hora para una llamada con Vitali.",
-    "booked": "Llamada reservada: {when}. La invitación llegará a su correo."
+    "booked": "Llamada reservada: {when}. La invitación llegará a su correo.",
+    "calLoading": "Cargando el calendario…",
+    "calPage": "Abrir en Cal.com"
   },
   "about": {
     "h1": "Sobre Vitali Kosyrau",
