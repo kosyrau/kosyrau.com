@@ -269,7 +269,8 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
     INSERT INTO events (lead_id, at, kind, text) VALUES
       (1, '1', 'status', 'Новая заявка → Сделка'), (1, '2', 'status', 'Звонок → Отказ · Сделка сорвалась'), (1, '3', 'status', 'Сделка закрыта → Предложение'),
       (1, '4', 'auto', 'Диалог с AI-консультантом · страница /services'), (1, '5', 'auto', 'Автоматизация: отправлен шаблон «Привет»'),
-      (1, '6', 'auto', 'Правило не выполнено: вебхук не ответил'), (1, '7', 'note', 'Новая заявка от друга');
+      (1, '6', 'auto', 'Правило не выполнено: вебхук не ответил'), (1, '7', 'note', 'Новая заявка от друга'),
+      (1, '8', 'note', 'Правило не выполнено: моя заметка'), (1, '9', 'status', 'Новая заявка → Отказ · сказал: A → Сделка · нет'), (1, '10', 'status', 'В работе → Отказ · A → Сделка');
   `);
   db.close();
   const crm = createStore(file);
@@ -281,6 +282,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
     'New request → Won', 'Звонок → Lost · Сделка сорвалась', 'Сделка закрыта → Proposal',
     'Conversation with the AI consultant · page /services', 'Automation: sent template “Привет”',
     'Rule failed: вебхук не ответил', 'Новая заявка от друга',
+    'Правило не выполнено: моя заметка', 'New request → Lost · сказал: A → Сделка · нет', 'In progress → Lost · A → Сделка',
   ]);
 });
 

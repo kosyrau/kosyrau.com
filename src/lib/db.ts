@@ -107,16 +107,17 @@ const MIGRATIONS = [
    ${[['Новая заявка', 'New request'], ['В работе', 'In progress'], ['Предложение', 'Proposal'], ['Сделка', 'Won'], ['Отказ', 'Lost']]
      // a stage move reads "from → to" or "from → to · reason": only whole default names change
      .map(([ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = 'status' AND substr(text, 1, ${ru.length + 3}) = '${ru} → ';
-   UPDATE events SET text = substr(text, 1, length(text) - ${ru.length}) || '${en}' WHERE kind = 'status' AND substr(text, -${ru.length + 3}) = ' → ${ru}';
-   UPDATE events SET text = replace(text, ' → ${ru} · ', ' → ${en} · ') WHERE kind = 'status' AND instr(text, ' → ${ru} · ') > 0;`).join('\n   ')}
+   UPDATE events SET text = substr(text, 1, length(text) - ${ru.length}) || '${en}' WHERE kind = 'status' AND instr(text, ' · ') = 0 AND substr(text, -${ru.length + 3}) = ' → ${ru}';
+   UPDATE events SET text = substr(text, 1, instr(text, ' → ${ru} · ') - 1) || ' → ${en}' || substr(text, instr(text, ' · '))
+     WHERE kind = 'status' AND instr(text, ' → ${ru} · ') > 0 AND instr(text, ' → ${ru} · ') + ${ru.length + 3} = instr(text, ' · ');`).join('\n   ')}
    ${[
-     ['Диалог с AI-консультантом · страница ', 'Conversation with the AI consultant · page '],
-     ['Автоматизация: вызван вебхук', 'Automation: webhook called'],
-     ['Автоматизация: уведомление отправлено', 'Automation: alert sent'],
-     ['Правило не выполнено: ', 'Rule failed: '],
-     ['Клиент подключил Telegram: теперь ему можно писать из сделки.', 'The client connected Telegram: you can now message them from the deal.'],
-     ['Форма в чате · ', 'Form in chat · '],
-   ].map(([ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE substr(text, 1, ${ru.length}) = '${ru}';`).join('\n   ')}
+     ['auto', 'Диалог с AI-консультантом · страница ', 'Conversation with the AI consultant · page '],
+     ['auto', 'Автоматизация: вызван вебхук', 'Automation: webhook called'],
+     ['auto', 'Автоматизация: уведомление отправлено', 'Automation: alert sent'],
+     ['auto', 'Правило не выполнено: ', 'Rule failed: '],
+     ['auto', 'Клиент подключил Telegram: теперь ему можно писать из сделки.', 'The client connected Telegram: you can now message them from the deal.'],
+     ['chat_in', 'Форма в чате · ', 'Form in chat · '],
+   ].map(([kind, ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = '${kind}' AND substr(text, 1, ${ru.length}) = '${ru}';`).join('\n   ')}
    UPDATE events SET text = 'Automation: sent template “' || substr(text, 34, length(text) - 34) || '”' WHERE kind = 'auto' AND text LIKE 'Автоматизация: отправлен шаблон «%»'`,
 ];
 
