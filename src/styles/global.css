@@ -449,14 +449,13 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 2)) { animation-range: entry 0% entry 29vh; }
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 3)) { animation-range: entry 0% entry 34vh; }
     :where(body:not(.crm)) :where(.grid, .era-lines) > :where(:nth-child(4n + 4)) { animation-range: entry 0% entry 39vh; }
-    :where(.art) { animation: ink linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60vh; }
+    :where(footer .art) { mask: var(--draw-mask); animation: draw linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60vh; }
     @keyframes enter { from { opacity: 0; translate: 0 32px; } }
   }
 
-  /* the first paint of a page: the print is pulled through the press, once */
-  .hero-art, .page-hero .art { animation: ink 1.5s var(--out) backwards; }
   /* every heading, text and element comes in as it reaches the screen, one piece after another (the page's
-     headline first): text word by word, buttons, figures, icons, pictures and forms whole, each out of a blur.
+     headline first): text word by word, buttons, figures and forms whole, each out of a blur; prints, icons and
+     pictures are drawn in from the top, their edge crumbling like ink catching the paper (.rp).
      The script in Base.astro splits the words (.tw), marks whole elements .rv, sets data-reveal, and on screen
      data-in with --d, the wait for the pieces before it. Without the script nothing is hidden; on paper neither. */
   @media screen {
@@ -472,12 +471,16 @@ html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .li
       transition: opacity 0.55s var(--out), filter 0.55s var(--out), translate 0.55s var(--out); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 0.01s);
     }
     :is(h1, h2, h3, h4)[data-reveal][data-in] .tw { transition-duration: 0.7s; transition-delay: calc(var(--d, 0s) + var(--i) * 0.03s); }
+    .rp[data-reveal]:not([data-in]) { opacity: 0; }
+    .rp[data-reveal][data-in] { mask: var(--draw-mask); animation: draw 1.2s cubic-bezier(0.3, 0, 0.35, 1) var(--d, 0s) backwards; }
+    .art.rp[data-reveal][data-in] { animation-duration: 2.2s; }
   }
-  /* the mask lives only in the keyframes, so the finished print is not masked while its details move */
-  @keyframes ink {
-    from { mask: linear-gradient(100deg, #000 55%, transparent 68%) 100% 0 / 340% 100% no-repeat; }
-    to { mask: linear-gradient(100deg, #000 55%, transparent 68%) 0 0 / 340% 100% no-repeat; }
-  }
+  /* --draw runs 0 to 1: the solid part grows down, the crumbling edge (public/art/draw.png, made by
+     scripts/draw.mjs, 40% of the picture's height) rides under it and leaves at the bottom. Drawn in, the mask
+     covers the whole picture (the script then takes it off). Never cropped: it only hides. */
+  @property --draw { syntax: '<number>'; inherits: false; initial-value: 1; }
+  @keyframes draw { from { --draw: 0; } }
+  .rp, footer .art { --draw-mask: linear-gradient(#000 0 0) 0 0 / 100% calc((var(--draw) * 1.4 - 0.4) * 100%) no-repeat, url(/art/draw.png) 0 calc((var(--draw) * 1.4 - 0.4) / 0.6 * 100%) / auto 40% repeat-x; }
   /* leaving the first screen, the headline and its lead move off faster than the print under them */
   @supports (animation-timeline: scroll()) {
     .hero-text > :nth-child(2) { animation: lift linear both; animation-timeline: scroll(); animation-range: 0 100vh; --lift: -9vh; }
