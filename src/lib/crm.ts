@@ -5,12 +5,16 @@ import { createStore, day, type Filter, type Lead, type Rule, type Task, type Fi
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram } from './inbox';
+import { bookingLink } from './cal';
+import { settings } from './assistant';
 import { site } from '../data/site';
 import en from '../i18n/en.json';
 
 export const store = createStore(CRM_DB_PATH);
+/** the Cal.com event clients book: the one chosen in the AI Command Center, else the one in the site's code */
+export const calLink = () => settings(store).cal || site.calLink;
 
-export const sourceLabel: Record<string, string> = { form: 'Website form', payment: 'PayPal payment', manual: 'Added by hand', telegram: 'Telegram', chat: 'Website chat' };
+export const sourceLabel: Record<string, string> = { form: 'Website form', payment: 'PayPal payment', manual: 'Added by hand', telegram: 'Telegram', chat: 'Website chat', cal: 'Cal.com booking' };
 export const taskLabel: Record<Task['kind'], string> = { todo: 'To-do', call: 'Call', meet: 'Meeting', mail: 'Email' };
 export const fieldLabel: Record<Field['kind'], string> = { text: 'Text', number: 'Number', date: 'Date', list: 'List' };
 export const actionLabel: Record<Rule['action'], string> = {
@@ -59,7 +63,9 @@ export function filterOf(p: URLSearchParams): Filter {
 
 /** {name}, {company}, {service}, {amount} in a template → the deal's values */
 export const fill = (text: string, l: Lead) =>
-  text.replace(/\{(name|company|service|amount)\}/g, (_, k: string) => (k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : l[k as 'name' | 'company']));
+  text.replace(/\{(name|company|service|amount|booking)\}/g, (_, k: string) =>
+    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, calLink(), l) : l[k as 'name' | 'company'],
+  );
 
 // ── channels ───────────────────────────────────────────────────────────────
 const mail: MailCfg | undefined = MAIL_USER && MAIL_PASS ? { user: MAIL_USER, pass: MAIL_PASS, smtp: SMTP_HOST, port: SMTP_PORT, send: SMTP_USER && SMTP_PASS ? { user: SMTP_USER, pass: SMTP_PASS } : undefined, imap: IMAP_HOST, from: MAIL_FROM || `${site.name} <${MAIL_USER}>` } : undefined;

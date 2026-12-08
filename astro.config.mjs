@@ -42,6 +42,7 @@ export default defineConfig({
   env: {
     schema: {
       ANTHROPIC_API_KEY: secret(),
+      CAL_WEBHOOK_SECRET: secret(),
       PAYPAL_CLIENT_ID: secret(),
       PAYPAL_SECRET: secret(),
       PAYPAL_ENV: envField.enum({ context: 'server', access: 'secret', values: ['sandbox', 'live'], default: 'sandbox' }),

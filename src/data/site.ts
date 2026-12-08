@@ -2,8 +2,10 @@
 export const site = {
   name: 'Vitali Kosyrau',
   domain: 'kosyrau.com',
-  // Cal.com / Calendly link. Empty: "Book a call" opens the contact page instead.
-  bookingUrl: '',
+  // Cal.com booking: "user/event-type". The chat shows its calendar inline (and the booking goes to the CRM);
+  // the "Book a call" buttons open that calendar in the chat, or the Cal.com page where scripts do not run.
+  // Empty: "Book a call" opens the contact page instead.
+  calLink: 'kosyrau/30min',
   // Kitchen.co client portal (e.g. https://portal.kosyrau.com). Empty: no portal link in the footer.
   portalUrl: '',
   // Public contact email. Empty: the contact form is the only channel shown.
@@ -28,3 +30,4 @@ export const site = {
   // shortcut: the rating is typed here and the count in i18n (home.testimonialsGoogle), update both when a review arrives; read them from the Places API if that gets frequent
   google: { url: 'https://www.google.com/maps?cid=2208921967405787199', rating: 5 },
 };
+export const bookingUrl = site.calLink && `https://cal.com/${site.calLink}`;

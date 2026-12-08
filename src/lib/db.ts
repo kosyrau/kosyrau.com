@@ -155,7 +155,7 @@ export function createStore(path: string) {
   const stages = () => all<Stage>(`SELECT * FROM stages ORDER BY pos`);
   const lead = (id: number) => one<Lead>(`${select} WHERE l.id = ?`, id);
   const addTask = (lead: number, text: string, due: string, kind: Task['kind'] = 'todo', time = '') =>
-    void run(`INSERT INTO tasks (lead_id, due, text, kind, time) VALUES (?, ?, ?, ?, ?)`, lead, due, text, kind, time);
+    Number(run(`INSERT INTO tasks (lead_id, due, text, kind, time) VALUES (?, ?, ?, ?, ?)`, lead, due, text, kind, time).lastInsertRowid);
 
   /** The contact with this email, made or renamed; without an email it is always a new contact. */
   const contact = (c: { name: string; email?: string; phone?: string; company?: string; tg?: string }, at: string) =>

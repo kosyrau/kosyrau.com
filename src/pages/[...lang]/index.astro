@@ -7,12 +7,12 @@ import Plans from '../../components/Plans.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
-import { site } from '../../data/site';
+import { site, bookingUrl } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
-const cta = site.bookingUrl || href(lang, '/contact');
+const cta = bookingUrl || href(lang, '/contact');
 // each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph;
 // its service on the price list, and three projects of that kind that have a case page
 const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automation'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
@@ -32,7 +32,7 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
       <div class="hero-foot">
         <p class="lead">{t.home.sub}</p>
         <div class="row">
-          <a class="btn" href={cta}>{t.nav.cta}</a>
+          <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
           <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.cta2}</a>
         </div>
       </div>

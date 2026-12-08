@@ -8,6 +8,9 @@ const card = (title: string, price = '') => ({ title, text: `${title} in a line`
 const cat: Catalog = {
   cards: { service: { audit: card('Audit', '$950'), consult: card('Session', '$150') }, plan: { care: card('Care', '$500 per month') }, project: { belcert: card('BelCert') } },
   sliders: { hours: { label: 'Hours a week', min: 1, max: 60, step: 1, value: 10 } },
+  calc: { items: [{ id: 'audit', title: 'Audit', price: 950, from: false, monthly: false }, { id: 'care', title: 'Care', price: 500, from: false, monthly: true }], start: { hours: 10, rate: 25 }, text: {} },
+  leaks: { tasks: [{ text: 'Reports', hours: [2, 5], fit: 'automation' }], fits: {}, text: {} },
+  booking: 'me/30min',
 };
 
 test('chat blocks: the model names things, the site data fills them, anything else is dropped', () => {
@@ -37,6 +40,14 @@ test('chat blocks: the model names things, the site data fills them, anything el
   assert.deepEqual(toBlock('suggest', { questions: ['How long?', ' How long? ', 7, '', 'What then?', 'And after?', 'One more?'] }, cat), { type: 'suggest', items: ['How long?', 'What then?', 'And after?'], note: '' });
   assert.equal(toBlock('suggest', { questions: [] }, cat), null);
   assert.equal(toBlock('run_shell', { cmd: 'ls' }, cat), null);
+});
+
+test('chat tools: the calculator starts with known items ticked, the checklist and the calendar come from the site', () => {
+  assert.deepEqual(toBlock('show_calculator', { picked: ['care', 'nope', 'care', 7] }, cat), { type: 'calc', ...cat.calc, picked: ['care'], note: '[cost calculator shown: Care]' });
+  assert.deepEqual(toBlock('show_calculator', {}, cat), { type: 'calc', ...cat.calc, picked: [], note: '[cost calculator shown]' });
+  assert.deepEqual(toBlock('show_checklist', {}, cat), { type: 'leaks', ...cat.leaks, note: '[hours checklist shown]' });
+  assert.deepEqual(toBlock('show_booking', {}, cat), { type: 'booking', link: 'me/30min', note: '[booking calendar shown]' });
+  assert.equal(toBlock('show_booking', {}, { ...cat, booking: '' }), null); // no calendar: the model is told it was not shown
 });
 
 test('a chat dialog is a deal: the first message opens it, the token continues it, the form gives it a contact', () => {

@@ -3,8 +3,9 @@
 import Crm from '../../../layouts/Crm.astro';
 import Lost from '../../../components/crm/Lost.astro';
 import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, type Event } from '../../../lib/db';
-import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill } from '../../../lib/crm';
+import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill, calLink } from '../../../lib/crm';
 import { str } from '../../../lib/http';
+import { bookingLink } from '../../../lib/cal';
 import { site } from '../../../data/site';
 
 export const prerender = false;
@@ -70,6 +71,7 @@ const tasks = store.tasks(id);
 const events = store.events(id);
 const templates = store.templates();
 const link = tgLink(lead.client_id);
+const booking = bookingLink(store, calLink(), lead);
 const mailOff = !channels.mail ? 'email is not connected (Settings → Channels)' : !lead.email || lead.email.endsWith('.invalid') ? 'the contact has no email' : '';
 const tgOff = !channels.tg ? 'the bot is not connected (Settings → Channels)' : !lead.tg ? 'the client has not messaged the bot yet' : '';
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' });
@@ -147,6 +149,13 @@ const line = (e: Event) => {
           <h2>Client's Telegram</h2>
           <p class="note">Send the client this link. Once they open it and press “Start”, their chat is linked to the deal and you can write to them from here.</p>
           <input readonly value={link} aria-label="Link for the client" onfocus="this.select()" />
+        </div>
+      )}
+      {booking && (
+        <div class="card">
+          <h2>Booking link</h2>
+          <p class="note">This client's own Cal.com link: name and email filled in, and the call they book comes back to this deal as a task. In letters and rules it is {'{booking}'}.</p>
+          <input readonly value={booking} aria-label="Booking link for the client" onfocus="this.select()" />
         </div>
       )}
       <form method="post" onsubmit="return confirm('Delete the deal with its feed and tasks? This cannot be undone.')">

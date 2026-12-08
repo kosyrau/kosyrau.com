@@ -558,7 +558,20 @@
       "team": "Personnes dans l'équipe",
       "budget": "Budget, USD"
     },
-    "reset": "Nouvelle conversation"
+    "reset": "Nouvelle conversation",
+    "calc": {
+      "title": "Calculateur de coût",
+      "once": "Une fois",
+      "monthly": "Par mois",
+      "payback": "Rentabilisé en",
+      "none": "Cochez des services ou une formule",
+      "note": "Rentabilité si 70 % de ces heures sont automatisées, comme dans le calculateur du Lab.",
+      "discuss": "Discuter de cette estimation",
+      "mine": "Mon estimation"
+    },
+    "checked": "Coché dans la liste",
+    "book": "Choisissez un créneau pour un appel avec Vitali.",
+    "booked": "Appel réservé : {when}. L’invitation arrive par e-mail."
   },
   "about": {
     "h1": "À propos de Vitali Kosyrau",
