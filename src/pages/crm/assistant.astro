@@ -1,0 +1,289 @@
+---
+// AI Command Center: the site's AI chat as the owner wants it. Model, prompt, the blocks it can show and what it may offer.
+// Saved settings reach the site at once: chat requests read them (pages/api/chat.ts), pages fetch them on load (GET /api/chat).
+import { ANTHROPIC_API_KEY, CAL_WEBHOOK_SECRET } from 'astro:env/server';
+import Crm from '../../layouts/Crm.astro';
+import en from '../../i18n/en.json';
+import { langNames, locales, useT } from '../../i18n';
+import { store } from '../../lib/crm';
+import { consultantFor } from '../../lib/ai';
+import { DEFAULT_ROLE, DEFAULT_RULES, EFFORTS, FIXED_RULE, LIMITS, MODELS, WIDGETS, fromForm, saveSettings, settings } from '../../lib/assistant';
+import { services, plans } from '../../data/services';
+import { projects } from '../../data/projects';
+import { site } from '../../data/site';
+
+export const prerender = false;
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  saveSettings(store, fromForm(f, [...services.map((x) => x.id), ...plans.map((x) => x.id), ...projects.map((x) => x.slug)]));
+  // back to where the owner was: a reset text, else the top with the confirmation
+  const reset = String(f.get('reset') ?? '');
+  return Astro.redirect(`/crm/assistant?saved=1${reset ? `#${reset.replace('when.', 'w-')}` : ''}`);
+}
+
+const s = settings(store);
+const saved = Astro.url.searchParams.has('saved');
+const hidden = new Set(s.hidden);
+const prompt = consultantFor(s, 'en');
+const about = en.projects as Record<string, { d: string } | undefined>;
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const shownCount = (ids: string[]) => ids.filter((id) => !hidden.has(id)).length;
+const widgetsOn = WIDGETS.filter((w) => s.widgets[w.id].on).length;
+---
+
+<Crm title="AI Command Center">
+  <div class="crm-head">
+    <h1>AI Command Center</h1>
+    <span class="pill" class:list={{ 'pill-on': s.on }}>{s.on ? 'Chat is on' : 'Chat is off'}</span>
+    <a class="btn btn-ghost btn-s" href="/#chat" target="_blank" rel="noopener">Open the chat on the site ↗</a>
+  </div>
+  <p class="note lead">
+    Everything on this page changes the AI chat on kosyrau.com: the window that opens from “{en.chat.open}” on every page, in all five languages. Changes apply
+    as soon as you save: on the next page a visitor opens and the next message they send. The AI demos in the Lab are not affected.
+  </p>
+  {saved && <p class="status" data-state="ok" role="status">Saved. The site uses these settings now: <a href="/#chat" target="_blank" rel="noopener">open the chat on the site ↗</a></p>}
+  {!ANTHROPIC_API_KEY && <p class="status" data-state="err" role="alert">ANTHROPIC_API_KEY is not set in the environment: the chat shows an error instead of answers until it is.</p>}
+
+  <form method="post" class="cc-set" id="cc-form">
+    {/* Enter in a field saves: the first submit button of a form is the one Enter presses, so it is not a "Reset to default" */}
+    <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Save changes</button>
+    <nav class="cc-toc" aria-label="Sections">
+      <a href="#chat">Chat</a><a href="#model">Model</a><a href="#prompt">Prompt</a><a href="#widgets">Widgets</a><a href="#offer">Services and projects</a>
+    </nav>
+
+    <section class="card" id="chat">
+      <h2>Chat on the site</h2>
+      <label class="check big"><input type="checkbox" name="on" value="1" checked={s.on} /> Show the AI chat on the site</label>
+      <p class="note"><b>Affects:</b> the “{en.chat.open}” button in the corner of every page and on the home page, Ctrl/⌘+K, and the chat’s answers.</p>
+      <p class="note"><b>Off:</b> those buttons disappear from every page and the chat stops answering; “{en.nav.cta}” buttons open your Cal.com page instead. Conversations already in the CRM stay.</p>
+    </section>
+
+    <section class="card" id="model">
+      <h2>Model</h2>
+      <p class="note"><b>Affects:</b> who writes every answer in the chat, how fast and at what cost. Prices are per million tokens, input / output; prompt caching makes repeated input much cheaper.</p>
+      <fieldset class="opts">
+        <legend>Model</legend>
+        {MODELS.map((m) => (
+          <label class="opt">
+            <input type="radio" name="model" value={m.id} checked={s.model === m.id} />
+            <span><b>{m.name}</b> <span class="mono-s">{m.price}</span><br /><span class="note">{m.note}</span></span>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset class="opts">
+        <legend>Thinking before answering</legend>
+        {EFFORTS.map((e) => (
+          <label class="opt">
+            <input type="radio" name="effort" value={e.id} checked={s.effort === e.id} />
+            <span><b>{e.name}</b><br /><span class="note">{e.note}</span></span>
+          </label>
+        ))}
+      </fieldset>
+    </section>
+
+    <section class="card" id="prompt">
+      <h2>Prompt</h2>
+      <p class="note"><b>Affects:</b> what the AI says and how. It is sent with every message, in English; the AI answers in the visitor’s language. Your services, prices, plans, projects and terms are added automatically from the site’s data, without the ones you hide below.</p>
+      <div class="field" id="role">
+        <div class="field-head">
+          <label for="f-role">Role: who the AI is and what it does</label>
+          {s.role !== DEFAULT_ROLE && <span class="chip">Edited</span>}
+          {s.role !== DEFAULT_ROLE && <button class="x" name="reset" value="role">Reset to default</button>}
+        </div>
+        <textarea id="f-role" name="role" rows="2" maxlength={LIMITS.role}>{s.role}</textarea>
+      </div>
+      <div class="field" id="rules">
+        <div class="field-head">
+          <label for="f-rules">Rules: length of answers, what it may and may not say, which next step it suggests</label>
+          {s.rules !== DEFAULT_RULES && <span class="chip">Edited</span>}
+          {s.rules !== DEFAULT_RULES && <button class="x" name="reset" value="rules">Reset to default</button>}
+        </div>
+        <textarea id="f-rules" name="rules" rows="4" maxlength={LIMITS.rules}>{s.rules}</textarea>
+        <p class="note">Always added after your rules, so visitors can’t talk the AI out of them: “{FIXED_RULE.slice(2)}” An empty field goes back to the default text.</p>
+      </div>
+      <details class="full">
+        <summary>The full prompt the AI gets now ({prompt.system.length.toLocaleString('en-US')} characters, {prompt.tools.length} tools)</summary>
+        <pre>{prompt.system}</pre>
+      </details>
+    </section>
+
+    <section class="card" id="widgets">
+      <h2>Widgets in the chat <span class="muted mono-s">{widgetsOn} of {WIDGETS.length} on</span></h2>
+      <p class="note"><b>Affects:</b> the blocks the AI can put under its answer in the chat. Off: the AI is not told about the block and can’t show it. “When the AI shows it” is the line of the prompt that decides when the block appears.</p>
+      <div class="w">
+        <div class="w-top">
+          <label class="check"><input type="checkbox" name="starters" value="1" checked={s.starters} /> <b>Starter questions</b></label>
+        </div>
+        <p class="note">Four buttons in an empty chat, such as “{en.chat.starters[0]}”, under the greeting “{en.chat.hello}”</p>
+        <details class="langs" open={Object.keys(s.texts).length > 0}>
+          <summary>Your own greeting and questions{Object.keys(s.texts).length > 0 && <span class="chip">Edited: {Object.keys(s.texts).join(', ')}</span>}</summary>
+          <p class="note">Each language has its own words. An empty field keeps the site’s translation, shown in grey.</p>
+          {locales.map((l) => {
+            const t = useT(l).chat;
+            const own = s.texts[l] ?? {};
+            return (
+              <fieldset class="lang">
+                <legend>{langNames[l]}</legend>
+                <label>Greeting<input name={`hello.${l}`} maxlength={LIMITS.hello} value={own.hello ?? ''} placeholder={t.hello} lang={l} /></label>
+                <div class="pair">
+                  {t.starters.slice(0, LIMITS.starters).map((q, i) => (
+                    <label>Question {i + 1}<input name={`starter.${l}`} maxlength={LIMITS.starter} value={own.starters?.[i] ?? ''} placeholder={q} lang={l} /></label>
+                  ))}
+                </div>
+              </fieldset>
+            );
+          })}
+        </details>
+      </div>
+      {WIDGETS.map((w) => {
+        const on = s.widgets[w.id];
+        const edited = on.when !== w.when;
+        return (
+          <div class="w" id={`w-${w.id}`} data-off={on.on ? undefined : ''}>
+            <div class="w-top">
+              <label class="check"><input type="checkbox" name={`w.${w.id}`} value="1" checked={on.on} /> <b>{w.name}</b></label>
+              <span class="muted mono-s">{w.tool}</span>
+            </div>
+            <p class="note">{w.shows}</p>
+            {w.id === 'booking' && (
+              <>
+                <label>Cal.com event: the end of its link, such as {site.calLink || 'name/30min'}<input name="cal" maxlength="150" value={s.cal} placeholder={site.calLink} /></label>
+                <p class="note">
+                  Empty: {site.calLink ? <b>{site.calLink}</b> : 'no event'}, the one in the site’s code. The event is also the one in the CRM’s booking links for clients.{' '}
+                  {CAL_WEBHOOK_SECRET ? 'Bookings reach this CRM.' : 'Bookings reach this CRM once CAL_WEBHOOK_SECRET is set in the environment and in the Cal.com webhook.'}
+                  {' '}Off: the AI doesn’t offer the calendar, and “{en.nav.cta}” buttons open the Cal.com page.
+                </p>
+              </>
+            )}
+            {w.id === 'calculator' && (
+              <div class="pair">
+                <label>Routine hours a week, where the slider starts<input type="number" name="hours" min={LIMITS.hours[0]} max={LIMITS.hours[1]} step="1" value={s.calc.hours} required /></label>
+                <label>Cost of an hour of that work, USD, where the slider starts<input type="number" name="rate" min={LIMITS.rate[0]} max={LIMITS.rate[1]} step="5" value={s.calc.rate} required /></label>
+              </div>
+            )}
+            <div class="field">
+              <div class="field-head">
+                <label for={`f-${w.id}`}>When the AI shows it</label>
+                {edited && <span class="chip">Edited</span>}
+                {edited && <button class="x" name="reset" value={`when.${w.id}`}>Reset to default</button>}
+              </div>
+              <textarea id={`f-${w.id}`} name={`when.${w.id}`} rows="2" maxlength={LIMITS.when}>{on.when}</textarea>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="card" id="offer">
+      <h2>Services, plans and projects in the chat</h2>
+      <p class="note"><b>Affects:</b> what the AI can talk about and show. Unticked ones leave the chat: the AI doesn’t know about them, shows no card for them and leaves them out of the calculator and the request form. The Services and Work pages of the site keep showing everything.</p>
+
+      <fieldset class="group" data-group="services">
+        <legend>Services <span class="muted mono-s" data-count>{shownCount(services.map((x) => x.id))} of {services.length} shown</span> <button type="button" class="x" data-all>Show all</button> <button type="button" class="x" data-none>Hide all</button></legend>
+        {services.map((x) => (
+          <label class="check row"><input type="checkbox" name="show" value={x.id} checked={!hidden.has(x.id)} /> <span>{en.services.items[x.id].name}</span> <span class="muted mono-s">{x.from ? 'from ' : ''}{usd(x.price)}{x.buy ? ' · paid online' : ''}</span></label>
+        ))}
+      </fieldset>
+      <fieldset class="group" data-group="plans">
+        <legend>Monthly plans <span class="muted mono-s" data-count>{shownCount(plans.map((x) => x.id))} of {plans.length} shown</span> <button type="button" class="x" data-all>Show all</button> <button type="button" class="x" data-none>Hide all</button></legend>
+        {plans.map((x) => (
+          <label class="check row"><input type="checkbox" name="show" value={x.id} checked={!hidden.has(x.id)} /> <span>{en.plans.items[x.id].name}</span> <span class="muted mono-s">{usd(x.price)} a month</span></label>
+        ))}
+      </fieldset>
+      <fieldset class="group" data-group="projects">
+        <legend>Projects <span class="muted mono-s" data-count>{shownCount(projects.map((x) => x.slug))} of {projects.length} shown</span> <button type="button" class="x" data-all>Show all</button> <button type="button" class="x" data-none>Hide all</button></legend>
+        <p class="note">“Card” projects have a case page: the AI can show them as a card with a button. The others it can only mention.</p>
+        <div class="cols">
+          {projects.map((x) => (
+            <label class="check row"><input type="checkbox" name="show" value={x.slug} checked={!hidden.has(x.slug)} /> <span>{x.name}</span> {x.detailed && about[x.slug] && <span class="chip">Card</span>}</label>
+          ))}
+        </div>
+      </fieldset>
+    </section>
+
+    <div class="savebar">
+      <button class="btn" type="submit">Save changes</button>
+      <span class="note" data-dirty-note>Changes apply on the site as soon as you save.</span>
+    </div>
+  </form>
+</Crm>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lead { max-width: 72ch; margin-bottom: 14px; }
+  .lead + .status, .status + .status { margin-bottom: 12px; }
+  .cc-set { display: grid; gap: 16px; max-width: 920px; }
+  .cc-set section { display: grid; gap: 10px; scroll-margin-top: 90px; }
+  .cc-set .note b { color: var(--text); }
+  .cc-toc { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.875rem; }
+  .cc-toc a { color: var(--muted); }
+  .check.big { font-size: 0.9375rem; font-weight: 600; }
+  .opts { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; border: 0; }
+  .opts legend { margin-bottom: 4px; font-size: 0.8125rem; color: var(--muted); }
+  .opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-m); font-size: 0.9375rem; cursor: pointer; }
+  .opt:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .opt input { width: auto; margin-top: 4px; }
+  .field { display: grid; gap: 6px; scroll-margin-top: 90px; }
+  .field-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .field-head label { margin-right: auto; font-weight: 600; }
+  .field textarea { font: 400 0.875rem/1.5 var(--mono); resize: vertical; }
+  .full summary { cursor: pointer; font-size: 0.875rem; }
+  .full pre { max-height: 420px; overflow: auto; margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-m); font: 400 0.75rem/1.5 var(--mono); white-space: pre-wrap; }
+  .w { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+  .w-top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+  .w[data-off] > :not(.w-top) { opacity: 0.55; }
+  .group { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; border: 0; }
+  .group legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; font-weight: 600; font-size: 0.9375rem; }
+  .row { padding: 4px 0; font-size: 0.9375rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 16px; }
+  .savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg); box-shadow: 0 -8px 24px -18px var(--ink); }
+  .savebar[data-dirty] { border-color: var(--accent); }
+  .savebar .note { flex: 1 1 160px; }
+  .langs summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; cursor: pointer; font-size: 0.875rem; }
+  .langs[open] { display: grid; gap: 10px; }
+  .lang { display: grid; gap: 8px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-m); }
+  .lang legend { padding: 0 4px; font-weight: 600; font-size: 0.875rem; }
+</style>
+
+<script>
+  const form = document.getElementById('cc-form') as HTMLFormElement;
+  const bar = form.querySelector<HTMLElement>('.savebar')!;
+  const note = bar.querySelector<HTMLElement>('[data-dirty-note]')!;
+  let dirty = false;
+  const mark = () => {
+    dirty = true;
+    bar.dataset.dirty = '';
+    note.textContent = 'Unsaved changes: save to apply them on the site.';
+  };
+  form.addEventListener('input', mark);
+  // a text field shows all of its text: it grows with it
+  const fit = (t: HTMLTextAreaElement) => {
+    t.style.height = 'auto';
+    t.style.height = `${t.scrollHeight + 2}px`;
+  };
+  form.querySelectorAll('textarea').forEach(fit);
+  form.addEventListener('input', (e) => e.target instanceof HTMLTextAreaElement && fit(e.target));
+  form.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => d.querySelectorAll('textarea').forEach(fit)));
+  // a widget switched off dims its settings
+  form.addEventListener('change', (e) => {
+    const box = e.target as HTMLInputElement;
+    if (box.name.startsWith('w.')) box.closest<HTMLElement>('.w')!.toggleAttribute('data-off', !box.checked);
+  });
+  // "n of m shown" follows the ticks
+  const count = (set: Element) => {
+    const boxes = [...set.querySelectorAll<HTMLInputElement>('input[name=show]')];
+    set.querySelector('[data-count]')!.textContent = `${boxes.filter((x) => x.checked).length} of ${boxes.length} shown`;
+  };
+  form.addEventListener('change', (e) => (e.target as HTMLInputElement).name === 'show' && count((e.target as Element).closest('fieldset')!));
+  // "Show all" / "Hide all" in a group of services, plans or projects
+  form.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-all], [data-none]');
+    if (!b) return;
+    b.closest('fieldset')!.querySelectorAll<HTMLInputElement>('input[name=show]').forEach((x) => (x.checked = b.dataset.all !== undefined));
+    count(b.closest('fieldset')!);
+    mark();
+  });
+  form.addEventListener('submit', () => (dirty = false));
+  addEventListener('beforeunload', (e) => dirty && e.preventDefault());
+</script>

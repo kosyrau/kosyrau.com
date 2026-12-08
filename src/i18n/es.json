@@ -558,7 +558,20 @@
       "team": "Personas en el equipo",
       "budget": "Presupuesto, USD"
     },
-    "reset": "Nueva conversación"
+    "reset": "Nueva conversación",
+    "calc": {
+      "title": "Calculadora de coste",
+      "once": "Pago único",
+      "monthly": "Al mes",
+      "payback": "Se amortiza en",
+      "none": "Marque servicios o un plan",
+      "note": "Amortización si se automatiza el 70 % de estas horas, como en la calculadora del Lab.",
+      "discuss": "Hablar de este cálculo",
+      "mine": "Mi cálculo"
+    },
+    "checked": "Marcado en la lista",
+    "book": "Elija una hora para una llamada con Vitali.",
+    "booked": "Llamada reservada: {when}. La invitación llegará a su correo."
   },
   "about": {
     "h1": "Sobre Vitali Kosyrau",

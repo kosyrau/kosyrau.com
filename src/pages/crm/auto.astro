@@ -97,7 +97,7 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'email not con
 
     <div class="card">
       <h2>Message templates</h2>
-      <p class="note">For email and Telegram, on the deal page and in rules. Placeholders: {'{name}'} for the name, {'{company}'} for the company, {'{service}'} for the service, {'{amount}'} for the budget.</p>
+      <p class="note">For email and Telegram, on the deal page and in rules. Placeholders: {'{name}'} for the name, {'{company}'} for the company, {'{service}'} for the service, {'{amount}'} for the budget, {'{booking}'} for the client's own Cal.com booking link.</p>
       <div class="lines">
         {templates.map((t) => (
           <details>

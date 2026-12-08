@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import AiBox from '../../components/AiBox.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { services } from '../../data/services';
+import { leakHours } from '../../lib/roi';
 import '../../styles/lab.css';
 
 export const getStaticPaths = langPaths;
@@ -23,19 +24,6 @@ const fields = [
 ];
 // starting points for lab.roi.preset, in the order of the fields: people, hours, rate, share, cost
 const presets = ['3,6,25,70,3500', '5,10,30,60,6000', '12,15,22,75,18000'];
-// the checklist, line by line with lab.leaks.tasks: a rough range of hours a week, and the side of the company it sits on
-const rows: [lo: number, hi: number, fit: 'automation' | 'growth'][] = [
-  [3, 8, 'automation'],
-  [2, 5, 'automation'],
-  [2, 6, 'automation'],
-  [3, 8, 'automation'],
-  [2, 6, 'automation'],
-  [1, 3, 'automation'],
-  [2, 5, 'growth'],
-  [1, 4, 'growth'],
-  [2, 5, 'growth'],
-  [1, 3, 'growth'],
-];
 // the services the checklist can point to (see leaks() in src/lib/roi.ts)
 const fits = services.filter((s) => s.id !== 'product');
 const index = [
@@ -131,9 +119,9 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
           {lk.tasks.map((task, i) => (
             <li>
               <label>
-                <input type="checkbox" data-lo={rows[i][0]} data-hi={rows[i][1]} data-fit={rows[i][2]} />
+                <input type="checkbox" data-lo={leakHours[i].hours[0]} data-hi={leakHours[i].hours[1]} data-fit={leakHours[i].fit} />
                 <span>{task}</span>
-                <span class="num">{rows[i][0]}–{rows[i][1]}</span>
+                <span class="num">{leakHours[i].hours[0]}–{leakHours[i].hours[1]}</span>
               </label>
             </li>
           ))}

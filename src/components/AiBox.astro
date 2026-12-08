@@ -1,6 +1,7 @@
 ---
 // One AI box for everything: the site consultant, the sales-agent demo (chat) and the one-shot Lab tools.
 import { href, useT, type Lang } from '../i18n';
+import { site } from '../data/site';
 
 interface Props {
   mode: 'consultant' | 'agent' | 'audit' | 'doc';
@@ -33,6 +34,9 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   data-limit={t.limit}
   data-failed={t.failed}
   data-retry={t.retry}
+  data-cal={c && site.calLink}
+  data-book={c?.chat.book}
+  data-booked={c?.chat.booked}
   data-contact={contact}
   data-contact-label={contact && t.contact}
 >
