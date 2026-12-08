@@ -26,7 +26,17 @@ class AiBox extends HTMLElement {
     } catch {}
     const save = () => chat && sessionStorage.setItem(key, JSON.stringify(history.slice(-12)));
 
-    const down = () => (log.scrollTop = log.scrollHeight);
+    // the view follows what comes, but during an answer only until the question reaches the top (a long answer is read from its
+    // start, with no jump back at its end); a reader who scrolled meanwhile is left where they are
+    let anchor = Infinity;
+    let put = -1;
+    let mark: HTMLElement | null = null; // the question, measured once the window shows (one asked from the bar comes before it opens)
+    const down = () => {
+      if (mark && log.clientHeight) (anchor = log.scrollTop + mark.getBoundingClientRect().top - log.getBoundingClientRect().top - 8), (mark = null);
+      if (put >= 0 && Math.abs(log.scrollTop - put) > 4) return;
+      log.scrollTop = Math.min(anchor, log.scrollHeight);
+      if (anchor < Infinity) put = log.scrollTop;
+    };
     const add = (cls: string, text = '') => {
       const p = el('p', `ai-msg ${cls}`, text);
       log.append(p);
@@ -101,6 +111,7 @@ class AiBox extends HTMLElement {
         })(w, 'https://app.cal.com/embed/embed.js', 'init');
         w.Cal('init', 'book', { origin: 'https://app.cal.com' });
         // the site's ink for the calendar's accent, in both themes
+        w.Cal.ns.book('on', { action: 'linkReady', callback: () => log.querySelectorAll<HTMLElement>('.ai-cal').forEach((n) => (n.dataset.ready = '')) });
         w.Cal.ns.book('ui', { layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#062b8a' }, dark: { 'cal-brand': '#e9edf3' } } });
         // booked: the calendar gives way to a line of the dialog (the CRM hears of it from Cal.com's webhook)
         w.Cal.ns.book('on', {
@@ -222,6 +233,11 @@ class AiBox extends HTMLElement {
         // the calendar itself, inline; a booking made in it carries the dialog's token to the CRM (metadata "chat")
         node = el('div', 'ai-cal');
         node.id = `ai-cal-${++calNo}`;
+        // until it is ready: a loading line, and the Cal.com page for a calendar that does not come (a blocker, no network)
+        const loading = el('div', 'ai-cal-wait');
+        loading.append(think.content.cloneNode(true), Object.assign(el('a', 'link', this.dataset.calPage), { href: `https://cal.com/${b.link}`, target: '_blank', rel: 'noopener' }));
+        loading.querySelector('.think-label')!.textContent = this.dataset.calLoading!;
+        node.append(loading);
         log.append(node);
         cal()('inline', { elementOrSelector: `#${node.id}`, calLink: b.link, config: { layout: 'month_view', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', ...(deal ? { 'metadata[chat]': deal } : {}) } });
         calOpen = { node, of, b };
@@ -311,6 +327,7 @@ class AiBox extends HTMLElement {
     let turn = 0; // a new conversation leaves the answer still coming behind
     const setBusy = (on: boolean) => {
       busy = on;
+      if (!on) (anchor = Infinity), (put = -1), (mark = null);
       if (!stoppable) return void (submit.disabled = on);
       submit.toggleAttribute('data-busy', on);
       submit.setAttribute('aria-label', on ? submit.dataset.stop! : submit.dataset.run!);
@@ -394,6 +411,7 @@ class AiBox extends HTMLElement {
         history.forEach((m) => m.blocks && (m.blocks = m.blocks.filter((b) => b.type !== 'suggest' && b.type !== 'slider')));
         if (held && !log.contains(document.activeElement)) log.focus({ preventScroll: true }); // the pressed button is gone: the keyboard stays in the chat
         mine = add('ai-user', q);
+        mark = mine;
       } else {
         log.replaceChildren();
         history = [];
@@ -494,8 +512,6 @@ class AiBox extends HTMLElement {
       history.push(answer);
       if (!full) bubble.remove(); // an answer of blocks alone
       bubble.classList.remove('ai-typing');
-      // a long answer is read from its start: the question goes to the top of the window (the browser stops at the end of a short one)
-      if (mine) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top;
       save();
       setBusy(false);
     };

@@ -409,7 +409,7 @@ const assistants = [
       const morph = (swap: () => void, opening: boolean) => {
         if (still() || !document.startViewTransition) return swap();
         if (opening) name(from, true);
-        document.documentElement.dataset.cc = '';
+        document.documentElement.dataset.cc = opening ? 'open' : 'close';
         document.startViewTransition(() => {
           name(from, !opening);
           name(dialog, opening);
@@ -419,23 +419,29 @@ const assistants = [
           if (!opening) name(from, false);
         });
       };
-      const open = (by: HTMLElement) => {
+      // keys: the keyboard goes to the window's field (on a phone a question picked from the bar opens it without the on-screen keyboard)
+      const open = (by: HTMLElement, keys = true) => {
         if (dialog.open || off) return;
         from = by;
         morph(() => {
           dialog.showModal();
           bar.hidden = true;
-          const log = dialog.querySelector('.ai-log')!;
+          const log = dialog.querySelector<HTMLElement>('.ai-log')!;
           log.scrollTop = log.scrollHeight; // a dialog from an earlier page opens at its latest lines
-          dialog.querySelector<HTMLElement>('[name=q]')?.focus();
+          (keys ? dialog.querySelector<HTMLElement>('[name=q]')! : log).focus({ preventScroll: true });
         }, true);
       };
-      const close = () => morph(() => dialog.close(), false);
+      // the bar is back before the page is pictured again, so the window can fold into it
+      const close = () =>
+        morph(() => {
+          dialog.close();
+          bar.hidden = off;
+        }, false);
       fab.addEventListener('click', () => open(bar));
       // a question from the bar, picked or typed: the window opens with it asked (an empty field just opens it)
       const field = bar.querySelector('input')!;
-      const go = (q: string) => {
-        open(bar);
+      const go = (q: string, keys = true) => {
+        open(bar, keys);
         if (q.trim()) box.dispatchEvent(new CustomEvent('ask', { detail: q }));
       };
       bar.querySelector('form')!.addEventListener('submit', (e) => {
@@ -445,8 +451,9 @@ const assistants = [
       });
       bar.querySelector('[data-starters]')!.addEventListener('click', (e) => {
         const q = (e.target as Element).closest('button');
-        if (q) go(q.textContent!);
+        if (q) go(q.textContent!, !matchMedia('(pointer: coarse)').matches);
       });
+      field.addEventListener('keydown', (e) => e.key === 'Escape' && field.blur()); // Esc puts the questions away
       document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
       // "Book a call": the calendar in the chat, so the booking joins the dialog in the CRM (the link is the Cal.com page without scripts,
       // and when the chat or its calendar is switched off in the CRM)
