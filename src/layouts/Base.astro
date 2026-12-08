@@ -239,12 +239,8 @@ const assistants = [
         <div class="legal">
           <div>
             <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
-            <span>{t.footer.art}</span>
-            <span>{t.footer.trademarks}</span>
-            <span class="row">
-              <a class="quiet" href={href(lang, '/terms')}>{t.footer.terms}</a>
-              <a class="quiet" href={href(lang, '/privacy')}>{t.footer.privacy}</a>
-            </span>
+            <a href={href(lang, '/terms')}>{t.footer.terms}</a>
+            <a href={href(lang, '/privacy')}>{t.footer.privacy}</a>
           </div>
           <nav aria-label={t.contact.socialTitle}>
             <ul class="marks">

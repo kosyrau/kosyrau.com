@@ -428,12 +428,12 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.875rem; transition: border-color 0.2s; }
 .badge:hover { border-color: var(--ink); }
 .badge .stars { color: var(--accent); letter-spacing: 0.08em; }
-.quiet { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.quiet:hover { color: var(--text); }
 /* reduced motion: every loop holds where it is */
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-.legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; max-width: 60rem; text-wrap: pretty; }
+.legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.legal a { color: inherit; text-decoration: none; transition: color 0.15s; }
+.legal a:hover { color: var(--text); }
 /* the print starts below the legal line, so no star or rope crosses the text */
 footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 
