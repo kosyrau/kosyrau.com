@@ -447,7 +447,7 @@ const assistants = [
       };
       bar.querySelector('form')!.addEventListener('submit', (e) => {
         e.preventDefault();
-        go(field.value);
+        go(field.readOnly ? '' : field.value);
         field.value = '';
       });
       bar.querySelector('[data-starters]')!.addEventListener('click', (e) => {
@@ -460,6 +460,7 @@ const assistants = [
       const resume = () => {
         const on = !!dialog.querySelector('.ai-user');
         field.readOnly = on;
+        if (on) field.value = ''; // a draft left in the bar while the window was opened another way: the window has its own field
         field.placeholder = field.ariaLabel = on ? field.dataset.resume! : field.dataset.bar!;
       };
       customElements.whenDefined('ai-box').then(resume); // the conversation of this tab is back in the log by then
