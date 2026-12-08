@@ -531,54 +531,80 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 .prose code { font: 0.875em var(--mono); background: var(--surface); padding: 2px 6px; border-radius: 4px; }
 .prose blockquote { border-left: 2px solid var(--ink); padding-left: 18px; color: var(--muted); margin-inline: 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+/* a wide table scrolls sideways on a phone instead of pushing the page wider than the screen */
+@media (max-width: 700px) { .prose table { display: block; overflow-x: auto; } }
 .prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-top: 1px solid var(--line-2); }
 /* the pictures in an article are small prints set into the text, in the theme's ink like every print (art.css) */
 .prose img { display: block; width: min(100%, 26rem); height: auto; margin: 2.2em auto; filter: url(#print); }
 /* an article's head: who wrote it, its category, tags and date, in a row of small labelled columns */
-.byline { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 20px 32px; margin: 32px 0 0; max-width: 46rem; }
+.byline { display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 5vw, 64px); margin: 32px 0 0; }
 .byline dt { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .byline dd { margin: 0; }
 .byline dd::before, .tree li::before { content: '└'; font-family: var(--mono); color: var(--line-2); margin-right: 0.6em; }
+/* the contents read as a file tree: ├ for a branch with more below it, └ for the last, the sections numbered */
+.toc nav .tree li:not(:last-child)::before, .toc-mini .tree li:not(:last-child)::before { content: '├'; }
+.toc nav .tree, .toc-mini .tree { counter-reset: sec; }
+.toc nav .tree > li > a, .toc-mini .tree > li > a { display: grid; grid-template-columns: 2.1em 1fr; align-items: baseline; }
+.toc nav .tree > li > a::before, .toc-mini .tree > li > a::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); font: 500 0.75em/1 var(--mono); letter-spacing: 0.04em; color: var(--muted); }
 
 /* an article: beside the text on a wide screen a sticky column with its title, the contents as a tree (the
    section being read stands out), how much is read, and the share links; on a narrow one the column dissolves,
    the contents go before the text, the share links after it, and a bar along the top shows the reading */
-.article { display: grid; gap: clamp(32px, 4vw, 64px); }
+.article { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); }
 .toc { display: contents; font-size: 0.9375rem; }
 .toc > nav { order: -1; }
 .toc > .share { order: 1; }
 .toc-title, .toc > .progress { display: none; }
 .toc-label { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tree, .tree ol { list-style: none; padding: 0; margin: 0; }
 .tree ol { padding-left: 1.4em; }
 .tree li { display: flex; flex-wrap: wrap; align-items: baseline; }
 .tree li > ol { flex-basis: 100%; }
-/* a section's subsections open while it is being read, as in a file tree */
+/* above the text on a narrow screen the contents show the sections only and never change while one reads,
+   so nothing above the reader shifts; beside it a section's subsections open while it is read, as in a file tree */
 .toc nav li > ol { display: none; }
-.toc nav li:has([aria-current]) > ol { display: block; }
 .tree li::before { flex: none; }
 .tree a, .tree button { flex: 1; min-width: 0; padding: 4px 8px; border-radius: var(--r-s); color: var(--muted); line-height: 1.35; text-decoration: none; text-align: left; font: inherit; background: none; border: 0; cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.tree button[data-done-on] { color: var(--text); }
 .tree a:hover, .tree button:hover { color: var(--text); background: var(--surface); }
 /* the section being read: ink on a pale plate, with an ink tick, so it shows in light and dark alike */
-.toc nav a[aria-current] { color: var(--text); font-weight: 600; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
+
 /* how much is read: an engraver's hatch, dense where read and faint ahead */
 .meter { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .bar { flex: 1; height: 12px; position: relative; background: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 4px); outline: 1px solid var(--line); }
 .bar i { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 3.5px); transform-origin: 0 0; scale: var(--read, 0) 1; }
 .pct { font: 600 0.875rem/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
-.read-bar { position: fixed; inset: 0 0 auto; height: 4px; z-index: 30; background: var(--ink); transform-origin: 0 0; scale: var(--read, 0) 1; pointer-events: none; }
+/* the narrow screen's bar under the header: the section being read and the percent, a hatched line for the
+   reading along its foot, and the contents dropping down from it */
+.toc-mini { position: fixed; left: 0; right: 0; z-index: 19; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); font-size: 0.9375rem; translate: 0 -120%; visibility: hidden; transition: translate 0.3s var(--out), visibility 0s 0.3s; }
+.toc-mini[open] { background: var(--bg); box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35); }
+.toc-mini.on, .toc-mini[open] { translate: 0 0; visibility: visible; transition: translate 0.3s var(--out); }
+.toc-mini summary { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px var(--gutter); cursor: pointer; list-style: none; }
+.toc-mini summary::-webkit-details-marker { display: none; }
+.toc-mini summary::after { content: '▾'; color: var(--muted); transition: rotate 0.2s; }
+.toc-mini[open] summary::after { rotate: 180deg; }
+.toc-mini-now { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.toc-mini-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 3.5px); transform-origin: 0 0; scale: var(--read, 0) 1; }
+.toc-mini > ol { max-height: 60dvh; overflow-y: auto; padding: 4px var(--gutter) 16px; border-top: 1px solid var(--line); }
+.toc-mini a[aria-current] { color: var(--text); font-weight: 600; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
+.toc-mini li > ol { display: none; }
+.toc-mini li:has([aria-current]) > ol { display: block; }
 a.pill { text-decoration: none; transition: color 0.2s, border-color 0.2s; }
 a.pill:hover { color: var(--text); border-color: var(--ink); }
 @media (min-width: 1100px) {
-  .read-bar { display: none; }
+  .toc-mini { display: none; }
   .article { grid-template-columns: minmax(0, 44rem) minmax(0, 19rem); justify-content: space-between; align-items: start; }
   .toc { display: flex; flex-direction: column; gap: 28px; order: 1; position: sticky; top: 96px; max-height: calc(100dvh - 120px); padding: 24px; border: 1px solid var(--line); border-radius: var(--r-l); font-size: 0.875rem; }
   .toc > nav, .toc > .share { order: 0; }
   /* a long contents scrolls inside itself, so the progress and the share links stay in view */
   .toc > nav { min-height: 0; display: flex; flex-direction: column; }
-  .toc > nav > ol { min-height: 0; overflow-y: auto; }
+  .toc > nav > ol { min-height: 0; overflow-y: auto; mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent); padding-block: 6px; }
   .toc-title { display: block; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
   .toc > .progress { display: block; }
+  .toc nav li:has([aria-current]) > ol { display: block; }
+  /* the section being read: ink on a pale plate, with an ink tick, so it shows in light and dark alike */
+  .toc nav a[aria-current] { color: var(--text); font-weight: 600; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
 }
 .video { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: var(--r-m); background: var(--surface); margin-bottom: 32px; }
 

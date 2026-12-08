@@ -43,7 +43,10 @@ const shares = [
   { label: 'Telegram', url: `https://t.me/share/url?url=${link}&text=${text}` },
   { label: t.blog.email, url: `mailto:?subject=${text}&body=${link}` },
 ];
-const markdown = `# ${title}\n\n${url}\n\n${body.trim()}\n`;
+// the copied markdown: links point at the site so they work wherever it is pasted; the article's own
+// pictures are left out, they live in the build under hashed names
+const md = body.trim().replace(/^!\[[^\]]*\]\(\.\/[^)]*\)\n*/gm, '').replace(/\]\(\//g, `](${Astro.site!.origin}/`);
+const markdown = `# ${title}\n\n${url}\n\n${md}\n`;
 // the article and the questions it answers, for search engines; the person and the page are Base.astro's nodes
 const me = { '@id': `${Astro.site}#person` };
 const questions = faq(body);
@@ -92,7 +95,13 @@ const ld = [
           <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={t.blog.watch} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
         )}
         <div class="article">
-          <div class="read-bar" aria-hidden="true"></div>
+          {/* on a narrow screen, once the contents above the text have scrolled away: a bar under the header with the
+              section being read and how much is read, which opens the contents */}
+          {tree.length > 1 && (
+            <details class="toc-mini">
+              <summary><span class="toc-mini-now">{t.blog.contents}</span><span class="pct" aria-hidden="true">0%</span><span class="toc-mini-bar" aria-hidden="true"></span></summary>
+            </details>
+          )}
           {/* beside the text on a wide screen; on a narrow one the contents come before it and the share links after */}
           <aside class="toc">
             <p class="toc-title" aria-hidden="true">{title}</p>
@@ -110,16 +119,17 @@ const ld = [
               </nav>
             )}
             <div class="progress">
-              <p class="meter"><span class="bar" aria-hidden="true"><i></i></span><output class="pct" aria-label={t.blog.progress}>0%</output></p>
+              <p class="meter"><span class="bar" aria-hidden="true"><i></i></span><span class="pct" aria-hidden="true">0%</span></p>
               <p class="toc-label">{t.blog.minRead.replace('{n}', String(minutes))}</p>
             </div>
             <div class="share">
               <p class="toc-label">{t.blog.share}</p>
               <ul class="tree">
                 {shares.map((s) => <li><a href={s.url} {...(s.url.startsWith('http') && { target: '_blank', rel: 'noopener' })}>{s.label}</a></li>)}
-                <li><button type="button" data-copy="url" data-done={t.blog.copied}>{t.blog.copyUrl}</button></li>
+                <li><button type="button" data-copy={url} data-done={t.blog.copied}>{t.blog.copyUrl}</button></li>
                 <li><button type="button" data-copy="md" data-done={t.blog.copied}>{t.blog.copyMd}</button></li>
               </ul>
+              <span class="sr-only" role="status"></span>
               <template class="md">{markdown}</template>
             </div>
           </aside>
@@ -134,40 +144,71 @@ const ld = [
 </Base>
 
 <script>
-  // how far the article is read (--read for the bar, and the percent) and which section is being read: the last
+  // how far the article is read (--read for the bars, and the percent) and which section is being read: the last
   // heading above the upper third of the screen
   const article = document.querySelector<HTMLElement>('.article')!;
   const prose = article.querySelector('.prose')!;
-  const pct = article.querySelector('.pct')!;
-  const links = [...article.querySelectorAll<HTMLAnchorElement>('.toc nav a')];
-  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-  const nav = article.querySelector<HTMLElement>('.toc nav > ol');
+  const contents = article.querySelector<HTMLElement>('.toc nav');
+  const list = contents?.querySelector<HTMLElement>('ol');
+  const mini = article.querySelector<HTMLDetailsElement>('.toc-mini');
+  const now = mini?.querySelector('.toc-mini-now');
+  const header = document.querySelector<HTMLElement>('.nav');
+  // the bar's contents are the same tree as beside the text
+  if (mini && list) {
+    // a plain copy: without the reveal's word spans and marks, which would keep it hidden
+    const copy = list.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll('a').forEach((a) => (a.textContent = a.textContent));
+    copy.querySelectorAll('*').forEach((el) => { el.classList.remove('rv', 'rp'); el.removeAttribute('data-reveal'); el.removeAttribute('data-in'); el.removeAttribute('style'); });
+    copy.removeAttribute('style');
+    mini.append(copy);
+  }
+  const own = [...(list?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+  const links = [...article.querySelectorAll<HTMLAnchorElement>('.toc nav a, .toc-mini a')];
+  const heads = own.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const label = now?.textContent ?? '';
   let last = -2;
   const mark = () => {
     const r = prose.getBoundingClientRect();
     const read = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
     article.style.setProperty('--read', read.toFixed(3));
-    pct.textContent = `${Math.round(read * 100)}%`;
-    const i = heads.findLastIndex((h) => h && h.getBoundingClientRect().top < innerHeight / 3);
+    article.querySelectorAll('.pct').forEach((p) => (p.textContent = `${Math.round(read * 100)}%`));
+    const top = header?.getBoundingClientRect().bottom ?? 0;
+    if (mini) {
+      mini.style.top = `${top}px`;
+      mini.classList.toggle('on', !!contents && contents.getBoundingClientRect().bottom < top && r.bottom > innerHeight / 2);
+    }
+    // at the very end the last section counts as read even if its heading never reached the upper third
+    const i = read > 0.995 ? heads.length - 1 : heads.findLastIndex((h) => h && h.getBoundingClientRect().top < innerHeight / 3);
     if (i === last) return;
     last = i;
-    links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const hash = own[i]?.hash;
+    links.forEach((a) => (a.hash === hash ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    if (now) now.textContent = own[i]?.textContent ?? label;
     // keep the section being read in view when the contents scroll inside the sticky column
-    const a = links[i];
-    if (a && nav && nav.scrollHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.offsetTop - nav.clientHeight / 3;
+    const a = own[i];
+    if (a && list && list.scrollHeight > list.clientHeight) list.scrollTop += a.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
   };
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   mark();
+  // a chosen section closes the bar's contents; so does a tap outside them
+  mini?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) mini.open = false; });
+  document.addEventListener('click', (e) => { if (mini?.open && !mini.contains(e.target as Node)) mini.open = false; });
 
   // copy the page's address or the whole article as markdown, and say so on the button for a moment
+  const status = article.querySelector('.share [role=status]')!;
   for (const b of article.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-    const label = b.textContent;
+    const text = b.textContent;
     b.addEventListener('click', async () => {
       const md = article.querySelector<HTMLTemplateElement>('.md')!.content.textContent ?? '';
-      await navigator.clipboard.writeText(b.dataset.copy === 'md' ? md : location.href.split('#')[0]);
-      b.textContent = b.dataset.done!;
-      setTimeout(() => (b.textContent = label), 1600);
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy === 'md' ? md : b.dataset.copy!);
+      } catch {
+        return; // no clipboard (an old browser or a denied permission): the button simply stays as it was
+      }
+      b.textContent = status.textContent = b.dataset.done!;
+      b.toggleAttribute('data-done-on', true);
+      setTimeout(() => { b.textContent = text; status.textContent = ''; b.removeAttribute('data-done-on'); }, 1600);
     });
   }
 </script>
