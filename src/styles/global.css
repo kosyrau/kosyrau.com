@@ -65,6 +65,9 @@ body {
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
+/* a link inside text, all over the site: underlined and a step bolder than the words around it */
+:is(.prose, .ai-agree, .ai-legal, .pay-agree, .plate, .legal) a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.15s, text-decoration-thickness 0.15s; }
+:is(.prose, .ai-agree, .ai-legal, .pay-agree, .plate, .legal) a:hover { text-decoration-thickness: 2.5px; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; }
@@ -326,7 +329,6 @@ ai-box { display: grid; gap: 12px; }
 .ai-slider b { font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ai-slider input { height: 40px; margin: 0; } /* a finger needs more to hold than a pointer does; the browser's own 2px margin would make the log scroll sideways */
 .ai-legal { margin-top: -4px; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
-.ai-agree a, .ai-legal a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* floating AI consultant */
 .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; box-shadow: 0 10px 30px color-mix(in srgb, #000 25%, transparent); }
@@ -355,7 +357,6 @@ ai-box { display: grid; gap: 12px; }
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
 .prose li + li { margin-top: 0.4em; }
-.prose a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose code { font: 0.875em var(--mono); background: var(--surface); padding: 2px 6px; border-radius: 4px; }
 .prose blockquote { border-left: 2px solid var(--ink); padding-left: 18px; color: var(--muted); margin-inline: 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 1rem; }
@@ -432,7 +433,6 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 html[data-still] :is(.life, .life *, .chat-fab), html[data-still] :is(.life, .life *, .chat-fab)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 .legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.legal a { color: inherit; text-decoration: none; transition: color 0.15s; }
 .legal a:hover { color: var(--text); }
 /* the print starts below the legal line, so no star or rope crosses the text */
 footer > .art { margin-top: clamp(8px, 2vw, 32px); }
