@@ -97,7 +97,7 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'почта н
 
     <div class="card">
       <h2>Шаблоны сообщений</h2>
-      <p class="note">Для писем и Telegram: в карточке сделки и в правилах. Подстановки: {'{name}'} — имя, {'{company}'} — компания, {'{service}'} — услуга, {'{amount}'} — бюджет.</p>
+      <p class="note">Для писем и Telegram: в карточке сделки и в правилах. Подстановки: {'{name}'} — имя, {'{company}'} — компания, {'{service}'} — услуга, {'{amount}'} — бюджет, {'{booking}'} — personal Cal.com booking link.</p>
       <div class="lines">
         {templates.map((t) => (
           <details>

@@ -19,6 +19,20 @@ export const horizon = (payback: number) => (Number.isFinite(payback) ? Math.min
 /** One ticked line of the "where the hours go" checklist: a rough range of hours a week and the side of the company it sits on. */
 export type Leak = { hours: [lo: number, hi: number]; fit: 'automation' | 'growth' };
 
+/** The checklist, line by line with lab.leaks.tasks in the dictionaries: a rough range of hours a week, and the side of the company it sits on. */
+export const leakHours: Leak[] = [
+  { hours: [3, 8], fit: 'automation' },
+  { hours: [2, 5], fit: 'automation' },
+  { hours: [2, 6], fit: 'automation' },
+  { hours: [3, 8], fit: 'automation' },
+  { hours: [2, 6], fit: 'automation' },
+  { hours: [1, 3], fit: 'automation' },
+  { hours: [2, 5], fit: 'growth' },
+  { hours: [1, 4], fit: 'growth' },
+  { hours: [2, 5], fit: 'growth' },
+  { hours: [1, 3], fit: 'growth' },
+];
+
 /** The checklist's verdict: the hours added up and the service that fits. Nothing ticked gives null. */
 export function leaks(ticked: Leak[]) {
   if (!ticked.length) return null;

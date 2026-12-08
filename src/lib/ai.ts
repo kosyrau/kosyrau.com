@@ -4,6 +4,8 @@ import en from '../i18n/en.json';
 import { href, money, useT, type Lang } from '../i18n';
 import { services, plans } from '../data/services';
 import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { leakHours } from './roi';
 import type { Card, Catalog } from './chat';
 
 export type Mode = 'consultant' | 'audit' | 'doc' | 'agent';
@@ -55,7 +57,11 @@ Rules:
 
 The chat can show more than text. Your tools put ready-made blocks under your message; their content comes from the site's data, you only choose what to show:
 - show_cards: when the answer is about what Vitali offers, what something costs, which service or plan fits, or examples of his work. The cards carry the names, prices and links, so do not repeat them in your text.
-- show_form: when the visitor wants to order, book a call, get a quote or be contacted by Vitali. Never ask for a name, an email or a phone number in text.
+- show_booking: when the visitor wants a call or a meeting with Vitali: his calendar opens in the chat and the visitor books a free time there. Do not name times yourself.
+- show_form: when the visitor wants to order, get a quote or be contacted by Vitali by email, or when show_booking is not available. Never ask for a name, an email or a phone number in text.
+- show_calculator: when the visitor asks what it would cost, wants to estimate a budget or compare services and plans. It lists every service and plan at the site's prices; tick the ones that fit what the visitor said. The visitor ticks and unticks and sees the total and the payback. Do not repeat prices or totals in your text.
+- show_checklist: when the visitor asks what could be automated, where the time goes, or wants their business analysed. It shows ten typical places where small teams lose hours; the visitor ticks the familiar ones and sees an estimate of hours a week and the service that fits.
+When the visitor sends a result from the calculator or the checklist, it arrives as their message: answer it and offer the next step.
 - ask_number: when a number would let you recommend something (hours of routine work a week, team size, budget), ask for it with the slider, one at a time, and say in your text why you ask.
 - suggest: with most answers, two or three short questions the visitor may want to ask next.
 Call the tools you need first, all in one step, then write your answer. A tool result only confirms that the block is on screen. In earlier turns a line in square brackets, such as "[cards shown: ...]", records a block that was shown; never write such a line yourself.
@@ -104,6 +110,20 @@ export function catalogFor(lang: Lang): Catalog {
       // only the projects with a written case: they have a description and a page to open
       project: of(projects.filter((p) => p.detailed && about[p.slug]), (p) => [p.slug, { title: p.name, text: about[p.slug]!.d, price: '', href: href(lang, `/work/${p.slug}`), cta: t.work.view }]),
     },
+    calc: {
+      items: [
+        ...services.map((s) => ({ id: s.id, title: t.services.items[s.id].name, price: s.price, from: !!s.from, monthly: false })),
+        ...plans.map((p) => ({ id: p.id, title: t.plans.items[p.id].name, price: p.price, from: false, monthly: true })),
+      ],
+      text: { ...t.chat.calc, from: t.services.from, perMonth: t.plans.perMonth, hours: t.chat.sliders.hours, rate: t.lab.roi.rate, months: t.lab.roi.months, never: t.lab.roi.never },
+    },
+    leaks: {
+      tasks: t.lab.leaks.tasks.map((text, i) => ({ text, ...leakHours[i] })),
+      // the services the checklist's verdict can point to (leaks() in lib/roi.ts)
+      fits: Object.fromEntries((['consult', 'audit', 'automation', 'growth'] as const).map((id) => [id, { name: t.services.items[id].name, why: t.lab.leaks.why[id] }])),
+      text: { title: t.lab.leaks.name, empty: t.lab.leaks.empty, range: t.lab.leaks.range, unit: t.lab.leaks.unit, fit: t.lab.leaks.fit, cta: t.lab.leaks.cta, checked: t.chat.checked },
+    },
+    booking: site.calLink,
     sliders: {
       hours: { label: t.chat.sliders.hours, min: 1, max: 60, step: 1, value: 10 },
       team: { label: t.chat.sliders.team, min: 1, max: 100, step: 1, value: 5 },
@@ -129,6 +149,11 @@ export const consultantTools = [
     service: { type: 'string', enum: ['none', ...Object.keys(ids.cards.service), ...Object.keys(ids.cards.plan)], description: 'The service or plan the request is about, or none' },
     need: { type: 'string', description: "What the visitor asked for, in one or two sentences in their language and their own terms. It prefills the form's text field; the visitor can edit it." },
   }),
+  tool('show_booking', "Show Vitali's booking calendar (Cal.com) in the chat. The visitor picks a free time and books a call there; the booking reaches Vitali and the CRM.", {}),
+  tool('show_calculator', 'Show the cost calculator: every service and monthly plan at the site prices, with a payback estimate. You choose which start ticked.', {
+    picked: { type: 'array', items: { type: 'string', enum: [...Object.keys(ids.cards.service), ...Object.keys(ids.cards.plan)] }, description: 'Services and plans that fit what the visitor said; empty when unclear' },
+  }),
+  tool('show_checklist', 'Show the checklist of ten typical places where a small team loses hours on manual work. The visitor ticks what is familiar and gets hours a week and the service that fits.', {}),
   tool('ask_number', 'Ask for a number with a slider instead of a text question.', {
     topic: { type: 'string', enum: Object.keys(ids.sliders), description: 'hours: hours of routine work a week; team: people in the team; budget: budget in USD' },
   }),

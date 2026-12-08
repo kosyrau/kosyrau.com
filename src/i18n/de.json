@@ -558,7 +558,20 @@
       "team": "Personen im Team",
       "budget": "Budget, USD"
     },
-    "reset": "Neues Gespräch"
+    "reset": "Neues Gespräch",
+    "calc": {
+      "title": "Kostenrechner",
+      "once": "Einmalig",
+      "monthly": "Pro Monat",
+      "payback": "Amortisiert in",
+      "none": "Leistungen oder ein Paket ankreuzen",
+      "note": "Amortisation, wenn 70 % dieser Stunden automatisiert werden, wie im Rechner im Lab.",
+      "discuss": "Diese Schätzung besprechen",
+      "mine": "Meine Schätzung"
+    },
+    "checked": "In der Checkliste angekreuzt",
+    "book": "Wählen Sie eine Zeit für ein Gespräch mit Vitali.",
+    "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail."
   },
   "about": {
     "h1": "Über Vitali Kosyrau",

@@ -415,6 +415,24 @@ ai-box { display: grid; gap: 12px; }
 .ai-slider b { font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ai-slider input { height: 40px; margin: 0; } /* a finger needs more to hold than a pointer does; the browser's own 2px margin would make the log scroll sideways */
 .ai-legal { margin-top: -4px; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+/* the consultant's tools in the conversation: the cost calculator and the hours checklist (a sheet each), the booking calendar */
+.ai-sheet { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
+.ai-sheet > strong { margin-bottom: 6px; font-weight: 500; letter-spacing: -0.01em; }
+.ai-sheet > .btn { justify-self: start; margin-top: 8px; }
+.ai-check { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding-block: 8px; border-top: 1px solid var(--line); color: var(--text); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
+.ai-check input { width: 18px; height: 18px; margin: 0; padding: 0; align-self: center; accent-color: var(--accent); cursor: pointer; }
+.ai-check .ai-price { color: var(--muted); }
+.ai-check:has(:checked) .ai-price { color: var(--text); }
+.ai-range { gap: 0; margin-top: 6px; color: var(--text); font-size: 0.9375rem; }
+.ai-range > span { display: flex; justify-content: space-between; gap: 12px; }
+.ai-range b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.ai-range input { height: 36px; margin: 0; }
+.ai-sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.ai-sum dt { color: var(--muted); }
+.ai-sum dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.ai-note { color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+.ai-sheet [hidden] { display: none; }
+.ai-cal { min-height: 420px; border: 1px solid var(--line-2); border-radius: var(--r-m); overflow: hidden; }
 
 /* floating AI consultant */
 .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 30; box-shadow: 0 10px 30px color-mix(in srgb, #000 25%, transparent); }

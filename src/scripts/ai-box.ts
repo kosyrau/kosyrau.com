@@ -1,12 +1,13 @@
 // Client side of <ai-box>: sends the conversation to /api/chat and renders the NDJSON stream.
 // The site's consultant also gets blocks to show under its answer: cards, a request form, a slider, questions to press.
 import type { Block } from '../lib/chat';
+import { leaks, roi } from '../lib/roi';
 
 /** `ctx` stands for the blocks shown with an answer when the conversation goes back to the model */
 type Msg = { role: 'user' | 'assistant'; content: string; ctx?: string; blocks?: Block[] };
 type Ev = { t: 'text'; v: string } | { t: 'tool'; name: string; input: unknown; result: unknown } | { t: 'chat'; id: string } | { t: 'block'; v: Block } | { t: 'error' };
 
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
 
 class AiBox extends HTMLElement {
   connectedCallback() {
@@ -41,6 +42,87 @@ class AiBox extends HTMLElement {
     };
     const copyOf = (name: string) => this.querySelector<HTMLTemplateElement>(`template[data-block=${name}]`)!.content.firstElementChild!.cloneNode(true) as HTMLElement;
 
+    const usd = (n: number) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+    /** a line with a checkbox: what, and a figure on the right */
+    const check = (text: string, figure: string, on = false) => {
+      const row = el('label', 'ai-check');
+      const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: on });
+      row.append(box, el('span', '', text), el('span', 'ai-price', figure));
+      return { row, box };
+    };
+    /** a slider with its value printed beside its name (the look of the consultant's slider and the Lab's calculator) */
+    const range = (label: string, min: number, max: number, step: number, value: number) => {
+      const wrap = el('label', 'ai-range');
+      const head = el('span');
+      const out = el('b');
+      out.setAttribute('aria-hidden', 'true'); // the slider reads its own value out
+      head.append(el('span', '', label), out);
+      const input = Object.assign(document.createElement('input'), { type: 'range', min: String(min), max: String(max), step: String(step), value: String(value) });
+      const paint = () => {
+        out.textContent = (+input.value).toLocaleString(lang);
+        input.style.setProperty('--p', String((+input.value - min) / (max - min)));
+      };
+      input.addEventListener('input', paint);
+      paint();
+      wrap.append(head, input);
+      return { wrap, input };
+    };
+
+    // ── Cal.com: the booking calendar in the chat (one namespace for the page, loaded on first use) ──
+    let calOpen: { node: HTMLElement; of: Msg; b: Block } | undefined;
+    const cal = () => {
+      const w = window as any;
+      if (!w.Cal?.ns?.book) {
+        // Cal.com's own embed loader: queues calls until embed.js has loaded
+        (function (C: any, A: string, L: string) {
+          const p = (a: any, ar: any) => a.q.push(ar);
+          const d = C.document;
+          C.Cal = C.Cal || function (...ar: any[]) {
+            const c = C.Cal;
+            if (!c.loaded) {
+              c.ns = {};
+              c.q = c.q || [];
+              d.head.appendChild(d.createElement('script')).src = A;
+              c.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api: any = function (...x: any[]) { p(api, x); };
+              const ns = ar[1];
+              api.q = api.q || [];
+              if (typeof ns === 'string') {
+                c.ns[ns] = c.ns[ns] || api;
+                p(c.ns[ns], ar);
+                p(c, ['initNamespace', ns]);
+              } else p(c, ar);
+              return;
+            }
+            p(c, ar);
+          };
+        })(w, 'https://app.cal.com/embed/embed.js', 'init');
+        w.Cal('init', 'book', { origin: 'https://app.cal.com' });
+        // the site's ink for the calendar's accent, in both themes
+        w.Cal.ns.book('ui', { layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#062b8a' }, dark: { 'cal-brand': '#e9edf3' } } });
+        // booked: the calendar gives way to a line of the dialog (the CRM hears of it from Cal.com's webhook)
+        w.Cal.ns.book('on', {
+          action: 'bookingSuccessfulV2',
+          callback: (e: CustomEvent<{ data: { startTime?: string } }>) => {
+            const at = e.detail.data?.startTime ? new Date(e.detail.data.startTime) : null;
+            const line = this.dataset.booked!.replace('{when}', at && !Number.isNaN(+at) ? at.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) : '');
+            if (calOpen) {
+              calOpen.of.blocks = calOpen.of.blocks?.filter((x) => x !== calOpen!.b);
+              calOpen.node.remove();
+              calOpen = undefined;
+            }
+            history.push({ role: 'assistant', content: line });
+            add('ai-bot', line);
+            save();
+          },
+        });
+      }
+      return w.Cal.ns.book;
+    };
+    let calNo = 0;
+
     /** A block of an answer, under its text. `of` is the answer it belongs to: a form that was sent leaves it. */
     const show = (b: Block, of: Msg) => {
       let node: HTMLElement;
@@ -73,6 +155,74 @@ class AiBox extends HTMLElement {
         range.addEventListener('keydown', (e) => e.key === 'Enter' && send.click());
         send.addEventListener('click', () => ask(`${b.label}: ${out.textContent}`));
         paint();
+      } else if (b.type === 'calc') {
+        // what it costs: services once, plans a month, at the site's prices; and when the one-off part pays back
+        const tx = b.text;
+        node = el('div', 'ai-sheet');
+        node.append(el('strong', '', tx.title));
+        const lines = b.items.map((it) => ({ it, ...check(it.title, `${it.from ? `${tx.from} ` : ''}${usd(it.price)}${it.monthly ? ` ${tx.perMonth}` : ''}`, b.picked.includes(it.id)) }));
+        node.append(...lines.map((l) => l.row));
+        const hours = range(tx.hours, 1, 80, 1, 10);
+        const rate = range(tx.rate, 5, 200, 5, 25);
+        const sum = el('dl', 'ai-sum');
+        const cell = (name: string) => {
+          const dd = el('dd');
+          sum.append(el('dt', '', name), dd);
+          return dd;
+        };
+        const once = cell(tx.once), month = cell(tx.monthly), back = cell(tx.payback);
+        const note = el('p', 'ai-note', tx.note);
+        const go = Object.assign(el('button', 'btn btn-s', tx.discuss), { type: 'button' });
+        node.append(hours.wrap, rate.wrap, sum, note, go);
+        let said = '';
+        const paint = () => {
+          const on = lines.filter((l) => l.box.checked).map((l) => l.it);
+          const from = on.some((x) => x.from && !x.monthly) ? `${tx.from} ` : '';
+          const one = on.filter((x) => !x.monthly).reduce((s, x) => s + x.price, 0);
+          const per = on.filter((x) => x.monthly).reduce((s, x) => s + x.price, 0);
+          once.textContent = one ? `${from}${usd(one)}` : '—';
+          month.textContent = per ? usd(per) : '—';
+          // payback of the one-off part by the Lab's formula: one person's routine hours, 70% of them automated
+          const pb = roi({ people: 1, hours: +hours.input.value, rate: +rate.input.value, share: 70, cost: one }).payback;
+          back.textContent = !one ? '—' : Number.isFinite(pb) ? `${pb.toLocaleString(lang, { maximumFractionDigits: 1 })} ${tx.months}` : tx.never;
+          for (const x of [hours.wrap, rate.wrap, note]) x.hidden = !one;
+          go.disabled = !on.length;
+          said = `${tx.mine}: ${on.map((x) => x.title).join(', ')}. ${tx.once}: ${once.textContent}; ${tx.monthly}: ${month.textContent}` + (one ? `; ${tx.payback}: ${back.textContent} (${tx.hours}: ${hours.input.value}, ${tx.rate}: ${rate.input.value})` : '');
+        };
+        node.addEventListener('input', paint);
+        go.addEventListener('click', () => ask(said));
+        paint();
+      } else if (b.type === 'leaks') {
+        // where the hours go: the ticked lines add up to a range of hours a week and the service that fits (lib/roi.ts)
+        const tx = b.text;
+        node = el('div', 'ai-sheet');
+        node.append(el('strong', '', tx.title));
+        const lines = b.tasks.map((task) => ({ task, ...check(task.text, `${task.hours[0]}–${task.hours[1]}`) }));
+        node.append(...lines.map((l) => l.row));
+        const verdict = el('p', 'ai-note');
+        verdict.setAttribute('aria-live', 'polite');
+        const go = Object.assign(el('button', 'btn btn-s', tx.cta), { type: 'button' });
+        node.append(verdict, go);
+        let said = '';
+        const paint = () => {
+          const on = lines.filter((l) => l.box.checked).map((l) => l.task);
+          const v = leaks(on);
+          go.hidden = !v;
+          if (!v) return void (verdict.textContent = tx.empty);
+          const fit = b.fits[v.service];
+          verdict.textContent = `${tx.range}: ${v.lo}–${v.hi} ${tx.unit}. ${tx.fit}: ${fit.name}. ${fit.why}`;
+          said = `${tx.checked}: ${on.map((x) => x.text).join('; ')}. ${tx.range}: ${v.lo}–${v.hi} ${tx.unit}. ${tx.fit}: ${fit.name}`;
+        };
+        node.addEventListener('change', paint);
+        go.addEventListener('click', () => ask(said));
+        paint();
+      } else if (b.type === 'booking') {
+        // the calendar itself, inline; a booking made in it carries the dialog's token to the CRM (metadata "chat")
+        node = el('div', 'ai-cal');
+        node.id = `ai-cal-${++calNo}`;
+        log.append(node);
+        cal()('inline', { elementOrSelector: `#${node.id}`, calLink: b.link, config: { layout: 'month_view', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', ...(deal ? { 'metadata[chat]': deal } : {}) } });
+        calOpen = { node, of, b };
       } else {
         const lead = (node = copyOf('form')) as HTMLFormElement;
         const status = lead.querySelector<HTMLElement>('.status')!;
@@ -179,6 +329,18 @@ class AiBox extends HTMLElement {
     });
 
     // a new conversation (the button in the Command Center's head): the dialog and its deal are forgotten, the next message opens a new one
+    // "Book a call" anywhere on the site: the calendar opens in the chat as the assistant's line, no model call needed
+    this.addEventListener('book', () => {
+      if (busy || calOpen?.node.isConnected) return calOpen?.node.scrollIntoView({ block: 'nearest' });
+      log.querySelector('[data-starters]')?.remove();
+      const m: Msg = { role: 'assistant', content: this.dataset.book!, blocks: [{ type: 'booking', link: this.dataset.cal!, note: '[booking calendar shown]' }] };
+      m.ctx = m.blocks![0].note;
+      history.push(m);
+      add('ai-bot', m.content);
+      show(m.blocks![0], m);
+      save();
+    });
+
     this.addEventListener('reset', () => {
       turn++;
       stop?.abort();
@@ -204,7 +366,7 @@ class AiBox extends HTMLElement {
         // what was offered with the last answer is no longer on offer: the questions to press, a slider left alone
         const held = log.contains(document.activeElement);
         log.querySelectorAll('.ai-chips, .ai-slider').forEach((n) => n.remove());
-        history.forEach((m) => m.blocks && (m.blocks = m.blocks.filter((b) => b.type === 'cards' || b.type === 'form')));
+        history.forEach((m) => m.blocks && (m.blocks = m.blocks.filter((b) => b.type !== 'suggest' && b.type !== 'slider')));
         if (held && !log.contains(document.activeElement)) log.focus({ preventScroll: true }); // the pressed button is gone: the keyboard stays in the chat
         mine = add('ai-user', q);
       } else {

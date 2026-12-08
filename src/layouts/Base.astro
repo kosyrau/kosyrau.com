@@ -5,7 +5,7 @@ import '../styles/global.css';
 import ThemeBoot from '../components/ThemeBoot.astro';
 import '../styles/art.css';
 import { locales, langNames, href, useT, type Lang } from '../i18n';
-import { site } from '../data/site';
+import { site, bookingUrl } from '../data/site';
 import AiBox from '../components/AiBox.astro';
 import Logo from '../components/Logo.astro';
 import Art from '../components/Art.astro';
@@ -65,7 +65,7 @@ const graph = [
     : []),
   ...ld,
 ];
-const cta = site.bookingUrl || href(lang, '/contact');
+const cta = bookingUrl || href(lang, '/contact');
 const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const).map((k) => ({
   label: t.nav[k],
   url: href(lang, `/${k}`),
@@ -187,7 +187,7 @@ const assistants = [
               <path class="rays" fill="none" d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path>
             </svg>
           </button>
-          <a class="btn btn-s" href={cta}>{t.nav.cta}</a>
+          <a class="btn btn-s" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
           <details class="drop burger">
             <summary>{t.nav.menu}</summary>
             <nav class="menu" aria-label={t.nav.menu}>
@@ -206,7 +206,7 @@ const assistants = [
           <Logo href={href(lang)} />
           <h2 class="foot-line">{slogan.map((x, i) => (i ? <span>{x}</span> : x))}</h2>
           <div class="row foot-cta">
-            <a class="btn" href={cta}>{t.nav.cta}</a>
+            <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
             <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
           </div>
         </div>
@@ -403,6 +403,14 @@ const assistants = [
       const close = () => morph(() => dialog.close(), false);
       fab.addEventListener('click', () => open(fab));
       document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+      // "Book a call": the calendar in the chat, so the booking joins the dialog in the CRM (the link is the Cal.com page without scripts)
+      document.querySelectorAll<HTMLElement>('[data-chat-book]').forEach((b) =>
+        b.addEventListener('click', (e) => {
+          e.preventDefault();
+          open(b);
+          dialog.querySelector('ai-box')!.dispatchEvent(new Event('book'));
+        }),
+      );
       document.getElementById('chat-close')!.addEventListener('click', close);
       document.getElementById('chat-reset')!.addEventListener('click', () => dialog.querySelector('ai-box')!.dispatchEvent(new Event('reset')));
       dialog.addEventListener('cancel', (e) => (e.preventDefault(), close())); // Esc
