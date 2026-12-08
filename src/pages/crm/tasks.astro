@@ -16,15 +16,15 @@ if (Astro.request.method === 'POST') {
 const tasks = store.tasks();
 const today = day();
 const groups = [
-  { title: 'Просрочено', items: tasks.filter((t) => t.due < today) },
-  { title: 'Сегодня', items: tasks.filter((t) => t.due === today) },
-  { title: 'Позже', items: tasks.filter((t) => t.due > today) },
+  { title: 'Overdue', items: tasks.filter((t) => t.due < today) },
+  { title: 'Today', items: tasks.filter((t) => t.due === today) },
+  { title: 'Later', items: tasks.filter((t) => t.due > today) },
 ].filter((g) => g.items.length);
 ---
 
-<Crm title="Задачи">
-  <div class="crm-head"><h1>Задачи</h1><span class="muted">Открытых: {tasks.length}</span></div>
-  {groups.length === 0 && <p class="card muted">Открытых задач нет. Задачи создаются в карточке сделки и правилами автоматизации.</p>}
+<Crm title="Tasks">
+  <div class="crm-head"><h1>Tasks</h1><span class="muted">Open: {tasks.length}</span></div>
+  {groups.length === 0 && <p class="card muted">No open tasks. Tasks are created on a deal page and by automation rules.</p>}
   {groups.map((g) => (
     <section style="margin-bottom:24px">
       <h2 style="margin-bottom:8px">{g.title} · {g.items.length}</h2>
@@ -37,8 +37,8 @@ const groups = [
               <span class="due" data-state={d.state}>{d.text}</span>
               <span><span class="chip">{taskLabel[t.kind]}</span> {t.text}</span>
               <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && ` · ${t.company}`}</a>
-              <input name="result" maxlength="300" placeholder="Результат" aria-label="Результат задачи" />
-              <button class="btn btn-ghost btn-s" type="submit">Готово</button>
+              <input name="result" maxlength="300" placeholder="Result" aria-label="Task result" />
+              <button class="btn btn-ghost btn-s" type="submit">Done</button>
             </form>
           );
         })}

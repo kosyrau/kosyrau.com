@@ -98,6 +98,27 @@ const MIGRATIONS = [
    CREATE TABLE rule_runs (rule_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE, log_id INTEGER NOT NULL REFERENCES stage_log(id) ON DELETE CASCADE, PRIMARY KEY (rule_id, log_id));
    INSERT INTO rule_runs SELECT r.id, g.id FROM rules r JOIN stage_log g ON g.stage = r.stage;
    CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  // 3: the CRM in English. Only the texts the CRM wrote itself change; a name or text the owner typed stays as it is.
+  `UPDATE stages SET name = CASE key WHEN 'new' THEN 'New request' WHEN 'contacted' THEN 'In progress' WHEN 'proposal' THEN 'Proposal' WHEN 'won' THEN 'Won' WHEN 'lost' THEN 'Lost' END
+     WHERE (key, name) IN (VALUES ('new', 'Новая заявка'), ('contacted', 'В работе'), ('proposal', 'Предложение'), ('won', 'Сделка'), ('lost', 'Отказ'));
+   ${[['Связаться с клиентом', 'Contact the client'], ['Отправить предложение', 'Send a proposal'], ['Напомнить о предложении', 'Follow up on the proposal']]
+     .map(([ru, en]) => `UPDATE rules SET arg = '${en}' WHERE action = 'task' AND arg = '${ru}'; UPDATE tasks SET text = '${en}' WHERE text = '${ru}';`).join('\n   ')}
+   UPDATE clients SET name = 'Chat visitor' WHERE name = 'Посетитель чата';
+   ${[['Новая заявка', 'New request'], ['В работе', 'In progress'], ['Предложение', 'Proposal'], ['Сделка', 'Won'], ['Отказ', 'Lost']]
+     // a stage move reads "from → to" or "from → to · reason": only whole default names change
+     .map(([ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = 'status' AND substr(text, 1, ${ru.length + 3}) = '${ru} → ';
+   UPDATE events SET text = substr(text, 1, length(text) - ${ru.length}) || '${en}' WHERE kind = 'status' AND instr(text, ' · ') = 0 AND substr(text, -${ru.length + 3}) = ' → ${ru}';
+   UPDATE events SET text = substr(text, 1, instr(text, ' → ${ru} · ') - 1) || ' → ${en}' || substr(text, instr(text, ' · '))
+     WHERE kind = 'status' AND instr(text, ' → ${ru} · ') > 0 AND instr(text, ' → ${ru} · ') + ${ru.length + 3} = instr(text, ' · ');`).join('\n   ')}
+   ${[
+     ['auto', 'Диалог с AI-консультантом · страница ', 'Conversation with the AI consultant · page '],
+     ['auto', 'Автоматизация: вызван вебхук', 'Automation: webhook called'],
+     ['auto', 'Автоматизация: уведомление отправлено', 'Automation: alert sent'],
+     ['auto', 'Правило не выполнено: ', 'Rule failed: '],
+     ['auto', 'Клиент подключил Telegram: теперь ему можно писать из сделки.', 'The client connected Telegram: you can now message them from the deal.'],
+     ['chat_in', 'Форма в чате · ', 'Form in chat · '],
+   ].map(([kind, ru, en]) => `UPDATE events SET text = '${en}' || substr(text, ${ru.length + 1}) WHERE kind = '${kind}' AND substr(text, 1, ${ru.length}) = '${ru}';`).join('\n   ')}
+   UPDATE events SET text = 'Automation: sent template “' || substr(text, 34, length(text) - 34) || '”' WHERE kind = 'auto' AND text LIKE 'Автоматизация: отправлен шаблон «%»'`,
 ];
 
 export function createStore(path: string) {
@@ -338,7 +359,7 @@ export function createStore(path: string) {
             else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(r.lead_id)!.tags), r.arg])].join(', '), r.lead_id);
             else log(r.lead_id, 'auto', await send(r, lead(r.lead_id)!));
           } catch (err) {
-            log(r.lead_id, 'auto', `Правило не выполнено: ${err instanceof Error ? err.message : String(err)}`);
+            log(r.lead_id, 'auto', `Rule failed: ${err instanceof Error ? err.message : String(err)}`);
           }
         }
       }

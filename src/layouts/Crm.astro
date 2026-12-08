@@ -18,19 +18,19 @@ const dueNow = nav ? store.dueCount() : 0;
 const unread = nav ? store.unreadCount() : 0;
 const under = (...roots: string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
 const links = [
-  { url: '/crm/desk', label: 'Рабочий стол' },
-  { url: '/crm', label: 'Воронка', on: path === '/crm' || under('/crm/list', '/crm/lead'), badge: unread, hint: 'Сделки с непрочитанным сообщением клиента' },
-  { url: '/crm/tasks', label: 'Задачи', badge: dueNow, hint: 'Задачи на сегодня и просроченные' },
-  { url: '/crm/clients', label: 'Контакты' },
-  { url: '/crm/stats', label: 'Аналитика' },
-  { url: '/crm/auto', label: 'Автоматизация' },
+  { url: '/crm/desk', label: 'Desk' },
+  { url: '/crm', label: 'Pipeline', on: path === '/crm' || under('/crm/list', '/crm/lead'), badge: unread, hint: 'Deals with an unread client message' },
+  { url: '/crm/tasks', label: 'Tasks', badge: dueNow, hint: 'Tasks due today and overdue' },
+  { url: '/crm/clients', label: 'Contacts' },
+  { url: '/crm/stats', label: 'Analytics' },
+  { url: '/crm/auto', label: 'Automation' },
   { url: '/crm/assistant', label: 'AI Center' },
-  { url: '/crm/setup', label: 'Настройки' },
+  { url: '/crm/setup', label: 'Settings' },
 ];
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,13 +54,13 @@ const links = [
               </a>
             ))}
             {site.portalUrl && <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>}
-            <a href="/">Сайт</a>
+            <a href="/">Website</a>
           </nav>
         )}
         {nav && (
           <form method="post" action="/crm/login" class="nav-end">
             <input type="hidden" name="logout" value="1" />
-            <button class="btn btn-ghost btn-s" type="submit">Выйти</button>
+            <button class="btn btn-ghost btn-s" type="submit">Log out</button>
           </form>
         )}
       </div>

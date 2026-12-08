@@ -51,7 +51,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       // the visitor is still answered, the dialog is just not kept
       if (chatDeal(store, chat) || allow(`chat-new:${clientAddress}`, 6)) {
         deal = hear(store, { token: chat, text: asked.content as string, lang, page: /^\/[\w\-./]*$/.test(str(page, 200)) ? str(page, 200) : '/' });
-        if (deal.fresh) arrived(deal.id, 'Новый диалог в чате');
+        if (deal.fresh) arrived(deal.id, 'New chat conversation');
       }
     } catch (err) {
       console.error('[chat] dialog not saved:', String(err));

@@ -35,7 +35,7 @@ if (Astro.request.method === 'POST') {
     await runRules();
     return Astro.redirect(`/crm/lead/${id}`);
   }
-  error = 'Нужно имя; email, если указан, должен быть корректным.';
+  error = 'A name is required; an email, if given, must be valid.';
 }
 
 const leads = store.leads(filterOf(Astro.url.searchParams));
@@ -46,12 +46,12 @@ const open = stages.filter((s) => !isClosed(s.key)).reduce((a, s) => a + stats.s
 const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
 ---
 
-<Crm title="Воронка" wide>
+<Crm title="Pipeline" wide>
   <div class="crm-head">
-    <h1>Воронка</h1>
-    <span class="muted" id="sums">В работе {usd.format(open)} · выиграно {usd.format(stats.sum.won)}</span>
-    <span class="seg"><a href={`/crm${Astro.url.search}`} aria-current="page">Доска</a><a href={`/crm/list${Astro.url.search}`}>Список</a></span>
-    <button class="btn btn-s" type="button" data-add="">Новая сделка</button>
+    <h1>Pipeline</h1>
+    <span class="muted" id="sums">Open {usd.format(open)} · won {usd.format(stats.sum.won)}</span>
+    <span class="seg"><a href={`/crm${Astro.url.search}`} aria-current="page">Board</a><a href={`/crm/list${Astro.url.search}`}>List</a></span>
+    <button class="btn btn-s" type="button" data-add="">New deal</button>
   </div>
   <Filters />
 
@@ -67,7 +67,7 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
             <span>{all.length}</span>
             <span class="sum">{usd.format(all.reduce((a, l) => a + l.amount, 0))}</span>
           </header>
-          {!closed && <button class="col-add" type="button" data-add={s.key}>+ Сделка</button>}
+          {!closed && <button class="col-add" type="button" data-add={s.key}>+ Deal</button>}
           <div class="deals">
             {shown.map((l) => {
               const task = due(l.next_due);
@@ -77,43 +77,43 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
                   {l.company && <span class="muted">{l.company}</span>}
                   {(!!l.unread || l.service || l.tags) && (
                     <span class="chips">
-                      {!!l.unread && <span class="chip hot">Ждёт ответа</span>}
+                      {!!l.unread && <span class="chip hot">Awaiting reply</span>}
                       {l.service && <span class="chip">{serviceName(l.service)}</span>}
                       {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
                     </span>
                   )}
                   <span class="deal-foot">
                     {closed ? <span class="due">{l.lost_reason}</span> : <span class="due" data-state={task.state}>{task.text}</span>}
-                    <span title="Сколько дней сделка в этом этапе">{daysSince(l.stage_at)} дн.</span>
+                    <span title="Days the deal has been in this stage">{daysSince(l.stage_at)} d</span>
                   </span>
                 </a>
               );
             })}
-            {all.length > shown.length && <a class="muted" href={`/crm/list?status=${s.key}`}>Ещё {all.length - shown.length} в списке →</a>}
+            {all.length > shown.length && <a class="muted" href={`/crm/list?status=${s.key}`}>{all.length - shown.length} more in the list →</a>}
           </div>
         </section>
       );
     })}
   </div>
-  {leads.length === 0 && <p class="muted" style="margin-top:8px">{Astro.url.search ? 'По этим фильтрам сделок нет.' : 'Сделок пока нет. Они появляются из формы на сайте, оплаты PayPal, сообщений Telegram-боту или вручную.'}</p>}
+  {leads.length === 0 && <p class="muted" style="margin-top:8px">{Astro.url.search ? 'No deals match these filters.' : 'No deals yet. They come from the website form, PayPal payments, Telegram bot messages, or are added by hand.'}</p>}
 
   <dialog class="card" id="new" open={!!error}>
     <form method="post" class="form">
-      <h2>Новая сделка</h2>
+      <h2>New deal</h2>
       <input type="hidden" name="status" />
-      <label>Имя<input name="name" maxlength="120" required autofocus /></label>
+      <label>Name<input name="name" maxlength="120" required autofocus /></label>
       <div class="pair">
         <label>Email<input name="email" type="email" maxlength="200" /></label>
-        <label>Телефон или мессенджер<input name="phone" maxlength="40" /></label>
+        <label>Phone or messenger<input name="phone" maxlength="40" /></label>
       </div>
       <div class="pair">
-        <label>Компания<input name="company" maxlength="200" /></label>
-        <label>Бюджет, USD<input type="number" name="amount" min="0" step="1" /></label>
+        <label>Company<input name="company" maxlength="200" /></label>
+        <label>Budget, USD<input type="number" name="amount" min="0" step="1" /></label>
       </div>
-      <label>Что нужно<textarea name="message" rows="3" maxlength="5000"></textarea></label>
+      <label>What they need<textarea name="message" rows="3" maxlength="5000"></textarea></label>
       <div class="row">
-        <button class="btn btn-s" type="submit">Создать сделку</button>
-        <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Отмена</button>
+        <button class="btn btn-s" type="submit">Create deal</button>
+        <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button>
       </div>
       {error && <p class="status" data-state="err" role="alert">{error}</p>}
     </form>
@@ -138,7 +138,7 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
   }
   async function post(id: string, status: string, reason = '') {
     const res = await fetch('/crm', { method: 'POST', body: new URLSearchParams({ do: 'move', id, status, reason }) }).catch(() => null);
-    if (!res?.ok) alert('Не удалось переместить сделку. Обновите страницу и попробуйте ещё раз.');
+    if (!res?.ok) alert('Could not move the deal. Reload the page and try again.');
   }
 
   board.addEventListener('dragstart', (e) => {
@@ -180,7 +180,7 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
   });
   lost.addEventListener('close', redraw);
 
-  // "+ Сделка" in a column creates the deal in that stage
+  // "+ Deal" in a column creates the deal in that stage
   document.addEventListener('click', (e) => {
     const add = (e.target as HTMLElement).closest<HTMLElement>('[data-add]');
     if (!add) return;

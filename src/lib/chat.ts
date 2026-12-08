@@ -81,8 +81,8 @@ export function hear(store: Store, m: { token?: unknown; text: string; lang: str
   let id = chatDeal(store, m.token);
   const fresh = !id;
   if (!id) {
-    id = store.addLead({ name: 'Посетитель чата', message: m.text, source: 'chat', lang: m.lang });
-    store.say(id, 'auto', `Диалог с AI-консультантом · страница ${m.page}`);
+    id = store.addLead({ name: 'Chat visitor', message: m.text, source: 'chat', lang: m.lang });
+    store.say(id, 'auto', `Conversation with the AI consultant · page ${m.page}`);
   }
   store.say(id, 'chat_in', m.text);
   return { id, fresh, token: chatToken(store, id) };

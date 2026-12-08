@@ -17,19 +17,19 @@ if (Astro.request.method === 'POST') {
     const stage = str(f.get('stage'), 40);
     const action = f.get('action');
     const stages = stageNames();
-    if (!isAction(action) || !stages[stage]) error = 'Выберите этап и действие.';
+    if (!isAction(action) || !stages[stage]) error = 'Choose a stage and an action.';
     else {
       const arg = { task: str(f.get('text'), 300), mail: str(f.get('tpl'), 10), tg: str(f.get('tpl'), 10), tag: str(f.get('tag'), 60), move: str(f.get('to'), 40), hook: str(f.get('url'), 500), alert: str(f.get('note'), 300) }[action];
-      if (!arg) error = 'Заполните, что именно сделать.';
-      else if (action === 'hook' && !/^https?:\/\//.test(arg)) error = 'Адрес вебхука должен начинаться с https://';
-      else if (action === 'move' && (!stages[arg] || arg === stage)) error = 'Выберите другой этап для переноса.';
+      if (!arg) error = 'Fill in what exactly to do.';
+      else if (action === 'hook' && !/^https?:\/\//.test(arg)) error = 'The webhook address must start with https://';
+      else if (action === 'move' && (!stages[arg] || arg === stage)) error = 'Choose a different stage to move to.';
       else store.addRule({ stage, days: days('days'), action, arg, due: days('due') });
     }
   } else if (act === 'rule-del') store.deleteRule(Number(f.get('id')));
   else if (act === 'tpl') {
     const t = { id: Number(f.get('id')) || undefined, name: str(f.get('name'), 80), subject: str(f.get('subject'), 300), body: str(f.get('body'), 10_000) };
     if (t.name && t.body) store.saveTemplate(t);
-    else error = 'Шаблону нужны название и текст.';
+    else error = 'A template needs a name and text.';
   } else if (act === 'tpl-del') store.deleteTemplate(Number(f.get('id')));
   if (!error) return Astro.redirect('/crm/auto');
 }
@@ -38,78 +38,78 @@ const stages = store.stages();
 const stage = stageNames();
 const templates = store.templates();
 const rules = store.rules();
-const tpl = (id: string) => templates.find((t) => t.id === Number(id))?.name ?? 'удалён';
+const tpl = (id: string) => templates.find((t) => t.id === Number(id))?.name ?? 'deleted';
 const what = (r: Rule) =>
   ({
-    task: `задача «${r.arg}» со сроком ${r.due} дн.`,
-    mail: `письмо по шаблону «${tpl(r.arg)}»`,
-    tg: `Telegram по шаблону «${tpl(r.arg)}»`,
-    tag: `тег «${r.arg}»`,
-    move: `перенос в «${stage[r.arg] ?? r.arg}»`,
-    hook: `вебхук ${r.arg.replace(/^https?:\/\/([^/]+).*/, '$1')}`,
-    alert: `уведомление мне: ${r.arg}`,
+    task: `task “${r.arg}” due in ${r.due} d`,
+    mail: `email with template “${tpl(r.arg)}”`,
+    tg: `Telegram with template “${tpl(r.arg)}”`,
+    tag: `tag “${r.arg}”`,
+    move: `move to “${stage[r.arg] ?? r.arg}”`,
+    hook: `webhook ${r.arg.replace(/^https?:\/\/([^/]+).*/, '$1')}`,
+    alert: `alert me: ${r.arg}`,
   })[r.action];
 /** a rule that cannot work yet, and why */
-const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'почта не подключена' : (r.action === 'tg' || r.action === 'alert') && !channels.tg ? 'бот не подключён' : '');
+const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'email not connected' : (r.action === 'tg' || r.action === 'alert') && !channels.tg ? 'bot not connected' : '');
 ---
 
-<Crm title="Автоматизация">
-  <div class="crm-head"><h1>Автоматизация</h1><span class="muted">Правил: {rules.length} · шаблонов: {templates.length}</span></div>
+<Crm title="Automation">
+  <div class="crm-head"><h1>Automation</h1><span class="muted">Rules: {rules.length} · templates: {templates.length}</span></div>
   {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
   <div class="grid cols-2">
     <div class="card">
-      <h2>Правила воронки</h2>
-      <p class="note">Когда сделка входит в этап или стоит в нём без движения, CRM делает работу сама. Правило срабатывает один раз за пребывание сделки в этапе и действует на сделки, которые войдут в этап после его создания.</p>
+      <h2>Pipeline rules</h2>
+      <p class="note">When a deal enters a stage or sits in it without activity, the CRM does the work itself. A rule fires once per stay of a deal in the stage and applies to deals that enter the stage after the rule is created.</p>
       <div class="lines">
         {stages.flatMap((s) => rules.filter((r) => r.stage === s.key)).map((r) => (
           <form method="post">
-            <span><b>{stage[r.stage]}</b> · {r.days ? `${r.days} дн. без движения` : 'сразу при входе'} → {what(r)}{off(r) && <span class="chip" style="margin-left:6px">{off(r)}</span>}</span>
+            <span><b>{stage[r.stage]}</b> · {r.days ? `${r.days} d without activity` : 'on entry'} → {what(r)}{off(r) && <span class="chip" style="margin-left:6px">{off(r)}</span>}</span>
             <input type="hidden" name="id" value={r.id} />
-            <button class="x" name="do" value="rule-del" aria-label="Удалить правило">Удалить</button>
+            <button class="x" name="do" value="rule-del" aria-label="Delete rule">Delete</button>
           </form>
         ))}
-        {rules.length === 0 && <p class="muted">Правил пока нет.</p>}
+        {rules.length === 0 && <p class="muted">No rules yet.</p>}
       </div>
 
       <form method="post" class="form ruleform" style="margin-top:16px">
         <input type="hidden" name="do" value="rule" />
-        <h3>Новое правило</h3>
+        <h3>New rule</h3>
         <div class="pair">
-          <label>Сделка в этапе<select name="stage">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select></label>
-          <label>Дней без движения (0 — сразу)<input type="number" name="days" min="0" max="365" value="0" /></label>
+          <label>Deal in stage<select name="stage">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select></label>
+          <label>Days without activity (0 = right away)<input type="number" name="days" min="0" max="365" value="0" /></label>
         </div>
-        <label>Что сделать<select name="action">{ACTIONS.map((a) => <option value={a}>{actionLabel[a]}</option>)}</select></label>
+        <label>What to do<select name="action">{ACTIONS.map((a) => <option value={a}>{actionLabel[a]}</option>)}</select></label>
         <div class="pair" data-for="task">
-          <label>Текст задачи<input name="text" maxlength="300" placeholder="Позвонить клиенту" /></label>
-          <label>Срок задачи, дней<input type="number" name="due" min="0" max="365" value="1" /></label>
+          <label>Task text<input name="text" maxlength="300" placeholder="Call the client" /></label>
+          <label>Task due in, days<input type="number" name="due" min="0" max="365" value="1" /></label>
         </div>
-        <label data-for="mail tg">Шаблон
+        <label data-for="mail tg">Template
           <select name="tpl">{templates.map((t) => <option value={t.id}>{t.name}</option>)}</select>
-          {templates.length === 0 && <span class="note">Сначала создайте шаблон справа.</span>}
+          {templates.length === 0 && <span class="note">Create a template on the right first.</span>}
         </label>
-        <label data-for="tag">Тег<input name="tag" maxlength="60" placeholder="горячий" /></label>
-        <label data-for="move">В какой этап<select name="to">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select></label>
-        <label data-for="hook">Адрес вебхука (Make, n8n, Zapier)<input name="url" type="url" maxlength="500" placeholder="https://" /></label>
-        <label data-for="alert">Текст уведомления<input name="note" maxlength="300" placeholder="Сделка стоит без движения" /></label>
-        <div class="row"><button class="btn btn-s" type="submit">Добавить правило</button></div>
+        <label data-for="tag">Tag<input name="tag" maxlength="60" placeholder="hot" /></label>
+        <label data-for="move">To stage<select name="to">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select></label>
+        <label data-for="hook">Webhook address (Make, n8n, Zapier)<input name="url" type="url" maxlength="500" placeholder="https://" /></label>
+        <label data-for="alert">Alert text<input name="note" maxlength="300" placeholder="The deal has stalled" /></label>
+        <div class="row"><button class="btn btn-s" type="submit">Add rule</button></div>
       </form>
     </div>
 
     <div class="card">
-      <h2>Шаблоны сообщений</h2>
-      <p class="note">Для писем и Telegram: в карточке сделки и в правилах. Подстановки: {'{name}'} — имя, {'{company}'} — компания, {'{service}'} — услуга, {'{amount}'} — бюджет, {'{booking}'} — personal Cal.com booking link.</p>
+      <h2>Message templates</h2>
+      <p class="note">For email and Telegram, on the deal page and in rules. Placeholders: {'{name}'} for the name, {'{company}'} for the company, {'{service}'} for the service, {'{amount}'} for the budget, {'{booking}'} for the client's own Cal.com booking link.</p>
       <div class="lines">
         {templates.map((t) => (
           <details>
             <summary>{t.name}</summary>
             <form method="post" class="form" style="flex-basis:100%;margin-top:8px">
               <input type="hidden" name="id" value={t.id} />
-              <label>Название<input name="name" maxlength="80" value={t.name} required /></label>
-              <label>Тема письма<input name="subject" maxlength="300" value={t.subject} /></label>
-              <label>Текст<textarea name="body" rows="6" maxlength="10000" required>{t.body}</textarea></label>
+              <label>Name<input name="name" maxlength="80" value={t.name} required /></label>
+              <label>Email subject<input name="subject" maxlength="300" value={t.subject} /></label>
+              <label>Text<textarea name="body" rows="6" maxlength="10000" required>{t.body}</textarea></label>
               <div class="row">
-                <button class="btn btn-s" name="do" value="tpl">Сохранить</button>
-                <button class="x" name="do" value="tpl-del" formnovalidate onclick="return confirm('Удалить шаблон и правила, которые его отправляют?')">Удалить</button>
+                <button class="btn btn-s" name="do" value="tpl">Save</button>
+                <button class="x" name="do" value="tpl-del" formnovalidate onclick="return confirm('Delete the template and the rules that send it?')">Delete</button>
               </div>
             </form>
           </details>
@@ -117,11 +117,11 @@ const off = (r: Rule) => (r.action === 'mail' && !channels.mail ? 'почта н
       </div>
       <form method="post" class="form" style="margin-top:16px">
         <input type="hidden" name="do" value="tpl" />
-        <h3>Новый шаблон</h3>
-        <label>Название<input name="name" maxlength="80" placeholder="Напоминание о предложении" required /></label>
-        <label>Тема письма (для Telegram не нужна)<input name="subject" maxlength="300" /></label>
-        <label>Текст<textarea name="body" rows="5" maxlength="10000" placeholder={'Здравствуйте, {name}!'} required></textarea></label>
-        <div class="row"><button class="btn btn-s" type="submit">Создать шаблон</button></div>
+        <h3>New template</h3>
+        <label>Name<input name="name" maxlength="80" placeholder="Proposal reminder" required /></label>
+        <label>Email subject (not needed for Telegram)<input name="subject" maxlength="300" /></label>
+        <label>Text<textarea name="body" rows="5" maxlength="10000" placeholder={'Hi {name},'} required></textarea></label>
+        <div class="row"><button class="btn btn-s" type="submit">Create template</button></div>
       </form>
     </div>
   </div>

@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         status: 'won',
         amount: Number(result.amount),
       });
-      arrived(id, `Оплата PayPal ${result.amount} USD`);
+      arrived(id, `PayPal payment ${result.amount} USD`);
     } catch (err) {
       console.error('[paypal] paid but not saved to CRM:', String(err), orderId);
     }
