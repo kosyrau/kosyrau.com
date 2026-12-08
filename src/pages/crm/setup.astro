@@ -15,23 +15,23 @@ if (Astro.request.method === 'POST') {
   const key = str(f.get('key'), 40);
   const name = str(f.get('name'), 40);
   if (act === 'stage-add' || act === 'stage-save') {
-    if (!name) error = 'Этапу нужно название.';
+    if (!name) error = 'A stage needs a name.';
     else if (act === 'stage-add') store.addStage(name);
     else store.renameStage(key, name);
   } else if (act === 'stage-up') store.shiftStage(key, -1);
   else if (act === 'stage-down') store.shiftStage(key, 1);
   else if (act === 'stage-del') {
-    if (!store.deleteStage(key)) error = 'Этап нельзя удалить, пока в нём есть сделки, и хотя бы один рабочий этап должен остаться.';
+    if (!store.deleteStage(key)) error = 'A stage cannot be deleted while it has deals, and at least one open stage must remain.';
   } else if (act === 'field-add') {
     const kind = f.get('kind');
     if (name && isFieldKind(kind)) store.addField(name, kind, str(f.get('options'), 500));
-    else error = 'Полю нужно название.';
+    else error = 'A field needs a name.';
   } else if (act === 'field-del') store.deleteField(Number(f.get('id')));
   else if (act === 'tg-connect') {
     try {
       await tgConnect(Astro.url.origin);
     } catch (err) {
-      error = `Telegram не подключился: ${err instanceof Error ? err.message : String(err)}`;
+      error = `Telegram did not connect: ${err instanceof Error ? err.message : String(err)}`;
     }
   } else if (act === 'tg-owner') store.setKv('tg_owner', '');
   if (!error) return Astro.redirect('/crm/setup');
@@ -44,88 +44,88 @@ const bot = store.kv('tg_bot');
 const owner = store.kv('tg_owner');
 ---
 
-<Crm title="Настройки">
-  <div class="crm-head"><h1>Настройки</h1></div>
+<Crm title="Settings">
+  <div class="crm-head"><h1>Settings</h1></div>
   {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
   <div class="grid cols-2">
     <div class="grid">
       <div class="card">
-        <h2>Этапы воронки</h2>
-        <p class="note">Рабочие этапы — ваши: назовите, расставьте по порядку, добавьте свои. Два закрывающих этапа есть всегда, их можно только переименовать.</p>
+        <h2>Pipeline stages</h2>
+        <p class="note">The open stages are yours: name them, put them in order, add your own. The two closing stages are always there and can only be renamed.</p>
         <div class="lines">
           {stages.map((s) => (
             <form method="post">
-              <input name="name" maxlength="40" value={s.name} aria-label="Название этапа" required />
+              <input name="name" maxlength="40" value={s.name} aria-label="Stage name" required />
               <input type="hidden" name="key" value={s.key} />
-              <button class="btn btn-ghost btn-s" name="do" value="stage-save">Сохранить</button>
+              <button class="btn btn-ghost btn-s" name="do" value="stage-save">Save</button>
               {!isClosed(s.key) && (
                 <>
-                  <button class="btn btn-ghost btn-s" name="do" value="stage-up" disabled={s === open[0]} aria-label="Раньше в воронке" title="Раньше в воронке">↑</button>
-                  <button class="btn btn-ghost btn-s" name="do" value="stage-down" disabled={s === open.at(-1)} aria-label="Позже в воронке" title="Позже в воронке">↓</button>
-                  <button class="x" name="do" value="stage-del">Удалить</button>
+                  <button class="btn btn-ghost btn-s" name="do" value="stage-up" disabled={s === open[0]} aria-label="Earlier in the pipeline" title="Earlier in the pipeline">↑</button>
+                  <button class="btn btn-ghost btn-s" name="do" value="stage-down" disabled={s === open.at(-1)} aria-label="Later in the pipeline" title="Later in the pipeline">↓</button>
+                  <button class="x" name="do" value="stage-del">Delete</button>
                 </>
               )}
             </form>
           ))}
         </div>
         <form method="post" class="inline" style="margin-top:12px">
-          <input name="name" maxlength="40" placeholder="Новый этап, например «Счёт выставлен»" aria-label="Название нового этапа" required />
-          <button class="btn btn-s" name="do" value="stage-add">Добавить этап</button>
+          <input name="name" maxlength="40" placeholder="New stage, e.g. “Invoice sent”" aria-label="New stage name" required />
+          <button class="btn btn-s" name="do" value="stage-add">Add stage</button>
         </form>
       </div>
 
       <div class="card">
-        <h2>Поля сделки</h2>
-        <p class="note">Свои поля в карточке сделки: сайт клиента, ниша, срок запуска. По ним работает поиск.</p>
+        <h2>Deal fields</h2>
+        <p class="note">Your own fields on the deal page: the client's website, niche, launch date. Search covers them.</p>
         <div class="lines">
           {fields.map((x) => (
             <form method="post">
               <span>{x.name} <span class="chip">{fieldLabel[x.kind]}</span>{x.options && <span class="muted"> {x.options}</span>}</span>
               <input type="hidden" name="id" value={x.id} />
-              <button class="x" name="do" value="field-del" onclick="return confirm('Убрать поле из карточек сделок?')">Удалить</button>
+              <button class="x" name="do" value="field-del" onclick="return confirm('Remove the field from deal pages?')">Delete</button>
             </form>
           ))}
-          {fields.length === 0 && <p class="muted">Своих полей пока нет.</p>}
+          {fields.length === 0 && <p class="muted">No custom fields yet.</p>}
         </div>
         <form method="post" class="inline" style="margin-top:12px">
-          <input name="name" maxlength="40" placeholder="Название поля" aria-label="Название поля" required />
-          <select name="kind" aria-label="Тип поля">{FIELD_KINDS.map((k) => <option value={k}>{fieldLabel[k]}</option>)}</select>
-          <input name="options" maxlength="500" placeholder="Для списка: варианты через запятую" aria-label="Варианты списка" />
-          <button class="btn btn-s" name="do" value="field-add">Добавить поле</button>
+          <input name="name" maxlength="40" placeholder="Field name" aria-label="Field name" required />
+          <select name="kind" aria-label="Field type">{FIELD_KINDS.map((k) => <option value={k}>{fieldLabel[k]}</option>)}</select>
+          <input name="options" maxlength="500" placeholder="For a list: options, comma-separated" aria-label="List options" />
+          <button class="btn btn-s" name="do" value="field-add">Add field</button>
         </form>
       </div>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Email <span class="pill" class:list={{ 'pill-on': channels.mail }}>{channels.mail ? 'Подключён' : 'Не подключён'}</span></h2>
+        <h2>Email <span class="pill" class:list={{ 'pill-on': channels.mail }}>{channels.mail ? 'Connected' : 'Not connected'}</span></h2>
         {channels.mail ? (
-          <p class="note">Письма из карточки сделки уходят с ящика {MAIL_USER}. Ответы клиентов CRM забирает из его входящих раз в две минуты и кладёт в ленту сделки; письма от тех, кого нет в контактах, она не читает.</p>
+          <p class="note">Emails from a deal page are sent from {MAIL_USER}. The CRM picks up client replies from its inbox every two minutes and adds them to the deal's feed; it does not read email from people who are not in your contacts.</p>
         ) : (
-          <p class="note">Чтобы писать клиентам из сделки и видеть их ответы в ленте, задайте в переменных окружения MAIL_USER (ваш ящик) и MAIL_PASS. Для Google Workspace это пароль приложения, IMAP в настройках Gmail должен быть включён.</p>
+          <p class="note">To email clients from a deal and see their replies in the feed, set MAIL_USER (your mailbox) and MAIL_PASS in the environment variables. For Google Workspace this is an app password, and IMAP must be on in Gmail settings.</p>
         )}
       </div>
 
       <div class="card">
-        <h2>Telegram <span class="pill" class:list={{ 'pill-on': channels.tg && !!bot }}>{!channels.tg ? 'Не подключён' : bot ? `@${bot}` : 'Токен задан'}</span></h2>
+        <h2>Telegram <span class="pill" class:list={{ 'pill-on': channels.tg && !!bot }}>{!channels.tg ? 'Not connected' : bot ? `@${bot}` : 'Token set'}</span></h2>
         {!channels.tg ? (
-          <p class="note">Создайте бота у @BotFather и задайте его токен в переменной окружения TELEGRAM_BOT_TOKEN. Клиенты пишут боту — сообщения попадают в сделки, вы отвечаете из карточки.</p>
+          <p class="note">Create a bot with @BotFather and put its token in the TELEGRAM_BOT_TOKEN environment variable. Clients message the bot, the messages land in deals, and you reply from the deal page.</p>
         ) : (
           <>
             <form method="post" class="row">
-              <button class="btn btn-s" name="do" value="tg-connect">{bot ? 'Подключить заново' : 'Подключить бота'}</button>
-              <span class="note">Telegram начнёт присылать сообщения бота на этот сайт.</span>
+              <button class="btn btn-s" name="do" value="tg-connect">{bot ? 'Reconnect' : 'Connect bot'}</button>
+              <span class="note">Telegram will start sending the bot's messages to this site.</span>
             </form>
             {bot && (
               <>
-                <label>Ссылка на бота для клиентов: на сайт, в подпись письма<input readonly value={`https://t.me/${bot}`} onfocus="this.select()" /></label>
+                <label>Bot link for clients: for the website or an email signature<input readonly value={`https://t.me/${bot}`} onfocus="this.select()" /></label>
                 {owner ? (
                   <form method="post" class="row">
-                    <span class="note">Уведомления о заявках, сообщениях и задачах приходят в ваш чат с ботом.</span>
-                    <button class="x" name="do" value="tg-owner">Отвязать чат</button>
+                    <span class="note">Alerts about requests, messages and tasks come to your chat with the bot.</span>
+                    <button class="x" name="do" value="tg-owner">Unlink chat</button>
                   </form>
                 ) : (
-                  <label>Откройте эту ссылку в своём Telegram и нажмите «Start» — туда будут приходить уведомления CRM<input readonly value={tgOwnerLink()} onfocus="this.select()" /></label>
+                  <label>Open this link in your Telegram and press “Start” to get CRM alerts there<input readonly value={tgOwnerLink()} onfocus="this.select()" /></label>
                 )}
               </>
             )}
@@ -134,8 +134,8 @@ const owner = store.kv('tg_owner');
       </div>
 
       <div class="card">
-        <h2>Вебхук во внешние сервисы <span class="pill" class:list={{ 'pill-on': channels.hook }}>{channels.hook ? 'Подключён' : 'Не подключён'}</span></h2>
-        <p class="note">CRM отправляет событие при новой заявке, оплате и выигранной сделке: через Make, n8n или Zapier оно приглашает клиента в Kitchen или создаёт счёт. Адрес задаётся в переменной окружения LEAD_WEBHOOK_URL. Вебхук на отдельный этап настраивается в «Автоматизации».</p>
+        <h2>Webhook to other services <span class="pill" class:list={{ 'pill-on': channels.hook }}>{channels.hook ? 'Connected' : 'Not connected'}</span></h2>
+        <p class="note">The CRM sends an event on a new request, a payment and a won deal: through Make, n8n or Zapier it can invite the client to Kitchen or create an invoice. The address is set in the LEAD_WEBHOOK_URL environment variable. A webhook for a single stage is set up under Automation.</p>
       </div>
     </div>
   </div>

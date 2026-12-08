@@ -30,11 +30,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const chat = chatDeal(store, b.chat);
     if (chat) {
       store.identify(chat, lead);
-      store.say(chat, 'chat_in', `Форма в чате · ${lead.name}, ${lead.email}\n${lead.message}`);
+      store.say(chat, 'chat_in', `Form in chat · ${lead.name}, ${lead.email}\n${lead.message}`);
     }
     const id = chat ?? store.addLead({ ...lead, source: b.chat ? 'chat' : 'form' });
     notify({ type: 'lead', id, ...lead });
-    arrived(id, chat ? 'Заявка из чата' : 'Новая заявка с сайта');
+    arrived(id, chat ? 'Request from chat' : 'New request from the website');
     return json(200);
   } catch (err) {
     console.error('[lead] not saved:', String(err), JSON.stringify(lead));

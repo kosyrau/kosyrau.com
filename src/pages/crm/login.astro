@@ -13,19 +13,19 @@ if (Astro.request.method === 'POST') {
     Astro.cookies.delete('crm', { path: '/crm' });
     return Astro.redirect('/crm/login');
   }
-  if (!allow(`login:${Astro.clientAddress}`, 10)) error = 'Слишком много попыток. Попробуйте через час.';
+  if (!allow(`login:${Astro.clientAddress}`, 10)) error = 'Too many attempts. Try again in an hour.';
   else if (same(String(form.get('password') ?? ''), CRM_PASSWORD!)) {
     Astro.cookies.set('crm', issue(CRM_PASSWORD!), { path: '/crm', httpOnly: true, sameSite: 'lax', secure: import.meta.env.PROD, maxAge: 7 * 24 * 3600 });
     return Astro.redirect('/crm/desk');
-  } else error = 'Неверный пароль.';
+  } else error = 'Wrong password.';
 }
 ---
 
-<Crm title="Вход" nav={false}>
+<Crm title="Log in" nav={false}>
   <form method="post" class="card form" style="max-width:380px;margin-inline:auto">
-    <h1 style="font-size:1.5rem">Вход в CRM</h1>
-    <label>Пароль<input type="password" name="password" autocomplete="current-password" required autofocus /></label>
-    <button class="btn" type="submit">Войти</button>
+    <h1 style="font-size:1.5rem">Log in to the CRM</h1>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus /></label>
+    <button class="btn" type="submit">Log in</button>
     {error && <p class="status" data-state="err" role="alert">{error}</p>}
   </form>
 </Crm>
