@@ -103,3 +103,17 @@ const ld = [
     </section>
   </article>
 </Base>
+
+<script>
+  // the contents mark the section being read: the last heading above the upper third of the screen
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc ol a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const mark = () => {
+    const i = heads.findLastIndex((h) => h && h.getBoundingClientRect().top < innerHeight / 3);
+    links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  if (links.length) {
+    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
+</script>
