@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: "What personal data kosyrau.com collects, what it is used for, who receives it and how to have it deleted."
-updated: "Last updated: 7 December 2026"
+updated: "Last updated: 9 December 2026"
 ---
 
 This policy explains what personal data kosyrau.com collects, what it is used for and what you can ask me to do with it.
@@ -17,7 +17,7 @@ Individual Entrepreneur Vitali Kosyrau, registered in Georgia (Batumi), identifi
 - **AI consultant and Lab tools.** The text you type is sent to the AI provider to produce the answer. A conversation with the AI consultant is saved with my client records, together with the page it started on and its language, so that I can read it and follow up; if you send the form in the chat, your name and email address are saved with it. What you type into the Lab tools is not saved on my server.
 - **Correspondence.** If you write to me by email or in a messenger, I keep the messages together with your request.
 - **Technical data.** Your IP address and browser details are processed to deliver the pages, to limit the number of requests and to protect the website. They can appear in the logs of the server and of the network provider.
-- **Your browser's storage.** The website keeps your theme, your motion setting and the state of the AI consultant in your browser. It uses no advertising or analytics cookies and no trackers. The network provider may set a technical cookie that it needs to protect the website.
+- **Your browser's storage.** The website keeps your theme, your motion setting and the state of the AI consultant in your browser. For 90 days it also keeps there the address of the website that sent you and the first page you opened, with the campaign tags of the link if it had them; they are sent only with a request or a chat message, so that I can see where clients find me. It uses no advertising or analytics cookies and no trackers. The network provider may set a technical cookie that it needs to protect the website.
 
 ## 3. What it is used for
 

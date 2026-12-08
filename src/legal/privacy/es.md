@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: "Qué datos personales recoge kosyrau.com, para qué se usan, quién los recibe y cómo pedir que se eliminen."
-updated: "Última actualización: 7 de diciembre de 2026"
+updated: "Última actualización: 9 de diciembre de 2026"
 ---
 
 Esta política explica qué datos personales recoge kosyrau.com, para qué se usan y qué puede pedirme que haga con ellos.
@@ -17,7 +17,7 @@ Empresario individual Vitali Kosyrau, registrado en Georgia (Batumi), número de
 - **Consultor de IA y herramientas del Lab.** El texto que usted escribe se envía al proveedor de IA para generar la respuesta. La conversación con el consultor de IA se guarda con mis registros de clientes, junto con la página en la que empezó y su idioma, para que yo pueda leerla y darle seguimiento; si envía el formulario del chat, su nombre y su correo electrónico se guardan con ella. Lo que escribe en las herramientas del Lab no se guarda en mi servidor.
 - **Correspondencia.** Si me escribe por correo electrónico o por una aplicación de mensajería, conservo los mensajes junto con su solicitud.
 - **Datos técnicos.** Su dirección IP y los datos de su navegador se tratan para servir las páginas, limitar el número de peticiones y proteger el sitio web. Pueden aparecer en los registros del servidor y del proveedor de red.
-- **Almacenamiento de su navegador.** El sitio web guarda en su navegador su tema, su ajuste de animación y el estado del Consultor de IA. No usa cookies publicitarias ni de analítica, ni rastreadores. El proveedor de red puede instalar una cookie técnica que necesita para proteger el sitio web.
+- **Almacenamiento de su navegador.** El sitio web guarda en su navegador su tema, su ajuste de animación y el estado del Consultor de IA. Durante 90 días guarda allí también la dirección del sitio web que le trajo y la primera página que abrió, con las etiquetas de campaña del enlace si las tenía; solo se envían junto con una solicitud o un mensaje en el chat, para que yo sepa dónde me encuentran los clientes. No usa cookies publicitarias ni de analítica, ni rastreadores. El proveedor de red puede instalar una cookie técnica que necesita para proteger el sitio web.
 
 ## 3. Para qué se usan
 

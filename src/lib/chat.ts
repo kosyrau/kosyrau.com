@@ -4,6 +4,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { same } from './auth.ts';
 import { CHAT, type Store } from './db.ts';
+import { firstTouch } from './inbox.ts';
 
 export type Card = { title: string; text: string; price: string; href: string; cta: string };
 export type Slider = { label: string; min: number; max: number; step: number; value: number };
@@ -81,11 +82,11 @@ export function dealOfToken(store: Store, token: unknown) {
 }
 
 /** A visitor's message to the consultant goes to the feed of the dialog's deal; the first one opens the deal, outside the pipeline until the visitor leaves a contact. */
-export function hear(store: Store, m: { token?: unknown; text: string; lang: string; page: string }) {
+export function hear(store: Store, m: { token?: unknown; text: string; lang: string; page: string; first?: unknown }) {
   let id = chatDeal(store, m.token);
   const fresh = !id;
   if (!id) {
-    id = store.addLead({ name: 'Chat visitor', message: m.text, source: 'chat', lang: m.lang, status: CHAT });
+    id = store.addLead({ name: 'Chat visitor', message: m.text, source: 'chat', lang: m.lang, status: CHAT, ...firstTouch(m.first) });
     store.say(id, 'auto', `Conversation with the AI consultant · page ${m.page}`);
   }
   store.say(id, 'chat_in', m.text);

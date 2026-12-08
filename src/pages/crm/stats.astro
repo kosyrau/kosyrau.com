@@ -1,7 +1,7 @@
 ---
 // Analytics for a period: the result, how far deals get in the pipeline, where they wait, where they come from and why they are lost.
 import Crm from '../../layouts/Crm.astro';
-import { store, sourceLabel, usd, since } from '../../lib/crm';
+import { store, sourceLabel, serviceName, usd, since } from '../../lib/crm';
 
 export const prerender = false;
 
@@ -20,6 +20,21 @@ const short = new Intl.NumberFormat('en', { notation: 'compact', maximumFraction
 const span = (d: number) => (d * 24 < 1 ? 'under an hour' : d < 1 ? `${Math.round(d * 24)} h` : `${Math.round(d)} d`);
 // in the pipeline's order, not the database's
 const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage === s.key).map((x) => ({ ...x, name: s.name })));
+// the first reply: the middle one of those answered, and how many of all got one within a day
+const answered = r.replies.filter((d): d is number => d !== null).sort((a, b) => a - b);
+const median = answered.length ? answered[Math.floor((answered.length - 1) / 2)] : null;
+// what the open deals should bring: each stage's money times the share of closed deals from there that were won
+const board = store.stats();
+const names = Object.fromEntries(store.stages().map((s) => [s.key, s.name]));
+const forecast = r.chances.map((c) => ({ ...c, name: names[c.stage], n: board.count[c.stage], sum: board.sum[c.stage], chance: c.closed ? c.won / c.closed : null }));
+const expected = forecast.reduce((a, f) => a + (f.chance ?? 0) * f.sum, 0);
+const most = Math.max(0, ...forecast.map((f) => (f.chance ?? 0) * f.sum));
+const lists = [
+  { title: 'Sources', note: 'How deals in the period came in and what share turned into payment.', rows: r.sources, label: (k: string) => sourceLabel[k] ?? k },
+  { title: 'Channels', note: 'Where the visitor first came from: the site that sent them, or the tags of the link. Requests and chats from the website; deals from before it was tracked show as Not tracked.', rows: r.origins, label: (k: string) => k || 'Not tracked' },
+  { title: 'First pages', note: 'The page of the website the visitor opened first.', rows: r.landings, label: (k: string) => k },
+  { title: 'Services', note: 'The service the request was about.', rows: r.services, label: (k: string) => (k ? serviceName(k) : 'Not chosen') },
+];
 ---
 
 <Crm title="Analytics">
@@ -33,6 +48,9 @@ const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage ==
     <div class="card"><span class="muted">Win rate</span><span class="kpi">{pct(r.kpi.won, closed)}</span><span class="due">Of closed: {closed}</span></div>
     <div class="card"><span class="muted">Average deal</span><span class="kpi">{r.kpi.won ? usd.format(r.kpi.sum / r.kpi.won) : '—'}</span><span class="due">Across won deals</span></div>
     <div class="card"><span class="muted">Sales cycle</span><span class="kpi">{r.kpi.cycle === null ? '—' : span(r.kpi.cycle)}</span><span class="due">From request to win</span></div>
+    <div class="card" title="From a request (form, chat, bot) to the first email or Telegram message sent from the CRM: the middle value">
+      <span class="muted">First reply</span><span class="kpi">{median === null ? '—' : span(median)}</span><span class="due">Within a day: {answered.filter((d) => d <= 1).length} of {r.replies.length}</span>
+    </div>
   </div>
 
   <div class="grid cols-2">
@@ -49,6 +67,20 @@ const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage ==
             </div>
           ))}
         </div>
+      </div>
+      <div class="card">
+        <h2>Forecast</h2>
+        <p class="note">What the open deals should bring: the budget in each stage times the share of closed deals from that stage that were won. Deals without a budget add nothing.</p>
+        <div class="bars">
+          {forecast.map((f) => (
+            <div class="bar wide" title={`${f.name}: ${f.n} open, ${usd.format(f.sum)}; of ${f.closed} closed deals that got this far, ${f.won} won`}>
+              <span>{f.name}</span>
+              <i style={width((f.chance ?? 0) * f.sum, most)}></i>
+              <span>{usd.format(f.sum)} × {f.chance === null ? '—' : pct(f.won, f.closed)} = {usd.format((f.chance ?? 0) * f.sum)}</span>
+            </div>
+          ))}
+        </div>
+        <p class="note" style="margin-top:12px">Expected: <b>{usd.format(expected)}</b> of {usd.format(forecast.reduce((a, f) => a + f.sum, 0))} open. A stage with no closed deals yet has no chance to go by.</p>
       </div>
       <div class="card">
         <h2>Time in each stage</h2>
@@ -77,6 +109,22 @@ const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage ==
           ))}
         </div>
       </div>
+      {lists.slice(3).map((l) => (
+        <div class="card">
+          <h2>{l.title}</h2>
+          <p class="note">{l.note}</p>
+          {l.rows.length === 0 && <p class="muted">No data yet.</p>}
+          <div class="bars">
+            {l.rows.map((x) => (
+              <div class="bar wide" title={`${l.label(x.key)}: ${x.n} deals, ${x.won} won, ${usd.format(x.sum)}`}>
+                <span>{l.label(x.key)}</span>
+                <i style={width(x.n, r.kpi.created)}></i>
+                <span>{x.n} · won {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
 
     <div class="grid">
@@ -96,20 +144,22 @@ const waits = store.stages().flatMap((s) => r.stageDays.filter((x) => x.stage ==
           </div>
         )}
       </div>
-      <div class="card">
-        <h2>Sources</h2>
-        <p class="note">Where deals in the period came from and what share turned into payment.</p>
-        {r.sources.length === 0 && <p class="muted">No data yet.</p>}
-        <div class="bars">
-          {r.sources.map((x) => (
-            <div class="bar wide" title={`${sourceLabel[x.source] ?? x.source}: ${x.n} deals, ${x.won} won, ${usd.format(x.sum)}`}>
-              <span>{sourceLabel[x.source] ?? x.source}</span>
-              <i style={width(x.n, r.kpi.created)}></i>
-              <span>{x.n} · won {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
-            </div>
-          ))}
+      {lists.slice(0, 3).map((l) => (
+        <div class="card">
+          <h2>{l.title}</h2>
+          <p class="note">{l.note}</p>
+          {l.rows.length === 0 && <p class="muted">No data yet.</p>}
+          <div class="bars">
+            {l.rows.map((x) => (
+              <div class="bar wide" title={`${l.label(x.key)}: ${x.n} deals, ${x.won} won, ${usd.format(x.sum)}`}>
+                <span>{l.label(x.key)}</span>
+                <i style={width(x.n, r.kpi.created)}></i>
+                <span>{x.n} · won {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   </div>
 </Crm>

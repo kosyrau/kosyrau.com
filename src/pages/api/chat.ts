@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!allow(`chat:${clientAddress}`, 40)) return json(429, { error: 'rate_limited' });
 
   const body = await readJson(request, 80_000);
-  const { mode, lang, messages: raw, chat, page } = body ?? {};
+  const { mode, lang, messages: raw, chat, page, first } = body ?? {};
   if (!isMode(mode) || !isLang(lang) || !Array.isArray(raw)) return json(400, { error: 'bad_request' });
 
   // the consultant runs on the owner's settings; switched off in the CRM, it does not answer
@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       // a new deal with every message would flood the board: past a few new dialogs an hour from one address
       // the visitor is still answered, the dialog is just not kept
       if (chatDeal(store, chat) || allow(`chat-new:${clientAddress}`, 6)) {
-        deal = hear(store, { token: chat, text: asked.content as string, lang, page: /^\/[\w\-./]*$/.test(str(page, 200)) ? str(page, 200) : '/' });
+        deal = hear(store, { token: chat, text: asked.content as string, lang, page: /^\/[\w\-./]*$/.test(str(page, 200)) ? str(page, 200) : '/', first });
         if (deal.fresh) arrived(deal.id, 'New chat conversation');
       }
     } catch (err) {

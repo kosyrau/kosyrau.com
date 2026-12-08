@@ -239,7 +239,7 @@ class AiBox extends HTMLElement {
           let ok = false;
           try {
             // "new": the dialog has no deal (the CRM did not save it), the request still says it came from the chat
-            const body = { ...Object.fromEntries(new FormData(lead)), lang, chat: deal ?? 'new' };
+            const body = { ...Object.fromEntries(new FormData(lead)), lang, chat: deal ?? 'new', first: localStorage.getItem('first') };
             ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok;
           } catch {}
           if (!ok) {
@@ -409,7 +409,7 @@ class AiBox extends HTMLElement {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ mode, lang, chat: deal, page: location.pathname, messages: history.map((m) => ({ role: m.role, content: [m.content, m.ctx].filter(Boolean).join('\n') })) }),
+          body: JSON.stringify({ mode, lang, chat: deal, page: location.pathname, first: deal ? undefined : localStorage.getItem('first'), messages: history.map((m) => ({ role: m.role, content: [m.content, m.ctx].filter(Boolean).join('\n') })) }),
           signal: stop.signal,
         });
         if (!res.ok || !res.body) throw new Error(res.status === 429 ? 'limit' : res.status === 503 ? 'offline' : 'failed');

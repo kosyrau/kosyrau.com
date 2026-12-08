@@ -203,7 +203,8 @@ const links = [
   .bar[data-status='lost'] i { background: var(--err); }
   .bar > :last-child { text-align: right; color: var(--muted); font: 500 0.75rem/1.2 var(--mono); }
   .bar.wide { grid-template-columns: 150px minmax(0, 1fr) 230px; }
-  @media (max-width: 560px) { .bar { grid-template-columns: 90px minmax(0, 1fr); } .bar > :last-child { grid-column: 1 / -1; text-align: left; } }
+  .bar > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 560px) { .bar, .bar.wide { grid-template-columns: 90px minmax(0, 1fr); } .bar > :last-child { grid-column: 1 / -1; text-align: left; } }
   .cols-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; height: 180px; }
   .cols-chart > div { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; font: 500 0.6875rem/1.2 var(--mono); color: var(--muted); }
   .cols-chart b { padding-bottom: 4px; }

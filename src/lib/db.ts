@@ -18,6 +18,8 @@ export type Stage = { key: string; name: string; pos: number };
 export type Lead = {
   id: number; client_id: number; created_at: string; updated_at: string; closed_at: string | null;
   source: string; service: string; lang: string; message: string;
+  /** where the visitor first came from ("google.com", "linkedin · launch", "direct") and the first page they opened; '' when not known */
+  origin: string; landing: string;
   status: string; amount: number; tags: string; lost_reason: string;
   /** custom field values as JSON: { [field id]: value } */
   extra: string;
@@ -127,6 +129,9 @@ const MIGRATIONS = [
    UPDATE stage_log SET stage = '${CHAT}' WHERE left_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}');
    UPDATE tasks SET done_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE done_at IS NULL AND lead_id IN (SELECT id FROM leads WHERE status = '${CHAT}')
      AND text IN (SELECT arg FROM rules WHERE action = 'task')`,
+  // 5: where a deal's visitor came from
+  `ALTER TABLE leads ADD COLUMN origin TEXT NOT NULL DEFAULT '';
+   ALTER TABLE leads ADD COLUMN landing TEXT NOT NULL DEFAULT ''`,
 ];
 
 export function createStore(path: string) {
@@ -193,14 +198,14 @@ export function createStore(path: string) {
 
   return {
     /** A request from the site, a PayPal payment, a Telegram chat or a manual entry. One contact per email; without an email it is always a new contact. */
-    addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string }) {
+    addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string; origin?: string; landing?: string }) {
       const at = now();
       const list = stages();
       const status = input.status === CHAT || list.some((s) => s.key === input.status) ? input.status! : list[0].key;
       const client = contact(input, at);
       const { id } = one<{ id: number }>(
-        `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-        client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0,
+        `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount, origin, landing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+        client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0, input.origin ?? '', input.landing ?? '',
       )!;
       run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
       log(id, 'created', input.source);
@@ -254,6 +259,39 @@ export function createStore(path: string) {
       // a chat with a contact is a request: it joins the pipeline at the first stage, and that stage's rules take it from there
       if (was.status === CHAT) move(id, stages()[0].key);
     },
+    /**
+     * One person, two contacts (they wrote to the bot and by email): `drop`'s deals move to `keep`, which takes the email,
+     * Telegram, phone and company it lacks, and `drop` is removed. false when they are the same or one is gone.
+     */
+    mergeClients(keep: number, drop: number) {
+      const get = (id: number) => one<{ name: string; email: string | null; tg: string | null; phone: string; company: string; created_at: string }>(`SELECT * FROM clients WHERE id = ?`, id);
+      const [a, b] = [get(keep), get(drop)];
+      if (keep === drop || !a || !b) return false;
+      db.exec('BEGIN');
+      try {
+        // email and Telegram are unique: the dropped contact lets go of them first
+        run(`UPDATE clients SET email = NULL, tg = NULL WHERE id = ?`, drop);
+        run(
+          `UPDATE clients SET email = CASE WHEN email IS NULL OR email LIKE '%.invalid' THEN COALESCE(?, email) ELSE email END, tg = COALESCE(tg, ?),
+             phone = CASE WHEN phone = '' THEN ? ELSE phone END, company = CASE WHEN company = '' THEN ? ELSE company END, created_at = MIN(created_at, ?) WHERE id = ?`,
+          b.email, b.tg, b.phone, b.company, b.created_at, keep,
+        );
+        const moved = all<{ id: number }>(`UPDATE leads SET client_id = ? WHERE client_id = ? RETURNING id`, keep, drop);
+        run(`DELETE FROM clients WHERE id = ?`, drop);
+        for (const l of moved) log(l.id, 'auto', `Contacts merged: ${b.name}${b.email ? ` (${b.email})` : ''} and ${a.name} are one contact now`);
+        db.exec('COMMIT');
+        return true;
+      } catch (err) {
+        db.exec('ROLLBACK');
+        throw err;
+      }
+    },
+    /** contacts with the same name as this one: likely the same person who wrote through another channel */
+    namesakes: (client: number) =>
+      all<{ id: number; name: string; email: string | null; tg: string | null }>(
+        `SELECT id, name, email, tg FROM clients WHERE id != ?1 AND lower(trim(name)) = (SELECT lower(trim(name)) FROM clients WHERE id = ?1) ORDER BY id LIMIT 5`,
+        client,
+      ),
     deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
     /** the deal was opened: the client's message is read */
     seen: (id: number) => void run(`UPDATE leads SET unread = 0 WHERE id = ?`, id),
@@ -404,6 +442,13 @@ export function createStore(path: string) {
          ) GROUP BY top`,
         since,
       );
+      /** deals created in the period, grouped by one of their columns: how many, how many won, for how much */
+      const by = (column: 'source' | 'origin' | 'landing' | 'service') =>
+        all<{ key: string; n: number; won: number; sum: number }>(
+          `SELECT ${column} AS key, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum
+           FROM leads WHERE created_at >= ? AND status != '${CHAT}' GROUP BY ${column} ORDER BY n DESC, key LIMIT 12`,
+          since,
+        );
       return {
         kpi: one<{ created: number; won: number; lost: number; sum: number; cycle: number | null }>(
           `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1 AND status != '${CHAT}') AS created,
@@ -420,10 +465,33 @@ export function createStore(path: string) {
           `SELECT stage, AVG(julianday(COALESCE(left_at, ?)) - julianday(at)) AS days FROM stage_log WHERE at >= ? AND stage NOT IN ('won', 'lost') GROUP BY stage`,
           now(), since,
         ),
-        sources: all<{ source: string; n: number; won: number; sum: number }>(
-          `SELECT source, COUNT(*) AS n, SUM(status = 'won') AS won, COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum FROM leads WHERE created_at >= ? AND status != '${CHAT}' GROUP BY source ORDER BY n DESC`,
+        sources: by('source'),
+        origins: by('origin'),
+        landings: by('landing').filter((x) => x.key),
+        services: by('service'),
+        /**
+         * Days from a request to the first email or Telegram message sent from the CRM, for the requests the client started
+         * (the form, the chat, the bot) in the period; null while unanswered.
+         */
+        replies: all<{ days: number | null }>(
+          `SELECT julianday((SELECT MIN(at) FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_out', 'tg_out'))) - julianday(l.created_at) AS days
+           FROM leads l WHERE l.created_at >= ? AND l.status != '${CHAT}' AND l.source IN ('form', 'chat', 'telegram')`,
           since,
-        ),
+        ).map((r) => r.days),
+        /**
+         * Of the closed deals that got as far as each open stage, how many were won: the chance of a deal there now.
+         * All time, whatever the period: it takes every closed deal there is.
+         */
+        chances: (() => {
+          const closed = all<{ top: number; won: number }>(
+            `SELECT MAX(s.pos) AS top, l.status = 'won' AS won FROM stage_log g JOIN stages s ON s.key = g.stage JOIN leads l ON l.id = g.lead_id
+             WHERE l.status IN ('won', 'lost') AND g.stage != 'lost' GROUP BY l.id HAVING MIN(s.pos) < 1000`, // a payment that came in won never was in the pipeline
+          );
+          return stages().filter((s) => !isClosed(s.key)).map((s) => {
+            const passed = closed.filter((c) => c.top >= s.pos);
+            return { stage: s.key, closed: passed.length, won: passed.filter((c) => c.won).length };
+          });
+        })(),
         lost: all<{ reason: string; n: number }>(`SELECT lost_reason AS reason, COUNT(*) AS n FROM leads WHERE status = 'lost' AND closed_at >= ? GROUP BY reason ORDER BY n DESC`, since),
         /** the last twelve months that had a win, whatever the period */
         months: all<{ month: string; n: number; sum: number }>(`SELECT substr(closed_at, 1, 7) AS month, COUNT(*) AS n, SUM(amount) AS sum FROM leads WHERE status = 'won' GROUP BY month ORDER BY month DESC LIMIT 12`),
