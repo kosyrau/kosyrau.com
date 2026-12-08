@@ -1,7 +1,6 @@
 ---
 // The head of an inner page: its title and lead, with a print beside them when the page has one.
 import Art from './Art.astro';
-import Words from './Words.astro';
 
 interface Props {
   title: string;
@@ -18,7 +17,7 @@ const { title, sub, art, alt } = Astro.props;
   <div class="wrap page-hero-in">
     <div class="head">
       <slot name="before" />
-      <h1><Words text={title} /></h1>
+      <h1>{title}</h1>
       {sub && <p>{sub}</p>}
       <slot />
     </div>
