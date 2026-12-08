@@ -4,7 +4,6 @@ import Art from '../../components/Art.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
-import Close from '../../components/Close.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -169,7 +168,6 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
     </section>
   )}
 
-  <Close lang={lang} />
 </Base>
 
 <script>
@@ -311,7 +309,6 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   .plate > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 16px; padding-block: 10px; border-bottom: 1px solid var(--line-2); }
   .plate dt { color: var(--muted); }
   .plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; }
-  .plate a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   @media (max-width: 420px) { .plate > div { grid-template-columns: 1fr; } }
   @media (min-width: 900px) {
     .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }

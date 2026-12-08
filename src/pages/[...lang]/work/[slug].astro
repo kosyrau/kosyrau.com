@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import Close from '../../../components/Close.astro';
 import { locales, langFrom, useT, href } from '../../../i18n';
 import { projects, shot } from '../../../data/projects';
 import { getCollection } from 'astro:content';
@@ -144,5 +143,4 @@ const next = cases[(at + 1) % cases.length];
       </div>
     </div>
   </section>
-  <Close lang={lang} />
 </Base>

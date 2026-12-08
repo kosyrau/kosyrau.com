@@ -74,8 +74,6 @@
     "labCta": "Lab öffnen",
     "testimonialsTitle": "Kundenstimmen",
     "testimonialsGoogle": "5 Rezensionen bei Google",
-    "closeLine": "Less manual work. More intelligent business.",
-    "closeSub": "Sagen Sie mir, welcher Prozess die meisten Stunden frisst. Ich zeige Ihnen, wo sich Automatisierung rechnet. Und wo nicht.",
     "eyebrow": "Vitali Kosyrau – KI-Systemarchitekt & Entwickler",
     "eraLines": [
       "Dampf nahm uns das Schleppen ab.",
@@ -608,11 +606,11 @@
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
     "portal": "Kundenportal",
-    "trademarks": "Produktnamen und Logos sind Marken ihrer jeweiligen Inhaber.",
     "tagline": "Less manual work. More intelligent business.",
-    "art": "Die Stiche sind neu: von KI im Stil der 1850er-Jahre gezeichnet, dann von Hand in Bewegung gesetzt.",
     "terms": "Bedingungen",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "ask": "Die KI nach kosyrau.com fragen",
+    "prompt": "Was bietet kosyrau.com? Fasse die KI- und Automatisierungsleistungen von Vitali Kosyrau, die Preise und Fallstudien zusammen und sag, wann sich eine Zusammenarbeit lohnt."
   },
   "notFound": {
     "h1": "Hier fehlt die Brücke",
