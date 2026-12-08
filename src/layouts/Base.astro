@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import ThemeBoot from '../components/ThemeBoot.astro';
 import '../styles/art.css';
@@ -73,12 +74,13 @@ const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact
 // the footer: the slogan's second sentence goes in the second, paler line
 const slogan = t.footer.tagline.split(/(?<=[.!?])\s+/);
 const page = Object.fromEntries(links.map((l, i) => [(['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const)[i], l]));
-// four columns; Work shows five cases and the way to all of them; the current page is marked
+// four columns; Work and Blog show five (the latest articles) and the way to all of them; the current page is marked
+const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
 const columns = [
   { ...page.services, title: t.nav.services, links: services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })) },
   { ...page.work, title: t.nav.work, more: `${t.work.all} · ${projects.length}`, links: projects.filter((p) => p.featured && p.detailed).slice(0, 5).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
   { ...page.lab, title: t.nav.lab, links: [['roi', t.lab.roi.title], ['leaks', t.lab.leaks.name], ...Object.entries(t.lab.tools).map(([id, x]) => [id, x.name])].map(([id, label]) => ({ label, url: `${page.lab.url}#${id}` })) },
-  { title: site.domain, url: href(lang), links: [...(['about', 'products', 'blog', 'contact'] as const).map((k) => page[k]), ...(site.portalUrl ? [{ label: t.footer.portal, url: site.portalUrl }] : [])] },
+  { ...page.blog, title: t.nav.blog, more: `${t.work.all} · ${posts.length}`, links: posts.slice(0, 5).map((p) => ({ label: p.data.title, url: `${page.blog.url}/${p.id.split('/')[0]}` })) },
 ].map((c) => ({ ...c, here: Astro.url.pathname.replace(/\/$/, '') }));
 // "ask an assistant about this site": each opens with the question already typed in
 const ask = encodeURIComponent(t.footer.prompt);

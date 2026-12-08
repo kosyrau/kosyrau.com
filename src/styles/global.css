@@ -407,7 +407,7 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 .foot-line span { display: block; color: color-mix(in srgb, var(--text) 50%, transparent); }
 @media (max-width: 600px) { .foot-cta { display: grid; width: 100%; } }
 @media (min-width: 1000px) { .foot-top { grid-template-columns: auto minmax(0, 1fr) auto; } .foot-cta { display: grid; } }
-.foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(20px, 2.4vw, 32px); }
+.foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 36px clamp(20px, 2.4vw, 32px); }
 .foot nav { display: grid; gap: 16px; align-content: start; }
 .foot ul { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .foot a { color: var(--text); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; padding-bottom: 2px; transition: color 0.15s, background-size 0.35s var(--out); }
