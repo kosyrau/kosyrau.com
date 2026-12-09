@@ -3,18 +3,21 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { langPaths, langFrom, useT } from '../../i18n';
 import { site, bookingUrl } from '../../data/site';
+import { packages } from '../../data/services';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const c = t.contact;
+// a "Request this sprint" button names its sprint (?sprint=<id>): the message starts with the sprint's name
+const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x.id].name]));
 ---
 
 <Base lang={lang} path="/contact" title={c.h1} description={c.sub}>
   <PageHero title={c.h1} sub={c.sub} art="telegraph" />
   <section>
     <div class="wrap grid cols-2">
-      <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed}>
+      <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed} data-sprints={JSON.stringify(sprints)}>
         <label>{c.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
         <label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
         <label>{c.company} ({c.optional})<input name="company" autocomplete="organization" maxlength="200" /></label>
@@ -65,7 +68,12 @@ const c = t.contact;
   const status = form.querySelector<HTMLElement>('.status')!;
   const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   // "Request a quote" and the calculator pass the service along
-  (form.elements.namedItem('service') as HTMLInputElement).value = new URLSearchParams(location.search).get('service') ?? '';
+  const asked = new URLSearchParams(location.search);
+  (form.elements.namedItem('service') as HTMLInputElement).value = asked.get('service') ?? '';
+  // the chosen ready-made sprint goes into the message, so the request says which one (the visitor can edit it)
+  const sprint = (JSON.parse(form.dataset.sprints!) as Record<string, string>)[asked.get('sprint') ?? ''];
+  const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+  if (sprint && !message.value) message.value = `${sprint}\n`;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

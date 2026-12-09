@@ -26,7 +26,7 @@ const shown = ids ? packages.filter((x) => ids.includes(x.id)) : packages;
         <ul class="ticks">{it.needs.map((n) => <li>{n}</li>)}</ul>
         <p class="note">{p.test}</p>
         <p>{it.test}</p>
-        <a class="btn btn-ghost" href={href(lang, '/contact') + '?service=automation'}>{p.cta}</a>
+        <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=automation&sprint=${x.id}`}>{p.cta}</a>
       </article>
     );
   })}
