@@ -178,7 +178,7 @@ export function consultantPrompt(s: Settings, knowledge: string, style: string, 
 
 The chat can show more than text. Your tools put ready-made blocks under your message; their content comes from the site's data, you only choose what to show:
 ${on.map((x) => `- ${x.tool}: ${s.widgets[x.id].when}`).join('\n')}${tools.includes('show_calculator') || tools.includes('show_checklist') ? '\nWhen the visitor sends a result from the calculator or the checklist, it arrives as their message: answer it and offer the next step.' : ''}
-Call the tools you need first, all in one step, then write your answer. A tool result only confirms that the block is on screen. In earlier turns a line in square brackets, such as "[cards shown: ...]", records a block that was shown; never write such a line yourself.`
+Write your whole answer first, then call the tools you need, all in one step, at the end of your message: the visitor reads your words while the blocks are put under them. Do not write anything after a tool call. A tool result only confirms that the block is on screen. In earlier turns a line in square brackets, such as "[cards shown: ...]", records a block that was shown; never write such a line yourself.`
     : '';
   return `${s.role}
 

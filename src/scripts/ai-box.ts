@@ -9,6 +9,53 @@ type Ev = { t: 'text'; v: string } | { t: 'tool'; name: string; input: unknown; 
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', textContent = '') => Object.assign(document.createElement(tag), { className, textContent });
 
+const still = () => document.documentElement.hasAttribute('data-still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Words of an answer as they stream in: the model sends them in bursts, the bubble shows them at an even pace, each piece fading in.
+ * The pace follows the backlog (it never lags a fast answer by more than a few frames); with reduced motion or a hidden tab the text
+ * goes in as it comes. `end()` resolves once the last word is on screen; `flush()` puts the rest at once.
+ */
+function typer(node: HTMLElement, moved: () => void) {
+  let queue = '';
+  let frame = 0;
+  let ended: (() => void) | undefined;
+  const settle = () => !queue && !frame && ended?.();
+  const flush = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (queue) node.append(queue);
+    queue = '';
+    moved();
+    settle();
+  };
+  const tick = () => {
+    frame = 0;
+    if (!queue) return void settle();
+    // about 6 frames to catch up, never slower than ~60 characters a second; cut at the end of a word
+    let n = Math.max(1, Math.ceil(queue.length / 6));
+    const space = queue.slice(n).search(/\s/);
+    n = space < 0 ? (queue.length - n < 12 ? queue.length : n) : n + space + 1;
+    node.append(Object.assign(document.createElement('span'), { className: 'ai-w', textContent: queue.slice(0, n) }));
+    queue = queue.slice(n);
+    moved();
+    frame = requestAnimationFrame(tick);
+  };
+  return {
+    push(text: string) {
+      queue += text;
+      if (still() || document.hidden) return flush();
+      frame ||= requestAnimationFrame(tick);
+    },
+    flush,
+    end: () => new Promise<void>((done) => {
+      ended = done;
+      if (document.hidden) flush(); // no frames in a hidden tab
+      else settle();
+    }),
+  };
+}
+
 class AiBox extends HTMLElement {
   connectedCallback() {
     const log = this.querySelector<HTMLElement>('.ai-log')!;
@@ -135,7 +182,7 @@ class AiBox extends HTMLElement {
     let calNo = 0;
 
     /** A block of an answer, under its text. `of` is the answer it belongs to: a form that was sent leaves it. */
-    const show = (b: Block, of: Msg) => {
+    const show = (b: Block, of: Msg, at = -1) => {
       let node: HTMLElement;
       if (b.type === 'cards') {
         const list = el('div', 'ai-cards');
@@ -152,8 +199,7 @@ class AiBox extends HTMLElement {
           const btn = Object.assign(el('button', 'ai-slide-go'), { type: 'button' });
           btn.setAttribute('aria-label', (to < 0 ? this.dataset.cardsPrev : this.dataset.cardsNext) ?? '');
           btn.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${to < 0 ? 'M12 4.5 6.5 10l5.5 5.5' : 'M8 4.5l5.5 5.5L8 15.5'}"/></svg>`;
-          const still = document.documentElement.hasAttribute('data-still');
-          btn.addEventListener('click', () => list.scrollBy({ left: to * list.firstElementChild!.clientWidth, behavior: still ? 'instant' : 'smooth' }));
+          btn.addEventListener('click', () => list.scrollBy({ left: to * list.firstElementChild!.clientWidth, behavior: still() ? 'instant' : 'smooth' }));
           return btn;
         });
         const ends = () => {
@@ -290,6 +336,8 @@ class AiBox extends HTMLElement {
           save();
         });
       }
+      // a block of the answer being given rises in after its words, one after another (at: its place among them)
+      if (at >= 0) node.classList.add('ai-in'), node.style.setProperty('--i', String(at));
       log.append(node);
       down();
     };
@@ -342,8 +390,11 @@ class AiBox extends HTMLElement {
     let busy = false;
     let stop: AbortController | undefined;
     let turn = 0; // a new conversation leaves the answer still coming behind
+    let typing: ReturnType<typeof typer> | undefined;
     const setBusy = (on: boolean) => {
       busy = on;
+      // a screen reader hears the answer once it is whole, not piece by piece
+      log.setAttribute('aria-busy', String(on));
       if (!on) (anchor = Infinity), (put = -1), (mark = null);
       if (!stoppable) return void (submit.disabled = on);
       submit.toggleAttribute('data-busy', on);
@@ -402,6 +453,7 @@ class AiBox extends HTMLElement {
 
     this.addEventListener('reset', () => {
       turn++;
+      typing?.flush();
       stop?.abort();
       setBusy(false);
       history = [];
@@ -440,6 +492,9 @@ class AiBox extends HTMLElement {
       let full = '';
       let gap = false; // a block came since the last word: the next words start a new line
       const answer: Msg = { role: 'assistant', content: '' };
+      // the words come first: blocks wait until the whole answer is on screen, whichever the model sent first
+      const held: Block[] = [];
+      typing = typer(bubble, down);
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
@@ -464,24 +519,25 @@ class AiBox extends HTMLElement {
             if (ev.t === 'chat') {
               sessionStorage.setItem(`${key}:deal`, (deal = ev.id));
             } else if (ev.t === 'block') {
-              // blocks stand under the answer's text, whichever comes first
               (answer.blocks ??= []).push(ev.v);
-              show(ev.v, answer);
+              held.push(ev.v);
               gap = true;
             } else if (ev.t === 'text') {
               bubble.querySelector('.think')?.remove();
               const v = (gap && full ? '\n' : '') + ev.v;
               gap = false;
               full += v;
-              bubble.textContent += v;
+              typing.push(v);
             } else {
               // show the agent's tool call, then continue the answer in a fresh bubble
+              typing.flush();
               bubble.querySelector('.think')?.remove();
               bubble.classList.remove('ai-typing');
               if (!bubble.textContent) bubble.remove();
               else full += '\n';
               add('ai-tool', `${this.dataset.tool} · ${ev.name}(${JSON.stringify(ev.input)}) → ${JSON.stringify(ev.result)}`);
               bubble = wait();
+              typing = typer(bubble, down);
             }
             down();
           }
@@ -489,6 +545,7 @@ class AiBox extends HTMLElement {
         if (!full && !answer.blocks) throw new Error('failed');
       } catch (err) {
         if (gen !== turn) return; // a new conversation began meanwhile: this one is gone
+        typing.flush(); // stopped or broken: what came is on screen at once
         const stopped = (err as Error).name === 'AbortError';
         if (!stopped || (!full && !answer.blocks)) {
           history.splice(history.indexOf(asked), 1); // the question got no answer — do not resend it as context next time
@@ -522,8 +579,11 @@ class AiBox extends HTMLElement {
           return;
         }
       }
-      // an answer, or as much of it as came before it was stopped
+      // an answer, or as much of it as came before it was stopped: its last words, then its blocks
       bubble.querySelector('.think')?.remove();
+      await typing.end();
+      if (gen !== turn) return;
+      held.forEach((b, i) => show(b, answer, i));
       answer.content = full;
       answer.ctx = answer.blocks?.map((b) => b.note).filter(Boolean).join('\n');
       history.push(answer);

@@ -364,6 +364,11 @@ ai-box { display: grid; gap: 12px; }
 .ai-err { color: var(--err); }
 .ai-typing::after { content: '▍'; animation: blink 1s steps(2) infinite; }
 .ai-typing:has(.think)::after { content: none; }
+/* an answer streams in: each piece fades up as it lands; its blocks rise in after its last word, one after another (ai-box.ts) */
+.ai-w { animation: ai-w 0.4s ease-out both; }
+@keyframes ai-w { from { opacity: 0; } }
+.ai-in { animation: ai-in 0.45s calc(0.1s + var(--i, 0) * 0.09s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes ai-in { from { opacity: 0; translate: 0 8px; } }
 /* "thinking": a dot matrix that ripples from the centre, and a label with a light sweep */
 .think { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
 .think-dots { display: grid; grid-template-columns: repeat(5, 3px); gap: 2px; }
@@ -469,7 +474,7 @@ body:has(.cc-bar:not([hidden])) footer { padding-bottom: 88px; }
 .cc { width: min(780px, calc(100vw - 48px)); height: min(820px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
-:root:not([data-theme='dark']) .cc { background: #fff; } /* by day the window is white paper; the page keeps its cream around it */
+:root:not([data-theme='dark']) :is(.cc, .cc-bar-field, .cc-bar-q button) { background: #fff; } /* by day the window, its bar and the bar's questions are white paper; the page keeps its cream around them */
 :root:not([data-theme='dark']) .cc > * { --bg: #fff; --surface: color-mix(in srgb, var(--ink) 6%, #fff); --surface-2: color-mix(in srgb, var(--ink) 11%, #fff); --accent-ink: #fff; }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
 .cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
