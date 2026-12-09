@@ -74,7 +74,7 @@ Les e-mails d'accueil transforment un contrat signé en séquence : un message 
 
 La saisie des données de documents est le premier point de la liste où les règles seules ne suffisent pas et où il faut de l'IA. Un modèle lit le PDF ou le scan, remplit les champs et signale ceux dont il n'est pas sûr pour qu'une personne les vérifie. Elle est neuvième parce qu'elle demande le plus d'effort, pas parce qu'elle fait gagner le moins. Dans une entreprise qui vit de la paperasse, elle peut mériter la première place.
 
-Je dirige un centre de certification, BelCert, où la préparation des documents est automatisée avec l'IA, et je m'en sers moi-même. La méthode est décrite dans [le traitement de documents par IA](/fr/blog/ai-document-processing).
+Je dirige un centre de certification, Belcert BY, où la préparation des documents est automatisée avec l'IA, et je m'en sers moi-même. La méthode est décrite dans [le traitement de documents par IA](/fr/blog/ai-document-processing).
 
 ## L'attention : tri de la boîte de réception, comptes rendus d'appels et rapports hebdomadaires
 

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import { locales, langFrom, useT, href } from '../../../i18n';
+import { locales, langFrom, useT, href, priceOf } from '../../../i18n';
 import { projects, shot } from '../../../data/projects';
 import { getCollection } from 'astro:content';
 import { services } from '../../../data/services';
@@ -17,7 +17,7 @@ export const getStaticPaths = () =>
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const p = projects.find((x) => x.slug === Astro.params.slug)!;
-const text = (t.projects as Record<string, { d: string; scope?: string; market?: string }>)[p.slug];
+const text = (t.projects as Record<string, { d: string; scope?: string; market?: string; period?: string; results?: { v: string; l: string }[]; story?: string[] }>)[p.slug];
 const img = shot(p.slug);
 const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.links ?? [])];
 const host = p.url && new URL(p.url).host.replace(/^www\./, '');
@@ -61,17 +61,26 @@ const next = cases[(at + 1) % cases.length];
   </section>
   <section>
     <div class="wrap">
+      {text.results && (
+        <div class="case-results">
+          <p class="eyebrow">{t.work.results}</p>
+          <ul class="facts">{text.results.map((r) => <li><b class="price">{r.v}</b>{r.l}</li>)}</ul>
+        </div>
+      )}
       <div class="case-facts">
         {text.scope && (
           <div class="head">
             <p class="eyebrow">{t.work.did}</p>
             <p class="case-did">{text.scope}</p>
+            {text.story?.map((x) => <p>{x}</p>)}
           </div>
         )}
         <dl class="meta">
           <dt>{t.work.category}</dt><dd><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></dd>
           <dt>{t.work.direction}</dt><dd>{t.pillars[p.pillar].name}</dd>
           {text.market && <><dt>{t.work.market}</dt><dd>{text.market}</dd></>}
+          {text.period && <><dt>{t.work.period}</dt><dd>{text.period}</dd></>}
+          {p.stack && <><dt>{t.work.stack}</dt><dd>{p.stack.join(' · ')}</dd></>}
           {p.status && <><dt>{t.work.status}</dt><dd><span class:list={['case-status', p.status]}>{t.work.statuses[p.status]}</span></dd></>}
           {links.length > 0 && <><dt>{t.work.links}</dt><dd class="case-links">{links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.url === p.url ? host : l.label} ↗</a>)}</dd></>}
         </dl>
@@ -89,7 +98,7 @@ const next = cases[(at + 1) % cases.length];
           <p class="eyebrow">{t.pillars[p.pillar].name}</p>
           <h3>{svcText.name}</h3>
           <p>{svcText.d}</p>
-          <p class="price">{svc.from && <small>{t.services.from} </small>}${svc.price.toLocaleString('en-US')}</p>
+          <p class="price">{priceOf(lang, svc)}</p>
           <p class="tag">{t.services.duration}: {svcText.duration}</p>
           <a class="btn btn-ghost" href={href(lang, `/services#${svcId}`)}>{t.work.service}</a>
         </div>

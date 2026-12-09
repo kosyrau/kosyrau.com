@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import AiBox from '../../components/AiBox.astro';
-import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
 import { services } from '../../data/services';
 import { leakHours } from '../../lib/roi';
 import '../../styles/lab.css';
@@ -137,7 +137,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
             {fits.map((s) => (
               <div class="lab-fit" data-fit={s.id} hidden>
                 <span class="lab-k">{lk.fit}</span>
-                <b>{t.services.items[s.id].name} <small>{s.from && `${t.services.from} `}{money(lang, s.price)}</small></b>
+                <b>{t.services.items[s.id].name} <small>{priceOf(lang, s)}</small></b>
                 <p>{lk.why[s.id as keyof typeof lk.why]}</p>
                 <a class="btn" href={`${contact}?service=${s.id}`}>{lk.cta}</a>
               </div>

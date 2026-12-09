@@ -83,7 +83,7 @@ Los datos limpios salen a través de una API, que es una puerta que un programa 
 
 Tres detalles separan un sistema que se puede auditar de uno que no. Cada registro conserva un enlace al archivo y a la página de origen. Cada valor guarda quién lo aprobó, el sistema o una persona con nombre. Y la exportación se puede repetir sin riesgo, de modo que un reintento tras un fallo nunca crea una segunda factura.
 
-Los documentos están en el centro de varios de mis propios proyectos. En [BelCert](/es/work/belcert), el centro de certificación que dirijo, la preparación de documentos está automatizada con IA, y la uso yo mismo. [Vernu](/es/work/vernu), que está en desarrollo, incluye el procesamiento de escaneos y el cotejo de documentos contables firmados. Accountant AI, también en desarrollo, cubre los documentos fuente como una parte de la contabilidad.
+Los documentos están en el centro de varios de mis propios proyectos. En [Belcert BY](/es/work/belcert), el centro de certificación que dirijo, la preparación de documentos está automatizada con IA, y la uso yo mismo. [Vernu](/es/work/vernu), que está en desarrollo, incluye el procesamiento de escaneos y el cotejo de documentos contables firmados. Accountant AI, también en desarrollo, cubre los documentos fuente como una parte de la contabilidad.
 
 ## Qué sale mal
 

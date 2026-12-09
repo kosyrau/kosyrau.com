@@ -6,7 +6,7 @@ import { toBlock, hear, chatDeal, chatToken, type Catalog } from './chat.ts';
 
 const card = (title: string, price = '') => ({ title, text: `${title} in a line`, price, href: `/x/${title}`, cta: 'Open' });
 const cat: Catalog = {
-  cards: { service: { audit: card('Audit', '$950'), consult: card('Session', '$150') }, plan: { care: card('Care', '$500 per month') }, project: { belcert: card('BelCert') } },
+  cards: { service: { audit: card('Audit', '$950'), consult: card('Session', '$150') }, plan: { care: card('Care', '$500 per month') }, project: { belcert: card('Belcert BY') } },
   sliders: { hours: { label: 'Hours a week', min: 1, max: 60, step: 1, value: 10 } },
   calc: { items: [{ id: 'audit', title: 'Audit', price: 950, from: false, monthly: false }, { id: 'care', title: 'Care', price: 500, from: false, monthly: true }], start: { hours: 10, rate: 25 }, text: {} },
   leaks: { tasks: [{ text: 'Reports', hours: [2, 5], fit: 'automation' }], fits: {}, text: {} },

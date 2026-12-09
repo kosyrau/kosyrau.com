@@ -37,7 +37,7 @@ Four kinds of work stay on top, and they are different jobs.
 
 The fourth row is the one most plans miss. An automation is a small machine that someone has to look after. Without an owner it drifts out of step with the business around it.
 
-I run a certification centre, [BelCert](/work/belcert). AI prepares the documents there, and I use it myself. For work of that kind my rule is simple: the machine prepares, and a person answers for the result.
+I run a certification centre, [Belcert BY](/work/belcert). AI prepares the documents there, and I use it myself. For work of that kind my rule is simple: the machine prepares, and a person answers for the result.
 
 ## Confidence thresholds
 

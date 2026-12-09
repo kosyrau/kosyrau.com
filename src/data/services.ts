@@ -7,6 +7,8 @@ export type Service = {
   price: number;
   /** "from $X" — scope is agreed first, so it cannot be bought with one click */
   from?: boolean;
+  /** the usual ceiling: with it the price is shown as a range, "$X – $Y" */
+  to?: number;
   /** fixed price, can be paid online with PayPal */
   buy?: boolean;
   /** steps of the framework (1–6) this service covers */
@@ -16,9 +18,9 @@ export type Service = {
 export const services: Service[] = [
   { id: 'consult', price: 150, buy: true, steps: [1] },
   { id: 'audit', price: 950, buy: true, steps: [1, 2, 3] },
-  { id: 'automation', price: 3500, from: true, steps: [4] },
-  { id: 'product', price: 9000, from: true, steps: [3, 4] },
-  { id: 'growth', price: 2500, from: true, steps: [4, 5] },
+  { id: 'automation', price: 3500, from: true, to: 8000, steps: [4] },
+  { id: 'product', price: 9000, from: true, to: 25000, steps: [3, 4] },
+  { id: 'growth', price: 2500, from: true, to: 6000, steps: [4, 5] },
 ];
 
 // Monthly subscription plans; names and what each includes live in src/i18n/*.json under "plans.items".

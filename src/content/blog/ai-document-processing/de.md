@@ -83,7 +83,7 @@ Saubere Daten verlassen das System über eine API, also eine Tür, die ein Progr
 
 Drei Details trennen ein System, das Sie nachprüfen können, von einem, bei dem das nicht geht. Jeder Eintrag behält einen Verweis auf die Originaldatei und die Seite. Zu jedem Wert ist vermerkt, wer ihn freigegeben hat: das System oder eine namentlich genannte Person. Und der Export lässt sich gefahrlos wiederholen, sodass ein neuer Versuch nach einem Fehler nie eine zweite Rechnung anlegt.
 
-Dokumente stehen im Mittelpunkt mehrerer meiner eigenen Projekte. Bei [BelCert](/de/work/belcert), der Zertifizierungsstelle, die ich leite, ist die Vorbereitung der Dokumente mit KI automatisiert, und ich nutze sie selbst. [Vernu](/de/work/vernu) ist in Entwicklung und umfasst die Verarbeitung von Scans und den Dokumentenabgleich für unterschriebene Buchhaltungsdokumente. Accountant AI, ebenfalls in Entwicklung, deckt Belege als einen Teil der Buchhaltung ab.
+Dokumente stehen im Mittelpunkt mehrerer meiner eigenen Projekte. Bei [Belcert BY](/de/work/belcert), der Zertifizierungsstelle, die ich leite, ist die Vorbereitung der Dokumente mit KI automatisiert, und ich nutze sie selbst. [Vernu](/de/work/vernu) ist in Entwicklung und umfasst die Verarbeitung von Scans und den Dokumentenabgleich für unterschriebene Buchhaltungsdokumente. Accountant AI, ebenfalls in Entwicklung, deckt Belege als einen Teil der Buchhaltung ab.
 
 ## Was schiefgeht
 
