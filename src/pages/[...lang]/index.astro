@@ -130,6 +130,24 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
     </div>
   </section>
 
+  {/* the other ways to get the same thing done, and what each of them is right for */}
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.home.versus.title}</h2>
+        <p>{t.home.versus.sub}</p>
+      </div>
+      <div class="grid cols-4 why versus">
+        {t.home.versus.items.map((w) => (
+          <div class="card">
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="head">
@@ -388,6 +406,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
 
   .why h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: clamp(20px, 3vw, 44px); }
   .work h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
+  .versus h3 { margin-top: 0; }
 
   /* the lab: a list of the tools, the workshop beside it */
   .lab-in { display: grid; gap: 32px clamp(24px, 5vw, 88px); align-items: center; }

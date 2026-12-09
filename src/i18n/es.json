@@ -82,7 +82,29 @@
     ],
     "eraSub": "Cada siglo tiene su máquina. Yo construyo la de su empresa.",
     "leaksSub": "Diez lugares donde los equipos pequeños pierden horas en trabajo manual. Cada uno puede pasar a un agente de IA o a una integración.",
-    "leaksCta": "Cuente sus horas"
+    "leaksCta": "Cuente sus horas",
+    "versus": {
+      "title": "Cuándo contratarme y cuándo no",
+      "sub": "Hay cuatro formas de automatizar un proceso. Cada una es la adecuada para algo.",
+      "items": [
+        {
+          "t": "Una herramienta lista",
+          "d": "La opción adecuada cuando su proceso encaja en la herramienta tal como es y alguien de su equipo tiene tiempo para configurarla y mantenerla. Es el inicio más barato. La configuración, los huecos entre herramientas y el mantenimiento quedan en sus manos."
+        },
+        {
+          "t": "Un freelancer",
+          "d": "La opción adecuada para una tarea pequeña y clara: una integración, un script. Usted escribe el encargo, dirige el trabajo y valora el resultado."
+        },
+        {
+          "t": "Una agencia",
+          "d": "La opción adecuada cuando el proyecto necesita varios especialistas a la vez. Usted paga el equipo y sus gestores, y normalmente habla con un gestor de cuentas, no con quienes construyen."
+        },
+        {
+          "t": "Yo",
+          "d": "La opción adecuada cuando un proceso tiene que funcionar de principio a fin dentro de sus propias herramientas. Encuentro adónde se van las horas, construyo el sistema en sus cuentas por un precio fijo y lo entrego con una prueba que acordamos antes de empezar."
+        }
+      ]
+    }
   },
   "pillars": {
     "build": {

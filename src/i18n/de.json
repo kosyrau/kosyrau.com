@@ -82,7 +82,29 @@
     ],
     "eraSub": "Jedes Jahrhundert bekommt seine Maschine. Ich baue Ihre.",
     "leaksSub": "Zehn Stellen, an denen kleine Teams Stunden mit Handarbeit verlieren. Jede davon lässt sich einem KI-Agenten oder einer Integration übergeben.",
-    "leaksCta": "Eigene Stunden zählen"
+    "leaksCta": "Eigene Stunden zählen",
+    "versus": {
+      "title": "Wann Sie mich beauftragen sollten und wann nicht",
+      "sub": "Einen Prozess kann man auf vier Wegen automatisieren. Jeder ist für etwas der richtige.",
+      "items": [
+        {
+          "t": "Ein fertiges Tool",
+          "d": "Die richtige Wahl, wenn Ihr Prozess zum Tool passt, so wie es ist, und jemand im Team Zeit hat, es einzurichten und zu betreuen. Es ist der günstigste Einstieg. Einrichtung, Lücken zwischen den Tools und Pflege bleiben bei Ihnen."
+        },
+        {
+          "t": "Ein Freelancer",
+          "d": "Die richtige Wahl für eine kleine, klare Aufgabe: eine Integration, ein Skript. Sie schreiben das Briefing, steuern die Arbeit und beurteilen das Ergebnis selbst."
+        },
+        {
+          "t": "Eine Agentur",
+          "d": "Die richtige Wahl, wenn ein Projekt mehrere Spezialisten gleichzeitig braucht. Sie bezahlen das Team und seine Manager und sprechen meist mit einem Account-Manager, nicht mit denen, die bauen."
+        },
+        {
+          "t": "Ich",
+          "d": "Die richtige Wahl, wenn ein Prozess von Anfang bis Ende in Ihren eigenen Tools laufen soll. Ich finde, wohin die Stunden gehen, baue das System in Ihren Konten zum Festpreis und übergebe es nach einem Test, den wir vor dem Start vereinbaren."
+        }
+      ]
+    }
   },
   "pillars": {
     "build": {

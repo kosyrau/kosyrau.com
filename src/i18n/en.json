@@ -82,7 +82,29 @@
     ],
     "eraSub": "Every century gets its machine. I build yours.",
     "leaksSub": "Ten places where small teams lose hours to manual work. Each of them can be handed to an AI agent or an integration.",
-    "leaksCta": "Count your hours"
+    "leaksCta": "Count your hours",
+    "versus": {
+      "title": "When to hire me, and when not",
+      "sub": "There are four ways to get a process automated. Each is the right one for something.",
+      "items": [
+        {
+          "t": "An off-the-shelf tool",
+          "d": "The right choice when your process fits the tool as it is and someone on your team has time to set it up and look after it. It is the cheapest start. The setup, the gaps between tools and the upkeep stay with you."
+        },
+        {
+          "t": "A freelancer",
+          "d": "The right choice for a small, clear task: one integration, one script. You write the brief, manage the work and judge the result yourself."
+        },
+        {
+          "t": "An agency",
+          "d": "The right choice when a project needs several specialists at once. You pay for the team and its managers, and you usually talk to an account manager, not to the people who build."
+        },
+        {
+          "t": "Me",
+          "d": "The right choice when one process has to work end to end inside your own tools. I find where the hours go, build the system in your accounts for a fixed price and hand it over on a test we agree before the start."
+        }
+      ]
+    }
   },
   "pillars": {
     "build": {

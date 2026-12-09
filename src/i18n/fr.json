@@ -82,7 +82,29 @@
     ],
     "eraSub": "Chaque siècle a sa machine. Je construis la vôtre.",
     "leaksSub": "Dix endroits où les petites équipes perdent des heures en travail manuel. Chacun peut être confié à un agent IA ou à une intégration.",
-    "leaksCta": "Comptez vos heures"
+    "leaksCta": "Comptez vos heures",
+    "versus": {
+      "title": "Quand faire appel à moi, et quand ne pas le faire",
+      "sub": "Il y a quatre façons d'automatiser un processus. Chacune est la bonne pour quelque chose.",
+      "items": [
+        {
+          "t": "Un outil prêt à l'emploi",
+          "d": "Le bon choix quand votre processus correspond à l'outil tel qu'il est et que quelqu'un dans votre équipe a le temps de le configurer et de le suivre. C'est le départ le moins cher. La configuration, les trous entre les outils et l'entretien restent à votre charge."
+        },
+        {
+          "t": "Un freelance",
+          "d": "Le bon choix pour une tâche petite et claire : une intégration, un script. Vous rédigez le brief, vous pilotez le travail et vous jugez le résultat."
+        },
+        {
+          "t": "Une agence",
+          "d": "Le bon choix quand un projet demande plusieurs spécialistes en même temps. Vous payez l'équipe et ses managers, et vous parlez le plus souvent à un chargé de compte, pas à ceux qui construisent."
+        },
+        {
+          "t": "Moi",
+          "d": "Le bon choix quand un processus doit fonctionner de bout en bout dans vos propres outils. Je trouve où partent les heures, je construis le système dans vos comptes à prix fixe et je le livre sur un test convenu avant le début."
+        }
+      ]
+    }
   },
   "pillars": {
     "build": {

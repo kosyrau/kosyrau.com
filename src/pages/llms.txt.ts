@@ -3,7 +3,8 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { useT, money, priceOf } from '../i18n';
 import { site } from '../data/site';
-import { services, plans } from '../data/services';
+import { services, plans, packages } from '../data/services';
+import { audiences } from '../data/audiences';
 
 export const GET: APIRoute = async ({ site: origin }) => {
   const t = useT('en');
@@ -29,6 +30,14 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     ...services.map((s) => `- [${t.services.items[s.id].name}](${at(`/services#${s.id}`)}): ${priceOf('en', s)}. ${t.services.items[s.id].d}`),
     ...plans.map((p) => `- [${t.plans.items[p.id].name}](${at('/services#plans')}): ${money('en', p.price)} a month.`),
+    '',
+    `## ${t.packages.title}`,
+    '',
+    ...packages.map((x) => `- [${t.packages.items[x.id].name}](${at(`/services#sprint-${x.id}`)}): ${x.days} ${t.packages.days}${x.price ? `, ${money('en', x.price)}` : ''}. ${t.packages.test}: ${t.packages.items[x.id].test}`),
+    '',
+    `## ${t.for.title}`,
+    '',
+    ...audiences.map((a) => `- [${t.for.items[a.slug].name}](${at(`/for/${a.slug}`)}): ${t.for.items[a.slug].sub}`),
     '',
     '## Contact',
     '',
