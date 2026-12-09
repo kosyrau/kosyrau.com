@@ -50,7 +50,7 @@ export const projects: Project[] = [
   { slug: 'grumpy-dad-co', name: 'Grumpy Dad Co.', url: 'https://grumpydadco.com/', tags: 'WooCommerce · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'completesoft', name: 'CompleteSoft', url: 'https://completesoft.net/', tags: 'Web development · DevOps', pillar: 'build', kind: 'client', detailed: true },
   { slug: 'mural-artist', name: 'Mural artist website', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true },
-  { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'] },
+  { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', featured: true, detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'] },
   { slug: 'dependable-movers', name: 'Dependable Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true },
 
   // Website projects (scope not specified in the registry → generic label, no case page)
