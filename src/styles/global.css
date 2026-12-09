@@ -468,7 +468,6 @@ ai-box { display: grid; gap: 12px; }
 /* the conversation has begun: the field goes on with it, the questions to start with are done */
 body:has(#chat .ai-user) .cc-bar-q { display: none; }
 /* the page's last lines stay clear of the bar */
-body:has(.cc-bar:not([hidden])) footer { padding-bottom: 88px; }
 
 /* AI Command Center: the conversation in a window in the middle of the screen; cards, forms and tools stand in it */
 .cc { width: min(780px, calc(100vw - 48px)); height: min(820px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
