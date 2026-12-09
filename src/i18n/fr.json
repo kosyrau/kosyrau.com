@@ -548,7 +548,20 @@
       "build": "Coût de réalisation",
       "beyond": "rentabilisé au-delà de ce graphique",
       "tick": "Depuis l'ouverture de cette page, la part de ce travail qu'une machine pourrait faire a coûté {sum}. Calculé sur une semaine de 40 heures.",
-      "day": "Chaque jour ouvré d'attente coûte {sum}."
+      "day": "Chaque jour ouvré d'attente coûte {sum}.",
+      "unit": "Compter en",
+      "units": [
+        "Heures",
+        "Demandes"
+      ],
+      "leads": {
+        "hours": "Demandes perdues par semaine",
+        "rate": "Bénéfice par commande, USD",
+        "share": "Part que vous gagneriez, %",
+        "monthly": "Bénéfice récupéré par mois",
+        "hoursSaved": "Commandes récupérées par mois",
+        "saving": "Récupéré jusqu'ici"
+      }
     },
     "leaks": {
       "name": "Où passent les heures",

@@ -548,7 +548,20 @@
       "build": "Costo de desarrollo",
       "beyond": "se amortiza más allá de este gráfico",
       "tick": "Desde que abrió esta página, la parte de este trabajo que podría hacer una máquina ha costado {sum}. Calculado con una semana de 40 horas.",
-      "day": "Cada día laborable de espera cuesta {sum}."
+      "day": "Cada día laborable de espera cuesta {sum}.",
+      "unit": "Contar en",
+      "units": [
+        "Horas",
+        "Solicitudes"
+      ],
+      "leads": {
+        "hours": "Solicitudes perdidas por semana",
+        "rate": "Ganancia por pedido, USD",
+        "share": "Parte que usted ganaría, %",
+        "monthly": "Ganancia recuperada al mes",
+        "hoursSaved": "Pedidos recuperados al mes",
+        "saving": "Recuperado hasta ahora"
+      }
     },
     "leaks": {
       "name": "Adónde se van las horas",

@@ -548,7 +548,20 @@
       "build": "Umsetzungskosten",
       "beyond": "rechnet sich erst jenseits dieses Diagramms",
       "tick": "Seit Sie diese Seite geöffnet haben, hat der Teil dieser Arbeit, den eine Maschine erledigen könnte, {sum} gekostet. Gerechnet mit einer 40-Stunden-Woche.",
-      "day": "Jeder Arbeitstag, den Sie warten, kostet {sum}."
+      "day": "Jeder Arbeitstag, den Sie warten, kostet {sum}.",
+      "unit": "Rechnen in",
+      "units": [
+        "Stunden",
+        "Anfragen"
+      ],
+      "leads": {
+        "hours": "Verlorene Anfragen pro Woche",
+        "rate": "Gewinn pro Auftrag, USD",
+        "share": "Anteil, den Sie gewinnen würden, %",
+        "monthly": "Zurückgewonnener Gewinn pro Monat",
+        "hoursSaved": "Zurückgewonnene Aufträge pro Monat",
+        "saving": "Bisher zurückgewonnen"
+      }
     },
     "leaks": {
       "name": "Wo die Stunden bleiben",

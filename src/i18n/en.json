@@ -548,7 +548,20 @@
       "build": "Cost to build",
       "beyond": "pays back beyond this chart",
       "tick": "Since you opened this page, the part of this work a machine could do has cost {sum}. Based on a 40-hour week.",
-      "day": "Each working day of waiting costs {sum}."
+      "day": "Each working day of waiting costs {sum}.",
+      "unit": "Count in",
+      "units": [
+        "Hours",
+        "Leads"
+      ],
+      "leads": {
+        "hours": "Leads lost per week",
+        "rate": "Profit per order, USD",
+        "share": "Share of them you would win, %",
+        "monthly": "Profit won back per month",
+        "hoursSaved": "Orders won back per month",
+        "saving": "Won back so far"
+      }
     },
     "leaks": {
       "name": "Where the hours go",

@@ -53,21 +53,26 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
       </div>
       <form class="card roi lab-roi" id="roi-form" data-lang={lang} data-months={r.months} data-never={r.never} data-beyond={r.beyond}>
         <div class="lab-in">
+          {/* hours or leads: the same arithmetic under other names (the script swaps each label with its data-alt) */}
           <div class="filters lab-presets">
+            <span>{r.unit}</span>
+            {(['hours', 'leads'] as const).map((m, i) => <button type="button" data-mode={m} aria-pressed={i === 0 ? 'true' : 'false'}>{r.units[i]}</button>)}
+          </div>
+          <div class="filters lab-presets" data-hours-only>
             <span>{r.presets}</span>
             {presets.map((p, i) => <button type="button" data-preset={p} aria-pressed="false">{r.preset[i]}</button>)}
           </div>
           <div class="form">
             {fields.map((f) => (
-              <div class="lab-field">
-                <label for={`roi-${f.name}`}>{f.label}</label>
+              <div class="lab-field" data-hours-only={f.name === 'people' ? '' : undefined}>
+                <label for={`roi-${f.name}`} data-alt={(r.leads as Record<string, string>)[f.name]}>{f.label}</label>
                 <input id={`roi-${f.name}`} type="number" inputmode="decimal" name={f.name} value={f.value} min={f.min} max={f.max} step={f.step} required />
                 <input type="range" data-for={f.name} aria-label={f.label} value={f.value} min={f.min} max={f.top} step={f.by} style={`--p:${(f.value - f.min) / (f.top - f.min)}`} />
               </div>
             ))}
           </div>
           {/* filled by the script: what the manual work has cost since the page was opened */}
-          <p class="lab-tick" data-tick={r.tick} data-day={r.day}></p>
+          <p class="lab-tick" data-tick={r.tick} data-day={r.day} data-hours-only></p>
         </div>
         <div class="roi-out">
           <div class="hi"><span>{r.payback}</span><output name="payback" aria-live="off"></output></div>
@@ -92,10 +97,10 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
               <text data-k="mid" text-anchor="middle" />
               <text data-k="end" text-anchor="end" />
             </svg>
-            <figcaption><span>{r.saving}</span><span>{r.build}</span></figcaption>
+            <figcaption><span data-alt={r.leads.saving}>{r.saving}</span><span>{r.build}</span></figcaption>
           </figure>
-          <div><span>{r.monthly}</span><output name="monthly" aria-live="off"></output></div>
-          <div><span>{r.hoursSaved}</span><output name="hoursSaved" aria-live="off"></output></div>
+          <div><span data-alt={r.leads.monthly}>{r.monthly}</span><output name="monthly" aria-live="off"></output></div>
+          <div><span data-alt={r.leads.hoursSaved}>{r.hoursSaved}</span><output name="hoursSaved" aria-live="off"></output></div>
           <div><span>{r.year}</span><output name="year" aria-live="off"></output></div>
           <a class="btn" href={`${contact}?service=audit`}>{r.cta}</a>
         </div>
@@ -312,7 +317,35 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
     sync();
     update();
   });
+  // --- hours or leads. In leads one "person" loses the leads, "rate" is the profit of an order (so its range
+  // reaches further), and what belongs to hours only is put out of sight. Each mode keeps its own numbers.
+  const modes = [...form.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+  let kept = '1,5,300,25,3500'; // the numbers of the mode that is not shown: leads start from these
+  // and its ranges, as [the number's max, the slider's max, the slider's step]
+  const reach: Record<string, string[]> = { hours: ['100000', '100', '1'], rate: ['1000000', '5000', '50'] };
+  const mode = (to: string) => {
+    if ((form.dataset.mode ?? 'hours') === to) return;
+    form.dataset.mode = to;
+    modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === to)));
+    form.querySelectorAll<HTMLElement>('[data-alt]').forEach((el) => ([el.textContent, el.dataset.alt] = [el.dataset.alt!, el.textContent!]));
+    form.querySelectorAll<HTMLElement>('[data-hours-only]').forEach((el) => (el.hidden = to === 'leads'));
+    ranges.forEach((range) => range.setAttribute('aria-label', form.querySelector(`label[for="roi-${range.dataset.for}"]`)!.textContent!));
+    for (const name in reach) {
+      const n = field(name), range = ranges.find((x) => x.dataset.for === name)!;
+      const now = [n.max, range.max, range.step];
+      [n.max, range.max, range.step] = reach[name];
+      reach[name] = now;
+    }
+    const now = numbers.map((n) => n.value).join(',');
+    kept.split(',').forEach((value, i) => (numbers[i].value = value));
+    kept = now;
+    press();
+    sync();
+    update();
+  };
   form.addEventListener('click', (e) => {
+    const m = (e.target as Element).closest<HTMLButtonElement>('[data-mode]');
+    if (m) return mode(m.dataset.mode!);
     const chip = (e.target as Element).closest<HTMLButtonElement>('[data-preset]');
     if (!chip) return;
     chip.dataset.preset!.split(',').forEach((value, i) => (numbers[i].value = value));
@@ -370,6 +403,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
   judge(); // a reload or the back button can bring the page back with lines already ticked
   // the middle of the range goes to the calculator as one person's hours; the link itself scrolls there
   toCalc.addEventListener('click', () => {
+    mode('hours');
     field('people').value = '1';
     field('hours').value = toCalc.dataset.hours!;
     press();
