@@ -24,9 +24,9 @@ export const site = {
   // Real client quotes only: a sentence of each Google review, word for word, under the name it was published with.
   // Empty: no testimonials section.
   testimonials: [
-    { quote: 'Vitali did a great job getting my old website redone — now it’s visually striking and flows nicely.', name: 'Jenny Rozalsky' },
-    { quote: 'He helped us set up effective advertising and automate our business processes, which delivered results right away.', name: 'Анастасия Прокопенко' },
-    { quote: 'Vitali was great to work with: he works fast without a dip in quality, patient, has great attitude.', name: 'Sasha Golubev' },
+    { quote: 'Vitali did a great job getting my old website redone — now it’s visually striking and flows nicely.', name: 'Jenny Rozalsky', role: 'Mural artist' },
+    { quote: 'He helped us set up effective advertising and automate our business processes, which delivered results right away.', name: 'Анастасия Прокопенко', role: 'Content creator, Krotov Studio' },
+    { quote: 'Vitali was great to work with: he works fast without a dip in quality, patient, has great attitude.', name: 'Sasha Golubev', role: 'Project manager' },
     { quote: 'Vitali did an excellent job with our automation, marketing, and AI projects, reliable, effective, and easy to work with.', name: 'Dmitry Krotov', role: 'CEO, Boosted Movers' },
     { quote: 'Professional, digs deep into the details, and consistently overdelivers.', name: 'Daria Peretto', role: 'Co-founder, Boosted Movers' },
   ] as { quote: string; name: string; role?: string }[],
