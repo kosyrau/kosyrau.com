@@ -734,6 +734,8 @@
     "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail.",
     "calLoading": "Kalender wird geladen…",
     "calPage": "Auf Cal.com öffnen",
+    "calAgain": "Andere Zeit",
+    "calTz": "Zeitzone: {tz}",
     "cardsPrev": "Zurück",
     "cardsNext": "Weiter"
   },

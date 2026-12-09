@@ -159,7 +159,8 @@ class AiBox extends HTMLElement {
         w.Cal('init', 'book', { origin: 'https://app.cal.com' });
         // the site's ink for the calendar's accent, in both themes
         w.Cal.ns.book('on', { action: 'linkReady', callback: () => log.querySelectorAll<HTMLElement>('.ai-cal').forEach((n) => (n.dataset.ready = '')) });
-        w.Cal.ns.book('ui', { layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#062b8a' }, dark: { 'cal-brand': '#e9edf3' } } });
+        // the event's details stay out: the chosen time is the line above the form
+        w.Cal.ns.book('ui', { layout: 'month_view', hideEventTypeDetails: true, cssVarsPerTheme: { light: { 'cal-brand': '#062b8a' }, dark: { 'cal-brand': '#e9edf3' } } });
         // booked: the calendar gives way to a line of the dialog (the CRM hears of it from Cal.com's webhook)
         w.Cal.ns.book('on', {
           action: 'bookingSuccessfulV2',
@@ -293,17 +294,80 @@ class AiBox extends HTMLElement {
         go.addEventListener('click', () => ask(said));
         paint();
       } else if (b.type === 'booking') {
-        // the calendar itself, inline; a booking made in it carries the dialog's token to the CRM (metadata "chat")
+        // day and time in one view: Cal.com's open slots as a strip of days over a grid of times; a time picked opens
+        // Cal.com's own form on that slot (name, email, confirm). Any trouble with the slots: Cal.com's month calendar.
         node = el('div', 'ai-cal');
         node.id = `ai-cal-${++calNo}`;
-        // until it is ready: a loading line, and the Cal.com page for a calendar that does not come (a blocker, no network)
+                // until it is ready: a loading line, and the Cal.com page for a calendar that does not come (a blocker, no network)
         const loading = el('div', 'ai-cal-wait');
         loading.append(think.content.cloneNode(true), Object.assign(el('a', 'link', this.dataset.calPage), { href: `https://cal.com/${b.link}`, target: '_blank', rel: 'noopener' }));
         loading.querySelector('.think-label')!.textContent = this.dataset.calLoading!;
         node.append(loading);
         log.append(node);
-        cal()('inline', { elementOrSelector: `#${node.id}`, calLink: b.link, config: { layout: 'month_view', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', ...(deal ? { 'metadata[chat]': deal } : {}) } });
         calOpen = { node, of, b };
+        const embed = (extra: Record<string, string>) => {
+          const box = el('div');
+          box.id = `ai-cal-${++calNo}`;
+          node.append(box);
+          cal()('inline', { elementOrSelector: `#${box.id}`, calLink: b.link, config: { theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', ...(deal ? { 'metadata[chat]': deal } : {}), ...extra } });
+          return box;
+        };
+        const month = () => embed({ layout: 'month_view' });
+        const [user, slug] = b.link.split('/');
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const from = new Date();
+        const to = new Date(+from + 21 * 864e5);
+        const day = (d: string) => new Date(`${d}T12:00:00`);
+        fetch(`https://api.cal.com/v2/slots?username=${encodeURIComponent(user)}&eventTypeSlug=${encodeURIComponent(slug)}&start=${from.toISOString()}&end=${to.toISOString()}&timeZone=${encodeURIComponent(tz)}`, { headers: { 'cal-api-version': '2024-09-04' } })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then(({ data }: { data: Record<string, { start: string }[]> }) => {
+            const days = Object.entries(data).filter(([, s]) => s.length).slice(0, 14);
+            if (!days.length || !slug) throw 0;
+            cal(); // Cal.com's script loads while a time is chosen
+            const pick = el('div', 'ai-sheet ai-pick');
+            const strip = el('div', 'ai-days');
+            const times = el('div', 'ai-times');
+            const chosen = el('p', 'ai-chosen');
+            const again = Object.assign(el('button', 'link', this.dataset.calAgain), { type: 'button' });
+            let form: HTMLElement | undefined;
+            const showDay = (i: number) => {
+              strip.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+              times.replaceChildren(
+                ...days[i][1].map(({ start }) => {
+                  const at = new Date(start);
+                  const btn = Object.assign(el('button', '', at.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' })), { type: 'button' });
+                  btn.addEventListener('click', () => {
+                    chosen.firstChild!.textContent = `${at.toLocaleString(lang, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · `;
+                    pick.hidden = true;
+                    chosen.hidden = false;
+                    form?.remove();
+                    form = embed({ date: days[i][0], month: days[i][0].slice(0, 7), slot: at.toISOString() });
+                  });
+                  return btn;
+                }),
+              );
+            };
+            days.forEach(([d], i) => {
+              const btn = Object.assign(el('button'), { type: 'button' });
+              btn.append(el('span', '', day(d).toLocaleDateString(lang, { weekday: 'short' })), el('b', '', day(d).toLocaleDateString(lang, { day: 'numeric', month: 'short' })));
+              btn.addEventListener('click', () => showDay(i));
+              strip.append(btn);
+            });
+            pick.append(strip, times, el('p', 'ai-note', this.dataset.calTz!.replace('{tz}', tz.replace(/_/g, ' '))));
+            chosen.append('', again);
+            chosen.hidden = true;
+            again.addEventListener('click', () => {
+              form?.remove();
+              form = undefined;
+              chosen.hidden = true;
+              pick.hidden = false;
+            });
+            loading.remove();
+            node.classList.add('ai-cal-pick');
+            node.prepend(pick, chosen);
+            showDay(0);
+          })
+          .catch(month);
       } else {
         const lead = (node = copyOf('form')) as HTMLFormElement;
         const status = lead.querySelector<HTMLElement>('.status')!;
