@@ -191,7 +191,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
         </div>
         <ul class="tools">
           <li><a href={href(lang, '/lab') + '#roi'}>{t.lab.roi.title}</a></li>
-          {(['audit', 'agent', 'doc'] as const).map((k) => <li><a href={href(lang, '/lab') + `#${k}`}>{t.lab.tools[k].name}</a></li>)}
+          {(['audit', 'agent', 'doc', 'mail'] as const).map((k) => <li><a href={href(lang, '/lab') + `#${k}`}>{t.lab.tools[k].name}</a></li>)}
         </ul>
         <a class="btn" href={href(lang, '/lab')}>{t.home.labCta}</a>
       </div>

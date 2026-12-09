@@ -656,6 +656,26 @@
             "text": "SERVICE AGREEMENT (excerpt)\n4.1 The Contractor delivers the monthly report no later than the 5th business day of each month.\n4.2 The fee is USD 2,400 per month, payable within 15 days of the invoice date.\n4.3 Either party may end this agreement with 30 days' written notice.\n4.4 Late payment bears interest of 0.5% per week."
           }
         ]
+      },
+      "mail": {
+        "name": "Shared mailbox demo",
+        "d": "Paste one email that came to info@ or sales@. The AI sorts it the way a mailbox agent would: what it is, how urgent, who takes it, and a draft reply for a person to check.",
+        "placeholder": "Paste the email text here",
+        "run": "Sort the email",
+        "samples": [
+          {
+            "label": "New request",
+            "text": "From: Marcus Reed <marcus@reedlogistics.example>\nSubject: Quote for office move\n\nHello, we are moving our office of 14 people from Austin to Round Rock on the last weekend of May. Can you send a quote and tell me if you pack the IT equipment? I need an answer by Thursday, we are comparing three companies.\nMarcus Reed, operations manager"
+          },
+          {
+            "label": "Complaint",
+            "text": "From: Helen Ortiz <helen.ortiz@mail.example>\nSubject: Second delivery late, order 58213\n\nThis is the second time my order arrives two days late and nobody warned me. Order 58213 was promised for Monday and came on Wednesday with one box damaged. I want a refund for the delivery fee and I want to know who to talk to. If I do not hear back today I will cancel my subscription."
+          },
+          {
+            "label": "Invoice reminder",
+            "text": "From: Accounts <accounts@brightprint.example>\nSubject: Reminder: invoice BP-2291 is 12 days overdue\n\nDear customer, our invoice BP-2291 for USD 1,840.00 dated 3 April was due on 17 April and is still open. Please pay within 5 days or tell us the payment date. Bank details are on the invoice. If you have already paid, send us the confirmation.\nBrightPrint accounts team"
+          }
+        ]
       }
     },
     "toolCall": "Tool call",

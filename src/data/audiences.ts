@@ -30,10 +30,12 @@ export type Audience = {
   packages: readonly string[];
   /** which parts of the list above matter to this kind of business */
   connect: readonly Category[];
+  /** the Lab demos that show this kind of work (keys of lab.tools in the dictionaries) */
+  demos: readonly ('audit' | 'agent' | 'doc' | 'mail')[];
 };
 
 export const audiences: Audience[] = [
-  { slug: 'service-business', case: 'boosted-movers', start: 'audit', packages: ['lead-agent', 'weekly-report'], connect: ['crm', 'telephony', 'voice', 'calendars', 'messengers', 'automation', 'ai'] },
-  { slug: 'back-office', case: 'belcert', start: 'audit', packages: ['documents', 'weekly-report'], connect: ['crm', 'accounting', 'documents', 'email', 'telephony', 'automation', 'ai'] },
-  { slug: 'founders', case: 'master-wang', start: 'product', packages: [], connect: ['ai', 'messengers', 'shops', 'ads', 'hosting'] },
+  { slug: 'service-business', case: 'boosted-movers', start: 'audit', packages: ['lead-agent', 'weekly-report'], connect: ['crm', 'telephony', 'voice', 'calendars', 'messengers', 'automation', 'ai'], demos: ['agent', 'mail'] },
+  { slug: 'back-office', case: 'belcert', start: 'audit', packages: ['documents', 'weekly-report'], connect: ['crm', 'accounting', 'documents', 'email', 'telephony', 'automation', 'ai'], demos: ['doc', 'mail'] },
+  { slug: 'founders', case: 'master-wang', start: 'product', packages: [], connect: ['ai', 'messengers', 'shops', 'ads', 'hosting'], demos: [] },
 ];

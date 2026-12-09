@@ -656,6 +656,26 @@
             "text": "DIENSTLEISTUNGSVERTRAG (Auszug)\n4.1 Der Auftragnehmer liefert den Monatsbericht spätestens am 5. Werktag jedes Monats.\n4.2 Die Vergütung beträgt USD 2400 pro Monat, zahlbar innerhalb von 15 Tagen ab Rechnungsdatum.\n4.3 Jede Partei kann diesen Vertrag mit einer Frist von 30 Tagen schriftlich kündigen.\n4.4 Bei Zahlungsverzug fallen Zinsen von 0,5% pro Woche an."
           }
         ]
+      },
+      "mail": {
+        "name": "Demo eines gemeinsamen Postfachs",
+        "d": "Fügen Sie eine E-Mail ein, die an info@ oder sales@ gegangen ist. Die KI sortiert sie so, wie es ein Postfach-Agent tun würde: was es ist, wie dringend, wer sie übernimmt, und ein Antwortentwurf, den ein Mensch prüft.",
+        "placeholder": "E-Mail-Text hier einfügen",
+        "run": "E-Mail sortieren",
+        "samples": [
+          {
+            "label": "Neue Anfrage",
+            "text": "Von: Marcus Reed <marcus@reedlogistics.example>\nBetreff: Angebot für Büroumzug\n\nHallo, wir ziehen am letzten Maiwochenende mit unserem Büro mit 14 Personen von Austin nach Round Rock. Können Sie ein Angebot schicken und mir sagen, ob Sie die IT-Geräte verpacken? Ich brauche bis Donnerstag eine Antwort, wir vergleichen drei Firmen.\nMarcus Reed, Betriebsleiter"
+          },
+          {
+            "label": "Beschwerde",
+            "text": "Von: Helen Ortiz <helen.ortiz@mail.example>\nBetreff: Zweite Lieferung verspätet, Bestellung 58213\n\nZum zweiten Mal kommt meine Bestellung zwei Tage zu spät, und niemand hat mich gewarnt. Bestellung 58213 war für Montag zugesagt und kam am Mittwoch, ein Karton war beschädigt. Ich möchte die Liefergebühr zurück und wissen, mit wem ich sprechen kann. Wenn ich heute nichts höre, kündige ich mein Abonnement."
+          },
+          {
+            "label": "Zahlungserinnerung",
+            "text": "Von: Accounts <accounts@brightprint.example>\nBetreff: Erinnerung: Rechnung BP-2291 ist 12 Tage überfällig\n\nSehr geehrter Kunde, unsere Rechnung BP-2291 über 1.840,00 USD vom 3. April war am 17. April fällig und ist noch offen. Bitte zahlen Sie innerhalb von 5 Tagen oder nennen Sie uns das Zahlungsdatum. Die Bankverbindung steht auf der Rechnung. Falls Sie schon gezahlt haben, schicken Sie uns die Bestätigung.\nBuchhaltung BrightPrint"
+          }
+        ]
       }
     },
     "toolCall": "Tool-Aufruf",

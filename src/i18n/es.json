@@ -656,6 +656,26 @@
             "text": "CONTRATO DE SERVICIOS (extracto)\n4.1 El Contratista entrega el informe mensual a más tardar el 5.º día hábil de cada mes.\n4.2 La tarifa es de USD 2,400 al mes, pagadera en un plazo de 15 días desde la fecha de la factura.\n4.3 Cualquiera de las partes puede resolver este contrato con 30 días de preaviso por escrito.\n4.4 El retraso en el pago devenga un interés del 0.5% semanal."
           }
         ]
+      },
+      "mail": {
+        "name": "Demo de buzón compartido",
+        "d": "Pegue un correo que llegó a info@ o sales@. La IA lo clasifica como lo haría un agente de buzón: qué es, qué urgencia tiene, quién lo atiende, y un borrador de respuesta para que lo revise una persona.",
+        "placeholder": "Pegue aquí el texto del correo",
+        "run": "Clasificar el correo",
+        "samples": [
+          {
+            "label": "Nueva solicitud",
+            "text": "De: Marcus Reed <marcus@reedlogistics.example>\nAsunto: Presupuesto para mudanza de oficina\n\nHola, el último fin de semana de mayo mudamos nuestra oficina de 14 personas de Austin a Round Rock. ¿Pueden enviarme un presupuesto y decirme si embalan los equipos informáticos? Necesito una respuesta antes del jueves, estamos comparando tres empresas.\nMarcus Reed, gerente de operaciones"
+          },
+          {
+            "label": "Queja",
+            "text": "De: Helen Ortiz <helen.ortiz@mail.example>\nAsunto: Segunda entrega con retraso, pedido 58213\n\nEs la segunda vez que mi pedido llega dos días tarde y nadie me avisó. El pedido 58213 estaba prometido para el lunes y llegó el miércoles con una caja dañada. Quiero el reembolso del costo de envío y saber con quién hablar. Si hoy no recibo respuesta, cancelaré mi suscripción."
+          },
+          {
+            "label": "Recordatorio de factura",
+            "text": "De: Accounts <accounts@brightprint.example>\nAsunto: Recordatorio: la factura BP-2291 lleva 12 días vencida\n\nEstimado cliente, nuestra factura BP-2291 por 1840,00 USD del 3 de abril vencía el 17 de abril y sigue abierta. Por favor, pague en un plazo de 5 días o indíquenos la fecha de pago. Los datos bancarios están en la factura. Si ya pagó, envíenos el comprobante.\nEquipo de cuentas de BrightPrint"
+          }
+        ]
       }
     },
     "toolCall": "Llamada a herramienta",

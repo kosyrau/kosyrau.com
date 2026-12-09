@@ -37,6 +37,7 @@ const cta = bookingUrl || href(lang, '/contact');
       </div>
       <div class="head"><h2>{t.for.tasksTitle}</h2></div>
       <ul class="facts tasks">{x.tasks.map((task) => <li>{task.t}{task.sys && <span class="tag">{task.sys}</span>}</li>)}</ul>
+      {a.demos.length > 0 && <p class="note" style="margin-top:28px">{t.nav.lab}: {a.demos.map((k, i) => <>{i > 0 && ' · '}<a class="link" href={href(lang, '/lab') + `#${k}`}>{t.lab.tools[k].name}</a></>)}</p>}
     </div>
   </section>
 

@@ -656,6 +656,26 @@
             "text": "CONTRAT DE PRESTATION (extrait)\n4.1 Le Prestataire remet le rapport mensuel au plus tard le 5e jour ouvré de chaque mois.\n4.2 Les honoraires s'élèvent à USD 2 400 par mois, payables dans les 15 jours suivant la date de facture.\n4.3 Chaque partie peut résilier le présent contrat moyennant un préavis écrit de 30 jours.\n4.4 Tout retard de paiement porte intérêt à 0,5 % par semaine."
           }
         ]
+      },
+      "mail": {
+        "name": "Démo de boîte mail partagée",
+        "d": "Collez un e-mail arrivé sur info@ ou sales@. L'IA le trie comme le ferait un agent de boîte mail : ce que c'est, quelle urgence, qui le prend, et un brouillon de réponse à faire vérifier par une personne.",
+        "placeholder": "Collez ici le texte de l'e-mail",
+        "run": "Trier l'e-mail",
+        "samples": [
+          {
+            "label": "Nouvelle demande",
+            "text": "De : Marcus Reed <marcus@reedlogistics.example>\nObjet : Devis pour un déménagement de bureau\n\nBonjour, nous déménageons notre bureau de 14 personnes d'Austin à Round Rock le dernier week-end de mai. Pouvez-vous m'envoyer un devis et me dire si vous emballez le matériel informatique ? J'ai besoin d'une réponse d'ici jeudi, nous comparons trois entreprises.\nMarcus Reed, responsable des opérations"
+          },
+          {
+            "label": "Réclamation",
+            "text": "De : Helen Ortiz <helen.ortiz@mail.example>\nObjet : Deuxième livraison en retard, commande 58213\n\nC'est la deuxième fois que ma commande arrive avec deux jours de retard sans que personne me prévienne. La commande 58213 était promise pour lundi et elle est arrivée mercredi avec un carton abîmé. Je veux le remboursement des frais de livraison et savoir à qui parler. Sans réponse aujourd'hui, je résilie mon abonnement."
+          },
+          {
+            "label": "Relance de facture",
+            "text": "De : Accounts <accounts@brightprint.example>\nObjet : Relance : la facture BP-2291 a 12 jours de retard\n\nCher client, notre facture BP-2291 de 1 840,00 USD du 3 avril était à régler le 17 avril et reste ouverte. Merci de la payer sous 5 jours ou de nous indiquer la date de paiement. Les coordonnées bancaires figurent sur la facture. Si vous avez déjà payé, envoyez-nous la confirmation.\nService comptable BrightPrint"
+          }
+        ]
       }
     },
     "toolCall": "Appel d'outil",

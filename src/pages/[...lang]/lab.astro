@@ -32,6 +32,7 @@ const index = [
   { id: 'audit', name: tools.audit.name },
   { id: 'agent', name: tools.agent.name },
   { id: 'doc', name: tools.doc.name },
+  { id: 'mail', name: tools.mail.name },
 ];
 const no = (id: string) => String(index.findIndex((x) => x.id === id) + 1).padStart(2, '0');
 const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
@@ -190,6 +191,20 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
       </div>
       <div class="card">
         <AiBox mode="doc" lang={lang} placeholder={tools.doc.placeholder} run={tools.doc.run} examples={tools.doc.samples} copy contact={contact} />
+      </div>
+      <p class="note" style="margin-top:16px">{t.lab.note}</p>
+    </div>
+  </section>
+
+  <section id="mail">
+    <div class="wrap tool">
+      <div class="head">
+        <span class="num lab-n">{no('mail')}</span>
+        <h2>{tools.mail.name}</h2>
+        <p>{tools.mail.d}</p>
+      </div>
+      <div class="card">
+        <AiBox mode="mail" lang={lang} placeholder={tools.mail.placeholder} run={tools.mail.run} examples={tools.mail.samples} copy contact={contact} />
       </div>
       <p class="note" style="margin-top:16px">{t.lab.note}</p>
     </div>
