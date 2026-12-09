@@ -638,8 +638,9 @@ a.pill:hover { color: var(--text); border-color: var(--ink); }
   .toc > nav, .toc > .share { order: 0; }
   /* a long contents scrolls inside itself, so the progress and the share links stay in view */
   .toc > nav { min-height: 0; display: flex; flex-direction: column; }
-  /* a long contents scrolls inside itself (the page's script keeps the section being read in view) */
-  .toc > nav > ol { min-height: 0; overflow-y: auto; padding: 2px 0; mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent); }
+  /* a long contents scrolls inside itself (the page's script keeps the section being read in view; smooth
+     in CSS, so reduced motion turns it off) */
+  .toc > nav > ol { min-height: 0; overflow-y: auto; scroll-behavior: smooth; padding: 2px 0; mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent); }
   .toc-title { display: block; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
   .toc > .progress { display: block; }
   .toc nav li:has([aria-current]) > ol { display: block; }

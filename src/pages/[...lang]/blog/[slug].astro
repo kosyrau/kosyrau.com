@@ -190,7 +190,7 @@ const ld = [
     // the section being read is kept in view when the contents scroll inside the sticky column
     const a = own[i];
     if (a && list && list.scrollHeight > list.clientHeight) {
-      list.scrollTo({ top: list.scrollTop + a.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3, behavior: 'smooth' });
+      list.scrollTop += a.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 3;
     }
   };
   addEventListener('scroll', mark, { passive: true });
