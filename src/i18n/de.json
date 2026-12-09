@@ -23,6 +23,7 @@
     "about": "Über mich",
     "contact": "Kontakt",
     "cta": "Gespräch buchen",
+    "telegram": "Auf Telegram schreiben",
     "menu": "Menü",
     "skip": "Zum Inhalt springen",
     "language": "Sprache",
@@ -369,6 +370,7 @@
     "prev": "Vorheriges Projekt",
     "nextCase": "Nächstes Projekt",
     "results": "Ergebnisse",
+    "review": "Google-Bewertung",
     "period": "Zeitraum",
     "stack": "Systeme"
   },
@@ -390,12 +392,12 @@
       "period": "September – November 2026",
       "results": [
         {
-          "v": "40 Stunden",
-          "l": "pro Woche gespart bei Verträgen, Dokumentensätzen und Antworten an Kunden: fünf Manager mit je acht Stunden"
+          "v": "5–6 Min.",
+          "l": "für die Bearbeitung einer Anfrage mit allen Informationen für den Kunden, statt 30–40 Minuten"
         },
         {
           "v": "50 → 160",
-          "l": "Anfragen im Monat mit demselben Team von fünf Personen"
+          "l": "Anfragen im Monat, die jetzt zwei Manager statt fünf bearbeiten"
         },
         {
           "v": "×2,5",
@@ -403,8 +405,9 @@
         }
       ],
       "story": [
-        "Fünf Manager verbrachten jeweils etwa acht Stunden pro Woche damit, Dokumente auszufüllen, Informationen zu suchen und Antworten auf Kundenfragen vorzubereiten.",
-        "Heute wird jede Anfrage automatisch qualifiziert und erhält sofort eine vorläufige Antwort; ein Experte prüft sie nur noch. Anfragen aus der Werbung landen mit ihrer Quelle in Kommo CRM. Verträge und Dokumentensätze werden automatisch zusammengestellt und ausgefüllt. Aufgaben, Anrufe über Asterisk und E-Mails über Brevo laufen ohne Handarbeit. Eine neue Landingpage und eine vollständige Analytik ergänzen das System."
+        "Die Bearbeitung einer Anfrage dauerte 30–40 Minuten: Dokumente ausfüllen, Informationen suchen, die Antwort an den Kunden vorbereiten. Fünf Manager erledigten diese Arbeit.",
+        "Heute wird jede Anfrage automatisch qualifiziert und erhält sofort eine vorläufige Antwort; ein Experte prüft sie nur noch. Anfragen aus der Werbung landen mit ihrer Quelle in Kommo CRM. Verträge und Dokumentensätze werden automatisch zusammengestellt und ausgefüllt. Aufgaben, Anrufe über Asterisk und E-Mails über Brevo laufen ohne Handarbeit. Eine neue Landingpage und eine vollständige Analytik ergänzen das System.",
+        "Im Ergebnis dauert eine Anfrage heute 5–6 Minuten. Zwei Manager betreuen den gesamten Ablauf und prüfen vor allem die Arbeit der KI. Alle KI-Dienste zusammen kosten etwa 100 $ im Monat."
       ]
     },
     "master-wang": {
@@ -494,8 +497,8 @@
       "period": "Mai 2025 – Februar 2026",
       "results": [
         {
-          "v": "68.000+ $",
-          "l": "neue Aufträge in 90 Tagen bei einem Kunden, Dependable Movers"
+          "v": "60.000+ $",
+          "l": "gebuchte Aufträge für Dependable Movers im ersten Monat der KI"
         },
         {
           "v": "15–18",
@@ -503,7 +506,7 @@
         },
         {
           "v": "5–6",
-          "l": "Umzugsunternehmen, je zwei bis drei Agenten"
+          "l": "Umzugsunternehmen, in denen ich die Agenten selbst eingerichtet habe, je zwei bis drei"
         }
       ],
       "story": [
@@ -738,6 +741,8 @@
     "h1": "Über Vitali Kosyrau",
     "lead": "Ich bin Unternehmer und Entwickler. Ich leite ein Zertifizierungsunternehmen, baue eigene KI-Produkte und helfe anderen Unternehmen, ihre Routinearbeit an Maschinen abzugeben.",
     "story": [
+      "Von der Ausbildung her bin ich Ingenieur für die Automatisierung technologischer Prozesse und der Produktion, mit einem Master der technischen Wissenschaften im selben Fach. Nach dem Studium habe ich zwei Jahre lang Produktion automatisiert: Wir haben Sensoren angeschlossen, das Steuerungssystem gebaut und alle Messwerte auf den Bildschirm gebracht, sodass sich ein ganzer Produktionsprozess aus der Ferne verfolgen und steuern ließ.",
+      "Parallel dazu habe ich mein eigenes Unternehmen gegründet, eine Zertifizierungs- und Beratungsfirma, die Unterlagen für Unternehmen aus vielen Branchen vorbereitet. Später kamen E-Commerce auf eBay und Amazon und mehrere Dutzend Websites für Unternehmen. Seit 2020 arbeite ich mit Kunden in den USA: Dutzende Kundenprojekte mit Krotov Studio, einer Agentur in Orlando, und KI-Sprachagenten für Umzugsunternehmen mit Boosted Movers.",
       "Meine eigenen Unternehmen sind mein Testgelände. Bei Belcert BY, einer Zertifizierungsstelle, die ich leite, bereitet KI die Unterlagen vor, und ich nutze sie selbst. Accountant AI, Vernu und КадроВед AI übertragen denselben Ansatz auf Buchhaltung, Dokumentenrücklauf und Personalverwaltung.",
       "Ich entwickle auch Produkte außerhalb des Backoffice: Dotwatt, eine native macOS-App, und Master Wang, ein gemeinsames Projekt mit Lern-Apps für Chinesisch.",
       "Für Kunden baue ich Websites und Web-Apps, richte Werbung und Analytics ein und automatisiere Marketing und Kommunikation. Darunter sind Unternehmen in den USA, Kanada und Belarus.",

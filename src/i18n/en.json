@@ -23,6 +23,7 @@
     "about": "About",
     "contact": "Contact",
     "cta": "Book a call",
+    "telegram": "Write on Telegram",
     "menu": "Menu",
     "skip": "Skip to content",
     "language": "Language",
@@ -369,6 +370,7 @@
     "prev": "Previous project",
     "nextCase": "Next project",
     "results": "Results",
+    "review": "Google review",
     "period": "Period",
     "stack": "Systems"
   },
@@ -390,12 +392,12 @@
       "period": "September – November 2026",
       "results": [
         {
-          "v": "40 hours",
-          "l": "a week saved on contracts, document sets and answers to clients: five managers, eight hours each"
+          "v": "5–6 min",
+          "l": "to process a request and give the client full information, down from 30–40 minutes"
         },
         {
           "v": "50 → 160",
-          "l": "requests a month with the same team of five"
+          "l": "requests a month, now handled by two managers instead of five"
         },
         {
           "v": "×2.5",
@@ -403,8 +405,9 @@
         }
       ],
       "story": [
-        "Five managers each spent about eight hours a week filling in documents, looking up information and preparing answers to clients' questions.",
-        "Now every request is qualified automatically and gets a preliminary answer at once; an expert only checks it. Requests from advertising land in Kommo CRM with their source. Contracts and document sets are assembled and filled in automatically. Tasks, calls through Asterisk and emails through Brevo run without manual work. A new landing page and full analytics complete the system."
+        "Processing one request took 30–40 minutes: filling in documents, looking up information and preparing the answer to the client. Five managers did this work.",
+        "Now every request is qualified automatically and gets a preliminary answer at once; an expert only checks it. Requests from advertising land in Kommo CRM with their source. Contracts and document sets are assembled and filled in automatically. Tasks, calls through Asterisk and emails through Brevo run without manual work. A new landing page and full analytics complete the system.",
+        "As a result, a request now takes 5–6 minutes to process. Two managers handle the whole flow and mostly check the AI's work. All the AI services together cost about $100 a month."
       ]
     },
     "master-wang": {
@@ -494,8 +497,8 @@
       "period": "May 2025 – February 2026",
       "results": [
         {
-          "v": "$68,000+",
-          "l": "in new jobs booked in 90 days at one client, Dependable Movers"
+          "v": "$60,000+",
+          "l": "in jobs booked for Dependable Movers in the AI's first month"
         },
         {
           "v": "15–18",
@@ -503,7 +506,7 @@
         },
         {
           "v": "5–6",
-          "l": "moving companies, two or three agents in each"
+          "l": "moving companies where I set up the agents myself, two or three in each"
         }
       ],
       "story": [
@@ -738,6 +741,8 @@
     "h1": "About Vitali Kosyrau",
     "lead": "I'm an entrepreneur and developer. I run a certification business, build my own AI products and help other companies hand their routine work to machines.",
     "story": [
+      "By training I'm an engineer in the automation of technological processes and production, with a master's degree in technical sciences in the same field. After university I spent two years automating production: we connected sensors, built the control system and put every reading on screen, so a whole production process could be watched and run remotely.",
+      "Alongside that I started my own business, a certification and consulting company that prepares documents for businesses in many industries. Later came e-commerce on eBay and Amazon and several dozen websites for businesses. Since 2020 I've worked with clients in the United States: dozens of client projects with Krotov Studio, an agency in Orlando, and voice AI agents for moving companies with Boosted Movers.",
       "My own companies are my testing ground. At Belcert BY, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
       "I also ship products outside the back office: Dotwatt, a native macOS app, and Master Wang, a joint project of apps for learning Chinese.",
       "For clients I build websites and web apps, set up advertising and analytics, and automate marketing and communications. My clients include businesses in the United States, Canada and Belarus.",

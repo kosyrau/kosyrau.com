@@ -332,8 +332,6 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
   .proof a { display: grid; gap: 6px; text-decoration: none; }
   .proof b { color: var(--text); font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .proof span { color: var(--text); }
-  /* a client's words: larger than a card's text, in the ink of the page */
-  .quote { margin: 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (min-width: 900px) {
     .hero-foot { width: 46%; margin-left: auto; }
   }

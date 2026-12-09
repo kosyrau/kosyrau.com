@@ -23,6 +23,7 @@
     "about": "À propos",
     "contact": "Contact",
     "cta": "Réserver un appel",
+    "telegram": "Écrire sur Telegram",
     "menu": "Menu",
     "skip": "Aller au contenu",
     "language": "Langue",
@@ -369,6 +370,7 @@
     "prev": "Projet précédent",
     "nextCase": "Projet suivant",
     "results": "Résultats",
+    "review": "Avis Google",
     "period": "Période",
     "stack": "Systèmes"
   },
@@ -390,12 +392,12 @@
       "period": "Septembre – novembre 2026",
       "results": [
         {
-          "v": "40 heures",
-          "l": "par semaine économisées sur les contrats, les dossiers de documents et les réponses aux clients : cinq responsables, huit heures chacun"
+          "v": "5–6 min",
+          "l": "pour traiter une demande et donner au client toutes les informations, contre 30 à 40 minutes"
         },
         {
           "v": "50 → 160",
-          "l": "demandes par mois avec la même équipe de cinq personnes"
+          "l": "demandes par mois, traitées désormais par deux responsables au lieu de cinq"
         },
         {
           "v": "×2,5",
@@ -403,8 +405,9 @@
         }
       ],
       "story": [
-        "Cinq responsables passaient chacun environ huit heures par semaine à remplir des documents, à chercher des informations et à préparer les réponses aux questions des clients.",
-        "Désormais, chaque demande est qualifiée automatiquement et reçoit aussitôt une réponse préliminaire ; un expert ne fait que la vérifier. Les demandes issues de la publicité arrivent dans Kommo CRM avec leur source. Les contrats et les dossiers de documents sont assemblés et remplis automatiquement. Les tâches, les appels via Asterisk et les e-mails via Brevo fonctionnent sans travail manuel. Une nouvelle landing page et une analytique complète viennent compléter le système."
+        "Traiter une demande prenait 30 à 40 minutes : remplir les documents, chercher les informations, préparer la réponse au client. Cinq responsables s'en chargeaient.",
+        "Désormais, chaque demande est qualifiée automatiquement et reçoit aussitôt une réponse préliminaire ; un expert ne fait que la vérifier. Les demandes issues de la publicité arrivent dans Kommo CRM avec leur source. Les contrats et les dossiers de documents sont assemblés et remplis automatiquement. Les tâches, les appels via Asterisk et les e-mails via Brevo fonctionnent sans travail manuel. Une nouvelle landing page et une analytique complète viennent compléter le système.",
+        "Résultat : une demande se traite aujourd'hui en 5 à 6 minutes. Deux responsables gèrent tout le flux et vérifient surtout le travail de l'IA. L'ensemble des services d'IA coûte environ 100 $US par mois."
       ]
     },
     "master-wang": {
@@ -494,8 +497,8 @@
       "period": "Mai 2025 – février 2026",
       "results": [
         {
-          "v": "68 000+ $US",
-          "l": "de nouvelles missions en 90 jours chez un client, Dependable Movers"
+          "v": "60 000+ $US",
+          "l": "de missions réservées pour Dependable Movers au premier mois de l'IA"
         },
         {
           "v": "15–18",
@@ -503,7 +506,7 @@
         },
         {
           "v": "5–6",
-          "l": "entreprises de déménagement, deux ou trois agents chacune"
+          "l": "entreprises de déménagement où j'ai moi-même mis en place les agents, deux ou trois dans chacune"
         }
       ],
       "story": [
@@ -738,6 +741,8 @@
     "h1": "À propos de Vitali Kosyrau",
     "lead": "Je suis entrepreneur et développeur. Je dirige une entreprise de certification, je crée mes propres produits IA et j'aide d'autres entreprises à confier leurs tâches répétitives aux machines.",
     "story": [
+      "De formation, je suis ingénieur en automatisation des processus technologiques et de la production, titulaire d'un master en sciences techniques dans la même spécialité. Après l'université, j'ai passé deux ans à automatiser la production : nous branchions des capteurs, construisions le système de commande et affichions toutes les mesures à l'écran, si bien qu'un processus de production entier pouvait être suivi et piloté à distance.",
+      "En parallèle, j'ai créé ma propre entreprise, une société de certification et de conseil qui prépare des documents pour des entreprises de nombreux secteurs. Sont venus ensuite le e-commerce sur eBay et Amazon et plusieurs dizaines de sites web pour des entreprises. Depuis 2020, je travaille avec des clients aux États-Unis : des dizaines de projets clients avec Krotov Studio, une agence d'Orlando, et des agents vocaux IA pour des entreprises de déménagement avec Boosted Movers.",
       "Mes propres entreprises sont mon terrain d'essai. Chez Belcert BY, le centre de certification que je dirige, l'IA prépare les documents, et je m'en sers moi-même. Accountant AI, Vernu et КадроВед AI appliquent la même approche à la comptabilité, au retour des documents et à l'administration du personnel.",
       "Je lance aussi des produits en dehors du domaine administratif : Dotwatt, une application macOS native, et Master Wang, un projet commun d'applications d'apprentissage du chinois.",
       "Pour mes clients, je crée des sites et des applications web, je configure la publicité et les statistiques, et j'automatise le marketing et la communication. Parmi eux, des entreprises aux États-Unis, au Canada et en Biélorussie.",

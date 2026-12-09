@@ -220,6 +220,7 @@ const assistants = [
           <div class="row foot-cta">
             <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
             <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
+            {site.telegram.chat && <a class="btn btn-ghost" href={`https://t.me/${site.telegram.chat}`} rel="me noopener">{t.nav.telegram}</a>}
           </div>
         </div>
         <div class="foot">

@@ -8,11 +8,11 @@ Esta página trata de los datos de su negocio con los que trabajo durante una au
 
 ## 1. El sistema vive en sus cuentas
 
-Desde el primer día construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Puede leer el código en cualquier momento. Con el pago final pasan a usted los derechos sobre el código, el documento de traspaso y las guías.
+Desde el primer día construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Puede leer el código en cualquier momento. Con el pago final pasan a usted los derechos sobre el código, el documento de traspaso y las guías. Si prefiere que los servidores estén en un lugar concreto, por ejemplo en la UE, usted lo elige y yo configuro el sistema allí.
 
 ## 2. Modelos de IA
 
-Los modelos de IA se conectan a través de su API, donde sus datos no se usan para entrenarlos.
+Según la tarea, uso la API de Claude (Anthropic) y la API de Gemini (Google) con planes de pago, en los que los proveedores no usan sus datos para entrenar ni mejorar sus modelos. Si lo prefiere, los modelos también pueden funcionar en local, en sus propios servidores.
 
 ## 3. El prototipo de la auditoría
 
