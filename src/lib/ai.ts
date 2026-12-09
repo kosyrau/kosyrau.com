@@ -2,6 +2,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import en from '../i18n/en.json';
 import terms from '../legal/terms/en.md?raw';
+import data from '../legal/data/en.md?raw';
 import { href, langNames, money, priceOf, useT, type Lang } from '../i18n';
 import { services, plans, packages } from '../data/services';
 import { audiences } from '../data/audiences';
@@ -47,10 +48,12 @@ export const knowledgeOf = (hidden: Set<string>) => {
     return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}`;
   }),
   `Contact: ${en.contact.facts.join('. ')}. Email ${site.email}. Telegram @${site.telegram.chat}, Telegram bot @${site.telegram.bot}. Request form and call booking on /contact.`,
-  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy.',
+  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy, /data (how client data is handled in an audit and a project).',
   // the page's own text, less its front matter and link targets, so the consultant and the Terms never disagree
   'Terms of service (the /terms page), in full:',
   terms.replace(/^---[\s\S]*?---\s*/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim(),
+  'Client data in an audit and a project (the /data page), in full:',
+  data.replace(/^---[\s\S]*?---\s*/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim(),
   ].join('\n');
 };
 

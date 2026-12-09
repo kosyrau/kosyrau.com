@@ -192,7 +192,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
       <div class="card">
         <AiBox mode="doc" lang={lang} placeholder={tools.doc.placeholder} run={tools.doc.run} examples={tools.doc.samples} copy contact={contact} />
       </div>
-      <p class="note" style="margin-top:16px">{t.lab.note}</p>
+      <p class="note" style="margin-top:16px">{t.lab.note} <a class="link" href={href(lang, '/data')}>{t.footer.data}</a></p>
     </div>
   </section>
 
@@ -206,7 +206,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
       <div class="card">
         <AiBox mode="mail" lang={lang} placeholder={tools.mail.placeholder} run={tools.mail.run} examples={tools.mail.samples} copy contact={contact} />
       </div>
-      <p class="note" style="margin-top:16px">{t.lab.note}</p>
+      <p class="note" style="margin-top:16px">{t.lab.note} <a class="link" href={href(lang, '/data')}>{t.footer.data}</a></p>
     </div>
   </section>
 

@@ -1,5 +1,5 @@
 ---
-// A legal page (the terms, the privacy policy): its text is a Markdown file per language in src/legal.
+// A legal page (the terms, the privacy policy, the client data page): its text is a Markdown file per language in src/legal.
 import type { MarkdownInstance } from 'astro';
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
@@ -7,7 +7,7 @@ import type { Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
-  doc: 'terms' | 'privacy';
+  doc: 'terms' | 'privacy' | 'data';
 }
 const { lang, doc } = Astro.props;
 const texts = import.meta.glob<MarkdownInstance<{ title: string; description: string; updated: string }>>('../legal/*/*.md', { eager: true });
