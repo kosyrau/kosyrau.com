@@ -43,7 +43,7 @@ const agree = c.agree.replace(/<(terms|privacy)>(.*?)<\/\1>/g, (_, doc, text) =>
   <label class="pay-agree"><input type="checkbox" name="agree" required /><span set:html={agree} /></label>
   <button class="btn" type="submit">{c.pay}</button>
   <p class="status" role="status" data-state={state === 'failed' ? 'err' : undefined}>{state && c[state]}</p>
-  <p class="note">{c.secure}</p>
+  <p class="note">{c.secure} {!deal && t.services.refund}</p>
 </form>
 
 <style is:global>

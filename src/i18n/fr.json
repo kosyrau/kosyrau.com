@@ -148,6 +148,7 @@
     "sub": "Commencez petit : d'abord un audit, puis un système à la fois. Chaque service correspond à des étapes du framework, et chaque prix est convenu avant le début des travaux. Aucun compteur horaire ne tourne en coulisses.",
     "from": "à partir de",
     "buy": "Payer avec PayPal",
+    "refund": "Remboursement intégral sous 14 jours si le travail n'a pas commencé.",
     "quote": "Demander un devis",
     "includes": "Ce que vous obtenez",
     "duration": "Durée",
@@ -156,11 +157,12 @@
       "consult": {
         "name": "Séance stratégique",
         "for": "Pour les dirigeants qui veulent un deuxième avis sur une décision.",
-        "d": "Soixante minutes en appel vidéo sur votre processus, le choix d'un outil ou une idée de produit. Vous repartez avec un compte rendu écrit et les prochaines étapes, pas avec un discours commercial.",
+        "d": "Soixante minutes en appel vidéo sur votre processus, le choix d'un outil ou une idée de produit. Vous repartez avec un compte rendu écrit et les prochaines étapes, pas avec un discours commercial. Si vous commandez ensuite l'audit, ces 150 $US sont déduits de son prix.",
         "includes": [
           "Appel vidéo de 60 minutes",
           "Compte rendu écrit après l'appel",
-          "Prochaines étapes avec coûts approximatifs"
+          "Prochaines étapes avec coûts approximatifs",
+          "150 $US déduits du prix de l'audit"
         ],
         "duration": "60 minutes"
       },
@@ -217,11 +219,23 @@
     "faq": [
       {
         "q": "Comment puis-je payer ?",
-        "a": "Les services à prix fixe se paient en ligne avec PayPal. Les projets plus importants sont facturés par étapes dans le portail client et se règlent avec PayPal ou par carte."
+        "a": "Les services à prix fixe se paient en ligne avec PayPal. Les projets plus importants sont facturés par étapes dans le portail client et se règlent avec PayPal ou par carte. Les projets à partir de 3 500 $US peuvent aussi être réglés par virement bancaire en USD ou en EUR, sur facture."
+      },
+      {
+        "q": "Puis-je être remboursé ?",
+        "a": "Oui. Si le travail n'a pas commencé, écrivez-moi dans les 14 jours suivant le paiement et je le rembourse en totalité. Si ce que vous avez reçu ne correspond pas à la description du service, écrivez-moi dans les 14 jours suivant la réception : je corrige ou je rembourse en totalité. Les détails figurent dans les Conditions."
+      },
+      {
+        "q": "Signons-nous un contrat ?",
+        "a": "Oui. Avant un projet ou un forfait mensuel, nous signons un court accord écrit qui fixe le périmètre, le prix et les dates. Un accord de confidentialité (NDA) est disponible sur demande, avant que vous ne partagiez le moindre détail."
+      },
+      {
+        "q": "Où se trouvent mes données ?",
+        "a": "Dans vos propres comptes. Je construis le système dans des comptes ouverts à votre nom et avec vos propres clés API. Les modèles d'IA sont connectés par leur API, où vos données ne servent pas à les entraîner. Un accord de traitement des données est disponible sur demande."
       },
       {
         "q": "À qui appartiennent le code et les données ?",
-        "a": "À vous. Après le dernier paiement, le code, les comptes et la documentation vous appartiennent."
+        "a": "À vous. Les comptes sont ouverts à votre nom dès le premier jour, le code est déposé dans votre dépôt après chaque étape payée et, après le dernier paiement, le code, les comptes et la documentation vous appartiennent entièrement."
       },
       {
         "q": "Que se passe-t-il après l'audit ?",
@@ -237,13 +251,17 @@
       },
       {
         "q": "Une seule personne, n'est-ce pas un risque ?",
-        "a": "La documentation et la formation de votre personnel font partie de chaque projet, et le travail est suivi dans le portail client, où vous voyez chaque tâche et chaque fichier. Si je suis un jour indisponible, votre système continue de tourner, et un autre développeur peut le reprendre à partir de la documentation."
+        "a": "La réponse est prévue dans chaque projet. Les comptes sont à votre nom dès le premier jour et le code se trouve dans votre dépôt après chaque étape payée. Chaque projet se termine par la formation de votre personnel et un document de passation, grâce auquel un autre développeur peut reprendre le système. Avec un forfait mensuel, je réponds sous un jour ouvré. Si je suis un jour indisponible, votre système continue de tourner."
+      },
+      {
+        "q": "À quoi sert l'appel gratuit ?",
+        "a": "À faire connaissance et à vérifier que je peux vous aider sur votre tâche : 15 minutes en vidéo, gratuites et sans analyse. Pour une réponse approfondie, il y a la séance stratégique : 60 minutes sur votre processus, avec un plan écrit. Si vous commandez ensuite l'audit, les 150 $US de la séance sont déduits de son prix."
       }
     ]
   },
   "plans": {
     "title": "Forfaits mensuels pour un travail continu",
-    "sub": "Pause ou résiliation à tout moment. Sans engagement.",
+    "sub": "Pause ou résiliation à tout moment. Sans engagement : les conditions sont fixées dans un court accord écrit.",
     "perMonth": "par mois",
     "cta": "Démarrer avec ce forfait",
     "rule": "Une demande est un résultat précis qui prend jusqu'à deux jours ouvrés : une étape d'automatisation, une intégration, un rapport ou une page. Un travail plus important est découpé en demandes ou chiffré comme projet à prix fixe.",
@@ -298,6 +316,7 @@
       "worked": "Projet auquel j'ai participé"
     },
     "websiteProject": "Projet de site web",
+    "websites": "Sites web réalisés pour des clients",
     "statuses": {
       "live": "En ligne",
       "development": "En développement",
@@ -614,9 +633,16 @@
     "sending": "Envoi en cours",
     "sent": "Demande envoyée. Je vous répondrai par e-mail.",
     "failed": "La demande n'a pas été envoyée. Réessayez dans une minute ou utilisez le chat.",
-    "bookTitle": "Appel vidéo",
-    "bookSub": "Choisissez le créneau qui vous convient.",
-    "socialTitle": "Réseaux sociaux"
+    "bookTitle": "Appel gratuit de 15 minutes",
+    "bookSub": "Une courte prise de contact pour vérifier que la tâche convient, sans analyse. Choisissez le créneau qui vous convient.",
+    "socialTitle": "Réseaux sociaux",
+    "directTitle": "Contact direct",
+    "facts": [
+      "Batoumi, Géorgie (le pays), UTC+4",
+      "Langues de travail : anglais et russe",
+      "Je réponds sous un jour ouvré"
+    ],
+    "bot": "Bot Telegram"
   },
   "checkout": {
     "h1": "Paiement",
@@ -638,6 +664,7 @@
   },
   "footer": {
     "rights": "Tous droits réservés.",
+    "entity": "Entrepreneur individuel Vitali Kosyrau, enregistré en Géorgie (Batoumi), numéro d'identification 345643538",
     "portal": "Portail client",
     "tagline": "Less manual work. More intelligent business.",
     "terms": "Conditions",

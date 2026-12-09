@@ -1,7 +1,7 @@
 ---
 title: Terms of service
 description: "The terms on which services are sold on kosyrau.com: orders, payment through PayPal, refunds and responsibility."
-updated: "Last updated: 7 December 2026"
+updated: "Last updated: 9 December 2026"
 ---
 
 These terms apply to the website kosyrau.com and to the services bought on it. Please read them before you pay.
@@ -44,7 +44,7 @@ The AI consultant and the demos in the Lab answer with the help of an AI model. 
 
 ## 8. Who owns what
 
-The texts, design, images and code of this website belong to me. The report or other result prepared for you under a paid service is yours to use in your business. In a build project, after the final payment the code, accounts and documentation are yours.
+The texts, design, images and code of this website belong to me. The report or other result prepared for you under a paid service is yours to use in your business. In a build project the accounts are opened in your name from the start and the code is handed over to your repository after each paid stage; after the final payment the code, accounts and documentation are all yours.
 
 ## 9. Responsibility
 

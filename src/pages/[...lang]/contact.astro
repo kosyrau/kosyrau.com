@@ -33,13 +33,21 @@ const c = t.contact;
             <a class="btn" href={bookingUrl} data-chat-book style="align-self:flex-start">{t.nav.cta}</a>
           </div>
         )}
+        <div class="card">
+          <h2 style="font-size:1.25rem">{c.directTitle}</h2>
+          <ul class="row">
+            {site.email && <li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>}
+            {site.telegram.chat && <li><a class="link" href={`https://t.me/${site.telegram.chat}`} rel="me noopener">Telegram @{site.telegram.chat}</a></li>}
+            {site.telegram.bot && <li><a class="link" href={`https://t.me/${site.telegram.bot}`} rel="noopener">{c.bot} @{site.telegram.bot}</a></li>}
+          </ul>
+          <ul class="facts" style="grid-template-columns:1fr">{c.facts.map((f) => <li>{f}</li>)}</ul>
+        </div>
         {site.socials.length > 0 && (
           <div class="card">
             <h2 style="font-size:1.25rem">{c.socialTitle}</h2>
             <ul class="row">{site.socials.map((s) => <li><a class="link" href={s.url} rel="me noopener">{s.label}</a></li>)}</ul>
           </div>
         )}
-        {site.email && <div class="card"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></div>}
         {/* the two answers a visitor wants at this point: what it costs to start, and a way to judge first */}
         {t.home.why.slice(2).map((w) => (
           <div class="card">

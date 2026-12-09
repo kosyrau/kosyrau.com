@@ -53,7 +53,7 @@ const me = { '@id': `${Astro.site}#person` };
 const web = { '@id': `${Astro.site}#website` };
 const nav = t.nav as Record<string, string>;
 const graph = [
-  { '@type': 'Person', ...me, name: site.name, url: new URL(href(lang, '/about'), Astro.site).href, jobTitle: t.meta.role, description: t.meta.description, knowsAbout: t.meta.keywords.home.split(', '), sameAs: site.socials.map((s) => s.url) },
+  { '@type': 'Person', ...me, name: site.name, url: new URL(href(lang, '/about'), Astro.site).href, jobTitle: t.meta.role, description: t.meta.description, knowsAbout: t.meta.keywords.home.split(', '), sameAs: site.socials.map((s) => s.url), ...(site.email && { email: site.email }), address: { '@type': 'PostalAddress', addressLocality: site.place.city, addressCountry: site.place.country } },
   { '@type': 'WebSite', ...web, url: new URL(href(lang), Astro.site).href, name: site.name, description: t.meta.description, inLanguage: lang, publisher: me },
   { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: pageTitle, description: desc, inLanguage: lang, isPartOf: web, author: me, primaryImageOfPage: img },
   ...(segs.length > 0
@@ -241,6 +241,7 @@ const assistants = [
             <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
             <a href={href(lang, '/terms')}>{t.footer.terms}</a>
             <a href={href(lang, '/privacy')}>{t.footer.privacy}</a>
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           </div>
           <nav aria-label={t.contact.socialTitle}>
             <ul class="marks">
@@ -249,6 +250,7 @@ const assistants = [
               ))}
             </ul>
           </nav>
+          <span class="entity">{t.footer.entity}</span>
         </div>
       </div>
       <Art name="balloon" sizes="100vw" />

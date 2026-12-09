@@ -1,7 +1,7 @@
 ---
 title: Términos del servicio
 description: "Las condiciones en las que se venden los servicios en kosyrau.com: pedidos, pago a través de PayPal, reembolsos y responsabilidad."
-updated: "Última actualización: 7 de diciembre de 2026"
+updated: "Última actualización: 9 de diciembre de 2026"
 ---
 
 Estos términos se aplican al sitio web kosyrau.com y a los servicios que se compran en él. Por favor, léalos antes de pagar.
@@ -44,7 +44,7 @@ El Consultor de IA y las demos del Lab responden con la ayuda de un modelo de IA
 
 ## 8. Qué es de quién
 
-Los textos, el diseño, las imágenes y el código de este sitio web me pertenecen. El informe u otro resultado preparado para usted dentro de un servicio de pago es suyo para usarlo en su negocio. En un proyecto de desarrollo, después del pago final el código, las cuentas y la documentación son suyos.
+Los textos, el diseño, las imágenes y el código de este sitio web me pertenecen. El informe u otro resultado preparado para usted dentro de un servicio de pago es suyo para usarlo en su negocio. En un proyecto de desarrollo, las cuentas se abren a su nombre desde el principio y el código se entrega en su repositorio después de cada etapa pagada; después del pago final, el código, las cuentas y la documentación son suyos por completo.
 
 ## 9. Responsabilidad
 
