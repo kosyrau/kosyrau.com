@@ -24,6 +24,7 @@ const pillars = ([['automate', 'engine', 'automation'], ['build', 'loom', 'produ
 }));
 // the cases with measured results, client work first: the first number of each stands under the hero
 const texts = t.projects as Record<string, { results?: { v: string; l: string }[] }>;
+// (the selected work below also starts with these cases)
 const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.kind === 'client') - +(a.kind === 'client'));
 ---
 
@@ -155,7 +156,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
         <h2>{t.home.workTitle}</h2>
         <p>{t.home.workSub}</p>
       </div>
-      <div class="grid cols-2 work">{featured.filter((p) => shot(p.slug)).slice(0, 4).map((p) => <ProjectCard p={p} lang={lang} wide />)}</div>
+      <div class="grid cols-2 work">{featured.filter((p) => shot(p.slug)).sort((a, b) => +!!texts[b.slug]?.results - +!!texts[a.slug]?.results).slice(0, 4).map((p) => <ProjectCard p={p} lang={lang} wide />)}</div>
       <p style="margin-top:40px"><a class="link" href={href(lang, '/work')}>{t.home.workAll}</a></p>
     </div>
   </section>
