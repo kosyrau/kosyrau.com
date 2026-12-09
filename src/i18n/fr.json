@@ -886,7 +886,7 @@
   },
   "packages": {
     "title": "Sprints prêts à l'emploi",
-    "sub": "Trois Sprints d'automatisation dont le périmètre, le délai et le test d'acceptation sont déjà écrits.",
+    "sub": "Trois Sprints d'automatisation dont le périmètre, le délai et le test d'acceptation sont déjà écrits. Ils sont plus courts qu'un sprint sur mesure, car le périmètre est déjà décrit, et le prix est fixe.",
     "days": "jours ouvrés",
     "needs": "Ce dont j'ai besoin de vous",
     "test": "Test d'acceptation",

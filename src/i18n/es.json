@@ -886,7 +886,7 @@
   },
   "packages": {
     "title": "Sprints listos",
-    "sub": "Tres Sprints de automatización con el alcance, el plazo y la prueba de aceptación ya escritos.",
+    "sub": "Tres Sprints de automatización con el alcance, el plazo y la prueba de aceptación ya escritos. Son más cortos que un sprint a medida, porque el alcance ya está descrito, y el precio es fijo.",
     "days": "días hábiles",
     "needs": "Qué necesito de usted",
     "test": "Prueba de aceptación",

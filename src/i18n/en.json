@@ -886,7 +886,7 @@
   },
   "packages": {
     "title": "Ready-made sprints",
-    "sub": "Three Automation Sprints with the scope, the term and the acceptance test already written.",
+    "sub": "Three Automation Sprints with the scope, the term and the acceptance test already written. They are shorter than a custom sprint because the scope is already written, and the price is fixed.",
     "days": "working days",
     "needs": "What I need from you",
     "test": "Acceptance test",

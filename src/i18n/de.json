@@ -886,7 +886,7 @@
   },
   "packages": {
     "title": "Fertige Sprints",
-    "sub": "Drei Automation Sprints, bei denen Umfang, Dauer und Abnahmetest bereits feststehen.",
+    "sub": "Drei Automation Sprints, bei denen Umfang, Dauer und Abnahmetest bereits feststehen. Sie sind kürzer als ein individueller Sprint, weil der Umfang schon beschrieben ist, und der Preis steht fest.",
     "days": "Werktage",
     "needs": "Was ich von Ihnen brauche",
     "test": "Abnahmetest",

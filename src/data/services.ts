@@ -26,9 +26,9 @@ export const services: Service[] = [
 // Ready-made Automation Sprints: a fixed scope with its term and acceptance test. Names, what the client gives and
 // the test live in src/i18n/*.json under "packages.items". A price is shown once it is set here.
 export const packages: { id: 'lead-agent' | 'documents' | 'weekly-report'; days: number; price?: number }[] = [
-  { id: 'lead-agent', days: 7 },
-  { id: 'documents', days: 10 },
-  { id: 'weekly-report', days: 5 },
+  { id: 'lead-agent', days: 7, price: 4500 },
+  { id: 'documents', days: 10, price: 6500 },
+  { id: 'weekly-report', days: 5, price: 3500 },
 ];
 
 // Monthly subscription plans; names and what each includes live in src/i18n/*.json under "plans.items".

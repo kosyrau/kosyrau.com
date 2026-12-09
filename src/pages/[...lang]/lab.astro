@@ -335,7 +335,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
   // --- hours or leads. In leads one "person" loses the leads, "rate" is the profit of an order (so its range
   // reaches further), and what belongs to hours only is put out of sight. Each mode keeps its own numbers.
   const modes = [...form.querySelectorAll<HTMLButtonElement>('[data-mode]')];
-  let kept = '1,5,300,25,3500'; // the numbers of the mode that is not shown: leads start from these
+  let kept = '1,5,300,25,4500'; // the numbers of the mode that is not shown: leads start from these (the cost is the lead agent's sprint)
   // and its ranges, as [the number's max, the slider's max, the slider's step]
   const reach: Record<string, string[]> = { hours: ['100000', '100', '1'], rate: ['1000000', '5000', '50'] };
   const mode = (to: string) => {
