@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
 import { langPaths, langFrom, useT } from '../../i18n';
 import { site, bookingUrl } from '../../data/site';
 import { packages } from '../../data/services';
@@ -55,8 +56,9 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
           </div>
         )}
         {/* the two answers a visitor wants at this point: what it costs to start, and a way to judge first */}
-        {t.home.why.slice(2).map((w) => (
+        {t.home.why.slice(2).map((w, i) => (
           <div class="card">
+            <Icon name={['scroll', 'lantern'][i]} />
             <h2 style="font-size:1.25rem">{w.t}</h2>
             <p>{w.d}</p>
           </div>

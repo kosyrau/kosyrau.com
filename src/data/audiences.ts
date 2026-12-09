@@ -23,6 +23,8 @@ type Category = keyof typeof systems;
 export type Audience = {
   slug: 'service-business' | 'back-office' | 'founders';
   /** the project in projects.ts whose results and systems the page shows */
+  /** its engraved icon in src/assets/art/icons: on the home page card and the page's head */
+  icon: string;
   case: string;
   /** the service a visitor of this page starts with */
   start: 'audit' | 'product';
@@ -35,7 +37,7 @@ export type Audience = {
 };
 
 export const audiences: Audience[] = [
-  { slug: 'service-business', case: 'boosted-movers', start: 'audit', packages: ['lead-agent', 'weekly-report'], connect: ['crm', 'telephony', 'voice', 'calendars', 'messengers', 'automation', 'ai'], demos: ['agent', 'mail'] },
-  { slug: 'back-office', case: 'belcert', start: 'audit', packages: ['documents', 'weekly-report'], connect: ['crm', 'accounting', 'documents', 'email', 'telephony', 'automation', 'ai'], demos: ['doc', 'mail'] },
-  { slug: 'founders', case: 'master-wang', start: 'product', packages: [], connect: ['ai', 'messengers', 'shops', 'ads', 'hosting'], demos: [] },
+  { slug: 'service-business', icon: 'telephone', case: 'boosted-movers', start: 'audit', packages: ['lead-agent', 'weekly-report'], connect: ['crm', 'telephony', 'voice', 'calendars', 'messengers', 'automation', 'ai'], demos: ['agent', 'mail'] },
+  { slug: 'back-office', icon: 'typewriter', case: 'belcert', start: 'audit', packages: ['documents', 'weekly-report'], connect: ['crm', 'accounting', 'documents', 'email', 'telephony', 'automation', 'ai'], demos: ['doc', 'mail'] },
+  { slug: 'founders', icon: 'locomotive', case: 'master-wang', start: 'product', packages: [], connect: ['ai', 'messengers', 'shops', 'ads', 'hosting'], demos: [] },
 ];

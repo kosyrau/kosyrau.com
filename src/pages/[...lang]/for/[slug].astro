@@ -3,6 +3,7 @@
 // the systems worked with and those that can be connected, and the ready-made sprints that fit.
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
 import Packages from '../../../components/Packages.astro';
 import { locales, langFrom, useT, href, priceOf } from '../../../i18n';
 import { audiences, systems } from '../../../data/audiences';
@@ -26,6 +27,7 @@ const cta = bookingUrl || href(lang, '/contact');
 <Base lang={lang} path={`/for/${a.slug}`} title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, ...worked].join(', ')}>
   <PageHero title={x.h1} sub={x.sub}>
     <p class="eyebrow" slot="before">{x.name}</p>
+    <div class="hero-icon" slot="media"><Icon name={a.icon} /></div>
   </PageHero>
 
   <section>

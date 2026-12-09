@@ -4,6 +4,7 @@ import Art from '../../components/Art.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
+import Icon from '../../components/Icon.astro';
 import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -14,6 +15,10 @@ export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const cta = bookingUrl || href(lang, '/contact');
+// one engraved object per point: tried in my own lab, one tool for everything, a sealed price, a lamp at 2 a.m.
+const why = ['retort', 'penknife', 'scroll', 'lantern'];
+// a tool off the shelf, a craftsman's plane, an office block, the key handed over
+const versus = ['wrench', 'plane', 'office', 'key'];
 // each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph;
 // its service on the price list, and three projects of that kind that have a case page
 const pillars = ([['automate', 'engine', 'automation'], ['build', 'loom', 'product'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
@@ -73,6 +78,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
       <div class="grid cols-3 work">
         {audiences.map((a) => (
           <a class="card" href={href(lang, `/for/${a.slug}`)}>
+            <Icon name={a.icon} />
             <h3>{t.for.items[a.slug].name}</h3>
             <p>{t.for.items[a.slug].h1}</p>
             <span class="tag">{t.for.more} →</span>
@@ -124,6 +130,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
         {t.home.why.map((w, i) => (
           <div class="card">
             <span class="num">0{i + 1}</span>
+            <Icon name={why[i]} />
             <h3>{w.t}</h3>
             <p>{w.d}</p>
           </div>
@@ -140,8 +147,9 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
         <p>{t.home.versus.sub}</p>
       </div>
       <div class="grid cols-4 why versus">
-        {t.home.versus.items.map((w) => (
+        {t.home.versus.items.map((w, i) => (
           <div class="card">
+            <Icon name={versus[i]} />
             <h3>{w.t}</h3>
             <p>{w.d}</p>
           </div>
@@ -407,6 +415,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
   .why h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; margin-top: clamp(20px, 3vw, 44px); }
   .work h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
   .versus h3 { margin-top: 0; }
+  .why .icon + h3 { margin-top: 0; }
 
   /* the lab: a list of the tools, the workshop beside it */
   .lab-in { display: grid; gap: 32px clamp(24px, 5vw, 88px); align-items: center; }
