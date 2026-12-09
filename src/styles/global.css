@@ -581,7 +581,8 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 /* an article's head: who wrote it, its category, tags and date, in a row of small labelled columns */
 /* one row that never widens the page (contain): the article's script shrinks its type to fit */
 .byline { display: flex; gap: 0 clamp(1.6em, 5vw, 3.8em); white-space: nowrap; contain: inline-size; margin: 32px 0 0; }
-@media (max-width: 600px) { .byline { gap: 0 1em; } .byline dd::before { margin-right: 0.35em; } }
+/* on a phone: two rows of two */
+@media (max-width: 600px) { .byline { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 20px clamp(28px, 10vw, 64px); } }
 .byline dt { font: 500 0.7em/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .byline dd { margin: 0; }
 .byline dd::before, .tree li::before { content: '└'; font-family: var(--mono); color: var(--line-2); margin-right: 0.6em; }
