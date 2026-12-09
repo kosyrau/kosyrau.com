@@ -734,6 +734,8 @@
     "booked": "Appel réservé : {when}. L’invitation arrive par e-mail.",
     "calLoading": "Chargement du calendrier…",
     "calPage": "Ouvrir sur Cal.com",
+    "calAgain": "Autre horaire",
+    "calTz": "Fuseau horaire : {tz}",
     "cardsPrev": "Précédent",
     "cardsNext": "Suivant"
   },

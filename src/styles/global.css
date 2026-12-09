@@ -461,6 +461,19 @@ ai-box { display: grid; gap: 12px; }
 .ai-cal > :not(.ai-cal-wait) { position: relative; z-index: 1; }
 .ai-cal-wait { position: absolute; inset: 0 0 auto; height: 420px; display: grid; place-content: center; justify-items: center; gap: 14px; font-size: 0.9375rem; }
 .ai-cal[data-ready] .ai-cal-wait { display: none; }
+/* the compact picker: days in a strip that slides sideways, the day's times in a grid under it */
+.ai-cal-pick { min-height: 0; border: 0; overflow: visible; }
+.ai-pick { gap: 12px; }
+.ai-days { display: flex; gap: 6px; padding-bottom: 2px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.ai-days button { flex: none; display: grid; gap: 2px; min-width: 64px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: none; color: var(--muted); font: 400 0.8125rem/1.2 var(--font); text-align: center; scroll-snap-align: start; cursor: pointer; transition: border-color 0.15s; }
+.ai-days b { color: var(--text); font-size: 0.9375rem; font-weight: 500; white-space: nowrap; }
+.ai-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.ai-times button { min-height: 38px; padding: 6px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: none; color: var(--text); font: 400 0.875rem/1.2 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+:is(.ai-days, .ai-times) button:hover { border-color: var(--ink); }
+.ai-days [aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.ai-days [aria-pressed='true'] b { color: inherit; }
+.ai-chosen { margin: 0 0 8px; font-size: 0.9375rem; }
+.ai-cal-pick > [hidden] { display: none; }
 
 /* the way into the AI consultant: a field at the foot of the screen, in the middle (Base.astro) */
 .cc-bar { position: fixed; left: 50%; bottom: 20px; z-index: 30; width: min(600px, calc(100vw - 24px)); translate: -50% 0; }
