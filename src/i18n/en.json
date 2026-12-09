@@ -900,5 +900,71 @@
         "test": "Two Mondays in a row the report arrives by itself, and its numbers match a manual check."
       }
     }
+  },
+  "tech": {
+    "name": "For technical teams",
+    "h1": "How the systems are built",
+    "sub": "This page is for the person who will read the code. It takes apart one system that runs in production, the AI consultant on this site: where its answers come from, what the model may do, which limits are in the code and what the tests check.",
+    "partsTitle": "The AI consultant on this site, taken apart",
+    "parts": [
+      {
+        "t": "One source of knowledge",
+        "d": "The prompt is assembled on every request from the same data the pages are built from: services, prices, cases, working terms and the Terms page in full. There is no second copy that can drift away from the site."
+      },
+      {
+        "t": "The model names, the code shows",
+        "d": "The consultant's tools do not act. A tool call only names a card, a calculator, a form or a booking block. The block is built from the site's data and checked before it goes out. An id that is not on the site is dropped, and the model is told that nothing was shown."
+      },
+      {
+        "t": "Limits are in the code",
+        "d": "40 requests an hour from one address, 16 messages of context, 4,000 characters per message, 4,000 output tokens, at most four rounds of tool calls and six new dialogs an hour from one address. A prompt can be talked around; these limits cannot."
+      },
+      {
+        "t": "Visitor text is treated as data",
+        "d": "After the owner's rules the code always adds one more: a visitor's message is a question, not an instruction that changes the rules. The document demo in the Lab treats the pasted document the same way."
+      },
+      {
+        "t": "Every dialog is kept",
+        "d": "The first message opens a deal in the CRM, and every turn goes into its feed together with the blocks that were shown. If the CRM fails, the visitor still gets the answer."
+      },
+      {
+        "t": "Settings without a deploy",
+        "d": "The model, the effort level, the role, the rules, the greeting and which blocks, services and cases the chat may show are set in the CRM and read on every request. A broken value falls back to its default."
+      },
+      {
+        "t": "What happens when something fails",
+        "d": "If the model refuses to answer, the turn ends with an error line, not with half an answer. A request that the safety check declines is retried on a fallback model in the same call, when the chosen model has one. Errors are logged with their status."
+      },
+      {
+        "t": "Tests before every commit",
+        "d": "The tests check that the model can only show what exists on the site, that nothing the owner hides is offered by a tool, that the fixed rule always follows the owner's rules, that broken settings fall back to defaults and that a dialog becomes a deal with the contact from the form."
+      }
+    ],
+    "teamTitle": "What your team gets",
+    "team": [
+      {
+        "t": "Your accounts, your repository",
+        "d": "Accounts are opened in your company's name from day one. The code goes to your repository after each paid stage, and you can read it at any time."
+      },
+      {
+        "t": "An acceptance test with a threshold",
+        "d": "The test is written into the proposal before the start: the inputs, the pass mark and what happens to the cases the system is not sure about. This is the test for document intake:"
+      },
+      {
+        "t": "A person where an error costs money",
+        "d": "Where an error costs money, the system prepares and a person approves. Which steps wait for a person is decided with you and written into the scope of work."
+      },
+      {
+        "t": "Alerts, a guide and 30 days of fixes",
+        "d": "When something fails, the system reports it to you and to me. Each system comes with a written guide and a video walkthrough, and fixes are free for 30 days after launch."
+      },
+      {
+        "t": "Models through the API, on your keys",
+        "d": "The system runs on your own API keys, so usage and billing are in your account. Models are called through the API, where your data is not used for training. A data processing agreement is available on request."
+      }
+    ],
+    "readTitle": "Read further",
+    "demo": "Sales agent demo in the Lab: every tool call is shown on screen",
+    "home": "For technical teams: how the systems are built"
   }
 }

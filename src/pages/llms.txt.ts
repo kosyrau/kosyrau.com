@@ -38,6 +38,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     `## ${t.for.title}`,
     '',
     ...audiences.map((a) => `- [${t.for.items[a.slug].name}](${at(`/for/${a.slug}`)}): ${t.for.items[a.slug].sub}`),
+    `- [${t.tech.name}](${at('/for/technical-teams')}): ${t.tech.sub}`,
     '',
     '## Contact',
     '',

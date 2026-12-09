@@ -32,6 +32,7 @@ export const knowledgeOf = (hidden: Set<string>) => {
   }),
   ...(shown.services.some((s) => s.id === 'automation') ? [`${en.packages.title} (kinds of Automation Sprint). ${en.packages.sub}`, ...packages.map((x) => `- ${en.packages.items[x.id].name}: ${x.days} ${en.packages.days}${x.price ? `, $${x.price}` : ''}. ${en.packages.test}: ${en.packages.items[x.id].test}`)] : []),
   `${en.for.title} (pages with the tasks, the systems and the case): ${audiences.map((a) => `${en.for.items[a.slug].name} at /for/${a.slug}`).join('; ')}.`,
+  `${en.tech.name} (/for/technical-teams): how this consultant is built. ${en.tech.parts.map((x) => `${x.t}: ${x.d}`).join(' ')} ${en.tech.teamTitle}: ${en.tech.team.map((x, i) => `${x.t}: ${x.d}${i === 1 ? ` ${en.packages.items.documents.test}` : ''}`).join(' ')}`,
   ...(shown.plans.length ? [`Monthly subscription plans (USD). ${en.plans.sub} ${en.plans.rule} A plan starts with a request on the Contact page.`] : []),
   ...shown.plans.map((p) => {
     const it = en.plans.items[p.id];

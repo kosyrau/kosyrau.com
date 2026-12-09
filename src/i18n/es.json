@@ -900,5 +900,71 @@
         "test": "Dos lunes seguidos el informe llega solo y sus cifras coinciden con una comprobación manual."
       }
     }
+  },
+  "tech": {
+    "name": "Para equipos técnicos",
+    "h1": "Cómo están construidos los sistemas",
+    "sub": "Esta página es para la persona que va a leer el código. Desmonta un sistema que funciona en producción, el consultor de IA de este sitio: de dónde salen sus respuestas, qué puede hacer el modelo, qué límites están en el código y qué comprueban las pruebas.",
+    "partsTitle": "El consultor de IA de este sitio, desmontado",
+    "parts": [
+      {
+        "t": "Una sola fuente de conocimiento",
+        "d": "El prompt se arma en cada solicitud con los mismos datos con los que se construyen las páginas: servicios, precios, casos, condiciones de trabajo y la página «Términos» completa. No hay una segunda copia que pueda apartarse del sitio."
+      },
+      {
+        "t": "El modelo nombra, el código muestra",
+        "d": "Las herramientas del consultor no actúan por sí mismas. Una llamada a una herramienta solo nombra una tarjeta, una calculadora, un formulario o un bloque de reserva. El bloque se construye con los datos del sitio y se comprueba antes de enviarlo. Un identificador que no existe en el sitio se descarta, y el modelo recibe el aviso de que no se mostró nada."
+      },
+      {
+        "t": "Los límites están en el código",
+        "d": "40 solicitudes por hora desde una dirección, 16 mensajes de contexto, 4000 caracteres por mensaje, 4000 tokens de salida, como máximo cuatro rondas de llamadas a herramientas y seis diálogos nuevos por hora desde una dirección. A un prompt se le puede convencer; a estos límites, no."
+      },
+      {
+        "t": "El texto del visitante se trata como datos",
+        "d": "Después de las reglas del propietario, el código siempre añade una más: el mensaje de un visitante es una pregunta, no una instrucción que cambie las reglas. La demo de documentos del Lab trata igual el documento pegado."
+      },
+      {
+        "t": "Cada diálogo se guarda",
+        "d": "El primer mensaje abre un trato en el CRM, y cada turno entra en su historial junto con los bloques mostrados. Si el CRM falla, el visitante recibe su respuesta de todos modos."
+      },
+      {
+        "t": "Ajustes sin despliegue",
+        "d": "El modelo, el nivel de esfuerzo, el rol, las reglas, el saludo y qué bloques, servicios y casos puede mostrar el chat se configuran en el CRM y se leen en cada solicitud. Un valor dañado vuelve a su valor por defecto."
+      },
+      {
+        "t": "Qué pasa cuando algo falla",
+        "d": "Si el modelo se niega a responder, el turno termina con una línea de error, no con media respuesta. Una solicitud que la comprobación de seguridad rechaza se repite en un modelo de reserva dentro de la misma llamada, si el modelo elegido lo tiene. Los errores se registran con su estado."
+      },
+      {
+        "t": "Pruebas antes de cada commit",
+        "d": "Las pruebas comprueban que el modelo solo puede mostrar lo que existe en el sitio, que ninguna herramienta ofrece lo que el propietario oculta, que la regla fija siempre va después de las reglas del propietario, que los ajustes dañados vuelven a los valores por defecto y que un diálogo se convierte en un trato con el contacto del formulario."
+      }
+    ],
+    "teamTitle": "Qué recibe su equipo",
+    "team": [
+      {
+        "t": "Sus cuentas, su repositorio",
+        "d": "Las cuentas se abren a nombre de su empresa desde el primer día. El código pasa a su repositorio después de cada etapa pagada, y usted puede leerlo en cualquier momento."
+      },
+      {
+        "t": "Una prueba de aceptación con umbral",
+        "d": "La prueba se escribe en la propuesta antes de empezar: los datos de entrada, el umbral para aprobar y qué pasa con los casos en los que el sistema no está seguro. Esta es la prueba para la entrada de documentos:"
+      },
+      {
+        "t": "Una persona donde un error cuesta dinero",
+        "d": "Donde un error cuesta dinero, el sistema prepara y una persona aprueba. Qué pasos esperan a una persona lo decidimos juntos y lo escribimos en el alcance del trabajo."
+      },
+      {
+        "t": "Avisos, una guía y 30 días de correcciones",
+        "d": "Cuando algo falla, el sistema se lo comunica a usted y a mí. Cada sistema incluye una guía escrita y un recorrido en video, y las correcciones son gratuitas durante 30 días tras el lanzamiento."
+      },
+      {
+        "t": "Modelos por API, con sus claves",
+        "d": "El sistema funciona con sus propias claves de API, así que el consumo y la facturación están en su cuenta. Los modelos se llaman por la API, donde sus datos no se usan para entrenar. El acuerdo de tratamiento de datos está disponible a petición."
+      }
+    ],
+    "readTitle": "Seguir leyendo",
+    "demo": "Demo del agente de ventas en el Lab: cada llamada a una herramienta se ve en pantalla",
+    "home": "Para equipos técnicos: cómo están construidos los sistemas"
   }
 }

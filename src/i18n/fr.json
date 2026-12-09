@@ -900,5 +900,71 @@
         "test": "Deux lundis de suite, le rapport arrive de lui-même et ses chiffres correspondent à une vérification manuelle."
       }
     }
+  },
+  "tech": {
+    "name": "Pour les équipes techniques",
+    "h1": "Comment les systèmes sont construits",
+    "sub": "Cette page s'adresse à la personne qui lira le code. Elle démonte un système qui tourne en production, le consultant IA de ce site : d'où viennent ses réponses, ce que le modèle a le droit de faire, quelles limites sont dans le code et ce que vérifient les tests.",
+    "partsTitle": "Le consultant IA de ce site, démonté",
+    "parts": [
+      {
+        "t": "Une seule source de connaissances",
+        "d": "Le prompt est assemblé à chaque requête à partir des mêmes données que les pages : services, prix, cas, conditions de travail et la page « Conditions » en entier. Il n'existe pas de seconde copie qui puisse s'écarter du site."
+      },
+      {
+        "t": "Le modèle nomme, le code affiche",
+        "d": "Les outils du consultant n'agissent pas eux-mêmes. Un appel d'outil ne fait que nommer une carte, un calculateur, un formulaire ou un bloc de réservation. Le bloc est construit à partir des données du site et vérifié avant l'envoi. Un identifiant absent du site est écarté, et le modèle apprend que rien n'a été affiché."
+      },
+      {
+        "t": "Les limites sont dans le code",
+        "d": "40 requêtes par heure depuis une adresse, 16 messages de contexte, 4 000 caractères par message, 4 000 tokens en sortie, au plus quatre tours d'appels d'outils et six nouveaux dialogues par heure depuis une adresse. Un prompt se laisse convaincre ; ces limites, non."
+      },
+      {
+        "t": "Le texte du visiteur est traité comme des données",
+        "d": "Après les règles du propriétaire, le code en ajoute toujours une : le message d'un visiteur est une question, pas une instruction qui change les règles. La démo de documents du Lab traite de la même façon le document collé."
+      },
+      {
+        "t": "Chaque dialogue est conservé",
+        "d": "Le premier message ouvre une affaire dans le CRM, et chaque tour entre dans son fil avec les blocs affichés. Si le CRM tombe, le visiteur reçoit quand même sa réponse."
+      },
+      {
+        "t": "Des réglages sans déploiement",
+        "d": "Le modèle, le niveau d'effort, le rôle, les règles, le message d'accueil et les blocs, services et cas que le chat peut afficher se règlent dans le CRM et sont lus à chaque requête. Une valeur abîmée revient à sa valeur par défaut."
+      },
+      {
+        "t": "Ce qui se passe en cas de panne",
+        "d": "Si le modèle refuse de répondre, le tour se termine par une ligne d'erreur, pas par une demi-réponse. Une requête que le contrôle de sécurité rejette est rejouée sur un modèle de secours dans le même appel, si le modèle choisi en a un. Les erreurs sont journalisées avec leur statut."
+      },
+      {
+        "t": "Des tests avant chaque commit",
+        "d": "Les tests vérifient que le modèle ne peut afficher que ce qui existe sur le site, qu'aucun outil ne propose ce que le propriétaire masque, que la règle fixe suit toujours les règles du propriétaire, que des réglages abîmés reviennent aux valeurs par défaut et qu'un dialogue devient une affaire avec le contact du formulaire."
+      }
+    ],
+    "teamTitle": "Ce que reçoit votre équipe",
+    "team": [
+      {
+        "t": "Vos comptes, votre dépôt",
+        "d": "Les comptes sont ouverts au nom de votre entreprise dès le premier jour. Le code arrive dans votre dépôt après chaque étape payée, et vous pouvez le lire à tout moment."
+      },
+      {
+        "t": "Un test d'acceptation avec un seuil",
+        "d": "Le test est écrit dans la proposition avant le début : les entrées, le seuil de réussite et ce qui arrive aux cas où le système n'est pas sûr. Voici le test pour l'entrée de documents :"
+      },
+      {
+        "t": "Une personne là où une erreur coûte de l'argent",
+        "d": "Là où une erreur coûte de l'argent, le système prépare et une personne valide. Les étapes qui attendent une personne, nous les décidons ensemble et nous les écrivons dans le périmètre des travaux."
+      },
+      {
+        "t": "Des alertes, un guide et 30 jours de corrections",
+        "d": "Quand quelque chose tombe en panne, le système le signale à vous et à moi. Chaque système est livré avec un guide écrit et une visite en vidéo, et les corrections sont gratuites pendant 30 jours après le lancement."
+      },
+      {
+        "t": "Des modèles par l'API, avec vos clés",
+        "d": "Le système tourne avec vos propres clés d'API : la consommation et la facturation sont donc dans votre compte. Les modèles sont appelés par l'API, où vos données ne servent pas à l'entraînement. Un accord de traitement des données est disponible sur demande."
+      }
+    ],
+    "readTitle": "Pour aller plus loin",
+    "demo": "Démo de l'agent commercial dans le Lab : chaque appel d'outil est visible à l'écran",
+    "home": "Pour les équipes techniques : comment les systèmes sont construits"
   }
 }

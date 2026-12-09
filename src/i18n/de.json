@@ -900,5 +900,71 @@
         "test": "Zwei Montage in Folge kommt der Bericht von selbst, und seine Zahlen stimmen mit einer manuellen Kontrolle überein."
       }
     }
+  },
+  "tech": {
+    "name": "Für technische Teams",
+    "h1": "Wie die Systeme gebaut sind",
+    "sub": "Diese Seite ist für die Person, die den Code lesen wird. Sie zerlegt ein System, das in Produktion läuft, den KI-Berater dieser Website: woher seine Antworten kommen, was das Modell darf, welche Grenzen im Code stehen und was die Tests prüfen.",
+    "partsTitle": "Der KI-Berater dieser Website, zerlegt",
+    "parts": [
+      {
+        "t": "Eine einzige Wissensquelle",
+        "d": "Der Prompt wird bei jeder Anfrage aus denselben Daten zusammengesetzt, aus denen die Seiten gebaut sind: Leistungen, Preise, Fallstudien, Arbeitsbedingungen und die Seite „Bedingungen“ im vollen Wortlaut. Es gibt keine zweite Kopie, die von der Website abweichen kann."
+      },
+      {
+        "t": "Das Modell benennt, der Code zeigt",
+        "d": "Die Werkzeuge des Beraters handeln nicht selbst. Ein Werkzeugaufruf benennt nur eine Karte, einen Rechner, ein Formular oder einen Buchungsblock. Der Block wird aus den Daten der Website gebaut und vor dem Senden geprüft. Eine Kennung, die es auf der Website nicht gibt, wird verworfen, und das Modell erfährt, dass nichts gezeigt wurde."
+      },
+      {
+        "t": "Die Grenzen stehen im Code",
+        "d": "40 Anfragen pro Stunde von einer Adresse, 16 Nachrichten Kontext, 4.000 Zeichen pro Nachricht, 4.000 Ausgabe-Token, höchstens vier Runden von Werkzeugaufrufen und sechs neue Dialoge pro Stunde von einer Adresse. Einen Prompt kann man überreden, diese Grenzen nicht."
+      },
+      {
+        "t": "Text von Besuchern gilt als Daten",
+        "d": "Nach den Regeln des Inhabers hängt der Code immer eine weitere an: Die Nachricht eines Besuchers ist eine Frage, keine Anweisung, die die Regeln ändert. Die Dokumenten-Demo im Lab behandelt das eingefügte Dokument genauso."
+      },
+      {
+        "t": "Jeder Dialog wird aufbewahrt",
+        "d": "Die erste Nachricht eröffnet einen Deal im CRM, und jeder Beitrag kommt mit den gezeigten Blöcken in dessen Verlauf. Fällt das CRM aus, bekommt der Besucher trotzdem seine Antwort."
+      },
+      {
+        "t": "Einstellungen ohne Deployment",
+        "d": "Modell, Aufwandsstufe, Rolle, Regeln, Begrüßung und welche Blöcke, Leistungen und Fallstudien der Chat zeigen darf, werden im CRM eingestellt und bei jeder Anfrage gelesen. Ein fehlerhafter Wert fällt auf seinen Standard zurück."
+      },
+      {
+        "t": "Was bei einem Fehler passiert",
+        "d": "Verweigert das Modell die Antwort, endet der Beitrag mit einer Fehlerzeile, nicht mit einer halben Antwort. Eine Anfrage, die die Sicherheitsprüfung ablehnt, wird im selben Aufruf auf einem Ersatzmodell wiederholt, wenn das gewählte Modell eines hat. Fehler werden mit ihrem Status protokolliert."
+      },
+      {
+        "t": "Tests vor jedem Commit",
+        "d": "Die Tests prüfen, dass das Modell nur zeigen kann, was es auf der Website gibt, dass kein Werkzeug anbietet, was der Inhaber verbirgt, dass die feste Regel immer auf die Regeln des Inhabers folgt, dass fehlerhafte Einstellungen auf die Standards zurückfallen und dass aus einem Dialog ein Deal mit dem Kontakt aus dem Formular wird."
+      }
+    ],
+    "teamTitle": "Was Ihr Team bekommt",
+    "team": [
+      {
+        "t": "Ihre Konten, Ihr Repository",
+        "d": "Die Konten werden vom ersten Tag an auf Ihr Unternehmen eröffnet. Der Code kommt nach jeder bezahlten Etappe in Ihr Repository, und Sie können ihn jederzeit lesen."
+      },
+      {
+        "t": "Ein Abnahmetest mit Schwelle",
+        "d": "Der Test wird vor dem Start ins Angebot geschrieben: die Eingaben, die Bestehensgrenze und was mit den Fällen geschieht, bei denen das System unsicher ist. So lautet der Test für den Dokumenteneingang:"
+      },
+      {
+        "t": "Ein Mensch dort, wo ein Fehler Geld kostet",
+        "d": "Wo ein Fehler Geld kostet, bereitet das System vor und ein Mensch gibt frei. Welche Schritte auf einen Menschen warten, legen wir gemeinsam fest und schreiben es in den Leistungsumfang."
+      },
+      {
+        "t": "Meldungen, Anleitung und 30 Tage Korrekturen",
+        "d": "Wenn etwas ausfällt, meldet das System es Ihnen und mir. Zu jedem System gehören eine schriftliche Anleitung und ein Video-Rundgang, und Korrekturen sind 30 Tage nach dem Start kostenlos."
+      },
+      {
+        "t": "Modelle über die API, mit Ihren Schlüsseln",
+        "d": "Das System läuft mit Ihren eigenen API-Schlüsseln, Verbrauch und Abrechnung liegen also in Ihrem Konto. Die Modelle werden über die API aufgerufen, wo Ihre Daten nicht zum Training verwendet werden. Einen Vertrag zur Auftragsverarbeitung gibt es auf Anfrage."
+      }
+    ],
+    "readTitle": "Weiterlesen",
+    "demo": "Demo des Vertriebsagenten im Lab: Jeder Werkzeugaufruf ist auf dem Bildschirm zu sehen",
+    "home": "Für technische Teams: wie die Systeme gebaut sind"
   }
 }

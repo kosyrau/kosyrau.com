@@ -1,0 +1,62 @@
+---
+// A page for the person who will read the code: the site's own AI consultant taken apart, and what a client's team gets.
+// Every statement about the consultant says what pages/api/chat.ts, lib/ai.ts and lib/assistant.ts do: when that code
+// changes (a limit, a rule, a test), change the texts under "tech" in src/i18n/*.json with it.
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { langPaths, langFrom, useT, href } from '../../../i18n';
+import { bookingUrl, site } from '../../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const x = t.tech;
+const stack = ['Astro', 'TypeScript', 'Node.js', 'SQLite', 'Anthropic API'];
+// the articles that go deeper, in the reader's language and in this order
+const slugs = ['ai-assistant-on-website', 'ai-agent-security', 'human-in-the-loop', 'building-my-own-crm', 'choosing-an-ai-model', 'rag-vs-fine-tuning'];
+const posts = await getCollection('blog', (e) => e.id.endsWith(`/${lang}`));
+const read = slugs.flatMap((s) => posts.filter((p) => p.id === `${s}/${lang}`));
+const cta = bookingUrl || href(lang, '/contact');
+---
+
+<Base lang={lang} path="/for/technical-teams" title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, ...stack].join(', ')}>
+  <PageHero title={x.h1} sub={x.sub}>
+    <p class="eyebrow" slot="before">{x.name}</p>
+  </PageHero>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{x.partsTitle}</h2></div>
+      <div class="grid cols-2">{x.parts.map((w) => <div class="card"><h3>{w.t}</h3><p>{w.d}</p></div>)}</div>
+      <dl class="meta" style="margin-top:clamp(40px, 6vw, 80px)"><dt>{t.work.stack}</dt><dd>{stack.join(' · ')}</dd></dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{x.teamTitle}</h2></div>
+      {/* the second card quotes the acceptance test of the document sprint as it is sold */}
+      <div class="grid cols-2">{x.team.map((w, i) => <div class="card"><h3>{w.t}</h3><p>{w.d}{i === 1 && ` ${t.packages.items.documents.test}`}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{x.readTitle}</h2></div>
+      <ul class="facts tasks">
+        {read.map((p) => <li><a class="link" href={href(lang, `/blog/${p.id.split('/')[0]}`)}>{p.data.title}</a></li>)}
+        <li><a class="link" href={href(lang, '/lab') + '#agent'}>{x.demo}</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-end">
+    <div class="wrap">
+      <div class="row">
+        <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+        <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
+      </div>
+    </div>
+  </section>
+</Base>
