@@ -531,16 +531,16 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 @keyframes cc-in { from { opacity: 0; } }
 /* a phone: the whole screen */
 @media (max-width: 760px) {
-  .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; } /* the whole screen casts no shadow: it only showed as a dark band where the browser's bars or the keyboard leave a gap */
   .cc-head { padding-left: 16px; }
 }
 @media (max-width: 480px) {
   .cc-bar { bottom: 12px; }
-  .cc-bar-field { padding-left: 16px; }
+  .cc-bar-field { padding-left: 16px; box-shadow: 0 4px 16px color-mix(in srgb, #000 10%, transparent), 0 1px 3px color-mix(in srgb, #000 6%, transparent); } /* a lighter lift on a small screen */
   .cc-bar-dot { display: none; } /* the field's words fit in full */
   .cc-bar input { font-size: 1rem; } /* 16px: iOS does not zoom into the field */
   .cc-bar-q { padding-inline: 4px; }
-  .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; }
+  .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; box-shadow: 0 3px 12px color-mix(in srgb, #000 9%, transparent); }
   .cc .ai-cards:has(> :nth-child(2)) { grid-auto-columns: calc((100% - 10px) / 1.2); }
 }
 
