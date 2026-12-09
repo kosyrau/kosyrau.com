@@ -24,7 +24,8 @@ export const knowledgeOf = (hidden: Set<string>) => {
   const shown = { services: services.filter((s) => !hidden.has(s.id)), plans: plans.filter((p) => !hidden.has(p.id)), projects: projects.filter((p) => !hidden.has(p.slug)) };
   return [
   `Vitali Kosyrau — ${en.meta.role}. ${en.about.lead}`,
-  `Background (About page): ${en.about.story.join(' ')}`,
+  // the About story names projects too: a paragraph about one the owner hid stays out
+  `Background (About page): ${en.about.story.filter((x) => !projects.some((p) => hidden.has(p.slug) && x.includes(p.name))).join(' ')}`,
   `Concept: ${en.home.pillarsTitle} ${(['automate', 'build', 'grow'] as const).map((k) => `${en.pillars[k].name}: ${en.pillars[k].d}`).join(' ')}`,
   `Kosyrau Framework, six steps: ${en.framework.map((s, i) => `${i + 1}. ${s.name} — ${s.d}`).join(' ')}`,
   ...(shown.services.length ? ['Services and prices (USD):'] : []),
