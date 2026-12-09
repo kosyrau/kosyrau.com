@@ -692,6 +692,7 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 html[data-still] :is(.life, .life *, .cc-bar-dot), html[data-still] :is(.life, .life *)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 .legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+@media (max-width: 640px) { .legal > div > span { flex-basis: 100%; } } /* a phone: the copyright on its own line, Terms and Privacy together under it */
 .legal a:hover { color: var(--text); }
 /* the print starts below the legal line, so no star or rope crosses the text */
 footer > .art { margin-top: clamp(8px, 2vw, 32px); }
