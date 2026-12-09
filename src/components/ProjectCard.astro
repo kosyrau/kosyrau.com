@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { href, useT, type Lang } from '../i18n';
-import { shot, type Project } from '../data/projects';
+import { photo, shot, type Project } from '../data/projects';
 import Tags from './Tags.astro';
 
 interface Props {
@@ -14,6 +14,9 @@ const { p, lang, wide } = Astro.props;
 const t = useT(lang);
 const text = (t.projects as Record<string, { d: string } | undefined>)[p.slug];
 const img = shot(p.slug);
+const sizes = wide ? '(max-width: 950px) 100vw, (max-width: 1400px) 46vw, 640px' : '(max-width: 700px) 100vw, 400px';
+const ph = img && photo(p.slug);
+const color = ph && (await getImage({ src: ph, widths: [800, 1440], format: 'webp' })).srcSet.attribute;
 // projects with a written case open it; the rest link straight to the live site
 const url = p.detailed ? href(lang, `/work/${p.slug}`) : p.url;
 const external = !p.detailed && url ? { rel: 'noopener', target: '_blank' } : {};
@@ -23,9 +26,9 @@ const Title = wide ? 'h3' : 'h2';
 
 <!-- the card's link lies over the whole card; the tags are links of their own above it -->
 <div class:list={['card', { linked: url }]} data-pillar={p.pillar} data-tags={p.tags}>
-  <span class="shot">
+  <span class="shot" data-color={color || undefined} data-sizes={color ? sizes : undefined}>
     {img ? (
-      <Image src={img} alt={p.name} widths={[400, 800, 1280]} sizes={`${wide ? '(max-width: 950px) 100vw, (max-width: 1400px) 46vw, 640px' : '(max-width: 700px) 100vw, 400px'}`} />
+      <Image src={img} alt={p.name} widths={[400, 800, 1280]} sizes={sizes} />
     ) : (
       // no public screenshot yet: keep the grid even with a name plate
       <span class="shot-name" aria-hidden="true">{p.name}</span>
@@ -36,3 +39,7 @@ const Title = wide ? 'h3' : 'h2';
   <span class="tag"><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></span>
   {url && <a class="cover" href={url} aria-label={p.name} {...external} />}
 </div>
+
+<script>
+  import '../scripts/develop';
+</script>
