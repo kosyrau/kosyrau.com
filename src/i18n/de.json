@@ -148,6 +148,7 @@
     "sub": "Fangen Sie klein an: erst ein Audit, dann ein System nach dem anderen. Jede Leistung deckt bestimmte Schritte des Frameworks ab, und jeder Preis steht fest, bevor die Arbeit beginnt. Im Hintergrund läuft kein Taxameter.",
     "from": "ab",
     "buy": "Mit PayPal bezahlen",
+    "refund": "Volle Erstattung innerhalb von 14 Tagen, wenn die Arbeit noch nicht begonnen hat.",
     "quote": "Angebot anfordern",
     "includes": "Das erhalten Sie",
     "duration": "Dauer",
@@ -156,11 +157,12 @@
       "consult": {
         "name": "Strategiegespräch",
         "for": "Für Inhaber, die zu einer Entscheidung eine zweite Meinung möchten.",
-        "d": "Sechzig Minuten im Videogespräch über Ihren Prozess, eine Tool-Entscheidung oder eine Produktidee. Am Ende haben Sie schriftliche Notizen und die nächsten Schritte. Kein Verkaufsgespräch.",
+        "d": "Sechzig Minuten im Videogespräch über Ihren Prozess, eine Tool-Entscheidung oder eine Produktidee. Am Ende haben Sie schriftliche Notizen und die nächsten Schritte. Kein Verkaufsgespräch. Bestellen Sie danach das Audit, werden die 150 $ auf dessen Preis angerechnet.",
         "includes": [
           "60 Minuten Videogespräch",
           "Schriftliche Zusammenfassung nach dem Gespräch",
-          "Nächste Schritte mit groben Kosten"
+          "Nächste Schritte mit groben Kosten",
+          "150 $ werden auf das Audit angerechnet"
         ],
         "duration": "60 Minuten"
       },
@@ -217,11 +219,23 @@
     "faq": [
       {
         "q": "Wie bezahle ich?",
-        "a": "Leistungen zum Festpreis bezahlen Sie online mit PayPal. Größere Projekte rechne ich in Etappen über das Kundenportal ab, zahlbar mit PayPal oder Karte."
+        "a": "Leistungen zum Festpreis bezahlen Sie online mit PayPal. Größere Projekte rechne ich in Etappen über das Kundenportal ab, zahlbar mit PayPal oder Karte. Projekte ab 3.500 $ können Sie auch per Banküberweisung in USD oder EUR gegen Rechnung bezahlen."
+      },
+      {
+        "q": "Bekomme ich mein Geld zurück?",
+        "a": "Ja. Hat die Arbeit noch nicht begonnen, schreiben Sie mir innerhalb von 14 Tagen nach der Zahlung, und ich erstatte den vollen Betrag. Entspricht das Ergebnis nicht der Beschreibung der Leistung, schreiben Sie mir innerhalb von 14 Tagen nach Erhalt: Ich bessere nach oder erstatte den vollen Betrag. Die Einzelheiten stehen in den Bedingungen."
+      },
+      {
+        "q": "Schließen wir einen Vertrag?",
+        "a": "Ja. Vor einem Projekt oder einem Monatspaket unterschreiben wir eine kurze schriftliche Vereinbarung mit Umfang, Preis und Terminen. Eine Geheimhaltungsvereinbarung (NDA) gibt es auf Wunsch, bevor Sie Einzelheiten nennen."
+      },
+      {
+        "q": "Wo liegen meine Daten?",
+        "a": "In Ihren eigenen Konten. Ich baue das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. KI-Modelle werden über ihre API angebunden, dort werden Ihre Daten nicht zum Training verwendet. Einen Vertrag zur Auftragsverarbeitung gibt es auf Wunsch."
       },
       {
         "q": "Wem gehören der Code und die Daten?",
-        "a": "Ihnen. Nach der letzten Zahlung gehören der Code, die Konten und die Dokumentation Ihnen."
+        "a": "Ihnen. Die Konten laufen vom ersten Tag an auf Ihren Namen, der Code kommt nach jeder bezahlten Etappe in Ihr Repository, und nach der Schlusszahlung gehören der Code, die Konten und die Dokumentation vollständig Ihnen."
       },
       {
         "q": "Was passiert nach dem Audit?",
@@ -237,13 +251,17 @@
       },
       {
         "q": "Ist eine einzelne Person nicht ein Risiko?",
-        "a": "Dokumentation und Schulung Ihrer Mitarbeiter gehören zu jedem Projekt. Die Arbeit liegt im Kundenportal, dort sehen Sie jede Aufgabe und jede Datei. Falle ich einmal aus, läuft Ihr System weiter, und ein anderer Entwickler kann es anhand der Dokumentation übernehmen."
+        "a": "Die Antwort steckt in jedem Projekt. Die Konten laufen vom ersten Tag an auf Ihren Namen, der Code liegt nach jeder bezahlten Etappe in Ihrem Repository. Jedes Projekt endet mit einer Schulung Ihrer Mitarbeiter und einem Übergabedokument, mit dem ein anderer Entwickler das System übernehmen kann. Im Monatspaket antworte ich innerhalb eines Werktags. Falle ich einmal aus, läuft Ihr System weiter."
+      },
+      {
+        "q": "Wofür ist das kostenlose Gespräch?",
+        "a": "Zum Kennenlernen und um zu prüfen, ob ich bei Ihrer Aufgabe helfen kann: 15 Minuten per Video, kostenlos und ohne Analyse. Eine ausgearbeitete Antwort gibt das Strategiegespräch: 60 Minuten zu Ihrem Prozess mit einem schriftlichen Plan. Bestellen Sie danach das Audit, werden die 150 $ des Gesprächs auf dessen Preis angerechnet."
       }
     ]
   },
   "plans": {
     "title": "Monatspakete für laufende Arbeit",
-    "sub": "Jederzeit pausieren oder kündigen. Keine Vertragsbindung.",
+    "sub": "Jederzeit pausieren oder kündigen. Keine Bindung: Die Bedingungen stehen in einer kurzen schriftlichen Vereinbarung.",
     "perMonth": "pro Monat",
     "cta": "Dieses Paket wählen",
     "rule": "Eine Anfrage ist ein klares Ergebnis, das bis zu zwei Werktage braucht: ein Automatisierungsschritt, eine Integration, ein Bericht oder eine Seite. Größere Aufgaben werden in Anfragen aufgeteilt oder als Festpreisprojekt angeboten.",
@@ -298,6 +316,7 @@
       "worked": "Mitarbeit am Projekt"
     },
     "websiteProject": "Website-Projekt",
+    "websites": "Websites für Kunden",
     "statuses": {
       "live": "Live",
       "development": "In Entwicklung",
@@ -614,9 +633,16 @@
     "sending": "Wird gesendet",
     "sent": "Anfrage gesendet. Ich antworte per E-Mail.",
     "failed": "Die Anfrage wurde nicht gesendet. Versuchen Sie es in einer Minute erneut oder nutzen Sie den Chat.",
-    "bookTitle": "Videogespräch",
-    "bookSub": "Wählen Sie eine Zeit, die Ihnen passt.",
-    "socialTitle": "Soziale Netzwerke"
+    "bookTitle": "Kostenloses 15-Minuten-Gespräch",
+    "bookSub": "Ein kurzes Kennenlernen, um zu prüfen, ob die Aufgabe passt, ohne Analyse. Wählen Sie eine Zeit, die Ihnen passt.",
+    "socialTitle": "Soziale Netzwerke",
+    "directTitle": "Direkter Kontakt",
+    "facts": [
+      "Batumi, Georgien, UTC+4",
+      "Arbeitssprachen: Englisch und Russisch",
+      "Ich antworte innerhalb eines Werktags"
+    ],
+    "bot": "Telegram-Bot"
   },
   "checkout": {
     "h1": "Kasse",
@@ -638,6 +664,7 @@
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
+    "entity": "Einzelunternehmer Vitali Kosyrau, registriert in Georgien (Batumi), Identifikationsnummer 345643538",
     "portal": "Kundenportal",
     "tagline": "Less manual work. More intelligent business.",
     "terms": "Bedingungen",

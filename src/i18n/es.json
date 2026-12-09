@@ -148,6 +148,7 @@
     "sub": "Empiece con poco: primero una auditoría, después un sistema a la vez. Cada servicio corresponde a pasos del framework y cada precio se acuerda antes de empezar el trabajo. No hay ningún taxímetro corriendo de fondo.",
     "from": "desde",
     "buy": "Comprar con PayPal",
+    "refund": "Reembolso íntegro dentro de 14 días si el trabajo no ha comenzado.",
     "quote": "Solicitar un presupuesto",
     "includes": "Qué recibe",
     "duration": "Duración",
@@ -156,11 +157,12 @@
       "consult": {
         "name": "Sesión de estrategia",
         "for": "Para dueños de negocio que quieren una segunda opinión sobre una decisión.",
-        "d": "Sesenta minutos de videollamada sobre su proceso, la elección de una herramienta o una idea de producto. Se lleva notas por escrito y los próximos pasos, no un discurso de ventas.",
+        "d": "Sesenta minutos de videollamada sobre su proceso, la elección de una herramienta o una idea de producto. Se lleva notas por escrito y los próximos pasos, no un discurso de ventas. Si después encarga la auditoría, esos 150 US$ se descuentan de su precio.",
         "includes": [
           "Videollamada de 60 minutos",
           "Resumen por escrito después de la llamada",
-          "Próximos pasos con costos aproximados"
+          "Próximos pasos con costos aproximados",
+          "150 US$ se descuentan de la auditoría"
         ],
         "duration": "60 minutos"
       },
@@ -217,11 +219,23 @@
     "faq": [
       {
         "q": "¿Cómo se paga?",
-        "a": "Los servicios a precio fijo se pagan en línea con PayPal. Los proyectos más grandes se facturan por etapas en el portal del cliente y se pueden pagar con PayPal o con tarjeta."
+        "a": "Los servicios a precio fijo se pagan en línea con PayPal. Los proyectos más grandes se facturan por etapas en el portal del cliente y se pueden pagar con PayPal o con tarjeta. Los proyectos desde 3500 US$ también se pueden pagar por transferencia bancaria en USD o EUR, contra factura."
+      },
+      {
+        "q": "¿Puedo recuperar mi dinero?",
+        "a": "Sí. Si el trabajo no ha comenzado, escríbame dentro de los 14 días posteriores al pago y se lo devuelvo íntegro. Si lo que recibió no es lo que prometía la descripción del servicio, escríbame dentro de los 14 días posteriores a la entrega: lo corrijo o le devuelvo el pago íntegro. Los detalles están en los Términos."
+      },
+      {
+        "q": "¿Firmamos un contrato?",
+        "a": "Sí. Antes de un proyecto o de un plan mensual firmamos un breve acuerdo por escrito con el alcance, el precio y las fechas. Si lo pide, firmamos un acuerdo de confidencialidad (NDA) antes de que comparta ningún detalle."
+      },
+      {
+        "q": "¿Dónde están mis datos?",
+        "a": "En sus propias cuentas. Construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Los modelos de IA se conectan a través de su API, donde sus datos no se usan para entrenarlos. Si lo pide, firmamos un acuerdo de tratamiento de datos."
       },
       {
         "q": "¿De quién son el código y los datos?",
-        "a": "Son suyos. Después del pago final, el código, las cuentas y la documentación le pertenecen."
+        "a": "Son suyos. Las cuentas se abren a su nombre desde el primer día, el código pasa a su repositorio después de cada etapa pagada y, después del pago final, el código, las cuentas y la documentación le pertenecen por completo."
       },
       {
         "q": "¿Qué pasa después de la auditoría?",
@@ -237,13 +251,17 @@
       },
       {
         "q": "¿No es un riesgo depender de una sola persona?",
-        "a": "La documentación y la formación del personal forman parte de cada proyecto, y el trabajo está en el portal del cliente, donde usted ve cada tarea y cada archivo. Si algún día no estoy disponible, su sistema sigue funcionando y otro desarrollador puede retomarlo a partir de la documentación."
+        "a": "La respuesta forma parte de cada proyecto. Las cuentas están a su nombre desde el primer día y el código está en su repositorio después de cada etapa pagada. Cada proyecto termina con la formación del personal y un documento de traspaso, con el que otro desarrollador puede retomar el sistema. Con un plan mensual respondo en un día hábil. Si algún día no estoy disponible, su sistema sigue funcionando."
+      },
+      {
+        "q": "¿Para qué sirve la llamada gratuita?",
+        "a": "Para conocernos y comprobar que puedo ayudarle con su tarea: 15 minutos por video, gratis y sin análisis. Para una respuesta trabajada está la sesión de estrategia: 60 minutos sobre su proceso, con un plan por escrito. Si después encarga la auditoría, los 150 US$ de la sesión se descuentan de su precio."
       }
     ]
   },
   "plans": {
     "title": "Planes mensuales para trabajo continuo",
-    "sub": "Pause o cancele cuando quiera. Sin contrato.",
+    "sub": "Pause o cancele cuando quiera. Sin permanencia: las condiciones quedan en un breve acuerdo por escrito.",
     "perMonth": "al mes",
     "cta": "Empezar con este plan",
     "rule": "Una solicitud es un resultado concreto que lleva hasta dos días laborables: un paso de automatización, una integración, un informe o una página. El trabajo más grande se divide en solicitudes o se presupuesta como proyecto a precio fijo.",
@@ -298,6 +316,7 @@
       "worked": "Proyecto en el que trabajé"
     },
     "websiteProject": "Proyecto de sitio web",
+    "websites": "Sitios web hechos para clientes",
     "statuses": {
       "live": "Activo",
       "development": "En desarrollo",
@@ -614,9 +633,16 @@
     "sending": "Enviando",
     "sent": "Solicitud enviada. Le responderé por correo electrónico.",
     "failed": "La solicitud no se envió. Vuelva a intentarlo en un minuto o use el chat.",
-    "bookTitle": "Videollamada",
-    "bookSub": "Elija la hora que le convenga.",
-    "socialTitle": "Redes sociales"
+    "bookTitle": "Llamada gratuita de 15 minutos",
+    "bookSub": "Una breve presentación para comprobar que la tarea encaja, sin análisis. Elija la hora que le convenga.",
+    "socialTitle": "Redes sociales",
+    "directTitle": "Contacto directo",
+    "facts": [
+      "Batumi, Georgia (el país), UTC+4",
+      "Idiomas de trabajo: inglés y ruso",
+      "Respondo en un día hábil"
+    ],
+    "bot": "Bot de Telegram"
   },
   "checkout": {
     "h1": "Pago",
@@ -638,6 +664,7 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
+    "entity": "Empresario individual Vitali Kosyrau, registrado en Georgia (Batumi), número de identificación 345643538",
     "portal": "Portal del cliente",
     "tagline": "Less manual work. More intelligent business.",
     "terms": "Términos",

@@ -46,9 +46,10 @@ const ld = [
                 {svc.from && <small>{s.from} </small>}
                 {money(lang, svc.price)}
               </p>
-              {svc.buy ? (
+              {svc.buy ? (<>
                 <a class="btn" href={href(lang, `/checkout/${svc.id}`)} data-astro-prefetch="false" data-pay={svc.id} data-name={it.name} data-price={money(lang, svc.price)}>{s.buy}</a>
-              ) : (
+                <p class="note">{s.refund}</p>
+              </>) : (
                 <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=${svc.id}`}>{s.quote}</a>
               )}
             </div>

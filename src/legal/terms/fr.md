@@ -1,7 +1,7 @@
 ---
 title: Conditions d'utilisation
 description: "Les conditions dans lesquelles les services sont vendus sur kosyrau.com : commandes, paiement via PayPal, remboursements et responsabilité."
-updated: "Dernière mise à jour : 7 décembre 2026"
+updated: "Dernière mise à jour : 9 décembre 2026"
 ---
 
 Ces conditions s'appliquent au site web kosyrau.com et aux services qui y sont achetés. Veuillez les lire avant de payer.
@@ -44,7 +44,7 @@ Le Consultant IA et les démos du Lab répondent à l'aide d'un modèle d'IA. Le
 
 ## 8. Qui possède quoi
 
-Les textes, le design, les images et le code de ce site web m'appartiennent. Le rapport ou un autre résultat préparé pour vous dans le cadre d'un service payant est à vous, pour l'utiliser dans votre activité. Dans un projet de réalisation, après le paiement final, le code, les comptes et la documentation sont à vous.
+Les textes, le design, les images et le code de ce site web m'appartiennent. Le rapport ou un autre résultat préparé pour vous dans le cadre d'un service payant est à vous, pour l'utiliser dans votre activité. Dans un projet de réalisation, les comptes sont ouverts à votre nom dès le début et le code est remis dans votre dépôt après chaque étape payée. Après le paiement final, le code, les comptes et la documentation sont entièrement à vous.
 
 ## 9. Responsabilité
 

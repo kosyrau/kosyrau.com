@@ -23,7 +23,10 @@ const filters = [
         {/* a tag from a card (?tag=) shows here, pressed; pressing it again shows all */}
         <button type="button" data-tag aria-pressed="true" hidden></button>
       </div>
-      <div class="grid cols-3" id="projects">{projects.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      <div class="grid cols-3" id="projects">{projects.filter((p) => p.detailed).map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      <p class="note" style="margin-top:40px;max-width:60rem">
+        {t.work.websites}: {projects.filter((p) => !p.detailed).map((p, i) => <>{i > 0 && ' · '}{p.url ? <a class="link" href={p.url} target="_blank" rel="noopener">{p.name}</a> : p.name}</>)}
+      </p>
     </div>
   </section>
 </Base>

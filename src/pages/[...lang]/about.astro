@@ -21,6 +21,7 @@ const stack = ['Next.js', 'React', 'Swift / SwiftUI', 'Supabase', 'Docker', 'Coo
       <div class="prose">{t.about.story.map((p) => <p>{p}</p>)}</div>
       <p class="motto">{t.about.motto}</p>
       <ul class="facts" style="margin-top:40px">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
+      <ul class="facts">{t.contact.facts.map((f) => <li>{f}</li>)}</ul>
       <p style="margin-top:28px"><a class="link" href={href(lang, '/products')}>{t.about.productsCta}</a></p>
     </div>
   </section>

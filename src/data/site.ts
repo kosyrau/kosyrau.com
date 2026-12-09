@@ -5,11 +5,15 @@ export const site = {
   // Cal.com booking: "user/event-type". The chat shows its calendar inline (and the booking goes to the CRM);
   // the "Book a call" buttons open that calendar in the chat, or the Cal.com page where scripts do not run.
   // Empty: "Book a call" opens the contact page instead.
-  calLink: 'kosyrau/30min',
+  calLink: 'kosyrau/15min',
   // Kitchen.co client portal (e.g. https://portal.kosyrau.com). Empty: no portal link in the footer.
   portalUrl: '',
   // Public contact email. Empty: the contact form is the only channel shown.
-  email: '',
+  email: 'vitali@kosyrau.com',
+  // Telegram usernames without @: the owner's own chat and the site's bot. Empty: not shown.
+  telegram: { chat: 'kosyrau', bot: 'vitali_agent' },
+  // Where the business is registered (the Terms name the same entity): schema.org and the footer line read it.
+  place: { city: 'Batumi', country: 'GE' },
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/kosyrau/' },
     { label: 'X', url: 'https://x.com/kosyrau' },

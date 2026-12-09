@@ -148,6 +148,7 @@
     "sub": "Start small: an audit first, then one system at a time. Every service maps to steps of the framework, and every price is agreed before work begins. No hourly meter runs in the background.",
     "from": "from",
     "buy": "Buy with PayPal",
+    "refund": "Full refund within 14 days if the work has not started.",
     "quote": "Request a quote",
     "includes": "What you get",
     "duration": "Duration",
@@ -156,11 +157,12 @@
       "consult": {
         "name": "Strategy session",
         "for": "For owners who want a second opinion on one decision.",
-        "d": "Sixty minutes on a video call about your process, a tool choice or a product idea. You leave with written notes and next steps, not a sales pitch.",
+        "d": "Sixty minutes on a video call about your process, a tool choice or a product idea. You leave with written notes and next steps, not a sales pitch. If you order the audit afterwards, the $150 comes off its price.",
         "includes": [
           "60-minute video call",
           "Written summary after the call",
-          "Next steps with rough costs"
+          "Next steps with rough costs",
+          "The $150 comes off the audit if you order it"
         ],
         "duration": "60 minutes"
       },
@@ -217,11 +219,23 @@
     "faq": [
       {
         "q": "How do I pay?",
-        "a": "Fixed-price services are paid for online with PayPal. Larger projects are invoiced in stages through the client portal, payable by PayPal or card."
+        "a": "Fixed-price services are paid for online with PayPal. Larger projects are invoiced in stages through the client portal, payable by PayPal or card. Projects from $3,500 can also be paid by bank transfer in USD or EUR against an invoice."
+      },
+      {
+        "q": "Can I get my money back?",
+        "a": "Yes. If the work has not started, write to me within 14 days of the payment and I return it in full. If what you received is not what the description promised, write within 14 days of receiving it: I put it right or return the payment in full. The Terms of service have the details."
+      },
+      {
+        "q": "Do we sign a contract?",
+        "a": "Yes. Before a project or a monthly plan we sign a short written agreement with the scope, the price and the dates. A non-disclosure agreement is available on request, before you share any details."
+      },
+      {
+        "q": "Where does my data live?",
+        "a": "In your own accounts. I build the system in accounts opened in your name and on your own API keys. AI models are connected through their API, where your data is not used to train them. A data processing agreement is available on request."
       },
       {
         "q": "Who owns the code and the data?",
-        "a": "You do. After the final payment the code, accounts and documentation are yours."
+        "a": "You do. The accounts are opened in your name from day one, the code goes into your repository after each paid stage, and after the final payment the code, accounts and documentation are all yours."
       },
       {
         "q": "What happens after the audit?",
@@ -237,13 +251,17 @@
       },
       {
         "q": "Isn't one person a risk?",
-        "a": "Documentation and staff training are part of every project, and the work lives in the client portal, where you see each task and file. If I am ever unavailable, your system keeps running and another developer can pick it up from the documentation."
+        "a": "The answer is built into every project. The accounts are in your name from day one, and the code is in your repository after each paid stage. Every project ends with staff training and a handover document, so another developer can pick the system up. On a monthly plan I answer within one business day. If I am ever unavailable, your system keeps running."
+      },
+      {
+        "q": "What is the free call for?",
+        "a": "To get acquainted and check that your task is one I can help with: 15 minutes on video, free, with no analysis. A worked answer is what the Strategy session is for: 60 minutes on your process with a written plan. If you order the audit afterwards, the session's $150 comes off its price."
       }
     ]
   },
   "plans": {
     "title": "Monthly plans for ongoing work",
-    "sub": "Pause or cancel anytime. No contract.",
+    "sub": "Pause or cancel anytime. No lock-in: the terms are fixed in a short written agreement.",
     "perMonth": "per month",
     "cta": "Start this plan",
     "rule": "A request is one clear result that takes up to two business days: an automation step, an integration, a report or a page. Larger work is split into requests or quoted as a fixed-price build.",
@@ -298,6 +316,7 @@
       "worked": "Project I worked on"
     },
     "websiteProject": "Website project",
+    "websites": "Websites built for clients",
     "statuses": {
       "live": "Live",
       "development": "In development",
@@ -614,9 +633,16 @@
     "sending": "Sending",
     "sent": "Request sent. I'll reply by email.",
     "failed": "The request was not sent. Try again in a minute or use the chat.",
-    "bookTitle": "Video call",
-    "bookSub": "Pick a time that suits you.",
-    "socialTitle": "Social profiles"
+    "bookTitle": "Free 15-minute call",
+    "bookSub": "A short intro to check that the task fits, without analysis. Pick a time that suits you.",
+    "socialTitle": "Social profiles",
+    "directTitle": "Direct contact",
+    "facts": [
+      "Based in Batumi, Georgia (the country), UTC+4",
+      "Working languages: English and Russian",
+      "I reply within one business day"
+    ],
+    "bot": "Telegram bot"
   },
   "checkout": {
     "h1": "Checkout",
@@ -638,6 +664,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
+    "entity": "Individual Entrepreneur Vitali Kosyrau, registered in Georgia (Batumi), ID 345643538",
     "portal": "Client portal",
     "tagline": "Less manual work. More intelligent business.",
     "terms": "Terms",

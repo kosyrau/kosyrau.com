@@ -1,7 +1,7 @@
 ---
 title: Nutzungsbedingungen
 description: "Die Bedingungen, zu denen Leistungen auf kosyrau.com verkauft werden: Bestellungen, Zahlung über PayPal, Erstattungen und Haftung."
-updated: "Stand: 7. Dezember 2026"
+updated: "Stand: 9. Dezember 2026"
 ---
 
 Diese Bedingungen gelten für die Website kosyrau.com und für die Leistungen, die dort gekauft werden. Bitte lesen Sie sie, bevor Sie bezahlen.
@@ -44,7 +44,7 @@ Der KI-Berater und die Demos im Lab antworten mithilfe eines KI-Modells. Diese A
 
 ## 8. Wem was gehört
 
-Die Texte, das Design, die Bilder und der Code dieser Website gehören mir. Der Bericht oder ein anderes Ergebnis, das im Rahmen einer bezahlten Leistung für Sie erstellt wurde, gehört Ihnen zur Nutzung in Ihrem Unternehmen. Bei einem Umsetzungsprojekt gehören der Code, die Konten und die Dokumentation nach der Schlusszahlung Ihnen.
+Die Texte, das Design, die Bilder und der Code dieser Website gehören mir. Der Bericht oder ein anderes Ergebnis, das im Rahmen einer bezahlten Leistung für Sie erstellt wurde, gehört Ihnen zur Nutzung in Ihrem Unternehmen. Bei einem Umsetzungsprojekt laufen die Konten von Anfang an auf Ihren Namen, und der Code wird nach jeder bezahlten Etappe in Ihr Repository übergeben; nach der Schlusszahlung gehören der Code, die Konten und die Dokumentation vollständig Ihnen.
 
 ## 9. Haftung
 

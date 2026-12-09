@@ -1,6 +1,7 @@
 // Prompts and demo tools for the four AI modes of the site. The model call itself is in pages/api/chat.ts.
 import type Anthropic from '@anthropic-ai/sdk';
 import en from '../i18n/en.json';
+import terms from '../legal/terms/en.md?raw';
 import { href, langNames, money, useT, type Lang } from '../i18n';
 import { services, plans } from '../data/services';
 import { projects } from '../data/projects';
@@ -42,7 +43,11 @@ export const knowledgeOf = (hidden: Set<string>) => {
     const text = (en.projects as Record<string, { d: string } | undefined>)[p.slug];
     return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}` : ''}`;
   }),
-  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form).',
+  `Contact: ${en.contact.facts.join('. ')}. Email ${site.email}. Telegram @${site.telegram.chat}, Telegram bot @${site.telegram.bot}. Request form and call booking on /contact.`,
+  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy.',
+  // the page's own text, less its front matter and link targets, so the consultant and the Terms never disagree
+  'Terms of service (the /terms page), in full:',
+  terms.replace(/^---[\s\S]*?---\s*/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim(),
   ].join('\n');
 };
 
