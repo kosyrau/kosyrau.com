@@ -77,6 +77,7 @@ function develop(host: HTMLElement) {
   const go = (on: 0 | 1, x?: number, y?: number) => {
     if (x != null && y != null) { mx = x; my = y; }
     to = on;
+    if (!on && !ready) return; // never shown: nothing to load or run back
     if (on) host.setAttribute('data-lit', '');
     load().then(() => { if (!raf && p !== to) raf = requestAnimationFrame(tick); else if (!raf) show(); });
   };
