@@ -8,6 +8,7 @@ import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
 import { site, bookingUrl } from '../../data/site';
+import { audiences } from '../../data/audiences';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
@@ -15,12 +16,15 @@ const t = useT(lang);
 const cta = bookingUrl || href(lang, '/contact');
 // each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph;
 // its service on the price list, and three projects of that kind that have a case page
-const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automation'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
+const pillars = ([['automate', 'engine', 'automation'], ['build', 'loom', 'product'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
   k,
   art,
   svc: services.find((s) => s.id === svc)!,
   cases: projects.filter((p) => p.pillar === k && p.detailed).sort((a, b) => +!!b.featured - +!!a.featured).slice(0, 3),
 }));
+// the cases with measured results, client work first: the first number of each stands under the hero
+const texts = t.projects as Record<string, { results?: { v: string; l: string }[] }>;
+const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.kind === 'client') - +(a.kind === 'client'));
 ---
 
 <Base lang={lang} path="/">
@@ -38,13 +42,42 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
       </div>
     </div>
     <Art name="surveyor" eager sizes="100vw" class="hero-art" />
-    <ul class="wrap facts">{t.home.facts.map((f) => <li>{f}</li>)}</ul>
+    <ul class="wrap facts proof">{proof.map((p) => <li><a href={href(lang, `/work/${p.slug}`)}><b>{texts[p.slug].results![0].v}</b> {texts[p.slug].results![0].l}<span>{p.name} →</span></a></li>)}</ul>
   </section>
 
   <section class="era">
     <div class="wrap">
       <h2 class="era-lines">{t.home.eraLines.map((l) => <span>{l}</span>)}</h2>
       <p class="era-sub">{t.home.eraSub}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.lab.leaks.name}</h2>
+        <p>{t.home.leaksSub}</p>
+      </div>
+      <ul class="facts">{t.lab.leaks.tasks.map((x) => <li>{x}</li>)}</ul>
+      <p style="margin-top:40px"><a class="link" href={href(lang, '/lab') + '#leaks'}>{t.home.leaksCta}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.for.title}</h2>
+        <p>{t.for.sub}</p>
+      </div>
+      <div class="grid cols-3 work">
+        {audiences.map((a) => (
+          <a class="card" href={href(lang, `/for/${a.slug}`)}>
+            <h3>{t.for.items[a.slug].name}</h3>
+            <p>{t.for.items[a.slug].h1}</p>
+            <span class="tag">{t.for.more} →</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -275,6 +308,10 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
   .hero-foot .lead { margin: 0; }
   .hero-art { margin-top: -24vw; }
   .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
+  /* under the hero: the first number of each measured case, linked to the case */
+  .proof a { display: grid; gap: 6px; text-decoration: none; }
+  .proof b { color: var(--text); font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .proof span { color: var(--text); }
   /* a client's words: larger than a card's text, in the ink of the page */
   .quote { margin: 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (min-width: 900px) {

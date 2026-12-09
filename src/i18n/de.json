@@ -39,7 +39,7 @@
       "18 Kunden-Websites",
       "Kunden in den USA, Kanada und Belarus"
     ],
-    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsTitle": "Automate. Build. Grow.",
     "pillarsSub": "Drei Arten von Arbeit. Einer steht für alle gerade.",
     "pillarCta": "Leistungen ansehen",
     "whyTitle": "Ein Unternehmer, keine Agentur",
@@ -80,7 +80,9 @@
       "Strom nahm uns die Dunkelheit.",
       "KI nimmt uns das Abtippen ab."
     ],
-    "eraSub": "Jedes Jahrhundert bekommt seine Maschine. Ich baue Ihre."
+    "eraSub": "Jedes Jahrhundert bekommt seine Maschine. Ich baue Ihre.",
+    "leaksSub": "Zehn Stellen, an denen kleine Teams Stunden mit Handarbeit verlieren. Jede davon lässt sich einem KI-Agenten oder einer Integration übergeben.",
+    "leaksCta": "Eigene Stunden zählen"
   },
   "pillars": {
     "build": {
@@ -745,5 +747,123 @@
     "h1": "Hier fehlt die Brücke",
     "sub": "Diese Seite gibt es nicht, oder noch nicht. Der Rest der Strecke ist frei.",
     "back": "Zur Startseite"
+  },
+  "for": {
+    "title": "Mit wem ich arbeite",
+    "sub": "Drei Arten von Unternehmen, bei denen das Ergebnis bereits gemessen ist. Jede Seite nennt die Aufgaben, die Systeme und die Fallstudie.",
+    "more": "Aufgaben und Fallstudie",
+    "tasksTitle": "Was automatisiert wird",
+    "caseTitle": "Die Fallstudie dazu",
+    "caseCta": "Fallstudie lesen",
+    "worked": "Systeme, mit denen ich gearbeitet habe",
+    "connect": "Kann ich anbinden",
+    "connectNote": "Nicht auf der Liste? Hat ein System eine API, kann ich es anbinden.",
+    "items": {
+      "service-business": {
+        "name": "Dienstleistungsunternehmen",
+        "h1": "Jeder Anruf angenommen. Jeder Lead im CRM.",
+        "sub": "Für Unternehmen, die von eingehenden Anrufen und Anfragen leben. Meine Erfahrung stammt hier aus Umzugsunternehmen; derselbe Aufbau passt zu jedem Geschäft, in dem ein verpasster Anruf ein verlorener Kunde ist.",
+        "tasks": [
+          {
+            "t": "Ein Sprachagent nimmt eingehende Anrufe an und legt den Auftrag im CRM an.",
+            "sys": "Retell AI + SmartMoving"
+          },
+          {
+            "t": "Neue Leads landen von selbst im CRM, bestehende werden aktualisiert, und die Manager erhalten ihre Aufgaben.",
+            "sys": "n8n + SmartMoving, Supermove oder MoveitPro"
+          },
+          {
+            "t": "Berichte über Anrufe und Aufträge entstehen automatisch.",
+            "sys": "n8n + OpenAI"
+          }
+        ]
+      },
+      "back-office": {
+        "name": "Backoffice und Dokumente",
+        "h1": "Unterlagen, die sich selbst ausfüllen.",
+        "sub": "Für Teams, deren Tage mit Verträgen, Dokumentensätzen und immer gleichen Antworten an Kunden vergehen. KI bereitet die Unterlagen und die erste Antwort vor; Ihre Leute prüfen und unterschreiben.",
+        "tasks": [
+          {
+            "t": "Verträge und Dokumentensätze werden automatisch ausgefüllt.",
+            "sys": "OpenAI + Kommo CRM"
+          },
+          {
+            "t": "Jede Anfrage wird von selbst qualifiziert und erhält sofort eine vorläufige Antwort; ein Experte prüft sie nur noch.",
+            "sys": "Kommo CRM + OpenAI"
+          },
+          {
+            "t": "Aufgaben, IP-Telefonie und E-Mails an den Kunden laufen ohne Handarbeit.",
+            "sys": "Kommo CRM + Asterisk + Brevo"
+          }
+        ]
+      },
+      "founders": {
+        "name": "Gründer, die ein Produkt bauen",
+        "h1": "Vom ersten Commit bis in die App-Stores in Wochen.",
+        "sub": "Für Gründer, die ein funktionierendes Produkt brauchen und keine Präsentation: Bot, Web- und Mobile-Apps, bei denen Zahlungen und die Routine darum herum bereits automatisiert sind.",
+        "tasks": [
+          {
+            "t": "Telegram-Bot, Mini App, Apps für iOS und Android: vom Entwicklungsstart bis in die Stores in etwa 7 Wochen.",
+            "sys": "Telegram, iOS, Android, Capacitor"
+          },
+          {
+            "t": "Zahlungen und Rückerstattungen, Umsatz, KI-Ausgaben, ein Wochenbericht und Meldungen in Telegram laufen von selbst.",
+            "sys": ""
+          }
+        ]
+      }
+    },
+    "categories": {
+      "crm": "CRM",
+      "accounting": "Buchhaltung",
+      "shops": "Onlineshops",
+      "telephony": "Telefonie und SMS",
+      "voice": "KI-Sprachagenten",
+      "email": "E-Mail und Newsletter",
+      "calendars": "Terminbuchung und Kalender",
+      "ads": "Werbung und Analytik",
+      "documents": "Dokumente und E-Signatur",
+      "messengers": "Messenger",
+      "ai": "KI-Modelle",
+      "automation": "Automatisierungsplattformen",
+      "hosting": "Hosting"
+    }
+  },
+  "packages": {
+    "title": "Fertige Sprints",
+    "sub": "Drei Automation Sprints, bei denen Umfang, Dauer und Abnahmetest bereits feststehen.",
+    "days": "Werktage",
+    "needs": "Was ich von Ihnen brauche",
+    "test": "Abnahmetest",
+    "cta": "Diesen Sprint anfragen",
+    "items": {
+      "lead-agent": {
+        "name": "Ein Agent antwortet jedem Lead innerhalb einer Minute und bucht das Gespräch",
+        "needs": [
+          "Zugang zum CRM und zum Formular oder Postfach, in dem Anfragen eingehen",
+          "Ein Kalender für die Terminbuchung",
+          "10–20 frühere Gespräche mit Kunden",
+          "Eine Stunde im Gespräch über Ton und Regeln"
+        ],
+        "test": "20 Testanfragen in Folge: Jede erhält in weniger als einer Minute eine Antwort, der Auftrag erscheint im CRM, und ein Gespräch lässt sich ohne Menschen buchen."
+      },
+      "documents": {
+        "name": "Eingehende Dokumente werden in Ihr System eingelesen",
+        "needs": [
+          "30–50 echte Dokumente: Rechnungen, Verträge, Anfragen",
+          "Wohin die Daten geschrieben werden",
+          "Wer die Zweifelsfälle prüft"
+        ],
+        "test": "50 neue Dokumente: Mindestens 95 % der Felder sind richtig erfasst, und alles, bei dem das System unsicher ist, geht zur Prüfung an einen Menschen und nicht in die Datenbank."
+      },
+      "weekly-report": {
+        "name": "Der Wochenbericht ohne Handarbeit",
+        "needs": [
+          "Lesezugriff auf die Quellen: CRM, Werbung, Buchhaltung, Tabellen",
+          "Der letzte Bericht, der heute von Hand erstellt wird"
+        ],
+        "test": "Zwei Montage in Folge kommt der Bericht von selbst, und seine Zahlen stimmen mit einer manuellen Kontrolle überein."
+      }
+    }
   }
 }

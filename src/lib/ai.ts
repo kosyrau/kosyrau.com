@@ -3,7 +3,8 @@ import type Anthropic from '@anthropic-ai/sdk';
 import en from '../i18n/en.json';
 import terms from '../legal/terms/en.md?raw';
 import { href, langNames, money, priceOf, useT, type Lang } from '../i18n';
-import { services, plans } from '../data/services';
+import { services, plans, packages } from '../data/services';
+import { audiences } from '../data/audiences';
 import { projects } from '../data/projects';
 import { site } from '../data/site';
 import { leakHours } from './roi';
@@ -22,13 +23,15 @@ export const knowledgeOf = (hidden: Set<string>) => {
   const shown = { services: services.filter((s) => !hidden.has(s.id)), plans: plans.filter((p) => !hidden.has(p.id)), projects: projects.filter((p) => !hidden.has(p.slug)) };
   return [
   `Vitali Kosyrau — ${en.meta.role}. ${en.about.lead}`,
-  `Concept: ${en.home.pillarsTitle} ${(['build', 'automate', 'grow'] as const).map((k) => `${en.pillars[k].name}: ${en.pillars[k].d}`).join(' ')}`,
+  `Concept: ${en.home.pillarsTitle} ${(['automate', 'build', 'grow'] as const).map((k) => `${en.pillars[k].name}: ${en.pillars[k].d}`).join(' ')}`,
   `Kosyrau Framework, six steps: ${en.framework.map((s, i) => `${i + 1}. ${s.name} — ${s.d}`).join(' ')}`,
   ...(shown.services.length ? ['Services and prices (USD):'] : []),
   ...shown.services.map((s) => {
     const it = en.services.items[s.id];
     return `- ${it.name}: ${priceOf('en', s)}. ${it.d} Includes: ${it.includes.join('; ')}. Duration: ${it.duration}.${'note' in it ? ` ${it.note}` : ''} ${s.buy ? 'Can be bought online with PayPal on the Services page.' : 'Price is agreed after a quote request.'}`;
   }),
+  ...(shown.services.some((s) => s.id === 'automation') ? [`${en.packages.title} (kinds of Automation Sprint). ${en.packages.sub}`, ...packages.map((x) => `- ${en.packages.items[x.id].name}: ${x.days} ${en.packages.days}${x.price ? `, $${x.price}` : ''}. ${en.packages.test}: ${en.packages.items[x.id].test}`)] : []),
+  `${en.for.title} (pages with the tasks, the systems and the case): ${audiences.map((a) => `${en.for.items[a.slug].name} at /for/${a.slug}`).join('; ')}.`,
   ...(shown.plans.length ? [`Monthly subscription plans (USD). ${en.plans.sub} ${en.plans.rule} A plan starts with a request on the Contact page.`] : []),
   ...shown.plans.map((p) => {
     const it = en.plans.items[p.id];

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Plans from '../../components/Plans.astro';
+import Packages from '../../components/Packages.astro';
 import Framework from '../../components/Framework.astro';
 import PaySheet from '../../components/PaySheet.astro';
 import { langPaths, langFrom, useT, href, money, priceOf } from '../../i18n';
@@ -54,6 +55,16 @@ const ld = [
           </article>
         );
       })}
+    </div>
+  </section>
+
+  <section id="sprints">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.packages.title}</h2>
+        <p>{t.packages.sub}</p>
+      </div>
+      <Packages lang={lang} />
     </div>
   </section>
 

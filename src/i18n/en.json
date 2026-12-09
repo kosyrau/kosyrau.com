@@ -39,7 +39,7 @@
       "18 client websites",
       "Clients in the US, Canada and Belarus"
     ],
-    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsTitle": "Automate. Build. Grow.",
     "pillarsSub": "Three kinds of work. One person answers for all of them.",
     "pillarCta": "See the services",
     "whyTitle": "An operator, not an agency",
@@ -80,7 +80,9 @@
       "Electricity took the dark.",
       "AI takes the copy-paste."
     ],
-    "eraSub": "Every century gets its machine. I build yours."
+    "eraSub": "Every century gets its machine. I build yours.",
+    "leaksSub": "Ten places where small teams lose hours to manual work. Each of them can be handed to an AI agent or an integration.",
+    "leaksCta": "Count your hours"
   },
   "pillars": {
     "build": {
@@ -745,5 +747,123 @@
     "h1": "The bridge is out",
     "sub": "This page doesn't exist, or not yet. The rest of the road is fine.",
     "back": "Go to the home page"
+  },
+  "for": {
+    "title": "Who I work with",
+    "sub": "Three kinds of company where the result is already measured. Each page names the tasks, the systems and the case.",
+    "more": "Tasks and the case",
+    "tasksTitle": "What gets automated",
+    "caseTitle": "The case behind it",
+    "caseCta": "Read the case",
+    "worked": "Systems I have worked with",
+    "connect": "Can connect",
+    "connectNote": "Not on the list? If a system has an API, I can connect it.",
+    "items": {
+      "service-business": {
+        "name": "Service businesses",
+        "h1": "Every call answered. Every lead in the CRM.",
+        "sub": "For companies that live on incoming calls and requests. My experience here is with moving companies; the same build fits any business where a missed call is a lost customer.",
+        "tasks": [
+          {
+            "t": "A voice agent answers incoming calls and creates the deal in the CRM.",
+            "sys": "Retell AI + SmartMoving"
+          },
+          {
+            "t": "New leads enter the CRM by themselves, old ones are updated, and managers get their tasks.",
+            "sys": "n8n + SmartMoving, Supermove or MoveitPro"
+          },
+          {
+            "t": "Reports on calls and orders are put together automatically.",
+            "sys": "n8n + OpenAI"
+          }
+        ]
+      },
+      "back-office": {
+        "name": "Back office and documents",
+        "h1": "Paperwork that fills itself in.",
+        "sub": "For teams that spend their days on contracts, document sets and the same answers to clients. AI prepares the documents and the first reply; your people check and sign.",
+        "tasks": [
+          {
+            "t": "Contracts and document sets are filled in automatically.",
+            "sys": "OpenAI + Kommo CRM"
+          },
+          {
+            "t": "Every request is qualified by itself and gets a preliminary answer at once; an expert only checks it.",
+            "sys": "Kommo CRM + OpenAI"
+          },
+          {
+            "t": "Tasks, IP telephony and emails to the client run without manual work.",
+            "sys": "Kommo CRM + Asterisk + Brevo"
+          }
+        ]
+      },
+      "founders": {
+        "name": "Founders building a product",
+        "h1": "From the first commit to the app stores in weeks.",
+        "sub": "For founders who need a working product, not a slide deck: a bot, web and mobile apps, with payments and the routine around them already automated.",
+        "tasks": [
+          {
+            "t": "A Telegram bot, a Mini App, iOS and Android apps: from the start of development to the stores in about 7 weeks.",
+            "sys": "Telegram, iOS, Android, Capacitor"
+          },
+          {
+            "t": "Payments and refunds, revenue, AI spending, a weekly digest and alerts in Telegram run by themselves.",
+            "sys": ""
+          }
+        ]
+      }
+    },
+    "categories": {
+      "crm": "CRM",
+      "accounting": "Accounting",
+      "shops": "Online shops",
+      "telephony": "Telephony and SMS",
+      "voice": "Voice AI agents",
+      "email": "Email and newsletters",
+      "calendars": "Booking and calendars",
+      "ads": "Ads and analytics",
+      "documents": "Documents and e-signature",
+      "messengers": "Messengers",
+      "ai": "AI models",
+      "automation": "Automation platforms",
+      "hosting": "Hosting"
+    }
+  },
+  "packages": {
+    "title": "Ready-made sprints",
+    "sub": "Three Automation Sprints with the scope, the term and the acceptance test already written.",
+    "days": "working days",
+    "needs": "What I need from you",
+    "test": "Acceptance test",
+    "cta": "Request this sprint",
+    "items": {
+      "lead-agent": {
+        "name": "An agent answers every lead within a minute and books the call",
+        "needs": [
+          "Access to the CRM and to the form or mailbox where requests arrive",
+          "A calendar for bookings",
+          "10–20 past conversations with customers",
+          "One hour on a call about the tone and the rules"
+        ],
+        "test": "20 test requests in a row: each gets an answer in under a minute, the deal appears in the CRM, and a call can be booked without a human."
+      },
+      "documents": {
+        "name": "Incoming documents are read into your system",
+        "needs": [
+          "30–50 real documents: invoices, contracts, requests",
+          "Where the data should be written",
+          "Who checks the doubtful ones"
+        ],
+        "test": "50 new documents: at least 95% of the fields are written correctly, and everything the system is not sure about goes to a person for checking, not into the database."
+      },
+      "weekly-report": {
+        "name": "The weekly report without manual work",
+        "needs": [
+          "Read access to the sources: CRM, ads, accounting, spreadsheets",
+          "The latest report that is now put together by hand"
+        ],
+        "test": "Two Mondays in a row the report arrives by itself, and its numbers match a manual check."
+      }
+    }
   }
 }

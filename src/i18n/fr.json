@@ -39,7 +39,7 @@
       "18 sites web pour des clients",
       "Clients aux États-Unis, au Canada et en Biélorussie"
     ],
-    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsTitle": "Automate. Build. Grow.",
     "pillarsSub": "Trois types de travaux. Une seule personne répond de tout.",
     "pillarCta": "Voir les services",
     "whyTitle": "Un entrepreneur, pas une agence",
@@ -80,7 +80,9 @@
       "L'électricité a emporté la nuit.",
       "L'IA emporte le copier-coller."
     ],
-    "eraSub": "Chaque siècle a sa machine. Je construis la vôtre."
+    "eraSub": "Chaque siècle a sa machine. Je construis la vôtre.",
+    "leaksSub": "Dix endroits où les petites équipes perdent des heures en travail manuel. Chacun peut être confié à un agent IA ou à une intégration.",
+    "leaksCta": "Comptez vos heures"
   },
   "pillars": {
     "build": {
@@ -745,5 +747,123 @@
     "h1": "Le pont est coupé",
     "sub": "Cette page n'existe pas, ou pas encore. Le reste de la route est praticable.",
     "back": "Revenir à l'accueil"
+  },
+  "for": {
+    "title": "Avec qui je travaille",
+    "sub": "Trois types d'entreprise où le résultat est déjà mesuré. Chaque page nomme les tâches, les systèmes et l'étude de cas.",
+    "more": "Tâches et étude de cas",
+    "tasksTitle": "Ce qui est automatisé",
+    "caseTitle": "L'étude de cas à l'appui",
+    "caseCta": "Lire l'étude de cas",
+    "worked": "Systèmes avec lesquels j'ai travaillé",
+    "connect": "Je peux connecter",
+    "connectNote": "Pas dans la liste ? Si un système a une API, je peux le connecter.",
+    "items": {
+      "service-business": {
+        "name": "Entreprises de services",
+        "h1": "Chaque appel pris. Chaque lead dans le CRM.",
+        "sub": "Pour les entreprises qui vivent des appels et des demandes entrants. Mon expérience vient ici d'entreprises de déménagement ; le même montage convient à toute activité où un appel manqué est un client perdu.",
+        "tasks": [
+          {
+            "t": "Un agent vocal répond aux appels entrants et crée l'affaire dans le CRM.",
+            "sys": "Retell AI + SmartMoving"
+          },
+          {
+            "t": "Les nouveaux leads entrent d'eux-mêmes dans le CRM, les anciens sont mis à jour et les responsables reçoivent leurs tâches.",
+            "sys": "n8n + SmartMoving, Supermove ou MoveitPro"
+          },
+          {
+            "t": "Les rapports sur les appels et les commandes sont produits automatiquement.",
+            "sys": "n8n + OpenAI"
+          }
+        ]
+      },
+      "back-office": {
+        "name": "Back-office et documents",
+        "h1": "Des documents qui se remplissent tout seuls.",
+        "sub": "Pour les équipes dont les journées passent en contrats, dossiers de documents et réponses toujours identiques aux clients. L'IA prépare les documents et la première réponse ; vos équipes vérifient et signent.",
+        "tasks": [
+          {
+            "t": "Les contrats et les dossiers de documents sont remplis automatiquement.",
+            "sys": "OpenAI + Kommo CRM"
+          },
+          {
+            "t": "Chaque demande est qualifiée d'elle-même et reçoit aussitôt une réponse préliminaire ; un expert ne fait que la vérifier.",
+            "sys": "Kommo CRM + OpenAI"
+          },
+          {
+            "t": "Les tâches, la téléphonie IP et les e-mails au client fonctionnent sans travail manuel.",
+            "sys": "Kommo CRM + Asterisk + Brevo"
+          }
+        ]
+      },
+      "founders": {
+        "name": "Fondateurs qui construisent un produit",
+        "h1": "Du premier commit aux stores en quelques semaines.",
+        "sub": "Pour les fondateurs qui ont besoin d'un produit qui fonctionne, pas d'une présentation : bot, applications web et mobiles, avec les paiements et la routine qui les entoure déjà automatisés.",
+        "tasks": [
+          {
+            "t": "Bot Telegram, Mini App, applications iOS et Android : du début du développement aux stores en environ 7 semaines.",
+            "sys": "Telegram, iOS, Android, Capacitor"
+          },
+          {
+            "t": "Les paiements et les remboursements, le chiffre d'affaires, les dépenses d'IA, un récapitulatif hebdomadaire et les alertes dans Telegram tournent tout seuls.",
+            "sys": ""
+          }
+        ]
+      }
+    },
+    "categories": {
+      "crm": "CRM",
+      "accounting": "Comptabilité",
+      "shops": "Boutiques en ligne",
+      "telephony": "Téléphonie et SMS",
+      "voice": "Agents vocaux IA",
+      "email": "E-mail et newsletters",
+      "calendars": "Réservation et agendas",
+      "ads": "Publicité et analytique",
+      "documents": "Documents et signature électronique",
+      "messengers": "Messageries",
+      "ai": "Modèles d'IA",
+      "automation": "Plateformes d'automatisation",
+      "hosting": "Hébergement"
+    }
+  },
+  "packages": {
+    "title": "Sprints prêts à l'emploi",
+    "sub": "Trois Sprints d'automatisation dont le périmètre, le délai et le test d'acceptation sont déjà écrits.",
+    "days": "jours ouvrés",
+    "needs": "Ce dont j'ai besoin de vous",
+    "test": "Test d'acceptation",
+    "cta": "Demander ce sprint",
+    "items": {
+      "lead-agent": {
+        "name": "Un agent répond à chaque lead en une minute et réserve l'appel",
+        "needs": [
+          "Accès au CRM et au formulaire ou à la boîte mail où arrivent les demandes",
+          "Un agenda pour les réservations",
+          "10 à 20 conversations passées avec des clients",
+          "Une heure d'appel sur le ton et les règles"
+        ],
+        "test": "20 demandes de test à la suite : chacune reçoit une réponse en moins d'une minute, l'affaire apparaît dans le CRM et un appel peut être réservé sans intervention humaine."
+      },
+      "documents": {
+        "name": "Les documents entrants sont lus dans votre système",
+        "needs": [
+          "30 à 50 documents réels : factures, contrats, demandes",
+          "Où les données doivent être écrites",
+          "Qui vérifie les cas douteux"
+        ],
+        "test": "50 nouveaux documents : au moins 95 % des champs sont correctement saisis, et tout ce dont le système n'est pas sûr part en vérification chez une personne, pas dans la base."
+      },
+      "weekly-report": {
+        "name": "Le rapport hebdomadaire sans travail manuel",
+        "needs": [
+          "Accès en lecture aux sources : CRM, publicité, comptabilité, tableurs",
+          "Le dernier rapport, aujourd'hui préparé à la main"
+        ],
+        "test": "Deux lundis de suite, le rapport arrive de lui-même et ses chiffres correspondent à une vérification manuelle."
+      }
+    }
   }
 }
