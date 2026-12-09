@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Art from '../../components/Art.astro';
 import { langPaths, langFrom, useT, href } from '../../i18n';
 import { site } from '../../data/site';
 
@@ -13,8 +14,17 @@ const stack = ['Next.js', 'React', 'Swift / SwiftUI', 'Supabase', 'Docker', 'Coo
 ---
 
 <Base lang={lang} path="/about" title={role.length > 60 ? t.about.h1 : role} description={t.about.lead} ld={[{ '@type': 'ProfilePage', mainEntity: { '@id': `${Astro.site}#person` } }]}>
-  <PageHero title={t.about.h1} sub={t.about.lead} art="vitali" alt={site.name}>
+  <PageHero title={t.about.h1} sub={t.about.lead}>
     <p slot="before" class="eyebrow">{t.meta.role}</p>
+    {/* the ways to reach me right under the portrait */}
+    <div slot="media" class="portrait">
+      <Art name="vitali" alt={site.name} eager sizes="(min-width: 900px) 45vw, 100vw" />
+      <div class="row">
+        {site.telegram.chat && <a class="btn" href={`https://t.me/${site.telegram.chat}`} rel="me noopener">{t.nav.telegram}</a>}
+        {site.email && <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>}
+      </div>
+      <p class="case-links">{site.socials.map((s) => <a href={s.url} target="_blank" rel="me noopener">{s.label} ↗</a>)}</p>
+    </div>
   </PageHero>
   <section>
     <div class="wrap">
@@ -36,5 +46,6 @@ const stack = ['Next.js', 'React', 'Swift / SwiftUI', 'Supabase', 'Docker', 'Coo
 <style is:global>
   /* a portrait, not a view: it stays inside the page's margins and the words stand beside its middle */
   .page-hero .page-hero-in { align-items: center; }
-  .page-hero .page-hero-in > .art { margin-right: 0; }
+  .portrait { display: grid; gap: 16px; }
+  .portrait .row { margin-top: 4px; }
 </style>

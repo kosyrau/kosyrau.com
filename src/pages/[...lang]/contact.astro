@@ -33,7 +33,10 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
           <div class="card">
             <h2 style="font-size:1.25rem">{c.bookTitle}</h2>
             <p>{c.bookSub}</p>
-            <a class="btn" href={bookingUrl} data-chat-book style="align-self:flex-start">{t.nav.cta}</a>
+            <div class="row">
+              <a class="btn" href={bookingUrl} data-chat-book>{t.nav.cta}</a>
+              {site.telegram.chat && <a class="btn btn-ghost" href={`https://t.me/${site.telegram.chat}`} rel="me noopener">{t.nav.telegram}</a>}
+            </div>
           </div>
         )}
         <div class="card">

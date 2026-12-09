@@ -8,11 +8,11 @@ Auf dieser Seite geht es um die Daten Ihres Unternehmens, mit denen ich während
 
 ## 1. Das System liegt in Ihren Konten
 
-Vom ersten Tag an baue ich das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. Den Code können Sie jederzeit einsehen. Mit der Schlusszahlung gehen die Rechte am Code, das Übergabedokument und die Anleitungen auf Sie über.
+Vom ersten Tag an baue ich das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. Den Code können Sie jederzeit einsehen. Mit der Schlusszahlung gehen die Rechte am Code, das Übergabedokument und die Anleitungen auf Sie über. Wenn Ihnen der Standort der Server wichtig ist, zum Beispiel in der EU, wählen Sie ihn, und ich richte das System dort ein.
 
 ## 2. KI-Modelle
 
-KI-Modelle werden über ihre API angebunden, dort werden Ihre Daten nicht zum Training verwendet.
+Je nach Aufgabe nutze ich die Claude API (Anthropic) und die Gemini API (Google) mit kostenpflichtigen Tarifen, bei denen die Anbieter Ihre Daten nicht zum Training oder zur Verbesserung ihrer Modelle verwenden. Auf Wunsch können Modelle auch lokal auf Ihren eigenen Servern laufen.
 
 ## 3. Der Prototyp im Audit
 

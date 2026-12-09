@@ -8,11 +8,11 @@ Cette page concerne les données de votre entreprise avec lesquelles je travaill
 
 ## 1. Le système vit dans vos comptes
 
-Dès le premier jour, je construis le système dans des comptes ouverts à votre nom et avec vos propres clés API. Vous pouvez lire le code à tout moment. Avec le dernier paiement, les droits sur le code, le document de passation et les guides vous sont transférés.
+Dès le premier jour, je construis le système dans des comptes ouverts à votre nom et avec vos propres clés API. Vous pouvez lire le code à tout moment. Avec le dernier paiement, les droits sur le code, le document de passation et les guides vous sont transférés. Si vous préférez que les serveurs se trouvent à un endroit précis, par exemple dans l'UE, vous le choisissez et j'y installe le système.
 
 ## 2. Modèles d'IA
 
-Les modèles d'IA sont connectés par leur API, où vos données ne servent pas à les entraîner.
+Selon la tâche, j'utilise l'API Claude (Anthropic) et l'API Gemini (Google) avec des offres payantes, où les fournisseurs n'utilisent pas vos données pour entraîner ni améliorer leurs modèles. Si vous le souhaitez, les modèles peuvent aussi tourner en local, sur vos propres serveurs.
 
 ## 3. Le prototype de l'audit
 

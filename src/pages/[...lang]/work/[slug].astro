@@ -5,6 +5,7 @@ import { locales, langFrom, useT, href, priceOf } from '../../../i18n';
 import { photo, projects, shot } from '../../../data/projects';
 import { getCollection } from 'astro:content';
 import { services } from '../../../data/services';
+import { site } from '../../../data/site';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import Art from '../../../components/Art.astro';
 import Tags from '../../../components/Tags.astro';
@@ -23,6 +24,8 @@ const ph = img && photo(p.slug);
 const color = ph ? (await getImage({ src: ph, widths: [800, 1440], format: 'webp' })).srcSet.attribute : undefined;
 const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.links ?? [])];
 const host = p.url && new URL(p.url).host.replace(/^www\./, '');
+// the Google reviews left by people of this client
+const quotes = site.testimonials.filter((q) => q.role?.endsWith(p.name));
 
 // the service this kind of work is sold as, and the steps of the framework it covers
 const svcId = ({ build: 'product', automate: 'automation', grow: 'growth' } as const)[p.pillar];
@@ -69,6 +72,17 @@ const next = cases[(at + 1) % cases.length];
         <div class="case-results">
           <p class="eyebrow">{t.work.results}</p>
           <ul class="facts">{text.results.map((r) => <li><b class="price">{r.v}</b>{r.l}</li>)}</ul>
+        </div>
+      )}
+      {quotes.length > 0 && (
+        <div class="grid cols-2 case-quotes">
+          {quotes.map((q) => (
+            <figure class="card">
+              {/* the reviews were written in English and stay as written */}
+              <blockquote class="quote" lang="en">{q.quote}</blockquote>
+              <figcaption class="tag">{q.name} · {q.role} · <a class="link" href={site.google.url} target="_blank" rel="noopener">{t.work.review}</a></figcaption>
+            </figure>
+          ))}
         </div>
       )}
       <div class="case-facts">

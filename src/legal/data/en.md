@@ -8,11 +8,11 @@ This page is about the data of your business that I work with during an audit or
 
 ## 1. The system lives in your accounts
 
-I build the system in accounts opened in your name and on your own API keys, from the first day. You can read the code at any time. With the final payment the rights to the code, the handover document and the guides pass to you.
+I build the system in accounts opened in your name and on your own API keys, from the first day. You can read the code at any time. With the final payment the rights to the code, the handover document and the guides pass to you. If you prefer the servers in a particular place, for example in the EU, you choose it and I set the system up there.
 
 ## 2. AI models
 
-AI models are connected through their API, where your data is not used to train them.
+Depending on the task, I use the Claude API (Anthropic) and the Gemini API (Google) on paid plans, where the providers do not use your data to train or improve their models. If you prefer, models can also run locally on your own servers.
 
 ## 3. The audit prototype
 
