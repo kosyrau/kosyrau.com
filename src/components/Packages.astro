@@ -1,0 +1,33 @@
+---
+// Ready-made Automation Sprints (src/data/services.ts): on the services page and on the pages by kind of business.
+import { href, money, useT, type Lang } from '../i18n';
+import { packages } from '../data/services';
+
+interface Props {
+  lang: Lang;
+  /** only these, in this order; all of them when left out */
+  ids?: readonly string[];
+}
+const { lang, ids } = Astro.props;
+const t = useT(lang);
+const p = t.packages;
+const shown = ids ? packages.filter((x) => ids.includes(x.id)) : packages;
+---
+
+<div class="grid cols-3">
+  {shown.map((x) => {
+    const it = p.items[x.id];
+    return (
+      <article class="card svc" id={`sprint-${x.id}`}>
+        <span class="note">{x.days} {p.days}</span>
+        <h3>{it.name}</h3>
+        {x.price && <p class="price">{money(lang, x.price)}</p>}
+        <p class="note">{p.needs}</p>
+        <ul class="ticks">{it.needs.map((n) => <li>{n}</li>)}</ul>
+        <p class="note">{p.test}</p>
+        <p>{it.test}</p>
+        <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=automation&sprint=${x.id}`}>{p.cta}</a>
+      </article>
+    );
+  })}
+</div>

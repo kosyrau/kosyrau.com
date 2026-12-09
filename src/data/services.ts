@@ -23,6 +23,14 @@ export const services: Service[] = [
   { id: 'growth', price: 2500, from: true, to: 6000, steps: [4, 5] },
 ];
 
+// Ready-made Automation Sprints: a fixed scope with its term and acceptance test. Names, what the client gives and
+// the test live in src/i18n/*.json under "packages.items". A price is shown once it is set here.
+export const packages: { id: 'lead-agent' | 'documents' | 'weekly-report'; days: number; price?: number }[] = [
+  { id: 'lead-agent', days: 7, price: 4500 },
+  { id: 'documents', days: 10, price: 6500 },
+  { id: 'weekly-report', days: 5, price: 3500 },
+];
+
 // Monthly subscription plans; names and what each includes live in src/i18n/*.json under "plans.items".
 // shortcut: a plan starts with a request and a monthly PayPal invoice; build PayPal Subscriptions
 // (billing plans + webhook into the CRM) once the first subscribers make manual invoicing a chore.

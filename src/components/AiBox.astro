@@ -4,7 +4,7 @@ import { href, useT, type Lang } from '../i18n';
 import { site } from '../data/site';
 
 interface Props {
-  mode: 'consultant' | 'agent' | 'audit' | 'doc';
+  mode: 'consultant' | 'agent' | 'audit' | 'doc' | 'mail';
   lang: Lang;
   /** chat keeps the conversation; without it each run replaces the previous answer */
   chat?: boolean;

@@ -12,6 +12,7 @@ import Art from '../components/Art.astro';
 import { marks } from '../data/marks';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
+import { audiences } from '../data/audiences';
 import { fit } from '../lib/seo';
 
 interface Props {
@@ -77,7 +78,7 @@ const page = Object.fromEntries(links.map((l, i) => [(['services', 'work', 'prod
 // four columns; Work and Blog show five (the latest articles) and the way to all of them; the current page is marked
 const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
 const columns = [
-  { ...page.services, title: t.nav.services, links: services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })) },
+  { ...page.services, title: t.nav.services, links: [...services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })), ...audiences.map((a) => ({ label: t.for.items[a.slug].name, url: href(lang, `/for/${a.slug}`) }))] },
   { ...page.work, title: t.nav.work, more: `${t.work.all} · ${projects.length}`, links: projects.filter((p) => p.featured && p.detailed).slice(0, 5).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
   { ...page.lab, title: t.nav.lab, links: [['roi', t.lab.roi.title], ['leaks', t.lab.leaks.name], ...Object.entries(t.lab.tools).map(([id, x]) => [id, x.name])].map(([id, label]) => ({ label, url: `${page.lab.url}#${id}` })) },
   { ...page.blog, title: t.nav.blog, more: `${t.work.all} · ${posts.length}`, links: posts.slice(0, 5).map((p) => ({ label: p.data.title, url: `${page.blog.url}/${p.id.split('/')[0]}` })) },

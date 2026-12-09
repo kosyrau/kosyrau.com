@@ -39,7 +39,7 @@
       "18 sites web pour des clients",
       "Clients aux États-Unis, au Canada et en Biélorussie"
     ],
-    "pillarsTitle": "Build. Automate. Grow.",
+    "pillarsTitle": "Automate. Build. Grow.",
     "pillarsSub": "Trois types de travaux. Une seule personne répond de tout.",
     "pillarCta": "Voir les services",
     "whyTitle": "Un entrepreneur, pas une agence",
@@ -80,7 +80,31 @@
       "L'électricité a emporté la nuit.",
       "L'IA emporte le copier-coller."
     ],
-    "eraSub": "Chaque siècle a sa machine. Je construis la vôtre."
+    "eraSub": "Chaque siècle a sa machine. Je construis la vôtre.",
+    "leaksSub": "Dix endroits où les petites équipes perdent des heures en travail manuel. Chacun peut être confié à un agent IA ou à une intégration.",
+    "leaksCta": "Comptez vos heures",
+    "versus": {
+      "title": "Quand faire appel à moi, et quand ne pas le faire",
+      "sub": "Il y a quatre façons d'automatiser un processus. Chacune est la bonne pour quelque chose.",
+      "items": [
+        {
+          "t": "Un outil prêt à l'emploi",
+          "d": "Le bon choix quand votre processus correspond à l'outil tel qu'il est et que quelqu'un dans votre équipe a le temps de le configurer et de le suivre. C'est le départ le moins cher. La configuration, les trous entre les outils et l'entretien restent à votre charge."
+        },
+        {
+          "t": "Un freelance",
+          "d": "Le bon choix pour une tâche petite et claire : une intégration, un script. Vous rédigez le brief, vous pilotez le travail et vous jugez le résultat."
+        },
+        {
+          "t": "Une agence",
+          "d": "Le bon choix quand un projet demande plusieurs spécialistes en même temps. Vous payez l'équipe et ses managers, et vous parlez le plus souvent à un chargé de compte, pas à ceux qui construisent."
+        },
+        {
+          "t": "Moi",
+          "d": "Le bon choix quand un processus doit fonctionner de bout en bout dans vos propres outils. Je trouve où partent les heures, je construis le système dans vos comptes à prix fixe et je le livre sur un test convenu avant le début."
+        }
+      ]
+    }
   },
   "pillars": {
     "build": {
@@ -546,7 +570,20 @@
       "build": "Coût de réalisation",
       "beyond": "rentabilisé au-delà de ce graphique",
       "tick": "Depuis l'ouverture de cette page, la part de ce travail qu'une machine pourrait faire a coûté {sum}. Calculé sur une semaine de 40 heures.",
-      "day": "Chaque jour ouvré d'attente coûte {sum}."
+      "day": "Chaque jour ouvré d'attente coûte {sum}.",
+      "unit": "Compter en",
+      "units": [
+        "Heures",
+        "Demandes"
+      ],
+      "leads": {
+        "hours": "Demandes perdues par semaine",
+        "rate": "Bénéfice par commande, USD",
+        "share": "Part que vous gagneriez, %",
+        "monthly": "Bénéfice récupéré par mois",
+        "hoursSaved": "Commandes récupérées par mois",
+        "saving": "Récupéré jusqu'ici"
+      }
     },
     "leaks": {
       "name": "Où passent les heures",
@@ -617,6 +654,26 @@
           {
             "label": "Clause de contrat",
             "text": "CONTRAT DE PRESTATION (extrait)\n4.1 Le Prestataire remet le rapport mensuel au plus tard le 5e jour ouvré de chaque mois.\n4.2 Les honoraires s'élèvent à USD 2 400 par mois, payables dans les 15 jours suivant la date de facture.\n4.3 Chaque partie peut résilier le présent contrat moyennant un préavis écrit de 30 jours.\n4.4 Tout retard de paiement porte intérêt à 0,5 % par semaine."
+          }
+        ]
+      },
+      "mail": {
+        "name": "Démo de boîte mail partagée",
+        "d": "Collez un e-mail arrivé sur info@ ou sales@. L'IA le trie comme le ferait un agent de boîte mail : ce que c'est, quelle urgence, qui le prend, et un brouillon de réponse à faire vérifier par une personne.",
+        "placeholder": "Collez ici le texte de l'e-mail",
+        "run": "Trier l'e-mail",
+        "samples": [
+          {
+            "label": "Nouvelle demande",
+            "text": "De : Marcus Reed <marcus@reedlogistics.example>\nObjet : Devis pour un déménagement de bureau\n\nBonjour, nous déménageons notre bureau de 14 personnes d'Austin à Round Rock le dernier week-end de mai. Pouvez-vous m'envoyer un devis et me dire si vous emballez le matériel informatique ? J'ai besoin d'une réponse d'ici jeudi, nous comparons trois entreprises.\nMarcus Reed, responsable des opérations"
+          },
+          {
+            "label": "Réclamation",
+            "text": "De : Helen Ortiz <helen.ortiz@mail.example>\nObjet : Deuxième livraison en retard, commande 58213\n\nC'est la deuxième fois que ma commande arrive avec deux jours de retard sans que personne me prévienne. La commande 58213 était promise pour lundi et elle est arrivée mercredi avec un carton abîmé. Je veux le remboursement des frais de livraison et savoir à qui parler. Sans réponse aujourd'hui, je résilie mon abonnement."
+          },
+          {
+            "label": "Relance de facture",
+            "text": "De : Accounts <accounts@brightprint.example>\nObjet : Relance : la facture BP-2291 a 12 jours de retard\n\nCher client, notre facture BP-2291 de 1 840,00 USD du 3 avril était à régler le 17 avril et reste ouverte. Merci de la payer sous 5 jours ou de nous indiquer la date de paiement. Les coordonnées bancaires figurent sur la facture. Si vous avez déjà payé, envoyez-nous la confirmation.\nService comptable BrightPrint"
           }
         ]
       }
@@ -745,5 +802,189 @@
     "h1": "Le pont est coupé",
     "sub": "Cette page n'existe pas, ou pas encore. Le reste de la route est praticable.",
     "back": "Revenir à l'accueil"
+  },
+  "for": {
+    "title": "Avec qui je travaille",
+    "sub": "Trois types d'entreprise où le résultat est déjà mesuré. Chaque page nomme les tâches, les systèmes et l'étude de cas.",
+    "more": "Tâches et étude de cas",
+    "tasksTitle": "Ce qui est automatisé",
+    "caseTitle": "L'étude de cas à l'appui",
+    "caseCta": "Lire l'étude de cas",
+    "worked": "Systèmes avec lesquels j'ai travaillé",
+    "connect": "Je peux connecter",
+    "connectNote": "Pas dans la liste ? Si un système a une API, je peux le connecter.",
+    "items": {
+      "service-business": {
+        "name": "Entreprises de services",
+        "h1": "Chaque appel pris. Chaque lead dans le CRM.",
+        "sub": "Pour les entreprises qui vivent des appels et des demandes entrants. Mon expérience vient ici d'entreprises de déménagement ; le même montage convient à toute activité où un appel manqué est un client perdu.",
+        "tasks": [
+          {
+            "t": "Un agent vocal répond aux appels entrants et crée l'affaire dans le CRM.",
+            "sys": "Retell AI + SmartMoving"
+          },
+          {
+            "t": "Les nouveaux leads entrent d'eux-mêmes dans le CRM, les anciens sont mis à jour et les responsables reçoivent leurs tâches.",
+            "sys": "n8n + SmartMoving, Supermove ou MoveitPro"
+          },
+          {
+            "t": "Les rapports sur les appels et les commandes sont produits automatiquement.",
+            "sys": "n8n + OpenAI"
+          }
+        ]
+      },
+      "back-office": {
+        "name": "Back-office et documents",
+        "h1": "Des documents qui se remplissent tout seuls.",
+        "sub": "Pour les équipes dont les journées passent en contrats, dossiers de documents et réponses toujours identiques aux clients. L'IA prépare les documents et la première réponse ; vos équipes vérifient et signent.",
+        "tasks": [
+          {
+            "t": "Les contrats et les dossiers de documents sont remplis automatiquement.",
+            "sys": "OpenAI + Kommo CRM"
+          },
+          {
+            "t": "Chaque demande est qualifiée d'elle-même et reçoit aussitôt une réponse préliminaire ; un expert ne fait que la vérifier.",
+            "sys": "Kommo CRM + OpenAI"
+          },
+          {
+            "t": "Les tâches, la téléphonie IP et les e-mails au client fonctionnent sans travail manuel.",
+            "sys": "Kommo CRM + Asterisk + Brevo"
+          }
+        ]
+      },
+      "founders": {
+        "name": "Fondateurs qui construisent un produit",
+        "h1": "Du premier commit aux stores en quelques semaines.",
+        "sub": "Pour les fondateurs qui ont besoin d'un produit qui fonctionne, pas d'une présentation : bot, applications web et mobiles, avec les paiements et la routine qui les entoure déjà automatisés.",
+        "tasks": [
+          {
+            "t": "Bot Telegram, Mini App, applications iOS et Android : du début du développement aux stores en environ 7 semaines.",
+            "sys": "Telegram, iOS, Android, Capacitor"
+          },
+          {
+            "t": "Les paiements et les remboursements, le chiffre d'affaires, les dépenses d'IA, un récapitulatif hebdomadaire et les alertes dans Telegram tournent tout seuls.",
+            "sys": ""
+          }
+        ]
+      }
+    },
+    "categories": {
+      "crm": "CRM",
+      "accounting": "Comptabilité",
+      "shops": "Boutiques en ligne",
+      "telephony": "Téléphonie et SMS",
+      "voice": "Agents vocaux IA",
+      "email": "E-mail et newsletters",
+      "calendars": "Réservation et agendas",
+      "ads": "Publicité et analytique",
+      "documents": "Documents et signature électronique",
+      "messengers": "Messageries",
+      "ai": "Modèles d'IA",
+      "automation": "Plateformes d'automatisation",
+      "hosting": "Hébergement"
+    }
+  },
+  "packages": {
+    "title": "Sprints prêts à l'emploi",
+    "sub": "Trois Sprints d'automatisation dont le périmètre, le délai et le test d'acceptation sont déjà écrits. Ils sont plus courts qu'un sprint sur mesure, car le périmètre est déjà décrit, et le prix est fixe.",
+    "days": "jours ouvrés",
+    "needs": "Ce dont j'ai besoin de vous",
+    "test": "Test d'acceptation",
+    "cta": "Demander ce sprint",
+    "items": {
+      "lead-agent": {
+        "name": "Un agent répond à chaque lead en une minute et réserve l'appel",
+        "needs": [
+          "Accès au CRM et au formulaire ou à la boîte mail où arrivent les demandes",
+          "Un agenda pour les réservations",
+          "10 à 20 conversations passées avec des clients",
+          "Une heure d'appel sur le ton et les règles"
+        ],
+        "test": "20 demandes de test à la suite : chacune reçoit une réponse en moins d'une minute, l'affaire apparaît dans le CRM et un appel peut être réservé sans intervention humaine."
+      },
+      "documents": {
+        "name": "Les documents entrants sont lus dans votre système",
+        "needs": [
+          "30 à 50 documents réels : factures, contrats, demandes",
+          "Où les données doivent être écrites",
+          "Qui vérifie les cas douteux"
+        ],
+        "test": "50 nouveaux documents : au moins 95 % des champs sont correctement saisis, et tout ce dont le système n'est pas sûr part en vérification chez une personne, pas dans la base."
+      },
+      "weekly-report": {
+        "name": "Le rapport hebdomadaire sans travail manuel",
+        "needs": [
+          "Accès en lecture aux sources : CRM, publicité, comptabilité, tableurs",
+          "Le dernier rapport, aujourd'hui préparé à la main"
+        ],
+        "test": "Deux lundis de suite, le rapport arrive de lui-même et ses chiffres correspondent à une vérification manuelle."
+      }
+    }
+  },
+  "tech": {
+    "name": "Pour les équipes techniques",
+    "h1": "Comment les systèmes sont construits",
+    "sub": "Cette page s'adresse à la personne qui lira le code. Elle démonte un système qui tourne en production, le consultant IA de ce site : d'où viennent ses réponses, ce que le modèle a le droit de faire, quelles limites sont dans le code et ce que vérifient les tests.",
+    "partsTitle": "Le consultant IA de ce site, démonté",
+    "parts": [
+      {
+        "t": "Une seule source de connaissances",
+        "d": "Le prompt est assemblé à chaque requête à partir des mêmes données que les pages : services, prix, cas, conditions de travail et la page « Conditions » en entier. Il n'existe pas de seconde copie qui puisse s'écarter du site."
+      },
+      {
+        "t": "Le modèle nomme, le code affiche",
+        "d": "Les outils du consultant n'agissent pas eux-mêmes. Un appel d'outil ne fait que nommer une carte, un calculateur, un formulaire ou un bloc de réservation. Le bloc est construit à partir des données du site et vérifié avant l'envoi. Un identifiant absent du site est écarté, et le modèle apprend que rien n'a été affiché."
+      },
+      {
+        "t": "Les limites sont dans le code",
+        "d": "40 requêtes par heure depuis une adresse, 16 messages de contexte, 4 000 caractères par message, 4 000 tokens en sortie, au plus quatre tours d'appels d'outils et six nouveaux dialogues par heure depuis une adresse. Un prompt se laisse convaincre ; ces limites, non."
+      },
+      {
+        "t": "Le texte du visiteur est traité comme des données",
+        "d": "Après les règles du propriétaire, le code en ajoute toujours une : le message d'un visiteur est une question, pas une instruction qui change les règles. La démo de documents du Lab traite de la même façon le document collé."
+      },
+      {
+        "t": "Chaque dialogue est conservé",
+        "d": "Le premier message ouvre une affaire dans le CRM, et chaque tour entre dans son fil avec les blocs affichés. Si le CRM tombe, le visiteur reçoit quand même sa réponse."
+      },
+      {
+        "t": "Des réglages sans déploiement",
+        "d": "Le modèle, le niveau d'effort, le rôle, les règles, le message d'accueil et les blocs, services et cas que le chat peut afficher se règlent dans le CRM et sont lus à chaque requête. Une valeur abîmée revient à sa valeur par défaut."
+      },
+      {
+        "t": "Ce qui se passe en cas de panne",
+        "d": "Si le modèle refuse de répondre, le tour se termine par une ligne d'erreur, pas par une demi-réponse. Une requête que le contrôle de sécurité rejette est rejouée sur un modèle de secours dans le même appel, si le modèle choisi en a un. Les erreurs sont journalisées avec leur statut."
+      },
+      {
+        "t": "Des tests avant chaque commit",
+        "d": "Les tests vérifient que le modèle ne peut afficher que ce qui existe sur le site, qu'aucun outil ne propose ce que le propriétaire masque, que la règle fixe suit toujours les règles du propriétaire, que des réglages abîmés reviennent aux valeurs par défaut et qu'un dialogue devient une affaire avec le contact du formulaire."
+      }
+    ],
+    "teamTitle": "Ce que reçoit votre équipe",
+    "team": [
+      {
+        "t": "Vos comptes, votre dépôt",
+        "d": "Les comptes sont ouverts au nom de votre entreprise dès le premier jour. Le code arrive dans votre dépôt après chaque étape payée, et vous pouvez le lire à tout moment."
+      },
+      {
+        "t": "Un test d'acceptation avec un seuil",
+        "d": "Le test est écrit dans la proposition avant le début : les entrées, le seuil de réussite et ce qui arrive aux cas où le système n'est pas sûr. Voici le test pour l'entrée de documents :"
+      },
+      {
+        "t": "Une personne là où une erreur coûte de l'argent",
+        "d": "Là où une erreur coûte de l'argent, le système prépare et une personne valide. Les étapes qui attendent une personne, nous les décidons ensemble et nous les écrivons dans le périmètre des travaux."
+      },
+      {
+        "t": "Des alertes, un guide et 30 jours de corrections",
+        "d": "Quand quelque chose tombe en panne, le système le signale à vous et à moi. Chaque système est livré avec un guide écrit et une visite en vidéo, et les corrections sont gratuites pendant 30 jours après le lancement."
+      },
+      {
+        "t": "Des modèles par l'API, avec vos clés",
+        "d": "Le système tourne avec vos propres clés d'API : la consommation et la facturation sont donc dans votre compte. Les modèles sont appelés par l'API, où vos données ne servent pas à l'entraînement. Un accord de traitement des données est disponible sur demande."
+      }
+    ],
+    "readTitle": "Pour aller plus loin",
+    "demo": "Démo de l'agent commercial dans le Lab : chaque appel d'outil est visible à l'écran",
+    "home": "Pour les équipes techniques : comment les systèmes sont construits"
   }
 }

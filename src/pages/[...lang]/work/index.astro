@@ -10,7 +10,7 @@ const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const filters = [
   { key: '', label: t.work.all },
-  ...(['build', 'automate', 'grow'] as const).map((k) => ({ key: k, label: t.pillars[k].name })),
+  ...(['automate', 'build', 'grow'] as const).map((k) => ({ key: k, label: t.pillars[k].name })),
 ];
 ---
 

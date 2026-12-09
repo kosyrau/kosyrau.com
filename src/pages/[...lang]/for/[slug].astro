@@ -1,0 +1,77 @@
+---
+// A page for one kind of business: its tasks with the systems named, the measured case behind them,
+// the systems worked with and those that can be connected, and the ready-made sprints that fit.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Packages from '../../../components/Packages.astro';
+import { locales, langFrom, useT, href, priceOf } from '../../../i18n';
+import { audiences, systems } from '../../../data/audiences';
+import { projects } from '../../../data/projects';
+import { services } from '../../../data/services';
+import { bookingUrl, site } from '../../../data/site';
+
+export const getStaticPaths = () => locales.flatMap((l) => audiences.map((a) => ({ params: { lang: l === 'en' ? undefined : l, slug: a.slug } })));
+
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const a = audiences.find((x) => x.slug === Astro.params.slug)!;
+const x = t.for.items[a.slug];
+const project = projects.find((p) => p.slug === a.case)!;
+const results = (t.projects as Record<string, { results?: { v: string; l: string }[] }>)[a.case].results ?? [];
+const worked = project.stack ?? [];
+const start = services.find((s) => s.id === a.start)!;
+const cta = bookingUrl || href(lang, '/contact');
+---
+
+<Base lang={lang} path={`/for/${a.slug}`} title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, ...worked].join(', ')}>
+  <PageHero title={x.h1} sub={x.sub}>
+    <p class="eyebrow" slot="before">{x.name}</p>
+  </PageHero>
+
+  <section>
+    <div class="wrap">
+      <div class="case-results">
+        <p class="eyebrow">{t.for.caseTitle}: {project.name}</p>
+        <ul class="facts">{results.map((r) => <li><b class="price">{r.v}</b>{r.l}</li>)}</ul>
+        <p style="margin-top:28px"><a class="link" href={href(lang, `/work/${a.case}`)}>{t.for.caseCta}</a></p>
+      </div>
+      <div class="head"><h2>{t.for.tasksTitle}</h2></div>
+      <ul class="facts tasks">{x.tasks.map((task) => <li>{task.t}{task.sys && <span class="tag">{task.sys}</span>}</li>)}</ul>
+      {a.demos.length > 0 && <p class="note" style="margin-top:28px">{t.nav.lab}: {a.demos.map((k, i) => <>{i > 0 && ' · '}<a class="link" href={href(lang, '/lab') + `#${k}`}>{t.lab.tools[k].name}</a></>)}</p>}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <dl class="meta meta-long">
+        <dt>{t.for.worked}</dt><dd>{worked.join(' · ')}</dd>
+        {a.connect.map((c) => {
+          const rest = systems[c].filter((s) => !(worked as readonly string[]).includes(s));
+          return rest.length > 0 && <><dt>{t.for.categories[c]}</dt><dd>{rest.join(' · ')}</dd></>;
+        })}
+      </dl>
+      <p class="note" style="margin-top:20px">{t.for.connectNote}</p>
+    </div>
+  </section>
+
+  {a.packages.length > 0 && (
+    <section>
+      <div class="wrap">
+        <div class="head">
+          <h2>{t.packages.title}</h2>
+          <p>{t.packages.sub}</p>
+        </div>
+        <Packages lang={lang} ids={a.packages} />
+      </div>
+    </section>
+  )}
+
+  <section class="case-end">
+    <div class="wrap">
+      <div class="row">
+        <a class="btn" href={href(lang, `/services#${start.id}`)}>{t.services.items[start.id].name} · {priceOf(lang, start)}</a>
+        <a class="btn btn-ghost" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
