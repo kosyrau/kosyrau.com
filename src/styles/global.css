@@ -577,8 +577,10 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 /* the pictures in an article are small prints set into the text, in the theme's ink like every print (art.css) */
 .prose img { display: block; width: min(100%, 26rem); height: auto; margin: 2.2em auto; filter: url(#print); }
 /* an article's head: who wrote it, its category, tags and date, in a row of small labelled columns */
-.byline { display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 5vw, 64px); margin: 32px 0 0; }
-.byline dt { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+/* one row that never widens the page (contain): the article's script shrinks its type to fit */
+.byline { display: flex; gap: 0 clamp(1.6em, 5vw, 3.8em); white-space: nowrap; contain: inline-size; margin: 32px 0 0; }
+@media (max-width: 600px) { .byline { gap: 0 1em; } .byline dd::before { margin-right: 0.35em; } }
+.byline dt { font: 500 0.7em/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .byline dd { margin: 0; }
 .byline dd::before, .tree li::before { content: '└'; font-family: var(--mono); color: var(--line-2); margin-right: 0.6em; }
 

@@ -206,6 +206,21 @@ const ld = [
   });
   document.addEventListener('click', (e) => { if (mini?.open && !mini.contains(e.target as Node)) mini.open = false; });
 
+  // the byline stays one row: where it does not fit, its type (and the gaps, in em) shrink to fit
+  const byline = document.querySelector<HTMLElement>('.byline');
+  const fit = () => {
+    if (!byline) return;
+    byline.style.fontSize = '';
+    // a few passes: the gaps and letter spacing do not shrink in proportion to the type
+    for (let em = 1, n = 0; n < 4 && byline.scrollWidth > byline.clientWidth; n++) {
+      em *= byline.clientWidth / byline.scrollWidth;
+      byline.style.fontSize = `${Math.floor(em * 1000) / 1000}em`;
+    }
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts.ready.then(fit);
+
   // copy the page's address or the whole article as markdown, and say so on the button for a moment
   const status = article.querySelector('.share [role=status]')!;
   for (const b of article.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
