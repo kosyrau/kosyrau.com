@@ -100,6 +100,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           // run every requested tool and return all results in one user message
           messages.push({ role: 'assistant', content: message.content });
           const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
+          let missed = false; // a block the consultant named could not be shown: it hears so and may say something else
           for (const block of message.content) {
             if (block.type !== 'tool_use') continue;
             if (consultant) {
@@ -108,6 +109,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
               const shown = allowed.has(block.name) ? toBlock(block.name, block.input, consultant.catalog) : null;
               if (shown) send({ t: 'block', v: shown });
               if (shown?.note) said.push(shown.note);
+              if (!shown) missed = true;
               results.push({ type: 'tool_result', tool_use_id: block.id, content: shown ? 'shown' : 'not shown: nothing on the site matches this input', is_error: !shown });
               continue;
             }
@@ -115,6 +117,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
             send({ t: 'tool', name: block.name, input: block.input, result });
             results.push({ type: 'tool_result', tool_use_id: block.id, content: JSON.stringify(result) });
           }
+          // the consultant wrote its answer and then put its blocks under it: the answer is complete, a second call would only add
+          // seconds and a line after the blocks. Its blocks are kept as notes in the next turn's context, so nothing is left dangling.
+          if (consultant && !missed && message.content.some((b) => b.type === 'text' && b.text.trim())) break;
           messages.push({ role: 'user', content: results });
         }
       } catch (err) {

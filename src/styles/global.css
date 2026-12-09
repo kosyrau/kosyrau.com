@@ -364,6 +364,11 @@ ai-box { display: grid; gap: 12px; }
 .ai-err { color: var(--err); }
 .ai-typing::after { content: '▍'; animation: blink 1s steps(2) infinite; }
 .ai-typing:has(.think)::after { content: none; }
+/* an answer streams in: each piece fades up as it lands; its blocks rise in after its last word, one after another (ai-box.ts) */
+.ai-w { animation: ai-w 0.4s ease-out both; }
+@keyframes ai-w { from { opacity: 0; } }
+.ai-in { animation: ai-in 0.45s calc(0.1s + var(--i, 0) * 0.09s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes ai-in { from { opacity: 0; translate: 0 8px; } }
 /* "thinking": a dot matrix that ripples from the centre, and a label with a light sweep */
 .think { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
 .think-dots { display: grid; grid-template-columns: repeat(5, 3px); gap: 2px; }
@@ -463,13 +468,12 @@ ai-box { display: grid; gap: 12px; }
 /* the conversation has begun: the field goes on with it, the questions to start with are done */
 body:has(#chat .ai-user) .cc-bar-q { display: none; }
 /* the page's last lines stay clear of the bar */
-body:has(.cc-bar:not([hidden])) footer { padding-bottom: 88px; }
 
 /* AI Command Center: the conversation in a window in the middle of the screen; cards, forms and tools stand in it */
 .cc { width: min(780px, calc(100vw - 48px)); height: min(820px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-l); box-shadow: 0 40px 120px color-mix(in srgb, #000 40%, transparent); overflow: hidden; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
-:root:not([data-theme='dark']) .cc { background: #fff; } /* by day the window is white paper; the page keeps its cream around it */
+:root:not([data-theme='dark']) :is(.cc, .cc-bar-field, .cc-bar-q button) { background: #fff; } /* by day the window, its bar and the bar's questions are white paper; the page keeps its cream around them */
 :root:not([data-theme='dark']) .cc > * { --bg: #fff; --surface: color-mix(in srgb, var(--ink) 6%, #fff); --surface-2: color-mix(in srgb, var(--ink) 11%, #fff); --accent-ink: #fff; }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
 .cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
@@ -527,16 +531,16 @@ html[data-cc='close']::view-transition-new(cc) { animation: cc-in 0.16s 0.14s bo
 @keyframes cc-in { from { opacity: 0; } }
 /* a phone: the whole screen */
 @media (max-width: 760px) {
-  .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .cc { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; } /* the whole screen casts no shadow: it only showed as a dark band where the browser's bars or the keyboard leave a gap */
   .cc-head { padding-left: 16px; }
 }
 @media (max-width: 480px) {
   .cc-bar { bottom: 12px; }
-  .cc-bar-field { padding-left: 16px; }
+  .cc-bar-field { padding-left: 16px; box-shadow: 0 4px 16px color-mix(in srgb, #000 10%, transparent), 0 1px 3px color-mix(in srgb, #000 6%, transparent); } /* a lighter lift on a small screen */
   .cc-bar-dot { display: none; } /* the field's words fit in full */
   .cc-bar input { font-size: 1rem; } /* 16px: iOS does not zoom into the field */
   .cc-bar-q { padding-inline: 4px; }
-  .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; }
+  .cc-bar-q button { padding: 10px 14px; font-size: 0.875rem; box-shadow: 0 3px 12px color-mix(in srgb, #000 9%, transparent); }
   .cc .ai-cards:has(> :nth-child(2)) { grid-auto-columns: calc((100% - 10px) / 1.2); }
 }
 
@@ -688,6 +692,7 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 html[data-still] :is(.life, .life *, .cc-bar-dot), html[data-still] :is(.life, .life *)::before, html[data-still] :is(.life, .life *)::after { animation-play-state: paused !important; }
 .legal { font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
 .legal > div { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+@media (max-width: 640px) { .legal > div > span { flex-basis: 100%; } } /* a phone: the copyright on its own line, Terms and Privacy together under it */
 .legal a:hover { color: var(--text); }
 /* the print starts below the legal line, so no star or rope crosses the text */
 footer > .art { margin-top: clamp(8px, 2vw, 32px); }
