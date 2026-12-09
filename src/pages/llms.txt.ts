@@ -44,7 +44,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     `- ${t.contact.facts.join('. ')}.`,
     `- Email: ${site.email}. Telegram: @${site.telegram.chat}. Request form and call booking: ${at('/contact')}`,
-    `- ${t.footer.entity}. [${t.footer.terms}](${at('/terms')})`,
+    `- ${t.footer.entity}. [${t.footer.terms}](${at('/terms')}) · [${t.footer.data}](${at('/data')})`,
     '',
     '## Articles',
     '',
