@@ -74,7 +74,7 @@ Onboarding-E-Mails machen aus einem unterschriebenen Vertrag eine Abfolge: eine 
 
 Die Datenerfassung aus Dokumenten ist der erste Punkt der Liste, bei dem Regeln allein nicht reichen und KI nötig ist. Ein Modell liest das PDF oder den Scan, füllt die Felder und markiert die, bei denen es unsicher ist, damit ein Mensch sie prüft. Sie steht auf Platz neun, weil sie den größten Aufwand macht, nicht weil sie am wenigsten spart. In einem Unternehmen, das vom Papierkram lebt, verdient sie vielleicht den ersten Platz.
 
-Ich betreibe ein Zertifizierungszentrum, BelCert, in dem die Vorbereitung von Dokumenten mit KI automatisiert ist, und ich nutze das selbst. Die Methode steht in [KI-Dokumentenverarbeitung](/de/blog/ai-document-processing).
+Ich betreibe ein Zertifizierungszentrum, Belcert BY, in dem die Vorbereitung von Dokumenten mit KI automatisiert ist, und ich nutze das selbst. Die Methode steht in [KI-Dokumentenverarbeitung](/de/blog/ai-document-processing).
 
 ## Aufmerksamkeit: Posteingang, Gesprächsnotizen und Wochenberichte
 

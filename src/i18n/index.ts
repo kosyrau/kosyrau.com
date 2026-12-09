@@ -31,5 +31,8 @@ export const href = (lang: Lang, path = '/') => {
 /** getStaticPaths() entries for a page under src/pages/[...lang]/ */
 export const langPaths = () => locales.map((l) => ({ params: { lang: l === 'en' ? undefined : l } }));
 
-export const money = (lang: Lang, usd: number) =>
-  new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(usd);
+const usd = (lang: Lang) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+export const money = (lang: Lang, n: number) => usd(lang).format(n);
+/** A service's price as the pages show it: fixed, a range where the ceiling is known, otherwise "from" the floor. */
+export const priceOf = (lang: Lang, s: { price: number; from?: boolean; to?: number }) =>
+  s.to ? usd(lang).formatRange(s.price, s.to) : `${s.from ? `${useT(lang).services.from} ` : ''}${money(lang, s.price)}`;

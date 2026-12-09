@@ -37,7 +37,7 @@ Arriba quedan cuatro tipos de trabajo, y son trabajos distintos entre sí.
 
 La cuarta fila es la que la mayoría de los planes pasa por alto. Una automatización es una máquina pequeña que alguien tiene que cuidar. Sin un responsable, se va desajustando respecto al negocio que la rodea.
 
-Dirijo un centro de certificación, [BelCert](/es/work/belcert). Allí la IA prepara los documentos, y yo mismo la uso. Para un trabajo de ese tipo mi regla es simple: la máquina prepara y una persona responde por el resultado.
+Dirijo un centro de certificación, [Belcert BY](/es/work/belcert). Allí la IA prepara los documentos, y yo mismo la uso. Para un trabajo de ese tipo mi regla es simple: la máquina prepara y una persona responde por el resultado.
 
 ## Umbrales de confianza
 

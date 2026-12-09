@@ -49,7 +49,7 @@ Die Aufgaben, die zu einem Agenten passen, haben dieselbe Form. Text kommt herei
 
 **Anfragen beantworten.** Ein Besucher fragt, was eine Leistung kostet oder ob Sie in seiner Gegend arbeiten. Der Agent antwortet aus Ihrer Preisliste, stellt die 2 oder 3 Fragen, die Sie stellen würden, und bucht ein Gespräch oder legt einen Lead an. Der Chat mit dem KI-Berater auf dieser Website funktioniert so: Er beantwortet Fragen zu Leistungen, Preisen und zum Ablauf eines Projekts, und er sagt, dass es für ein verbindliches Angebot weiterhin mich braucht.
 
-**Dokumente lesen.** Anträge, Rechnungen, Zertifikate und Verträge kommen als PDFs und Scans an. Ein Agent kann die Felder herausziehen, sie mit Ihren Regeln vergleichen und auflisten, was fehlt. Bei [BelCert](/de/work/belcert), der Zertifizierungsstelle, die ich leite, ist die Vorbereitung der Unterlagen mit KI automatisiert, und ich nutze sie selbst.
+**Dokumente lesen.** Anträge, Rechnungen, Zertifikate und Verträge kommen als PDFs und Scans an. Ein Agent kann die Felder herausziehen, sie mit Ihren Regeln vergleichen und auflisten, was fehlt. Bei [Belcert BY](/de/work/belcert), der Zertifizierungsstelle, die ich leite, ist die Vorbereitung der Unterlagen mit KI automatisiert, und ich nutze sie selbst.
 
 ![Stich eines hölzernen Sortierregals mit gefalteten Briefen und einem Brieföffner](./2.webp)
 

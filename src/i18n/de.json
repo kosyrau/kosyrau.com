@@ -167,28 +167,33 @@
         "duration": "60 Minuten"
       },
       "audit": {
-        "name": "AI Business Audit",
-        "for": "Für Unternehmen, die wissen wollen, wo sich Automatisierung zuerst rechnet.",
-        "d": "Ich erfasse Ihre Prozesse, finde heraus, wo Zeit und Geld verloren gehen, und entwerfe einen Automatisierungsplan für 60–90 Tage, mit geschätztem Ertrag für jeden Schritt. Umsetzen können Sie ihn mit mir, mit Ihrem eigenen Team oder mit jemand anderem.",
+        "name": "Hours-Back Audit",
+        "for": "Für Unternehmen, die wissen wollen, welche Aufgaben KI dem Team abnehmen kann und was jede davon kostet.",
+        "d": "In 7 Werktagen erhalten Sie eine Liste der Aufgaben, die KI Ihrem Team abnehmen kann. Zu jeder stehen die eingesparten Stunden, ein Festpreis und die Amortisationszeit, und eine davon läuft bereits als Prototyp mit Ihren eigenen Daten. Umsetzen können Sie den Plan mit mir, mit Ihrem eigenen Team oder mit einem anderen Dienstleister.",
         "includes": [
-          "Prozessübersicht mit markierten Lecks",
-          "Automatisierungsplan für 60–90 Tage",
-          "Geschätzte Kosten und Amortisation pro Schritt",
-          "Besprechung der Ergebnisse mit Ihrem Team"
+          "Prozesslandkarte aus einem dreitägigen Zeitprotokoll und zwei kurzen Interviews",
+          "Fünf Automatisierungen, nach Ertrag geordnet; jede Zahl ist als gemessen, gezählt oder geschätzt gekennzeichnet",
+          "Ein funktionierender Prototyp mit einer Stichprobe Ihrer Daten, live gezeigt",
+          "Ein Festpreis für jede Automatisierung, 30 Tage gültig",
+          "Eine Liste dessen, was Ihr Team ohne mich umsetzen kann",
+          "Ein aufgezeichnetes 60-minütiges Abschlussgespräch"
         ],
-        "duration": "1–2 Wochen"
+        "duration": "7 Werktage, etwa zwei Stunden Ihrer Zeit",
+        "note": "Garantie: Ist der Bericht für Sie nicht nützlich, sagen Sie mir innerhalb von 14 Tagen nach dem Abschlussgespräch, was fehlt. Ich bessere innerhalb von 7 Tagen nach, und ist er dann immer noch nicht nützlich für Sie, erstatte ich die 950 $. Die 950 $ werden auf Ihren ersten Automation Sprint angerechnet, wenn er innerhalb von 30 Tagen beginnt. Ich nehme bis zu fünf Audits im Monat an."
       },
       "automation": {
         "name": "Automation Sprint",
         "for": "Für Teams mit einem Prozess, der zu viele Stunden kostet.",
-        "d": "Ein Prozess, von Anfang bis Ende automatisiert: ein KI-Agent, Dokumentenverarbeitung oder Integrationen zwischen Ihren Tools. In Betrieb genommen, dokumentiert und den Menschen erklärt, die damit arbeiten.",
+        "d": "Ein Prozess, von Anfang bis Ende automatisiert: ein KI-Agent, Dokumentenverarbeitung oder Integrationen zwischen Ihren Tools. Der Preis ist fest, das System entsteht in Ihren eigenen Konten, und abgenommen wird nach einem Test, den wir vor dem Start ins Angebot schreiben.",
         "includes": [
-          "Funktionierendes System in Ihren Tools",
-          "Anbindung an CRM, E-Mail und Dokumente",
-          "Dokumentation und Schulung der Mitarbeiter",
-          "Support nach dem Start"
+          "Funktionierendes System in Ihren Tools und Konten",
+          "Abnahmetest, vor dem Start vereinbart",
+          "Schriftliche Anleitung und Video-Einführung",
+          "30 Tage kostenlose Fehlerbehebung nach dem Start",
+          "Meldung an Sie und an mich, wenn etwas ausfällt"
         ],
-        "duration": "2–4 Wochen"
+        "duration": "2–4 Wochen",
+        "note": "Zahlung: 50 % zum Start, 50 %, nachdem das System den Abnahmetest bestanden hat und Sie es abgenommen haben. Per Banküberweisung gegen Rechnung, in USD oder EUR."
       },
       "product": {
         "name": "AI Product Build",
@@ -219,27 +224,31 @@
     "faq": [
       {
         "q": "Wie bezahle ich?",
-        "a": "Leistungen zum Festpreis bezahlen Sie online mit PayPal. Größere Projekte rechne ich in Etappen über das Kundenportal ab, zahlbar mit PayPal oder Karte. Projekte ab 3.500 $ können Sie auch per Banküberweisung in USD oder EUR gegen Rechnung bezahlen."
+        "a": "Das Strategiegespräch und das Audit bezahlen Sie online über PayPal, dort auch mit Karte; auf Wunsch stelle ich eine Rechnung für eine Banküberweisung aus. Sprints und größere Projekte bezahlen Sie per Banküberweisung gegen Rechnung, in USD oder EUR: beim Sprint die Hälfte zum Start und die Hälfte, nachdem Sie das System abgenommen haben."
       },
       {
         "q": "Bekomme ich mein Geld zurück?",
-        "a": "Ja. Hat die Arbeit noch nicht begonnen, schreiben Sie mir innerhalb von 14 Tagen nach der Zahlung, und ich erstatte den vollen Betrag. Entspricht das Ergebnis nicht der Beschreibung der Leistung, schreiben Sie mir innerhalb von 14 Tagen nach Erhalt: Ich bessere nach oder erstatte den vollen Betrag. Die Einzelheiten stehen in den Bedingungen."
+        "a": "Ja. Hat die Arbeit noch nicht begonnen, schreiben Sie mir innerhalb von 14 Tagen nach der Zahlung, und ich erstatte den vollen Betrag. Für das Audit gilt eine eigene Garantie: Ist der Bericht für Sie nicht nützlich, sagen Sie mir innerhalb von 14 Tagen nach dem Abschlussgespräch, was fehlt. Ich bessere innerhalb von 7 Tagen nach, und ist er dann immer noch nicht nützlich für Sie, erstatte ich die 950 $. Die Garantie gilt, wenn Sie Ihren Teil erledigt haben: Auftaktgespräch, Zeitprotokoll, Zugänge und Abschlussgespräch. Bei einer Erstattung wird der Prototyp abgeschaltet, und die Festpreise gelten nicht mehr; eine Erstattung pro Unternehmen. Im Sprint wird die erste Hälfte nach Arbeitsbeginn nicht erstattet. Die Ausnahme: Besteht das System den Abnahmetest nicht und habe ich es nach 30 Tagen nicht korrigiert, erstatte ich diese Hälfte. Die Einzelheiten stehen in den Bedingungen."
       },
       {
         "q": "Schließen wir einen Vertrag?",
-        "a": "Ja. Vor einem Projekt oder einem Monatspaket unterschreiben wir eine kurze schriftliche Vereinbarung mit Umfang, Preis und Terminen. Eine Geheimhaltungsvereinbarung (NDA) gibt es auf Wunsch, bevor Sie Einzelheiten nennen."
+        "a": "Ja. Vor einem Projekt oder einem Monatspaket unterschreiben wir einen Dienstleistungsvertrag und eine einseitige Leistungsbeschreibung mit Ergebnis, Preis, Terminen und Abnahmetest. Die Vertraulichkeit im Vertrag gilt in beide Richtungen; eine gesonderte Geheimhaltungsvereinbarung (NDA) gibt es, bevor Sie Einzelheiten nennen. Für den Vertrag gilt georgisches Recht."
       },
       {
         "q": "Wo liegen meine Daten?",
-        "a": "In Ihren eigenen Konten. Ich baue das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. KI-Modelle werden über ihre API angebunden, dort werden Ihre Daten nicht zum Training verwendet. Einen Vertrag zur Auftragsverarbeitung gibt es auf Wunsch."
+        "a": "In Ihren eigenen Konten. Ich baue das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. KI-Modelle werden über ihre API angebunden, dort werden Ihre Daten nicht zum Training verwendet. Der Prototyp im Audit ist eine Demo auf meiner Seite mit einer Stichprobe Ihrer Daten: Sie können sie anonymisieren, ich lösche sie innerhalb von 14 Tagen nach dem Abschlussgespräch und bestätige die Löschung schriftlich. Enthalten die Daten personenbezogene Angaben, schließen wir einen Vertrag zur Auftragsverarbeitung."
       },
       {
         "q": "Wem gehören der Code und die Daten?",
-        "a": "Ihnen. Die Konten laufen vom ersten Tag an auf Ihren Namen, der Code kommt nach jeder bezahlten Etappe in Ihr Repository, und nach der Schlusszahlung gehören der Code, die Konten und die Dokumentation vollständig Ihnen."
+        "a": "Ihnen. Die Konten laufen vom ersten Tag an auf Ihren Namen, den Code können Sie jederzeit einsehen, und mit der Schlusszahlung gehen die Rechte am Code, das Übergabedokument und die Anleitungen auf Sie über."
       },
       {
         "q": "Was passiert nach dem Audit?",
-        "a": "Sie erhalten einen Plan, den Sie mit mir, mit Ihrem eigenen Team oder mit einem anderen Dienstleister umsetzen können. Sie sind nicht verpflichtet, weiterzumachen."
+        "a": "Sie erhalten eine Liste von Automatisierungen mit Festpreisen, die 30 Tage gelten. Umsetzen können Sie sie mit mir, mit Ihrem eigenen Team oder mit einem anderen Dienstleister: Sie sind nicht verpflichtet, weiterzumachen. Beginnt ein Sprint mit mir innerhalb von 30 Tagen, werden die 950 $ für das Audit auf dessen Preis angerechnet."
+      },
+      {
+        "q": "Wie wird die Arbeit abgenommen?",
+        "a": "Nach einem Test, den wir vor dem Start ins Angebot schreiben: was das System tun muss, mit welchen Ihrer Daten und mit welchem Ergebnis. Ich zeige in einem aufgezeichneten Gespräch, wie das System den Test besteht, danach haben Sie 10 Werktage, um es in Ihren eigenen Konten zu prüfen. Sie nehmen die Arbeit schriftlich ab; gibt es in dieser Zeit keine schriftlichen Anmerkungen, gilt sie als abgenommen. Drei Tage vor Ablauf erinnere ich Sie. Alles, was über den Test hinausgeht, ist eine neue Aufgabe mit eigenem Preis, den wir vorher schriftlich vereinbaren."
       },
       {
         "q": "Arbeiten Sie auch mit kleinen Unternehmen?",
@@ -251,7 +260,7 @@
       },
       {
         "q": "Ist eine einzelne Person nicht ein Risiko?",
-        "a": "Die Antwort steckt in jedem Projekt. Die Konten laufen vom ersten Tag an auf Ihren Namen, der Code liegt nach jeder bezahlten Etappe in Ihrem Repository. Jedes Projekt endet mit einer Schulung Ihrer Mitarbeiter und einem Übergabedokument, mit dem ein anderer Entwickler das System übernehmen kann. Im Monatspaket antworte ich innerhalb eines Werktags. Falle ich einmal aus, läuft Ihr System weiter."
+        "a": "Die Antwort steckt in jedem Projekt. Die Konten laufen vom ersten Tag an auf Ihren Namen, den Code können Sie jederzeit einsehen. Zu jedem System gibt es eine schriftliche Anleitung und eine Video-Einführung, es meldet Ausfälle selbst an Sie und an mich, und nach dem Start behebe ich 30 Tage lang Fehler kostenlos. Im Vertrag steht, was geschieht, wenn ich nicht weitermachen kann: Ich übergebe alles innerhalb von 5 Werktagen und erstatte die noch nicht abgearbeitete Vorauszahlung. Im Monatspaket antworte ich innerhalb eines Werktags."
       },
       {
         "q": "Wofür ist das kostenlose Gespräch?",
@@ -334,7 +343,10 @@
     "written": "Artikel zu diesem Projekt",
     "more": "Ähnliche Projekte",
     "prev": "Vorheriges Projekt",
-    "nextCase": "Nächstes Projekt"
+    "nextCase": "Nächstes Projekt",
+    "results": "Ergebnisse",
+    "period": "Zeitraum",
+    "stack": "Systeme"
   },
   "projects": {
     "accountant-ai": {
@@ -348,14 +360,52 @@
       "market": "Belarus"
     },
     "belcert": {
-      "d": "Zentrum für die Zertifizierung und Deklaration von Produkten. Die Unterlagen werden mit KI automatisch vorbereitet.",
-      "scope": "Leitung des Unternehmens, Entwicklung der Website, Automatisierung der Dokumentenerstellung und Einführung von KI.",
-      "market": "Belarus und EAWU"
+      "d": "Zentrum für die Zertifizierung und Deklaration von Produkten. KI qualifiziert jede Anfrage und bereitet Verträge und Dokumentensätze vor.",
+      "scope": "Ich leite das Unternehmen und habe seine Routine automatisiert: Qualifizierung der Anfragen, Verträge und Dokumentensätze, Aufgaben, Anrufe und E-Mails, Analytik.",
+      "market": "Belarus und EAWU",
+      "period": "September – November 2026",
+      "results": [
+        {
+          "v": "40 Stunden",
+          "l": "pro Woche gespart bei Verträgen, Dokumentensätzen und Antworten an Kunden: fünf Manager mit je acht Stunden"
+        },
+        {
+          "v": "50 → 160",
+          "l": "Anfragen im Monat mit demselben Team von fünf Personen"
+        },
+        {
+          "v": "×2,5",
+          "l": "Gewinnwachstum"
+        }
+      ],
+      "story": [
+        "Fünf Manager verbrachten jeweils etwa acht Stunden pro Woche damit, Dokumente auszufüllen, Informationen zu suchen und Antworten auf Kundenfragen vorzubereiten.",
+        "Heute wird jede Anfrage automatisch qualifiziert und erhält sofort eine vorläufige Antwort; ein Experte prüft sie nur noch. Anfragen aus der Werbung landen mit ihrer Quelle in Kommo CRM. Verträge und Dokumentensätze werden automatisch zusammengestellt und ausgefüllt. Aufgaben, Anrufe über Asterisk und E-Mails über Brevo laufen ohne Handarbeit. Eine neue Landingpage und eine vollständige Analytik ergänzen das System."
+      ]
     },
     "master-wang": {
       "d": "Lern-Apps für Chinesisch: Vorbereitung auf HSK, YCT und die Zulassung an chinesischen Universitäten, in regionalen und internationalen Versionen.",
       "scope": "Produktentwicklung, Oberflächen, visueller Stil, Vermarktung und Lokalisierung.",
-      "market": "Belarus, Russland und international"
+      "market": "Belarus, Russland und international",
+      "period": "Oktober – November 2026",
+      "results": [
+        {
+          "v": "7 Wochen",
+          "l": "vom Entwicklungsstart bis in den App Store und zu Google Play"
+        },
+        {
+          "v": "4",
+          "l": "Plattformen: Telegram-Bot, Mini App, iOS und Android"
+        },
+        {
+          "v": "1.940",
+          "l": "Schriftzeichen der Stufen HSK 1–6 mit Schreibübungen"
+        }
+      ],
+      "story": [
+        "Ein gemeinsames Projekt mit meiner Tochter Milana. Die Lernmethode stammt von ihr: Mit ihr hat sie HSK 6 bestanden und wurde mit einem Vollstipendium an einer Universität in Shanghai aufgenommen.",
+        "Die Entwicklung begann am 10. Oktober 2026, Ende November erschienen die Apps im App Store und bei Google Play, und am 27. November folgte der Start auf Product Hunt. Zahlungen und Rückerstattungen, Umsatz, KI-Ausgaben, ein Wochenbericht und Meldungen in Telegram laufen von selbst."
+      ]
     },
     "dotwatt": {
       "d": "Native macOS-App, die das Laden des Akkus und den Stromverbrauch auf Macs mit Apple Silicon steuert.",
@@ -415,8 +465,27 @@
       "scope": "WordPress, Struktur für Leistungen und Portfolio, SEO, Formulare, Calendly, Bewertungen und lokale Vermarktung."
     },
     "boosted-movers": {
-      "d": "Automatisierung von Marketing und Kommunikation für ein Umzugsunternehmen.",
-      "scope": "Marketing-Automatisierung und Kundenkommunikation."
+      "d": "Eine Agentur, die Umzugsunternehmen Kunden bringt. Für ihre Kunden habe ich KI-Sprachagenten gebaut, die eingehende Anrufe annehmen, sie an das CRM der Umzugsunternehmen angebunden und die Berichte automatisiert.",
+      "scope": "Entwickler und KI-Integrator für die Kunden der Agentur: KI-Sprachagenten, Anbindung an das CRM der Umzugsunternehmen, Automatisierung von Leads, Aufgaben und Berichten.",
+      "period": "Mai 2025 – Februar 2026",
+      "results": [
+        {
+          "v": "68.000+ $",
+          "l": "neue Aufträge in 90 Tagen bei einem Kunden, Dependable Movers"
+        },
+        {
+          "v": "15–18",
+          "l": "KI-Sprachagenten im Einsatz"
+        },
+        {
+          "v": "5–6",
+          "l": "Umzugsunternehmen, je zwei bis drei Agenten"
+        }
+      ],
+      "story": [
+        "Die Aufgabe: Jeder eingehende Anruf bei den Kunden der Agentur wird angenommen, und jeder Lead landet ohne Handarbeit im CRM des Umzugsunternehmens.",
+        "Jedes Unternehmen hat zwei bis drei Sprachagenten auf Basis von Retell AI und ElevenLabs und einen eigenen Bereich im CRM. Ein Agent nimmt den eingehenden Anruf an und legt den Auftrag in SmartMoving an. n8n trägt neue Leads ins CRM ein, aktualisiert die bestehenden und stellt den Managern Aufgaben. Berichte über Anrufe und Aufträge entstehen automatisch in n8n, die Daten wertet OpenAI aus."
+      ]
     },
     "dependable-movers": {
       "d": "Automatisierte Kommunikation und Marketing-Integrationen für ein Umzugsunternehmen.",
@@ -612,7 +681,7 @@
     "h1": "Über Vitali Kosyrau",
     "lead": "Ich bin Unternehmer und Entwickler. Ich leite ein Zertifizierungsunternehmen, baue eigene KI-Produkte und helfe anderen Unternehmen, ihre Routinearbeit an Maschinen abzugeben.",
     "story": [
-      "Meine eigenen Unternehmen sind mein Testgelände. Bei BelCert, einer Zertifizierungsstelle, die ich leite, bereitet KI die Unterlagen vor, und ich nutze sie selbst. Accountant AI, Vernu und КадроВед AI übertragen denselben Ansatz auf Buchhaltung, Dokumentenrücklauf und Personalverwaltung.",
+      "Meine eigenen Unternehmen sind mein Testgelände. Bei Belcert BY, einer Zertifizierungsstelle, die ich leite, bereitet KI die Unterlagen vor, und ich nutze sie selbst. Accountant AI, Vernu und КадроВед AI übertragen denselben Ansatz auf Buchhaltung, Dokumentenrücklauf und Personalverwaltung.",
       "Ich entwickle auch Produkte außerhalb des Backoffice: Dotwatt, eine native macOS-App, und Master Wang, ein gemeinsames Projekt mit Lern-Apps für Chinesisch.",
       "Für Kunden baue ich Websites und Web-Apps, richte Werbung und Analytics ein und automatisiere Marketing und Kommunikation. Darunter sind Unternehmen in den USA, Kanada und Belarus.",
       "Strategie, Code und Start mache ich selbst. Wer mit Ihnen spricht, baut auch Ihr System."

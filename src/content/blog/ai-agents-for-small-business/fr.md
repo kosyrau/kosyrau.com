@@ -49,7 +49,7 @@ Les tâches qui conviennent à un agent ont la même forme. Du texte entre, un p
 
 **Répondre aux demandes.** Un visiteur demande ce que coûte un service ou si vous intervenez dans sa zone. L'agent répond à partir de votre grille tarifaire, pose les 2 ou 3 questions que vous poseriez, et réserve un appel ou crée un lead. Le chat du Consultant IA de ce site fonctionne ainsi : il répond aux questions sur les services, les prix et le déroulement d'un projet, et il dit que, pour un devis ferme, il faut encore passer par moi.
 
-**Lire des documents.** Dossiers de demande, factures, certificats et contrats arrivent sous forme de PDF et de scans. Un agent peut en extraire les champs, les comparer à vos règles et lister ce qui manque. Chez [BelCert](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée avec l'IA, et je m'en sers moi-même.
+**Lire des documents.** Dossiers de demande, factures, certificats et contrats arrivent sous forme de PDF et de scans. Un agent peut en extraire les champs, les comparer à vos règles et lister ce qui manque. Chez [Belcert BY](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée avec l'IA, et je m'en sers moi-même.
 
 ![Gravure d'un casier à courrier en bois rempli de lettres pliées, avec un coupe-papier](./2.webp)
 

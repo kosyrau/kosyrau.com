@@ -27,8 +27,8 @@ export const site = {
     { quote: 'Vitali did a great job getting my old website redone — now it’s visually striking and flows nicely.', name: 'Jenny Rozalsky' },
     { quote: 'He helped us set up effective advertising and automate our business processes, which delivered results right away.', name: 'Анастасия Прокопенко' },
     { quote: 'Vitali was great to work with: he works fast without a dip in quality, patient, has great attitude.', name: 'Sasha Golubev' },
-    { quote: 'Vitali did an excellent job with our automation, marketing, and AI projects, reliable, effective, and easy to work with.', name: 'Dmitry Krotov' },
-    { quote: 'Professional, digs deep into the details, and consistently overdelivers.', name: 'Daria Peretto' },
+    { quote: 'Vitali did an excellent job with our automation, marketing, and AI projects, reliable, effective, and easy to work with.', name: 'Dmitry Krotov', role: 'CEO, Boosted Movers' },
+    { quote: 'Professional, digs deep into the details, and consistently overdelivers.', name: 'Daria Peretto', role: 'Co-founder, Boosted Movers' },
   ] as { quote: string; name: string; role?: string }[],
   // The Google Business profile those reviews are on.
   // shortcut: the rating is typed here and the count in i18n (home.testimonialsGoogle), update both when a review arrives; read them from the Places API if that gets frequent

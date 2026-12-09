@@ -83,7 +83,7 @@ Clean data leaves through an API, which is a door one program opens for another,
 
 Three details separate a system you can audit from one you cannot. Every entry keeps a link back to the original file and page. Every value records who approved it, the system or a named person. And the export is safe to repeat, so a retry after a failure never creates a second invoice.
 
-Documents sit at the centre of several of my own projects. At [BelCert](/work/belcert), the certification centre I run, document preparation is automated with AI, and I use it myself. [Vernu](/work/vernu), which is in development, includes scan processing and document matching for signed accounting documents. Accountant AI, also in development, covers source documents as one part of bookkeeping.
+Documents sit at the centre of several of my own projects. At [Belcert BY](/work/belcert), the certification centre I run, document preparation is automated with AI, and I use it myself. [Vernu](/work/vernu), which is in development, includes scan processing and document matching for signed accounting documents. Accountant AI, also in development, covers source documents as one part of bookkeeping.
 
 ## What goes wrong
 

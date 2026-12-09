@@ -83,7 +83,7 @@ Les données propres sortent par une API, c'est-à-dire une porte qu'un programm
 
 Trois détails distinguent un système que l'on peut auditer d'un système que l'on ne peut pas auditer. Chaque écriture garde un lien vers le fichier et la page d'origine. Chaque valeur indique qui l'a approuvée : le système ou une personne nommée. Et l'export peut être répété sans risque : une nouvelle tentative après une panne ne crée jamais de seconde facture.
 
-Les documents sont au cœur de plusieurs de mes propres projets. Chez [BelCert](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée par l'IA, et je m'en sers moi-même. [Vernu](/fr/work/vernu), en cours de développement, comprend le traitement des scans et le rapprochement des pièces comptables signées. Accountant AI, lui aussi en cours de développement, traite les pièces justificatives, l'un des volets de la tenue de la comptabilité.
+Les documents sont au cœur de plusieurs de mes propres projets. Chez [Belcert BY](/fr/work/belcert), le centre de certification que je dirige, la préparation des documents est automatisée par l'IA, et je m'en sers moi-même. [Vernu](/fr/work/vernu), en cours de développement, comprend le traitement des scans et le rapprochement des pièces comptables signées. Accountant AI, lui aussi en cours de développement, traite les pièces justificatives, l'un des volets de la tenue de la comptabilité.
 
 ## Ce qui tourne mal
 

@@ -167,28 +167,33 @@
         "duration": "60 minutes"
       },
       "audit": {
-        "name": "AI Business Audit",
-        "for": "For companies that want to know where automation pays off first.",
-        "d": "I map your processes, find where time and money are lost, and design a 60–90 day automation plan with an estimated return for each step. Carry it out with me, with your own team or with someone else.",
+        "name": "Hours-Back Audit",
+        "for": "For companies that want to know which tasks AI can take off the team and what each one costs.",
+        "d": "In 7 business days you get a list of the tasks AI can take off your team. Each comes with the hours it saves, a fixed price and a payback period, and one of them already works as a prototype on your own data. Carry the plan out with me, with your own team or with someone else.",
         "includes": [
-          "Process map with the leaks marked",
-          "Automation plan for 60–90 days",
-          "Estimated cost and payback per step",
-          "Review call with your team"
+          "Process map from a three-day time log and two short interviews",
+          "Five automations ranked by return, every number marked as measured, counted or estimated",
+          "One working prototype on a sample of your data, shown live",
+          "A fixed price for each automation, valid for 30 days",
+          "A list of what your team can do without me",
+          "A recorded 60-minute walkthrough call"
         ],
-        "duration": "1–2 weeks"
+        "duration": "7 business days, about two hours of your time",
+        "note": "Guarantee: if the report is not useful to you, tell me what is missing within 14 days of the walkthrough call. I fix it within 7 days, and if it is still not useful to you, I return the $950. The $950 comes off your first Automation Sprint if it starts within 30 days. I take up to five audits a month."
       },
       "automation": {
         "name": "Automation Sprint",
         "for": "For teams with one process that takes too many hours.",
-        "d": "One process automated end to end: an AI agent, document processing or integrations between your tools. Launched, documented and explained to the people who will use it.",
+        "d": "One process automated end to end: an AI agent, document processing or integrations between your tools. The price is fixed, the system is built in your own accounts, and the work is accepted by a test we write into the proposal before the start.",
         "includes": [
-          "Working system inside your tools",
-          "Integrations with CRM, email and documents",
-          "Documentation and staff training",
-          "Support after launch"
+          "Working system inside your tools and accounts",
+          "Acceptance test agreed before the start",
+          "A written guide and a video walkthrough",
+          "30 days of free fixes after launch",
+          "Alerts to you and to me when something fails"
         ],
-        "duration": "2–4 weeks"
+        "duration": "2–4 weeks",
+        "note": "Payment: 50% at the start, 50% after the system passes the acceptance test and you accept it. By bank transfer against an invoice, in USD or EUR."
       },
       "product": {
         "name": "AI Product Build",
@@ -219,27 +224,31 @@
     "faq": [
       {
         "q": "How do I pay?",
-        "a": "Fixed-price services are paid for online with PayPal. Larger projects are invoiced in stages through the client portal, payable by PayPal or card. Projects from $3,500 can also be paid by bank transfer in USD or EUR against an invoice."
+        "a": "The Strategy session and the audit are paid for online through PayPal, where a card works too; an invoice for a bank transfer is available on request. Sprints and larger projects are paid by bank transfer against an invoice, in USD or EUR: for a sprint, half at the start and half after you accept the system."
       },
       {
         "q": "Can I get my money back?",
-        "a": "Yes. If the work has not started, write to me within 14 days of the payment and I return it in full. If what you received is not what the description promised, write within 14 days of receiving it: I put it right or return the payment in full. The Terms of service have the details."
+        "a": "Yes. If the work has not started, write to me within 14 days of the payment and I return it in full. The audit has its own guarantee: if the report is not useful to you, tell me what is missing within 14 days of the walkthrough call. I fix it within 7 days, and if it is still not useful to you, I return the $950. The guarantee applies when you have done your part: the kickoff call, the time log, the access and the walkthrough call. On a refund the prototype is switched off and the fixed prices no longer apply; one refund per company. In a sprint the first half is not returned once the work has started. The exception: if the system does not pass the acceptance test and I have not corrected it within 30 days, I return that half. The Terms of service have the details."
       },
       {
         "q": "Do we sign a contract?",
-        "a": "Yes. Before a project or a monthly plan we sign a short written agreement with the scope, the price and the dates. A non-disclosure agreement is available on request, before you share any details."
+        "a": "Yes. Before a project or a monthly plan we sign a services contract and a one-page scope of work with the result, the price, the dates and the acceptance test. Confidentiality in the contract works in both directions; a separate non-disclosure agreement is available before you share any details. The contract is governed by the laws of Georgia."
       },
       {
         "q": "Where does my data live?",
-        "a": "In your own accounts. I build the system in accounts opened in your name and on your own API keys. AI models are connected through their API, where your data is not used to train them. A data processing agreement is available on request."
+        "a": "In your own accounts. I build the system in accounts opened in your name and on your own API keys. AI models are connected through their API, where your data is not used to train them. The audit prototype is a demo on my side that runs on a sample of your data: you can anonymise it, I delete it within 14 days of the walkthrough call and confirm the deletion in writing. If the data includes personal information, we sign a data processing agreement."
       },
       {
         "q": "Who owns the code and the data?",
-        "a": "You do. The accounts are opened in your name from day one, the code goes into your repository after each paid stage, and after the final payment the code, accounts and documentation are all yours."
+        "a": "You do. The accounts are opened in your name from day one, you can read the code at any time, and with the final payment the rights to the code, the handover document and the guides pass to you."
       },
       {
         "q": "What happens after the audit?",
-        "a": "You get a plan you can carry out with me, with your own team or with another contractor. There is no obligation to continue."
+        "a": "You get a list of automations with fixed prices that stay valid for 30 days. Carry it out with me, with your own team or with another contractor: there is no obligation to continue. If a sprint with me starts within 30 days, the $950 for the audit comes off its price."
+      },
+      {
+        "q": "How is the work accepted?",
+        "a": "By a test we write into the proposal before the start: what the system must do, on which of your data and with what result. I show the system passing it on a recorded call, then you have 10 business days to check it in your own accounts. You accept the work in writing; if there are no written remarks in that time, it counts as accepted, and I remind you three days before. Anything beyond the test is a new task with its own price, agreed in writing first."
       },
       {
         "q": "Do you work with small companies?",
@@ -251,7 +260,7 @@
       },
       {
         "q": "Isn't one person a risk?",
-        "a": "The answer is built into every project. The accounts are in your name from day one, and the code is in your repository after each paid stage. Every project ends with staff training and a handover document, so another developer can pick the system up. On a monthly plan I answer within one business day. If I am ever unavailable, your system keeps running."
+        "a": "The answer is built into every project. The accounts are in your name from day one, and you can read the code at any time. Every system comes with a written guide and a video walkthrough, reports its own failures to you and to me, and has 30 days of free fixes after launch. The contract says what happens if I cannot continue: I hand everything over within 5 business days and return the prepayment I have not worked off. On a monthly plan I answer within one business day."
       },
       {
         "q": "What is the free call for?",
@@ -334,7 +343,10 @@
     "written": "Written about this project",
     "more": "More projects like this",
     "prev": "Previous project",
-    "nextCase": "Next project"
+    "nextCase": "Next project",
+    "results": "Results",
+    "period": "Period",
+    "stack": "Systems"
   },
   "projects": {
     "accountant-ai": {
@@ -348,14 +360,52 @@
       "market": "Belarus"
     },
     "belcert": {
-      "d": "Centre for product certification and declaration, with document preparation automated by AI.",
-      "scope": "Running the business, developing the website, automating document preparation and introducing AI.",
-      "market": "Belarus and the EAEU"
+      "d": "Centre for product certification and declaration, where AI qualifies every request and prepares the contracts and document sets.",
+      "scope": "I run the business and automated its routine: request qualification, contracts and document sets, tasks, calls and email, analytics.",
+      "market": "Belarus and the EAEU",
+      "period": "September – November 2026",
+      "results": [
+        {
+          "v": "40 hours",
+          "l": "a week saved on contracts, document sets and answers to clients: five managers, eight hours each"
+        },
+        {
+          "v": "50 → 160",
+          "l": "requests a month with the same team of five"
+        },
+        {
+          "v": "×2.5",
+          "l": "profit growth"
+        }
+      ],
+      "story": [
+        "Five managers each spent about eight hours a week filling in documents, looking up information and preparing answers to clients' questions.",
+        "Now every request is qualified automatically and gets a preliminary answer at once; an expert only checks it. Requests from advertising land in Kommo CRM with their source. Contracts and document sets are assembled and filled in automatically. Tasks, calls through Asterisk and emails through Brevo run without manual work. A new landing page and full analytics complete the system."
+      ]
     },
     "master-wang": {
       "d": "Apps for learning Chinese: preparation for HSK, YCT and admission to Chinese universities, in regional and international versions.",
       "scope": "Product development, interfaces, visual style, promotion and localisation.",
-      "market": "Belarus, Russia and international"
+      "market": "Belarus, Russia and international",
+      "period": "October – November 2026",
+      "results": [
+        {
+          "v": "7 weeks",
+          "l": "from the start of development to the App Store and Google Play"
+        },
+        {
+          "v": "4",
+          "l": "platforms: Telegram bot, Mini App, iOS and Android"
+        },
+        {
+          "v": "1,940",
+          "l": "characters of HSK 1–6 with handwriting practice"
+        }
+      ],
+      "story": [
+        "A joint project with my daughter Milana. The learning method is hers: with it she passed HSK 6 and entered a university in Shanghai on a full grant.",
+        "Development started on 10 October 2026; at the end of November the apps reached the App Store and Google Play, and the launch on Product Hunt was on 27 November. Payments and refunds, revenue, AI spending, a weekly digest and alerts in Telegram run by themselves."
+      ]
     },
     "dotwatt": {
       "d": "Native macOS app that manages battery charging and power use on Apple Silicon Macs.",
@@ -415,8 +465,27 @@
       "scope": "WordPress, service and portfolio structure, SEO, forms, Calendly, reviews and local promotion."
     },
     "boosted-movers": {
-      "d": "Marketing and communication automation for a moving company.",
-      "scope": "Marketing automation and customer communications."
+      "d": "An agency that brings customers to moving companies. For its clients I built voice AI agents that answer incoming calls, connected them to the movers' CRM and automated the reporting.",
+      "scope": "Developer and AI integrator for the agency's clients: voice AI agents, integrations with the movers' CRM, automation of leads, tasks and reports.",
+      "period": "May 2025 – February 2026",
+      "results": [
+        {
+          "v": "$68,000+",
+          "l": "in new jobs booked in 90 days at one client, Dependable Movers"
+        },
+        {
+          "v": "15–18",
+          "l": "voice AI agents put to work"
+        },
+        {
+          "v": "5–6",
+          "l": "moving companies, two or three agents in each"
+        }
+      ],
+      "story": [
+        "The task: every incoming call to the agency's clients gets an answer, and every lead lands in the mover's CRM without anyone typing it in.",
+        "Each company has two or three voice agents, built on Retell AI and ElevenLabs, and its own workspace in the CRM. An agent answers the incoming call and creates the deal in SmartMoving. n8n adds new leads to the CRM, updates the old ones and sets tasks for the managers. Reports on calls and orders are put together automatically in n8n, with OpenAI analysing the data."
+      ]
     },
     "dependable-movers": {
       "d": "Communication automation and marketing integrations for a moving company.",
@@ -612,7 +681,7 @@
     "h1": "About Vitali Kosyrau",
     "lead": "I'm an entrepreneur and developer. I run a certification business, build my own AI products and help other companies hand their routine work to machines.",
     "story": [
-      "My own companies are my testing ground. At BelCert, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
+      "My own companies are my testing ground. At Belcert BY, a certification centre I run, AI prepares the documents, and I use it myself. Accountant AI, Vernu and КадроВед AI apply the same approach to bookkeeping, document return and HR records.",
       "I also ship products outside the back office: Dotwatt, a native macOS app, and Master Wang, a joint project of apps for learning Chinese.",
       "For clients I build websites and web apps, set up advertising and analytics, and automate marketing and communications. My clients include businesses in the United States, Canada and Belarus.",
       "I do the strategy, the code and the launch myself. The person you talk to is the person who builds your system."

@@ -49,7 +49,7 @@ The jobs that suit an agent share a shape. Text comes in, a small number of well
 
 **Answering enquiries.** A visitor asks what a service costs or whether you work in their area. The agent answers from your price list, asks the 2 or 3 questions you would ask, and books a call or creates a lead. The AI consultant chat on this site works this way: it answers questions about services, prices and how a project runs, and it says that a firm quote still needs me.
 
-**Reading documents.** Applications, invoices, certificates and contracts arrive as PDFs and scans. An agent can pull out the fields, compare them with your rules and list what is missing. At [BelCert](/work/belcert), the certification centre I run, document preparation is automated with AI, and I use it myself.
+**Reading documents.** Applications, invoices, certificates and contracts arrive as PDFs and scans. An agent can pull out the fields, compare them with your rules and list what is missing. At [Belcert BY](/work/belcert), the certification centre I run, document preparation is automated with AI, and I use it myself.
 
 ![Engraving of a wooden pigeonhole rack filled with folded letters and a letter opener](./2.webp)
 
