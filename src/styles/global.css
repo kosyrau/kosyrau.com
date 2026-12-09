@@ -149,9 +149,10 @@ a.card:hover::before, .linked:hover::before { scale: 1 1; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 12px; height: 1px; background: currentColor; }
 
 /* real screenshots */
-.shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); margin-bottom: 8px; }
+.shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); margin-bottom: 8px; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale 0.6s var(--out); }
-a.card:hover .shot img, .linked:hover .shot img { scale: 1.03; }
+a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scale: 1.03; }
+.shot canvas { transition: scale 0.6s var(--out); }
 /* no public screenshot yet: the name set as the picture */
 .shot-name { display: flex; align-items: flex-end; height: 100%; padding: clamp(16px, 2vw, 24px); font: 500 clamp(1.75rem, 3vw, 2.75rem)/0.95 var(--font); letter-spacing: -0.05em; color: var(--ink); text-wrap: balance; }
 
@@ -257,7 +258,12 @@ a.card:hover .shot img, .linked:hover .shot img { scale: 1.03; }
 .case-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 0.8125rem; }
 .case-bar i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-2); }
 .case-bar span { margin-inline: auto; padding-right: 33px; font-variant-numeric: tabular-nums; }
-:is(.case-shot, .shot) img { filter: url(#print); }
+:is(.case-shot, .shot) img:not(.dev-c) { filter: url(#print); }
+/* the photo under the print, developed out of its dots when pointed at (src/scripts/develop.ts) */
+.dev { position: relative; display: block; }
+:is(.shot, .dev) :is(.dev-c, .dev-k) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:is(.shot, .dev) .dev-c { object-fit: cover; object-position: top; opacity: 0; }
+:is(.shot, .dev) .dev-k { visibility: hidden; }
 .case-shot img { display: block; width: 100%; height: auto; }
 .shot:has(img) { background: none; }
 .case-facts { display: grid; gap: 32px clamp(32px, 5vw, 80px); align-items: start; }

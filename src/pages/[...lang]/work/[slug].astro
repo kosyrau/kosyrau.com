@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import { locales, langFrom, useT, href } from '../../../i18n';
-import { projects, shot } from '../../../data/projects';
+import { photo, projects, shot } from '../../../data/projects';
 import { getCollection } from 'astro:content';
 import { services } from '../../../data/services';
 import ProjectCard from '../../../components/ProjectCard.astro';
@@ -19,6 +19,8 @@ const t = useT(lang);
 const p = projects.find((x) => x.slug === Astro.params.slug)!;
 const text = (t.projects as Record<string, { d: string; scope?: string; market?: string }>)[p.slug];
 const img = shot(p.slug);
+const ph = img && photo(p.slug);
+const color = ph ? (await getImage({ src: ph, widths: [800, 1440], format: 'webp' })).srcSet.attribute : undefined;
 const links = [...(p.url ? [{ label: t.work.visit, url: p.url }] : []), ...(p.links ?? [])];
 const host = p.url && new URL(p.url).host.replace(/^www\./, '');
 
@@ -54,7 +56,9 @@ const next = cases[(at + 1) % cases.length];
       {img && (
         <figure class="case-shot">
           <span class="case-bar" aria-hidden="true"><i></i><i></i><i></i>{host && <span>{host}</span>}</span>
-          <Image src={img} alt={p.name} widths={[720, 1120, 1440]} sizes="(max-width: 1160px) 100vw, 1120px" loading="eager" />
+          <span class="dev" data-color={color} data-sizes={color && '(max-width: 1160px) 100vw, 1120px'}>
+            <Image src={img} alt={p.name} widths={[720, 1120, 1440]} sizes="(max-width: 1160px) 100vw, 1120px" loading="eager" />
+          </span>
         </figure>
       )}
     </div>
@@ -146,3 +150,7 @@ const next = cases[(at + 1) % cases.length];
     </div>
   </section>
 </Base>
+
+<script>
+  import '../../../scripts/develop';
+</script>

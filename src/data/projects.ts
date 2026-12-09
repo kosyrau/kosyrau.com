@@ -74,3 +74,6 @@ export const ownProducts = projects.filter((p) => p.kind === 'own' || p.kind ===
 // A project without a print simply shows no picture.
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/print/*.webp', { eager: true });
 export const shot = (slug: string) => shots[`../assets/shots/print/${slug}.webp`]?.default;
+// the photo itself, developed out of the print when the screenshot is pointed at (src/scripts/develop.ts)
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.jpg', { eager: true });
+export const photo = (slug: string) => photos[`../assets/shots/${slug}.jpg`]?.default;

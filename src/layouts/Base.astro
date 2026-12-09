@@ -348,16 +348,21 @@ const assistants = [
           const el = from ? !/\/work\/[^/]+\/?$/.test(to) && from : pick(to);
           if (!el) return;
           sessionStorage.setItem('shot', from ? location.pathname : to);
+          // a screenshot in colour (pointed at) arrives in colour (src/scripts/develop.ts)
+          if (el.querySelector('[data-lit]') || el.matches('[data-lit]')) sessionStorage.setItem('shot-lit', '1');
           name(el, true);
           e.viewTransition.finished.finally(() => name(el, false));
         });
         addEventListener('pagereveal', (e) => {
-          const path = sessionStorage.getItem('shot');
+          const path = sessionStorage.getItem('shot'), lit = sessionStorage.getItem('shot-lit');
           sessionStorage.removeItem('shot');
+          sessionStorage.removeItem('shot-lit');
           if (!e.viewTransition || !path) return;
           const el = path === location.pathname ? document.querySelector('.case-shot') : pick(path);
           if (!el) return;
           show(el);
+          const dev = lit && (el.matches('[data-color]') ? el : el.querySelector('[data-color]'));
+          if (dev) { dev.setAttribute('data-lit', ''); dev.dispatchEvent(new Event('lit')); }
           name(el, true);
           e.viewTransition.finished.finally(() => name(el, false));
         });
