@@ -232,6 +232,8 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 .svc-row h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.04em; }
 @media (min-width: 900px) { .svc-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(max-content, 3fr); } } /* price and button never wrap */
 .svc .ticks { margin-bottom: 10px; }
+/* a note under the price wraps to the column and never widens it */
+.svc-row > div > .note { width: 0; min-width: 100%; }
 .svc dl { display: grid; gap: 4px; font-size: 0.9375rem; color: var(--muted); margin-bottom: 10px; }
 .svc dt { display: inline; }
 .svc dd { display: inline; color: var(--text); }
@@ -269,6 +271,9 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 .case-facts { display: grid; gap: 32px clamp(32px, 5vw, 80px); align-items: start; }
 @media (min-width: 900px) { .case-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
 .case-facts .head { margin-bottom: 0; }
+/* the numbers of a case, above what was done */
+.case-results { margin-bottom: clamp(40px, 6vw, 80px); }
+.case-results li { display: grid; gap: 10px; align-content: start; }
 .page-hero .head + .row { margin-top: 28px; }
 .head .case-did { margin-top: 0; max-width: none; color: var(--text); font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
 .case-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }

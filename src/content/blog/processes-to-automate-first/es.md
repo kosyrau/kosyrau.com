@@ -74,7 +74,7 @@ Los correos de bienvenida convierten un contrato firmado en una secuencia: un sa
 
 La carga de datos de documentos es el primer punto de la lista donde las reglas solas no bastan y hace falta IA. Un modelo lee el PDF o el escaneo, llena los campos y marca aquellos de los que no está seguro para que los revise una persona. Está en noveno lugar porque es lo que más esfuerzo exige, no porque sea lo que menos ahorra. En una empresa que vive del papeleo puede merecer el primer puesto.
 
-Dirijo un centro de certificación, BelCert, donde la preparación de documentos está automatizada con IA, y yo mismo la uso. El método está descrito en [procesar documentos con IA](/es/blog/ai-document-processing).
+Dirijo un centro de certificación, Belcert BY, donde la preparación de documentos está automatizada con IA, y yo mismo la uso. El método está descrito en [procesar documentos con IA](/es/blog/ai-document-processing).
 
 ## Atención: clasificación del correo, notas de llamadas e informes semanales
 

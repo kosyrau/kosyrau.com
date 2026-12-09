@@ -49,7 +49,7 @@ Los trabajos que le van bien a un agente tienen una forma en común. Entra texto
 
 **Responder consultas.** Un visitante pregunta cuánto cuesta un servicio o si usted trabaja en su zona. El agente responde con su lista de precios, hace las 2 o 3 preguntas que haría usted y reserva una llamada o crea un lead. El chat del consultor de IA de este sitio funciona así: responde preguntas sobre servicios, precios y cómo se desarrolla un proyecto, y dice que para una cotización en firme sigo haciendo falta yo.
 
-**Leer documentos.** Solicitudes, facturas, certificados y contratos llegan como PDF y escaneos. Un agente puede extraer los campos, compararlos con sus reglas y enumerar lo que falta. En [BelCert](/es/work/belcert), el centro de certificación que dirijo, la preparación de documentos está automatizada con IA, y yo mismo la uso.
+**Leer documentos.** Solicitudes, facturas, certificados y contratos llegan como PDF y escaneos. Un agente puede extraer los campos, compararlos con sus reglas y enumerar lo que falta. En [Belcert BY](/es/work/belcert), el centro de certificación que dirijo, la preparación de documentos está automatizada con IA, y yo mismo la uso.
 
 ![Grabado de un casillero de madera lleno de cartas dobladas y un abrecartas](./2.webp)
 

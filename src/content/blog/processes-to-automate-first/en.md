@@ -74,7 +74,7 @@ Onboarding emails turn a signed contract into a sequence: a welcome, what you ne
 
 Document data entry is the first item on the list where rules alone are not enough and AI is needed. A model reads the PDF or the scan, fills the fields, and marks the ones it is unsure about for a person to check. It sits ninth because it takes the most effort, not because it saves the least. In a company that lives on paperwork it may deserve first place.
 
-I run a certification centre, BelCert, where document preparation is automated with AI, and I use it myself. The method is described in [AI document processing](/blog/ai-document-processing).
+I run a certification centre, Belcert BY, where document preparation is automated with AI, and I use it myself. The method is described in [AI document processing](/blog/ai-document-processing).
 
 ## Attention: inbox triage, call notes and weekly reports
 

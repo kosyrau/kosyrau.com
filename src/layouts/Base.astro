@@ -125,6 +125,17 @@ const assistants = [
     {/* "<" is written as an escape so that no text can close the script */}
     <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
     <ThemeBoot />
+    {lang === 'en' && path !== '/404' && (
+      /* An English page opened by a visitor whose browser prefers another of the page's languages goes to that version,
+         before the first paint. A choice made in the language menu is kept and always wins. Crawlers are left alone,
+         so every language URL stays indexable as it is. */
+      <script is:inline define:vars={{ alt: Object.fromEntries(langs.map((l) => [l, href(l, path)])) }}>
+        try {
+          const pick = localStorage.getItem('lang') || (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent) ? 'en' : (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l in alt));
+          if (pick && pick !== 'en' && alt[pick]) location.replace(alt[pick] + location.search + location.hash);
+        } catch {}
+      </script>
+    )}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -255,6 +266,10 @@ const assistants = [
       </div>
       <Art name="balloon" sizes="100vw" />
     </footer>
+    <script is:inline>
+      // the language menu remembers the visitor's choice, so the browser's language no longer decides (see the head)
+      document.querySelectorAll('.drop a[hreflang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch {} }));
+    </script>
     <script is:inline>
       // The visit that brought this visitor: the site that sent them and the first page, with its UTM tags. Kept 90 days
       // in this browser and sent only with a request or a chat message, so the CRM shows which channels bring clients.

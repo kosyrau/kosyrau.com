@@ -167,28 +167,33 @@
         "duration": "60 minutos"
       },
       "audit": {
-        "name": "Auditoría de IA para su negocio",
-        "for": "Para empresas que quieren saber dónde conviene automatizar primero.",
-        "d": "Hago un mapa de sus procesos, encuentro dónde se pierden tiempo y dinero, y diseño un plan de automatización de 60–90 días con el retorno estimado de cada paso. Ejecútelo conmigo, con su propio equipo o con quien prefiera.",
+        "name": "Auditoría Hours-Back",
+        "for": "Para empresas que quieren saber qué tareas puede quitarle la IA al equipo y cuánto cuesta cada una.",
+        "d": "En 7 días hábiles recibe una lista de las tareas que la IA puede quitarle a su equipo. Cada una lleva las horas que ahorra, un precio fijo y el plazo de amortización, y una de ellas ya funciona como prototipo con sus propios datos. Puede ejecutar el plan conmigo, con su propio equipo o con otro proveedor.",
         "includes": [
-          "Mapa de procesos con las fugas marcadas",
-          "Plan de automatización para 60–90 días",
-          "Costo y retorno estimados por paso",
-          "Llamada de revisión con su equipo"
+          "Mapa de procesos a partir de un registro de tiempo de tres días y dos entrevistas breves",
+          "Cinco automatizaciones ordenadas por retorno; cada cifra indica si es medida, contada o estimada",
+          "Un prototipo en funcionamiento con una muestra de sus datos, mostrado en directo",
+          "Un precio fijo para cada automatización, válido durante 30 días",
+          "Una lista de lo que su equipo puede hacer sin mí",
+          "Una llamada final de 60 minutos, grabada"
         ],
-        "duration": "1–2 semanas"
+        "duration": "7 días hábiles, unas dos horas de su tiempo",
+        "note": "Garantía: si el informe no le resulta útil, dígame qué le falta dentro de los 14 días posteriores a la llamada final. Lo corrijo en 7 días y, si sigue sin serle útil, le devuelvo los 950 US$. Los 950 US$ se descuentan de su primer Sprint de automatización si empieza en un plazo de 30 días. Acepto hasta cinco auditorías al mes."
       },
       "automation": {
         "name": "Sprint de automatización",
         "for": "Para equipos con un proceso que consume demasiadas horas.",
-        "d": "Un proceso automatizado de principio a fin: un agente de IA, procesamiento de documentos o integraciones entre sus herramientas. En marcha, documentado y explicado a las personas que lo van a usar.",
+        "d": "Un proceso automatizado de principio a fin: un agente de IA, procesamiento de documentos o integraciones entre sus herramientas. El precio es fijo, el sistema se construye en sus propias cuentas y el trabajo se acepta con una prueba que dejamos escrita en la propuesta antes de empezar.",
         "includes": [
-          "Sistema en funcionamiento dentro de sus herramientas",
-          "Integraciones con CRM, correo y documentos",
-          "Documentación y formación del personal",
-          "Soporte después del lanzamiento"
+          "Sistema en funcionamiento dentro de sus herramientas y cuentas",
+          "Prueba de aceptación acordada antes de empezar",
+          "Guía escrita y recorrido en vídeo",
+          "30 días de correcciones gratuitas después del lanzamiento",
+          "Avisos a usted y a mí cuando algo falla"
         ],
-        "duration": "2–4 semanas"
+        "duration": "2–4 semanas",
+        "note": "Pago: 50 % al inicio y 50 % cuando el sistema supera la prueba de aceptación y usted lo acepta. Por transferencia bancaria contra factura, en USD o EUR."
       },
       "product": {
         "name": "Desarrollo de productos de IA",
@@ -219,27 +224,31 @@
     "faq": [
       {
         "q": "¿Cómo se paga?",
-        "a": "Los servicios a precio fijo se pagan en línea con PayPal. Los proyectos más grandes se facturan por etapas en el portal del cliente y se pueden pagar con PayPal o con tarjeta. Los proyectos desde 3500 US$ también se pueden pagar por transferencia bancaria en USD o EUR, contra factura."
+        "a": "La Sesión de estrategia y la auditoría se pagan en línea con PayPal, donde también puede pagar con tarjeta; si lo pide, emito una factura para transferencia bancaria. Los sprints y los proyectos más grandes se pagan por transferencia bancaria contra factura, en USD o EUR: en un sprint, la mitad al inicio y la mitad cuando usted acepta el sistema."
       },
       {
         "q": "¿Puedo recuperar mi dinero?",
-        "a": "Sí. Si el trabajo no ha comenzado, escríbame dentro de los 14 días posteriores al pago y se lo devuelvo íntegro. Si lo que recibió no es lo que prometía la descripción del servicio, escríbame dentro de los 14 días posteriores a la entrega: lo corrijo o le devuelvo el pago íntegro. Los detalles están en los Términos."
+        "a": "Sí. Si el trabajo no ha comenzado, escríbame dentro de los 14 días posteriores al pago y se lo devuelvo íntegro. La auditoría tiene su propia garantía: si el informe no le resulta útil, dígame qué le falta dentro de los 14 días posteriores a la llamada final. Lo corrijo en 7 días y, si sigue sin serle útil, le devuelvo los 950 US$. La garantía se aplica si usted hizo su parte: la llamada inicial, el registro de tiempo, los accesos y la llamada final. Con el reembolso, el prototipo se desconecta y los precios fijos dejan de valer; un reembolso por empresa. En un sprint, la primera mitad no se devuelve una vez empezado el trabajo. La excepción: si el sistema no supera la prueba de aceptación y no lo he corregido en 30 días, le devuelvo esa mitad. Los detalles están en los Términos."
       },
       {
         "q": "¿Firmamos un contrato?",
-        "a": "Sí. Antes de un proyecto o de un plan mensual firmamos un breve acuerdo por escrito con el alcance, el precio y las fechas. Si lo pide, firmamos un acuerdo de confidencialidad (NDA) antes de que comparta ningún detalle."
+        "a": "Sí. Antes de un proyecto o de un plan mensual firmamos un contrato de servicios y un anexo de una página con el resultado, el precio, las fechas y la prueba de aceptación. La confidencialidad del contrato obliga a ambas partes; si lo pide, firmamos un acuerdo de confidencialidad (NDA) aparte antes de que comparta ningún detalle. El contrato se rige por la ley de Georgia."
       },
       {
         "q": "¿Dónde están mis datos?",
-        "a": "En sus propias cuentas. Construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Los modelos de IA se conectan a través de su API, donde sus datos no se usan para entrenarlos. Si lo pide, firmamos un acuerdo de tratamiento de datos."
+        "a": "En sus propias cuentas. Construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Los modelos de IA se conectan a través de su API, donde sus datos no se usan para entrenarlos. El prototipo de la auditoría es una demostración que funciona de mi lado con una muestra de sus datos: puede anonimizarla, la elimino dentro de los 14 días posteriores a la llamada final y le confirmo la eliminación por escrito. Si los datos incluyen información personal, firmamos un acuerdo de tratamiento de datos."
       },
       {
         "q": "¿De quién son el código y los datos?",
-        "a": "Son suyos. Las cuentas se abren a su nombre desde el primer día, el código pasa a su repositorio después de cada etapa pagada y, después del pago final, el código, las cuentas y la documentación le pertenecen por completo."
+        "a": "Son suyos. Las cuentas se abren a su nombre desde el primer día, puede leer el código en cualquier momento y, con el pago final, pasan a usted los derechos sobre el código, el documento de traspaso y las guías."
       },
       {
         "q": "¿Qué pasa después de la auditoría?",
-        "a": "Recibe un plan que puede ejecutar conmigo, con su propio equipo o con otro proveedor. No hay obligación de continuar."
+        "a": "Recibe una lista de automatizaciones con precios fijos que valen durante 30 días. Puede ejecutarla conmigo, con su propio equipo o con otro proveedor: no hay obligación de continuar. Si un sprint conmigo empieza en un plazo de 30 días, los 950 US$ de la auditoría se descuentan de su precio."
+      },
+      {
+        "q": "¿Cómo se acepta el trabajo?",
+        "a": "Con una prueba que dejamos escrita en la propuesta antes de empezar: qué debe hacer el sistema, con qué datos suyos y con qué resultado. Le muestro en una llamada grabada cómo el sistema supera la prueba y después tiene 10 días hábiles para comprobarlo en sus propias cuentas. Usted acepta el trabajo por escrito; si en ese plazo no hay observaciones por escrito, se considera aceptado, y tres días antes se lo recuerdo. Todo lo que quede fuera de la prueba es una tarea nueva con su propio precio, que acordamos antes por escrito."
       },
       {
         "q": "¿Trabaja con empresas pequeñas?",
@@ -251,7 +260,7 @@
       },
       {
         "q": "¿No es un riesgo depender de una sola persona?",
-        "a": "La respuesta forma parte de cada proyecto. Las cuentas están a su nombre desde el primer día y el código está en su repositorio después de cada etapa pagada. Cada proyecto termina con la formación del personal y un documento de traspaso, con el que otro desarrollador puede retomar el sistema. Con un plan mensual respondo en un día hábil. Si algún día no estoy disponible, su sistema sigue funcionando."
+        "a": "La respuesta forma parte de cada proyecto. Las cuentas están a su nombre desde el primer día y puede leer el código en cualquier momento. Cada sistema lleva una guía escrita y un recorrido en vídeo, avisa de sus fallos a usted y a mí, y tiene 30 días de correcciones gratuitas después del lanzamiento. El contrato dice qué pasa si no puedo continuar: entrego todo en 5 días hábiles y devuelvo el anticipo que no haya trabajado. Con un plan mensual respondo en un día hábil."
       },
       {
         "q": "¿Para qué sirve la llamada gratuita?",
@@ -334,7 +343,10 @@
     "written": "Artículos sobre este proyecto",
     "more": "Proyectos similares",
     "prev": "Proyecto anterior",
-    "nextCase": "Proyecto siguiente"
+    "nextCase": "Proyecto siguiente",
+    "results": "Resultados",
+    "period": "Periodo",
+    "stack": "Sistemas"
   },
   "projects": {
     "accountant-ai": {
@@ -348,14 +360,52 @@
       "market": "Bielorrusia"
     },
     "belcert": {
-      "d": "Centro de certificación y declaración de productos, con la preparación de documentos automatizada con IA.",
-      "scope": "Dirección del negocio, desarrollo del sitio web, automatización de la preparación de documentos e implantación de la IA.",
-      "market": "Bielorrusia y la UEEA"
+      "d": "Centro de certificación y declaración de productos, donde la IA califica cada solicitud y prepara los contratos y los juegos de documentos.",
+      "scope": "Dirijo el negocio y automaticé su rutina: calificación de solicitudes, contratos y juegos de documentos, tareas, llamadas y correos, analítica.",
+      "market": "Bielorrusia y la UEEA",
+      "period": "Septiembre – noviembre de 2026",
+      "results": [
+        {
+          "v": "40 horas",
+          "l": "a la semana ahorradas en contratos, juegos de documentos y respuestas a clientes: cinco gestores, ocho horas cada uno"
+        },
+        {
+          "v": "50 → 160",
+          "l": "solicitudes al mes con el mismo equipo de cinco personas"
+        },
+        {
+          "v": "×2,5",
+          "l": "crecimiento del beneficio"
+        }
+      ],
+      "story": [
+        "Cinco gestores dedicaban unas ocho horas a la semana cada uno a rellenar documentos, buscar información y preparar respuestas a las preguntas de los clientes.",
+        "Ahora cada solicitud se califica automáticamente y recibe enseguida una respuesta preliminar; un experto solo la revisa. Las solicitudes que llegan de la publicidad entran en Kommo CRM con su origen. Los contratos y los juegos de documentos se montan y se rellenan automáticamente. Las tareas, las llamadas por Asterisk y los correos por Brevo funcionan sin trabajo manual. Una nueva landing page y la analítica completa cierran el sistema."
+      ]
     },
     "master-wang": {
       "d": "Aplicaciones para aprender chino: preparación para HSK, YCT y el ingreso a universidades chinas, en versiones regionales e internacionales.",
       "scope": "Desarrollo del producto, interfaces, estilo visual, promoción y localización.",
-      "market": "Bielorrusia, Rusia e internacional"
+      "market": "Bielorrusia, Rusia e internacional",
+      "period": "Octubre – noviembre de 2026",
+      "results": [
+        {
+          "v": "7 semanas",
+          "l": "desde el inicio del desarrollo hasta App Store y Google Play"
+        },
+        {
+          "v": "4",
+          "l": "plataformas: bot de Telegram, Mini App, iOS y Android"
+        },
+        {
+          "v": "1940",
+          "l": "caracteres de HSK 1–6 con práctica de escritura"
+        }
+      ],
+      "story": [
+        "Un proyecto conjunto con mi hija Milana. El método de aprendizaje es suyo: con él aprobó el HSK 6 y entró en una universidad de Shanghái con una beca completa.",
+        "El desarrollo empezó el 10 de octubre de 2026; a finales de noviembre las aplicaciones llegaron a App Store y Google Play, y el 27 de noviembre fue el lanzamiento en Product Hunt. Los pagos y reembolsos, los ingresos, el gasto en IA, un resumen semanal y los avisos en Telegram funcionan solos."
+      ]
     },
     "dotwatt": {
       "d": "Aplicación nativa para macOS que gestiona la carga de la batería y el consumo de energía en los Mac con Apple Silicon.",
@@ -415,8 +465,27 @@
       "scope": "WordPress, estructura de servicios y portafolio, SEO, formularios, Calendly, reseñas y promoción local."
     },
     "boosted-movers": {
-      "d": "Automatización del marketing y de la comunicación para una empresa de mudanzas.",
-      "scope": "Automatización del marketing y comunicación con clientes."
+      "d": "Una agencia que consigue clientes para empresas de mudanzas. Para sus clientes construí agentes de voz con IA que atienden las llamadas entrantes, los conecté con el CRM de las empresas de mudanzas y automaticé los informes.",
+      "scope": "Desarrollador e integrador de IA para los clientes de la agencia: agentes de voz con IA, integraciones con el CRM de las empresas de mudanzas, automatización de leads, tareas e informes.",
+      "period": "Mayo de 2025 – febrero de 2026",
+      "results": [
+        {
+          "v": "68 000+ US$",
+          "l": "en nuevos trabajos contratados en 90 días en un cliente, Dependable Movers"
+        },
+        {
+          "v": "15–18",
+          "l": "agentes de voz con IA en funcionamiento"
+        },
+        {
+          "v": "5–6",
+          "l": "empresas de mudanzas, con dos o tres agentes cada una"
+        }
+      ],
+      "story": [
+        "La tarea: que cada llamada entrante a los clientes de la agencia reciba respuesta y que cada lead llegue al CRM de la empresa de mudanzas sin introducirlo a mano.",
+        "Cada empresa tiene dos o tres agentes de voz, sobre Retell AI y ElevenLabs, y su propio espacio en el CRM. Un agente atiende la llamada entrante y crea la operación en SmartMoving. n8n añade los leads nuevos al CRM, actualiza los antiguos y asigna tareas a los gestores. Los informes de llamadas y pedidos se elaboran automáticamente en n8n, y OpenAI analiza los datos."
+      ]
     },
     "dependable-movers": {
       "d": "Automatización de la comunicación e integraciones de marketing para una empresa de mudanzas.",
@@ -612,7 +681,7 @@
     "h1": "Sobre Vitali Kosyrau",
     "lead": "Soy empresario y desarrollador. Dirijo un negocio de certificación, creo mis propios productos de IA y ayudo a otras empresas a dejar el trabajo rutinario en manos de las máquinas.",
     "story": [
-      "Mis propias empresas son mi campo de pruebas. En BelCert, un centro de certificación que dirijo, la IA prepara los documentos y yo mismo la uso. Accountant AI, Vernu y КадроВед AI aplican el mismo enfoque a la contabilidad, la devolución de documentos y la gestión de personal.",
+      "Mis propias empresas son mi campo de pruebas. En Belcert BY, un centro de certificación que dirijo, la IA prepara los documentos y yo mismo la uso. Accountant AI, Vernu y КадроВед AI aplican el mismo enfoque a la contabilidad, la devolución de documentos y la gestión de personal.",
       "También lanzo productos fuera del área administrativa: Dotwatt, una aplicación nativa para macOS, y Master Wang, un proyecto conjunto de aplicaciones para aprender chino.",
       "Para clientes creo sitios y aplicaciones web, configuro publicidad y analítica, y automatizo el marketing y las comunicaciones. Entre ellos hay negocios de Estados Unidos, Canadá y Bielorrusia.",
       "De la estrategia, el código y el lanzamiento me encargo yo. La persona con la que usted habla es la que construye su sistema."

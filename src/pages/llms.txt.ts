@@ -1,7 +1,7 @@
 // llms.txt (llmstxt.org): the site in plain text for AI assistants: who writes here, what is sold and for how much, every article.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { useT, money } from '../i18n';
+import { useT, money, priceOf } from '../i18n';
 import { site } from '../data/site';
 import { services, plans } from '../data/services';
 
@@ -27,7 +27,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     '## Services and prices',
     '',
-    ...services.map((s) => `- [${t.services.items[s.id].name}](${at(`/services#${s.id}`)}): ${s.from ? 'from ' : ''}${money('en', s.price)}. ${t.services.items[s.id].d}`),
+    ...services.map((s) => `- [${t.services.items[s.id].name}](${at(`/services#${s.id}`)}): ${priceOf('en', s)}. ${t.services.items[s.id].d}`),
     ...plans.map((p) => `- [${t.plans.items[p.id].name}](${at('/services#plans')}): ${money('en', p.price)} a month.`),
     '',
     '## Contact',

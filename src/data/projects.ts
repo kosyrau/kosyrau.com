@@ -15,15 +15,18 @@ export type Project = {
   featured?: boolean;
   /** has a translated description + scope in the dictionaries → gets its own case page */
   detailed?: boolean;
+  /** systems and tools of the project, named on its case page */
+  stack?: string[];
 };
 
 export const projects: Project[] = [
   // Own products and businesses
   { slug: 'accountant-ai', name: 'Accountant AI', tags: 'AI SaaS · FinTech', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
   { slug: 'vernu', name: 'Vernu', url: 'https://vernu.by/', tags: 'B2B SaaS · Document automation', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
-  { slug: 'belcert', name: 'BelCert', url: 'https://belcert.by/', tags: 'B2B · AI · Compliance', pillar: 'automate', kind: 'own', status: 'live', featured: true, detailed: true },
+  { slug: 'belcert', name: 'Belcert BY', url: 'https://belcert.by/', tags: 'B2B · AI · Compliance', pillar: 'automate', kind: 'own', status: 'live', featured: true, detailed: true, stack: ['Kommo CRM', 'OpenAI', 'Asterisk', 'Brevo'] },
   {
     slug: 'master-wang', name: 'Master Wang', url: 'https://masterwang.by/', tags: 'EdTech · Mobile apps', pillar: 'build', kind: 'joint', status: 'live', featured: true, detailed: true,
+    stack: ['Telegram Bot', 'Telegram Mini App', 'iOS', 'Android', 'Capacitor'],
     links: [
       { label: 'masterwang.app', url: 'https://masterwang.app/' },
       { label: 'App Store', url: 'https://apps.apple.com/app/id6832190602' },
@@ -47,7 +50,7 @@ export const projects: Project[] = [
   { slug: 'grumpy-dad-co', name: 'Grumpy Dad Co.', url: 'https://grumpydadco.com/', tags: 'WooCommerce · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'completesoft', name: 'CompleteSoft', url: 'https://completesoft.net/', tags: 'Web development · DevOps', pillar: 'build', kind: 'client', detailed: true },
   { slug: 'mural-artist', name: 'Mural artist website', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true },
-  { slug: 'boosted-movers', name: 'Boosted Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true },
+  { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'] },
   { slug: 'dependable-movers', name: 'Dependable Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true },
 
   // Website projects (scope not specified in the registry → generic label, no case page)

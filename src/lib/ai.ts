@@ -2,7 +2,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import en from '../i18n/en.json';
 import terms from '../legal/terms/en.md?raw';
-import { href, langNames, money, useT, type Lang } from '../i18n';
+import { href, langNames, money, priceOf, useT, type Lang } from '../i18n';
 import { services, plans } from '../data/services';
 import { projects } from '../data/projects';
 import { site } from '../data/site';
@@ -27,8 +27,7 @@ export const knowledgeOf = (hidden: Set<string>) => {
   ...(shown.services.length ? ['Services and prices (USD):'] : []),
   ...shown.services.map((s) => {
     const it = en.services.items[s.id];
-    const price = `${s.from ? 'from ' : ''}$${s.price}`;
-    return `- ${it.name}: ${price}. ${it.d} Duration: ${it.duration}. ${s.buy ? 'Can be bought online with PayPal on the Services page.' : 'Price is agreed after a quote request.'}`;
+    return `- ${it.name}: ${priceOf('en', s)}. ${it.d} Includes: ${it.includes.join('; ')}. Duration: ${it.duration}.${'note' in it ? ` ${it.note}` : ''} ${s.buy ? 'Can be bought online with PayPal on the Services page.' : 'Price is agreed after a quote request.'}`;
   }),
   ...(shown.plans.length ? [`Monthly subscription plans (USD). ${en.plans.sub} ${en.plans.rule} A plan starts with a request on the Contact page.`] : []),
   ...shown.plans.map((p) => {
@@ -40,8 +39,8 @@ export const knowledgeOf = (hidden: Set<string>) => {
   ...en.services.faq.map((f) => `- ${f.q} ${f.a}`),
   ...(shown.projects.length ? ['Projects:'] : []),
   ...shown.projects.map((p) => {
-    const text = (en.projects as Record<string, { d: string } | undefined>)[p.slug];
-    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}` : ''}`;
+    const text = (en.projects as Record<string, { d: string; results?: { v: string; l: string }[] } | undefined>)[p.slug];
+    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}`;
   }),
   `Contact: ${en.contact.facts.join('. ')}. Email ${site.email}. Telegram @${site.telegram.chat}, Telegram bot @${site.telegram.bot}. Request form and call booking on /contact.`,
   'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy.',
@@ -92,7 +91,7 @@ export function catalogFor(lang: Lang, set: Settings = clean({})): Catalog {
     cards: {
       service: of(services, (s) => {
         const it = t.services.items[s.id];
-        return [s.id, { title: it.name, text: it.for, price: `${s.from ? `${t.services.from} ` : ''}${money(lang, s.price)}`, href: s.buy ? href(lang, `/checkout/${s.id}`) : `${href(lang, '/contact')}?service=${s.id}`, cta: s.buy ? t.services.buy : t.services.quote }];
+        return [s.id, { title: it.name, text: it.for, price: priceOf(lang, s), href: s.buy ? href(lang, `/checkout/${s.id}`) : `${href(lang, '/contact')}?service=${s.id}`, cta: s.buy ? t.services.buy : t.services.quote }];
       }),
       plan: of(plans, (p) => {
         const it = t.plans.items[p.id];

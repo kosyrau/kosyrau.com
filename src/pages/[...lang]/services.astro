@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Plans from '../../components/Plans.astro';
 import Framework from '../../components/Framework.astro';
 import PaySheet from '../../components/PaySheet.astro';
-import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { langPaths, langFrom, useT, href, money, priceOf } from '../../i18n';
 import { services } from '../../data/services';
 
 export const getStaticPaths = langPaths;
@@ -12,10 +12,10 @@ const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const s = t.services;
 const url = new URL(href(lang, '/services'), Astro.site).href;
-const usd = (price: number, from?: boolean) => ({ '@type': 'Offer', priceCurrency: 'USD', url, ...(from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'USD' } } : { price }) });
+const usd = (price: number, from?: boolean, to?: number) => ({ '@type': 'Offer', priceCurrency: 'USD', url, ...(from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, ...(to && { maxPrice: to }), priceCurrency: 'USD' } } : { price }) });
 // for search engines: each service with its price, and the questions this page answers
 const ld = [
-  ...services.map((svc) => ({ '@type': 'Service', '@id': `${url}#${svc.id}`, name: s.items[svc.id].name, description: s.items[svc.id].d, provider: { '@id': `${Astro.site}#person` }, offers: usd(svc.price, svc.from) })),
+  ...services.map((svc) => ({ '@type': 'Service', '@id': `${url}#${svc.id}`, name: s.items[svc.id].name, description: s.items[svc.id].d, provider: { '@id': `${Astro.site}#person` }, offers: usd(svc.price, svc.from, svc.to) })),
   { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
@@ -42,16 +42,14 @@ const ld = [
               </dl>
             </div>
             <div>
-              <p class="price">
-                {svc.from && <small>{s.from} </small>}
-                {money(lang, svc.price)}
-              </p>
+              <p class="price">{priceOf(lang, svc)}</p>
               {svc.buy ? (<>
                 <a class="btn" href={href(lang, `/checkout/${svc.id}`)} data-astro-prefetch="false" data-pay={svc.id} data-name={it.name} data-price={money(lang, svc.price)}>{s.buy}</a>
                 <p class="note">{s.refund}</p>
               </>) : (
                 <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=${svc.id}`}>{s.quote}</a>
               )}
+              {'note' in it && <p class="note">{it.note}</p>}
             </div>
           </article>
         );

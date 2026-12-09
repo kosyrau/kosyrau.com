@@ -37,7 +37,7 @@ Quatre sortes de travail restent dessus, et ce sont des tâches différentes.
 
 La quatrième ligne est celle que la plupart des plans oublient. Une automatisation est une petite machine dont quelqu'un doit s'occuper. Sans responsable, elle cesse peu à peu d'être en phase avec l'entreprise qui l'entoure.
 
-Je dirige un centre de certification, [BelCert](/fr/work/belcert). L'IA y prépare les documents, et je m'en sers moi-même. Pour ce genre de travail, ma règle est simple : la machine prépare, et une personne répond du résultat.
+Je dirige un centre de certification, [Belcert BY](/fr/work/belcert). L'IA y prépare les documents, et je m'en sers moi-même. Pour ce genre de travail, ma règle est simple : la machine prépare, et une personne répond du résultat.
 
 ## Les seuils de confiance
 

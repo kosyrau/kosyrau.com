@@ -4,7 +4,7 @@ import Art from '../../components/Art.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
-import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
 import { site, bookingUrl } from '../../data/site';
@@ -65,7 +65,7 @@ const pillars = ([['build', 'loom', 'product'], ['automate', 'engine', 'automati
             <dl class="plate">
               <div>
                 <dt><a href={href(lang, '/services') + `#${svc.id}`}>{t.services.items[svc.id].name}</a></dt>
-                <dd>{svc.from && `${t.services.from} `}{money(lang, svc.price)} · {t.services.items[svc.id].duration}</dd>
+                <dd>{priceOf(lang, svc)} · {t.services.items[svc.id].duration}</dd>
               </div>
               {cases.length > 0 && (
                 <div>

@@ -37,7 +37,7 @@ Vier Arten von Arbeit bleiben oben liegen, und es sind verschiedene Aufgaben.
 
 Die vierte Zeile ist die, die in den meisten Plänen fehlt. Eine Automatisierung ist eine kleine Maschine, um die sich jemand kümmern muss. Ohne einen Verantwortlichen gerät sie aus dem Takt mit dem Geschäft um sie herum.
 
-Ich leite ein Zertifizierungszentrum, [BelCert](/de/work/belcert). Dort bereitet KI die Dokumente vor, und ich arbeite selbst damit. Für Arbeit dieser Art ist meine Regel einfach: Die Maschine bereitet vor, und ein Mensch steht für das Ergebnis ein.
+Ich leite ein Zertifizierungszentrum, [Belcert BY](/de/work/belcert). Dort bereitet KI die Dokumente vor, und ich arbeite selbst damit. Für Arbeit dieser Art ist meine Regel einfach: Die Maschine bereitet vor, und ein Mensch steht für das Ergebnis ein.
 
 ## Konfidenzschwellen
 
