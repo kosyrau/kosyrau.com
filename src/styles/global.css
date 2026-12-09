@@ -277,6 +277,8 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 /* the tasks of a page by kind of business: what is automated, with the systems named under it */
 .tasks li { display: grid; gap: 8px; align-content: start; color: var(--text); font-size: 1.125rem; }
 /* a list with long labels: on a narrow screen each value goes under its label */
+/* two tables one under the other keep their columns in line */
+@media (min-width: 640px) { .meta-long { grid-template-columns: 16rem 1fr; } }
 @media (max-width: 639px) { .meta-long { grid-template-columns: 1fr; } .meta-long dt { padding-bottom: 4px; } .meta-long dd { border-top: 0; padding-top: 0; } }
 .page-hero .head + .row { margin-top: 28px; }
 .head .case-did { margin-top: 0; max-width: none; color: var(--text); font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }

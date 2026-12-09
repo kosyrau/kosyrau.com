@@ -45,6 +45,9 @@ const cta = bookingUrl || href(lang, '/contact');
     <div class="wrap">
       <dl class="meta meta-long">
         <dt>{t.for.worked}</dt><dd>{worked.join(' · ')}</dd>
+      </dl>
+      <h3 style="margin:40px 0 12px">{t.for.connect}</h3>
+      <dl class="meta meta-long">
         {a.connect.map((c) => {
           const rest = systems[c].filter((s) => !(worked as readonly string[]).includes(s));
           return rest.length > 0 && <><dt>{t.for.categories[c]}</dt><dd>{rest.join(' · ')}</dd></>;
