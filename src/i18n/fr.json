@@ -700,7 +700,7 @@
     "expand": "Ouvrir le chat",
     "resume": "Reprendre la conversation",
     "title": "Consultant IA",
-    "hello": "Bonjour, je suis le consultant IA de Vitali. Décrivez votre besoin ou répondez à six questions rapides : je vous dirai ce qui convient à votre entreprise, avec un cas réel à l’appui.",
+    "hello": "Bonjour, je suis le consultant IA de Vitali. Choisissez par où commencer ou posez directement votre question.",
     "placeholder": "Écrivez votre question",
     "send": "Envoyer",
     "close": "Fermer",
@@ -756,13 +756,12 @@
       ],
       "start": "Analyser mon besoin",
       "time": "6 questions · environ une minute",
-      "lead": "Six questions rapides. Touchez la réponse qui convient ; vous pouvez revenir en arrière à chaque étape.",
       "of": "Question {n} sur {total}",
       "back": "Retour",
-      "skip": "Passer",
       "done": "Voir ma recommandation",
       "steps": {
         "business": {
+          "s": "Entreprise",
           "q": "Quel type d’entreprise dirigez-vous ?",
           "hint": "Pour vous comparer à des cas proches, pas à tout le monde.",
           "options": {
@@ -789,6 +788,7 @@
           }
         },
         "goal": {
+          "s": "Tâche principale",
           "q": "Qu’est-ce qui doit changer en premier ?",
           "hint": "Choisissez ce qui vous coûte le plus aujourd’hui.",
           "options": {
@@ -819,6 +819,7 @@
           }
         },
         "hours": {
+          "s": "Heures de routine par semaine",
           "q": "Combien d’heures par semaine partent en routine ?",
           "hint": "Pour toute l’équipe : copier des données, répondre aux mêmes questions, courir après les papiers. Une estimation suffit.",
           "options": {
@@ -845,6 +846,7 @@
           }
         },
         "team": {
+          "s": "Personnes dans l’équipe",
           "q": "Combien de personnes dans l’équipe ?",
           "hint": "Cela montre ce que pèse une heure gagnée par personne.",
           "options": {
@@ -871,6 +873,7 @@
           }
         },
         "budget": {
+          "s": "Budget",
           "q": "Quel budget vous semble juste pour un premier pas ?",
           "hint": "Pour repère : séance stratégique 150 $, audit 950 $, sprint d’automatisation 3 500–8 000 $.",
           "options": {
@@ -901,6 +904,7 @@
           }
         },
         "start": {
+          "s": "Démarrage",
           "q": "Quand souhaitez-vous commencer ?",
           "hint": "Sans engagement : cela change seulement ce que je propose en premier.",
           "options": {

@@ -842,7 +842,13 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 .ai-quiz-back { padding: 4px 0; border: 0; background: none; color: var(--muted); font: 400 0.875rem/1.4 var(--font); cursor: pointer; }
 .ai-quiz-back:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .ai-quiz-of:empty { display: none; }
+.ai-opts button[aria-pressed='true'] b::after { content: ' ✓'; }
 @media (max-width: 560px) {
   .ai-quiz-head { grid-template-columns: 56px 1fr; gap: 12px; }
   .ai-quiz-head img, .ai-intro img { width: 56px; height: 56px; }
+  /* on a phone the card is the three directions and one button a thumb reaches */
+  .ai-intro li span { display: none; }
+  .ai-intro p .btn { flex: 1 0 100%; justify-content: center; }
+  .ai-intro p .ai-note { flex: 1 0 100%; text-align: center; }
+  .ai-quiz-foot .btn { flex: 1; justify-content: center; }
 }

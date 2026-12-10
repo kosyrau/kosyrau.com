@@ -30,7 +30,7 @@ const picture = async (name: string) => (await getImage({ src: art[`../assets/ar
 const q = c?.chat.quiz;
 const quiz = q && {
   ...q,
-  steps: await Promise.all(STEPS.map(async (id) => ({ id, q: q.steps[id].q, hint: q.steps[id].hint, img: await picture(id), options: Object.keys(QUIZ[id].options).map((o) => ({ id: o, ...(q.steps[id].options as Record<string, { l: string; h: string }>)[o] })) }))),
+  steps: await Promise.all(STEPS.map(async (id) => ({ id, s: q.steps[id].s, q: q.steps[id].q, hint: q.steps[id].hint, img: await picture(id), options: Object.keys(QUIZ[id].options).map((o) => ({ id: o, ...(q.steps[id].options as Record<string, { l: string; h: string }>)[o] })) }))),
   details: { ...q.details, img: await picture('details') },
 };
 const introImg = q && (await picture('intro'));
@@ -62,7 +62,7 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
     <div class="ai-intro" data-quiz-intro>
       <img src={introImg} alt="" width="96" height="96" aria-hidden="true" />
       <strong>{quiz.intro}</strong>
-      <ul>{quiz.can.map((x) => <li><b>{x.t}</b> {x.d}</li>)}</ul>
+      <ul>{quiz.can.map((x) => <li><b>{x.t}</b> <span>{x.d}</span></li>)}</ul>
       <p><button class="btn btn-s" type="button" data-quiz>{quiz.start}</button><span class="ai-note">{quiz.time}</span></p>
     </div>
   )}{c && <div class="ai-chips" data-starters>{c.chat.starters.map((q) => <button type="button" data-ask>{q}</button>)}</div>}</div>

@@ -22,7 +22,7 @@ export type Block = { note: string } & (
   | ({ type: 'calc'; picked: string[] } & Calc)
   | ({ type: 'leaks' } & Leaks)
   | { type: 'booking'; link: string }
-  | { type: 'quiz' }
+  | { type: 'quiz'; /** where the visitor is, kept in the browser: the answers so far and the step */ chosen?: Record<string, string>; at?: number }
 );
 export type Catalog = { cards: Record<'service' | 'plan' | 'project', Record<string, Card>>; sliders: Record<string, Slider>; calc: Calc; leaks: Leaks; /** the Cal.com "user/event", empty when booking is off */ booking: string };
 

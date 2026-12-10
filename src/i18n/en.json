@@ -700,7 +700,7 @@
     "expand": "Open the chat",
     "resume": "Continue the conversation",
     "title": "AI consultant",
-    "hello": "Hi, I'm Vitali's AI consultant. Tell me about your task, or answer six quick questions: I'll suggest what fits your business and show a real case behind it.",
+    "hello": "Hi, I'm Vitali's AI consultant. Choose where to start, or just type your question.",
     "placeholder": "Type your question",
     "send": "Send",
     "close": "Close",
@@ -756,13 +756,12 @@
       ],
       "start": "Sort out my task",
       "time": "6 questions · about a minute",
-      "lead": "Six quick questions. Tap the answer that fits; you can go back at any step.",
       "of": "Question {n} of {total}",
       "back": "Back",
-      "skip": "Skip",
       "done": "Get my recommendation",
       "steps": {
         "business": {
+          "s": "Business",
           "q": "What kind of business do you run?",
           "hint": "So I compare you with similar cases, not with everyone.",
           "options": {
@@ -789,6 +788,7 @@
           }
         },
         "goal": {
+          "s": "Main task",
           "q": "What should change first?",
           "hint": "Pick the one that costs you the most today.",
           "options": {
@@ -819,6 +819,7 @@
           }
         },
         "hours": {
+          "s": "Routine hours a week",
           "q": "How many hours a week go to routine?",
           "hint": "For the whole team: copying data, answering the same questions, chasing papers. A rough guess is fine.",
           "options": {
@@ -845,6 +846,7 @@
           }
         },
         "team": {
+          "s": "People in the team",
           "q": "How many people are in the team?",
           "hint": "It shows how much one hour saved per person adds up to.",
           "options": {
@@ -871,6 +873,7 @@
           }
         },
         "budget": {
+          "s": "Budget",
           "q": "What budget feels right for a first step?",
           "hint": "For reference: strategy session $150, audit $950, automation sprint $3,500–8,000.",
           "options": {
@@ -901,6 +904,7 @@
           }
         },
         "start": {
+          "s": "Start",
           "q": "When would you like to start?",
           "hint": "No obligation: it only changes what I suggest first.",
           "options": {

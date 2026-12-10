@@ -700,7 +700,7 @@
     "expand": "Abrir el chat",
     "resume": "Continuar la conversación",
     "title": "Consultor de IA",
-    "hello": "Hola, soy el consultor de IA de Vitali. Cuéntame tu tarea o responde seis preguntas rápidas: te diré qué encaja con tu negocio y te mostraré un caso real.",
+    "hello": "Hola, soy el consultor de IA de Vitali. Elige por dónde empezar o escribe tu pregunta.",
     "placeholder": "Escriba su pregunta",
     "send": "Enviar",
     "close": "Cerrar",
@@ -756,13 +756,12 @@
       ],
       "start": "Analizar mi tarea",
       "time": "6 preguntas · un minuto",
-      "lead": "Seis preguntas rápidas. Toca la respuesta que encaje; puedes volver atrás en cualquier paso.",
       "of": "Pregunta {n} de {total}",
       "back": "Atrás",
-      "skip": "Omitir",
       "done": "Ver mi recomendación",
       "steps": {
         "business": {
+          "s": "Negocio",
           "q": "¿Qué tipo de negocio tienes?",
           "hint": "Para compararte con casos parecidos, no con todos.",
           "options": {
@@ -789,6 +788,7 @@
           }
         },
         "goal": {
+          "s": "Tarea principal",
           "q": "¿Qué debería cambiar primero?",
           "hint": "Elige lo que hoy te cuesta más.",
           "options": {
@@ -819,6 +819,7 @@
           }
         },
         "hours": {
+          "s": "Horas de rutina a la semana",
           "q": "¿Cuántas horas a la semana se van en rutina?",
           "hint": "Para todo el equipo: copiar datos, responder lo mismo, perseguir papeles. Basta una estimación.",
           "options": {
@@ -845,6 +846,7 @@
           }
         },
         "team": {
+          "s": "Personas en el equipo",
           "q": "¿Cuántas personas hay en el equipo?",
           "hint": "Muestra cuánto suma una hora ahorrada por persona.",
           "options": {
@@ -871,6 +873,7 @@
           }
         },
         "budget": {
+          "s": "Presupuesto",
           "q": "¿Qué presupuesto te parece bien para un primer paso?",
           "hint": "Como referencia: sesión estratégica $150, auditoría $950, sprint de automatización $3.500–8.000.",
           "options": {
@@ -901,6 +904,7 @@
           }
         },
         "start": {
+          "s": "Inicio",
           "q": "¿Cuándo te gustaría empezar?",
           "hint": "Sin compromiso: solo cambia lo que te propongo primero.",
           "options": {

@@ -700,7 +700,7 @@
     "expand": "Chat öffnen",
     "resume": "Gespräch fortsetzen",
     "title": "KI-Berater",
-    "hello": "Hallo, ich bin Vitalis KI-Berater. Erzählen Sie mir von Ihrer Aufgabe oder beantworten Sie sechs kurze Fragen: Ich sage Ihnen, was zu Ihrem Unternehmen passt, und zeige einen echten Fall dazu.",
+    "hello": "Hallo, ich bin Vitalis KI-Berater. Wählen Sie einen Einstieg oder stellen Sie einfach Ihre Frage.",
     "placeholder": "Ihre Frage eingeben",
     "send": "Senden",
     "close": "Schließen",
@@ -756,13 +756,12 @@
       ],
       "start": "Meine Aufgabe klären",
       "time": "6 Fragen · etwa eine Minute",
-      "lead": "Sechs kurze Fragen. Tippen Sie die passende Antwort an; Sie können jederzeit zurück.",
       "of": "Frage {n} von {total}",
       "back": "Zurück",
-      "skip": "Überspringen",
       "done": "Empfehlung erhalten",
       "steps": {
         "business": {
+          "s": "Unternehmen",
           "q": "Was für ein Unternehmen führen Sie?",
           "hint": "Damit ich Sie mit ähnlichen Fällen vergleiche, nicht mit allen.",
           "options": {
@@ -789,6 +788,7 @@
           }
         },
         "goal": {
+          "s": "Hauptaufgabe",
           "q": "Was soll sich zuerst ändern?",
           "hint": "Wählen Sie, was Sie heute am meisten kostet.",
           "options": {
@@ -819,6 +819,7 @@
           }
         },
         "hours": {
+          "s": "Routinestunden pro Woche",
           "q": "Wie viele Stunden pro Woche gehen in Routine?",
           "hint": "Für das ganze Team: Daten kopieren, gleiche Fragen beantworten, Papieren nachlaufen. Eine Schätzung genügt.",
           "options": {
@@ -845,6 +846,7 @@
           }
         },
         "team": {
+          "s": "Personen im Team",
           "q": "Wie groß ist das Team?",
           "hint": "Daran sieht man, was eine gesparte Stunde pro Person ausmacht.",
           "options": {
@@ -871,6 +873,7 @@
           }
         },
         "budget": {
+          "s": "Budget",
           "q": "Welches Budget passt für einen ersten Schritt?",
           "hint": "Zur Orientierung: Strategiesitzung $150, Audit $950, Automation Sprint $3.500–8.000.",
           "options": {
@@ -901,6 +904,7 @@
           }
         },
         "start": {
+          "s": "Start",
           "q": "Wann möchten Sie starten?",
           "hint": "Unverbindlich: Es ändert nur, was ich zuerst vorschlage.",
           "options": {
