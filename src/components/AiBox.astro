@@ -2,6 +2,8 @@
 // One AI box for everything: the site consultant, the sales-agent demo (chat) and the one-shot Lab tools.
 import { href, useT, type Lang } from '../i18n';
 import { site } from '../data/site';
+import { getImage } from 'astro:assets';
+import { QUIZ, STEPS } from '../lib/quiz';
 
 interface Props {
   mode: 'consultant' | 'agent' | 'audit' | 'doc' | 'mail';
@@ -22,6 +24,16 @@ const { mode, lang, chat, hello, placeholder, run, examples, copy, contact } = A
 const t = useT(lang).lab;
 // the site's consultant has more than text: questions to start with, a request form and a slider it can show (lib/chat.ts)
 const c = mode === 'consultant' ? useT(lang) : undefined;
+// the qualifying quiz (lib/quiz.ts): its questions in the page's language and an engraving for each, read by ai-box.ts
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/art/quiz/*.webp', { eager: true });
+const picture = async (name: string) => (await getImage({ src: art[`../assets/art/quiz/${name}.webp`].default, width: 192 })).src;
+const q = c?.chat.quiz;
+const quiz = q && {
+  ...q,
+  steps: await Promise.all(STEPS.map(async (id) => ({ id, s: q.steps[id].s, q: q.steps[id].q, hint: q.steps[id].hint, img: await picture(id), options: Object.keys(QUIZ[id].options).map((o) => ({ id: o, ...(q.steps[id].options as Record<string, { l: string; h: string }>)[o] })) }))),
+  details: { ...q.details, img: await picture('details') },
+};
+const introImg = q && (await picture('intro'));
 const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, label) => `<a href="${href(lang, '/privacy')}" target="_blank">${label}</a>`);
 ---
 
@@ -46,7 +58,14 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   data-contact={contact}
   data-contact-label={contact && t.contact}
 >
-  <div class="ai-log" role="log" aria-live="polite" tabindex="-1">{hello && <p class="ai-msg ai-bot">{hello}</p>}{c && <div class="ai-chips" data-starters>{c.chat.starters.map((q) => <button type="button" data-ask>{q}</button>)}</div>}</div>
+  <div class="ai-log" role="log" aria-live="polite" tabindex="-1">{hello && <p class="ai-msg ai-bot">{hello}</p>}{quiz && (
+    <div class="ai-intro" data-quiz-intro>
+      <img src={introImg} alt="" width="96" height="96" aria-hidden="true" />
+      <strong>{quiz.intro}</strong>
+      <ul>{quiz.can.map((x) => <li><b>{x.t}</b> <span>{x.d}</span></li>)}</ul>
+      <p><button class="btn btn-s" type="button" data-quiz>{quiz.start}</button><span class="ai-note">{quiz.time}</span></p>
+    </div>
+  )}{c && <div class="ai-chips" data-starters>{c.chat.starters.map((q) => <button type="button" data-ask>{q}</button>)}</div>}</div>
   {copy && <button class="ai-copy" type="button" data-copy data-done={t.copied}>{t.copy}</button>}
   {/* shown in the answer bubble until the first word arrives: a 5x5 dot matrix that ripples from its centre (--d = ring) */}
   <template>
@@ -60,6 +79,7 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
   {
     c && (
       <>
+        <script type="application/json" data-quiz-data set:html={JSON.stringify(quiz).replaceAll('<', '\\u003c')} />
         <template data-block="form">
           <form class="ai-lead" data-sent={c.chat.sent}>
             <label>{c.contact.name}<input name="name" autocomplete="name" maxlength="120" required /></label>

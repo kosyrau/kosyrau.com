@@ -11,6 +11,8 @@ import { isMode, systemFor, agentTools, runAgentTool, consultantFor } from '../.
 import { toBlock, hear, chatDeal } from '../../lib/chat';
 import { store, arrived } from '../../lib/crm';
 import { MODELS, publicSettings, settings } from '../../lib/assistant';
+import { answersOf, briefOf, saveQuiz, summaryOf } from '../../lib/quiz';
+import { day } from '../../lib/db';
 import { site } from '../../data/site';
 
 export const prerender = false;
@@ -27,7 +29,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!allow(`chat:${clientAddress}`, 40)) return json(429, { error: 'rate_limited' });
 
   const body = await readJson(request, 80_000);
-  const { mode, lang, messages: raw, chat, page, first } = body ?? {};
+  const { mode, lang, messages: raw, chat, page, first, quiz: rawQuiz } = body ?? {};
   if (!isMode(mode) || !isLang(lang) || !Array.isArray(raw)) return json(400, { error: 'bad_request' });
 
   // the consultant runs on the owner's settings; switched off in the CRM, it does not answer
@@ -41,6 +43,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   while (messages[0]?.role === 'assistant') messages.shift(); // the API needs a user message first
   const asked = messages.at(-1);
   if (asked?.role !== 'user') return json(400, { error: 'bad_request' });
+  // the quiz's last answer: the browser sends option ids, the model hears the answers and what fits (lib/quiz.ts)
+  // (the quiz switched off in the CRM meanwhile: its summary line is answered as a plain message)
+  const quiz = rawQuiz !== undefined && set?.widgets.quiz.on ? answersOf(rawQuiz) : null;
+  if (rawQuiz !== undefined && set?.widgets.quiz.on && !quiz) return json(400, { error: 'bad_request' });
 
   // The consultant's dialog is kept in the CRM: a deal from the visitor's first message on, every turn in its feed.
   // The CRM failing must not cost the visitor the answer.
@@ -50,13 +56,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       // a new deal with every message would flood the board: past a few new dialogs an hour from one address
       // the visitor is still answered, the dialog is just not kept
       if (chatDeal(store, chat) || allow(`chat-new:${clientAddress}`, 6)) {
-        deal = hear(store, { token: chat, text: asked.content as string, lang, page: /^\/[\w\-./]*$/.test(str(page, 200)) ? str(page, 200) : '/', first });
+        deal = hear(store, { token: chat, text: quiz ? `Quiz · ${summaryOf(quiz)}` : (asked.content as string), lang, page: /^\/[\w\-./]*$/.test(str(page, 200)) ? str(page, 200) : '/', first });
         if (deal.fresh) arrived(deal.id, 'New chat conversation');
+        if (quiz) saveQuiz(store, deal.id, quiz, day());
       }
     } catch (err) {
       console.error('[chat] dialog not saved:', String(err));
     }
   }
+  if (quiz) asked.content = briefOf(quiz, new Set(set!.hidden));
   const consultant = set && consultantFor(set, lang);
   const model = set?.model ?? 'claude-opus-5-5';
   const tools = consultant ? consultant.tools : mode === 'agent' ? agentTools : [];

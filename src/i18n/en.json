@@ -700,7 +700,7 @@
     "expand": "Open the chat",
     "resume": "Continue the conversation",
     "title": "AI consultant",
-    "hello": "Hi, I'm Vitali's AI assistant. Ask me about services, prices or how a project runs. For a firm quote you will still need Vitali.",
+    "hello": "Hi, I'm Vitali's AI consultant. Choose where to start, or just type your question.",
     "placeholder": "Type your question",
     "send": "Send",
     "close": "Close",
@@ -737,7 +737,202 @@
     "calAgain": "Another time",
     "calTz": "Time zone: {tz}",
     "cardsPrev": "Previous",
-    "cardsNext": "Next"
+    "cardsNext": "Next",
+    "quiz": {
+      "intro": "What I can help with",
+      "can": [
+        {
+          "t": "Take routine off your team",
+          "d": "AI agents answer leads, fill documents and build reports."
+        },
+        {
+          "t": "Launch an AI product",
+          "d": "An app, bot or MVP, from idea to the stores."
+        },
+        {
+          "t": "Bring more clients",
+          "d": "Ads, site and follow-ups working as one system."
+        }
+      ],
+      "start": "Sort out my task",
+      "time": "6 questions · about a minute",
+      "of": "Question {n} of {total}",
+      "back": "Back",
+      "done": "Get my recommendation",
+      "steps": {
+        "business": {
+          "s": "Business",
+          "q": "What kind of business do you run?",
+          "hint": "So I compare you with similar cases, not with everyone.",
+          "options": {
+            "service": {
+              "l": "Service business",
+              "h": "Calls, bookings, crews: moving, repairs, clinics"
+            },
+            "office": {
+              "l": "Office and documents",
+              "h": "Contracts, applications, certificates, accounting"
+            },
+            "shop": {
+              "l": "Online store",
+              "h": "Orders, delivery, customer questions"
+            },
+            "product": {
+              "l": "Building a product",
+              "h": "App, SaaS, bot or a new service"
+            },
+            "other": {
+              "l": "Something else",
+              "h": "Tell me more at the last step"
+            }
+          }
+        },
+        "goal": {
+          "s": "Main task",
+          "q": "What should change first?",
+          "hint": "Pick the one that costs you the most today.",
+          "options": {
+            "leads": {
+              "l": "Leads wait for an answer",
+              "h": "Calls missed, requests answered hours later"
+            },
+            "docs": {
+              "l": "Documents by hand",
+              "h": "Contracts, forms and data typed in manually"
+            },
+            "reports": {
+              "l": "Reports by hand",
+              "h": "Numbers collected from several systems every week"
+            },
+            "build": {
+              "l": "Launch an app or MVP",
+              "h": "An idea that needs to reach users"
+            },
+            "growth": {
+              "l": "More clients",
+              "h": "Ads, site and follow-ups bring too few"
+            },
+            "unsure": {
+              "l": "Not sure yet",
+              "h": "Find where the team loses time"
+            }
+          }
+        },
+        "hours": {
+          "s": "Routine hours a week",
+          "q": "How many hours a week go to routine?",
+          "hint": "For the whole team: copying data, answering the same questions, chasing papers. A rough guess is fine.",
+          "options": {
+            "lt5": {
+              "l": "Under 5",
+              "h": ""
+            },
+            "5-15": {
+              "l": "5–15",
+              "h": ""
+            },
+            "15-40": {
+              "l": "15–40",
+              "h": ""
+            },
+            "40+": {
+              "l": "40 or more",
+              "h": "About a full-time person"
+            },
+            "unknown": {
+              "l": "Not sure",
+              "h": "The audit measures it"
+            }
+          }
+        },
+        "team": {
+          "s": "People in the team",
+          "q": "How many people are in the team?",
+          "hint": "It shows how much one hour saved per person adds up to.",
+          "options": {
+            "1": {
+              "l": "Just me",
+              "h": ""
+            },
+            "2-5": {
+              "l": "2–5",
+              "h": ""
+            },
+            "6-20": {
+              "l": "6–20",
+              "h": ""
+            },
+            "21-100": {
+              "l": "21–100",
+              "h": ""
+            },
+            "100+": {
+              "l": "More than 100",
+              "h": ""
+            }
+          }
+        },
+        "budget": {
+          "s": "Budget",
+          "q": "What budget feels right for a first step?",
+          "hint": "For reference: strategy session $150, audit $950, automation sprint $3,500–8,000.",
+          "options": {
+            "lt1k": {
+              "l": "Under $1,000",
+              "h": ""
+            },
+            "1-3.5k": {
+              "l": "$1,000–3,500",
+              "h": ""
+            },
+            "3.5-8k": {
+              "l": "$3,500–8,000",
+              "h": ""
+            },
+            "8-25k": {
+              "l": "$8,000–25,000",
+              "h": ""
+            },
+            "25k+": {
+              "l": "More than $25,000",
+              "h": ""
+            },
+            "unknown": {
+              "l": "Not sure yet",
+              "h": "I'll show what each step costs"
+            }
+          }
+        },
+        "start": {
+          "s": "Start",
+          "q": "When would you like to start?",
+          "hint": "No obligation: it only changes what I suggest first.",
+          "options": {
+            "now": {
+              "l": "This month",
+              "h": ""
+            },
+            "soon": {
+              "l": "In 1–3 months",
+              "h": ""
+            },
+            "later": {
+              "l": "Later",
+              "h": ""
+            },
+            "exploring": {
+              "l": "Just exploring",
+              "h": ""
+            }
+          }
+        }
+      },
+      "details": {
+        "q": "Anything to add?",
+        "hint": "A sentence or two about the task and the systems you use (CRM, spreadsheets, telephony). Optional.",
+        "placeholder": "For example: requests come by email and phone, we copy them into Excel"
+      }
+    }
   },
   "about": {
     "h1": "About Vitali Kosyrau",
