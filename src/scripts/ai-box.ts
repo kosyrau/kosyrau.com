@@ -280,14 +280,15 @@ class AiBox extends HTMLElement {
       const node = copyOf('ideas');
       const form = node.querySelector('form')!;
       const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'long' });
-      // what the ideas are for, in the visitor's words: the business, the task, the hours (a bare "5–15" says nothing, so with its question)
-      const tags = node.querySelector<HTMLElement>('.ai-ideas-for')!;
-      for (const s of quizData?.steps ?? []) {
+      // what the ideas are for, in the visitor's words: the business, the task, the hours (a bare "5–15" says nothing, so with its unit)
+      const why = quizData?.steps.flatMap((s) => {
         const o = b.about[s.id] !== 'unknown' && s.options.find((x) => x.id === b.about[s.id]);
-        if (o) tags.append(el('b', '', s.id === 'hours' ? `${s.s}: ${o.l}` : o.l));
-      }
-      tags.hidden = tags.children.length < 2;
-      const due = form.querySelector<HTMLElement>('[data-due]')!;
+        return o ? [s.id === 'hours' ? node.dataset.hours!.replace('{n}', o.l) : o.l] : [];
+      }) ?? [];
+      const tags = node.querySelector<HTMLElement>('.ai-ideas-for')!;
+      tags.querySelector('b')!.textContent = why.join(' · ');
+      tags.hidden = why.length < 2;
+      const due = node.querySelector<HTMLElement>('[data-due]')!;
       due.textContent = due.dataset.due!.replace('{date}', date(dueOf(new Date())));
       const call = node.querySelector<HTMLElement>('.ai-ideas-call')!;
       call.hidden = !b.cal;
@@ -301,6 +302,7 @@ class AiBox extends HTMLElement {
         next.append(el('b', '', sent.contact), after ?? '');
         box.append(el('b', '', node.dataset.done), next, el('p', 'ai-note', node.dataset.after));
         form.replaceWith(box);
+        node.classList.add('ai-ideas-sent'); // what the ideas are was read: what comes next takes its place
         return box;
       };
       if (b.sent) done(b.sent);

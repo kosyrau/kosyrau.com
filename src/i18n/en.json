@@ -934,11 +934,13 @@
       },
       "ideas": {
         "title": "5 personal ideas for your task",
+        "lead": "Vitali looks at your business and website himself and sends you the ideas. Free, no strings attached.",
         "for": "Based on your answers",
+        "hours": "{n} routine hours a week",
         "get": [
           "Five concrete ideas for your task, not a generic list",
           "Each one easy to put in place: what to do, where to start, what it gives",
-          "Vitali looks at your business and website himself. Free, no strings attached"
+          "They arrive by {date}, by email or in the messenger you give"
         ],
         "name": "Your name",
         "contact": "Email, Telegram or WhatsApp",
@@ -946,7 +948,6 @@
         "site": "Website or business page",
         "sitePh": "company.com",
         "cta": "Get 5 personal ideas",
-        "due": "Vitali sends them by {date}. Your contact is where the ideas go: email or messenger, as you prefer.",
         "bad": "Enter an email, a Telegram @username or a WhatsApp number.",
         "or": "or",
         "call": "Book a 15-minute call",

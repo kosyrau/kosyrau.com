@@ -934,11 +934,13 @@
       },
       "ideas": {
         "title": "5 idées personnalisées pour votre besoin",
+        "lead": "Vitali regarde lui-même votre activité et votre site, puis vous envoie les idées. Gratuit et sans engagement.",
         "for": "D'après vos réponses",
+        "hours": "{n} h de routine par semaine",
         "get": [
           "Cinq idées concrètes pour votre besoin, pas une liste générique",
           "Chacune facile à mettre en place : quoi faire, par où commencer et ce que ça apporte",
-          "Vitali regarde lui-même votre activité et votre site. Gratuit et sans engagement"
+          "Elles arrivent d'ici le {date}, par e-mail ou sur la messagerie que vous indiquez"
         ],
         "name": "Votre nom",
         "contact": "E-mail, Telegram ou WhatsApp",
@@ -946,7 +948,6 @@
         "site": "Site ou page de l'entreprise",
         "sitePh": "entreprise.fr",
         "cta": "Recevoir 5 idées personnalisées",
-        "due": "Vitali vous les envoie d'ici le {date}. Votre contact sert à vous envoyer les idées : par e-mail ou messagerie, comme vous préférez.",
         "bad": "Indiquez un e-mail, votre @username Telegram ou votre numéro WhatsApp.",
         "or": "ou",
         "call": "Réserver un appel de 15 minutes",

@@ -934,11 +934,13 @@
       },
       "ideas": {
         "title": "5 persönliche Ideen für Ihre Aufgabe",
+        "lead": "Vitali sieht sich Ihr Unternehmen und Ihre Website selbst an und schickt Ihnen die Ideen. Kostenlos und unverbindlich.",
         "for": "Passend zu Ihren Antworten",
+        "hours": "{n} Std. Routine pro Woche",
         "get": [
           "Fünf konkrete Ideen für Ihre Aufgabe, keine allgemeine Liste",
           "Jede leicht umzusetzen: was zu tun ist, wo Sie anfangen und was es bringt",
-          "Vitali sieht sich Ihr Unternehmen und Ihre Website selbst an. Kostenlos und unverbindlich"
+          "Sie kommen bis {date}, per E-Mail oder über den Messenger, den Sie angeben"
         ],
         "name": "Ihr Name",
         "contact": "E-Mail, Telegram oder WhatsApp",
@@ -946,7 +948,6 @@
         "site": "Website oder Unternehmensseite",
         "sitePh": "firma.de",
         "cta": "5 persönliche Ideen erhalten",
-        "due": "Vitali schickt sie bis {date}. An Ihren Kontakt gehen die Ideen: per E-Mail oder Messenger, wie Sie möchten.",
         "bad": "Bitte geben Sie eine E-Mail, Ihren Telegram-@username oder Ihre WhatsApp-Nummer an.",
         "or": "oder",
         "call": "15-minütiges Gespräch buchen",

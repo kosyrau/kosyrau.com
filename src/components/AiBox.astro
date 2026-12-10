@@ -95,10 +95,16 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
         </template>
         {/* the quiz's offer (ai-box.ts fills in what it is for, the date and the call): what the visitor gets, the form, then the call */}
         <template data-block="ideas">
-          <div class="ai-sheet ai-ideas" data-bad={q!.ideas.bad} data-done={q!.ideas.done} data-next={q!.ideas.next} data-after={q!.ideas.after}>
-            <strong>{q!.ideas.title}</strong>
-            <p class="ai-ideas-for"><span>{q!.ideas.for}:</span></p>
-            <ul>{q!.ideas.get.map((x) => <li>{x}</li>)}</ul>
+          <div class="ai-sheet ai-ideas" data-bad={q!.ideas.bad} data-done={q!.ideas.done} data-next={q!.ideas.next} data-after={q!.ideas.after} data-hours={q!.ideas.hours}>
+            <div class="ai-quiz-head">
+              <img src={quiz!.details.img} alt="" width="72" height="72" />
+              <div>
+                <strong>{q!.ideas.title}</strong>
+                <p class="ai-note">{q!.ideas.lead}</p>
+              </div>
+            </div>
+            <p class="ai-ideas-for">{q!.ideas.for}: <b /></p>
+            <ul>{q!.ideas.get.map((x, i) => <li data-due={i === 2 ? x : undefined}>{x}</li>)}</ul>
             <form class="ai-lead">
               <label>{q!.ideas.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
               <label>{q!.ideas.contact}<input name="contact" inputmode="email" autocomplete="email" maxlength="120" placeholder={q!.ideas.contactPh} required /></label>
@@ -109,7 +115,6 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
               <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
               <label class="ai-agree"><input type="checkbox" required /><span set:html={privacy(c.chat.agree)} /></label>
               <button class="btn btn-s" type="submit" data-sending={c.contact.sending}>{q!.ideas.cta}</button>
-              <p class="ai-note" data-due={q!.ideas.due} />
               <p class="status" role="status" data-failed={c.chat.notSent} />
             </form>
             <div class="ai-ideas-call">
