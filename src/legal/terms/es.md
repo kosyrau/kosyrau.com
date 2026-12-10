@@ -1,7 +1,7 @@
 ---
 title: Términos del servicio
 description: "Las condiciones en las que se venden los servicios en kosyrau.com: pedidos, pago a través de PayPal, reembolsos y responsabilidad."
-updated: "Última actualización: 9 de diciembre de 2026"
+updated: "Última actualización: 10 de diciembre de 2026"
 ---
 
 Estos términos se aplican al sitio web kosyrau.com y a los servicios que se compran en él. Por favor, léalos antes de pagar.
@@ -34,7 +34,8 @@ Después del pago, escribo a la dirección de correo electrónico que usted indi
 - Si lo que recibió no es lo que prometía la descripción del servicio, escríbame en un plazo de 14 días desde que lo recibió. Lo corregiré o le devolveré el pago íntegramente.
 - Si se le cobró dos veces o sin su consentimiento, le devolveré íntegramente el pago de más.
 - Auditoría Hours-Back: si el informe no le resulta útil, dígame qué le falta en un plazo de 14 días desde la llamada final. Lo corregiré en 7 días y, si sigue sin serle útil, le devolveré el pago íntegramente. Esto se aplica si usted hizo su parte: la llamada inicial, el registro de tiempo, los accesos y la llamada final. Con el reembolso, el prototipo se desconecta y los precios fijos del informe dejan de valer. Un reembolso de este tipo por empresa.
-- Sprint de automatización: una vez empezado el trabajo, el primer pago no se devuelve. La excepción: si el sistema no supera la prueba de aceptación fijada en el anexo del contrato y no lo he corregido en un plazo de 30 días desde sus primeras observaciones por escrito, le devolveré ese pago.
+- Sprint de automatización y Sistema de crecimiento: una vez empezado el trabajo, el primer pago no se devuelve. La excepción: si el sistema no supera la prueba de aceptación fijada en el anexo del contrato y no lo he corregido en un plazo de 30 días desde sus primeras observaciones por escrito, le devolveré ese pago.
+- Desarrollo de productos de IA: los pagos siguen las etapas fijadas en el anexo del contrato. Una vez empezado el trabajo, el pago de una etapa no se devuelve. Si la beta no supera su prueba de aceptación y no la he corregido en un plazo de 30 días desde sus primeras observaciones por escrito, puede terminar el proyecto sin más pagos, y el trabajo hecho queda en sus cuentas.
 
 Los reembolsos se hacen a través de PayPal al medio de pago que usted utilizó, o por transferencia bancaria si pagó así. Respondo a una solicitud de reembolso en un plazo de 3 días laborables.
 

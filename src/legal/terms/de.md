@@ -1,7 +1,7 @@
 ---
 title: Nutzungsbedingungen
 description: "Die Bedingungen, zu denen Leistungen auf kosyrau.com verkauft werden: Bestellungen, Zahlung über PayPal, Erstattungen und Haftung."
-updated: "Stand: 9. Dezember 2026"
+updated: "Stand: 10. Dezember 2026"
 ---
 
 Diese Bedingungen gelten für die Website kosyrau.com und für die Leistungen, die dort gekauft werden. Bitte lesen Sie sie, bevor Sie bezahlen.
@@ -34,7 +34,8 @@ Nach der Zahlung schreibe ich an die E-Mail-Adresse, die Sie angegeben haben, um
 - Wenn das, was Sie erhalten haben, nicht dem entspricht, was die Beschreibung der Leistung versprochen hat, schreiben Sie mir innerhalb von 14 Tagen nach Erhalt. Ich bringe es in Ordnung oder erstatte die Zahlung vollständig.
 - Wenn Ihnen doppelt oder ohne Ihre Zustimmung Geld abgebucht wurde, erstatte ich die zusätzliche Zahlung vollständig.
 - Hours-Back Audit: Ist der Bericht für Sie nicht nützlich, sagen Sie mir innerhalb von 14 Tagen nach dem Abschlussgespräch, was fehlt. Ich bessere innerhalb von 7 Tagen nach, und ist er dann immer noch nicht nützlich für Sie, erstatte ich die Zahlung vollständig. Das gilt, wenn Sie Ihren Teil erledigt haben: Auftaktgespräch, Zeitprotokoll, Zugänge und Abschlussgespräch. Bei einer Erstattung wird der Prototyp abgeschaltet, und die Festpreise aus dem Bericht gelten nicht mehr. Eine solche Erstattung pro Unternehmen.
-- Automation Sprint: Nach Arbeitsbeginn wird die erste Zahlung nicht erstattet. Die Ausnahme: Besteht das System den in der Leistungsbeschreibung festgelegten Abnahmetest nicht und habe ich es innerhalb von 30 Tagen nach Ihren ersten schriftlichen Anmerkungen nicht korrigiert, erstatte ich diese Zahlung.
+- Automation Sprint und Growth System: Nach Arbeitsbeginn wird die erste Zahlung nicht erstattet. Die Ausnahme: Besteht das System den in der Leistungsbeschreibung festgelegten Abnahmetest nicht und habe ich es innerhalb von 30 Tagen nach Ihren ersten schriftlichen Anmerkungen nicht korrigiert, erstatte ich diese Zahlung.
+- AI Product Build: Die Zahlungen folgen den Stufen in der Leistungsbeschreibung. Nach Arbeitsbeginn wird eine Stufenzahlung nicht erstattet. Besteht die Beta ihren Abnahmetest nicht und habe ich sie innerhalb von 30 Tagen nach Ihren ersten schriftlichen Anmerkungen nicht korrigiert, können Sie das Projekt ohne weitere Zahlungen beenden, und die geleistete Arbeit bleibt in Ihren Konten.
 
 Erstattungen gehen über PayPal zurück an die Zahlungsmethode, die Sie verwendet haben, oder per Banküberweisung, wenn Sie so bezahlt haben. Auf eine Erstattungsanfrage antworte ich innerhalb von 3 Werktagen.
 

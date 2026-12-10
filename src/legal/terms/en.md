@@ -1,7 +1,7 @@
 ---
 title: Terms of service
 description: "The terms on which services are sold on kosyrau.com: orders, payment through PayPal, refunds and responsibility."
-updated: "Last updated: 9 December 2026"
+updated: "Last updated: 10 December 2026"
 ---
 
 These terms apply to the website kosyrau.com and to the services bought on it. Please read them before you pay.
@@ -34,7 +34,8 @@ After the payment I write to the email address you gave, to agree the time and w
 - If what you received is not what the description of the service promised, write to me within 14 days of receiving it. I will put it right or return the payment in full.
 - If you were charged twice or without your consent, I will return the extra payment in full.
 - Hours-Back Audit: if the report is not useful to you, tell me what is missing within 14 days of the walkthrough call. I fix it within 7 days, and if it is still not useful to you, I return the payment in full. This applies when you have done your part: the kickoff call, the time log, the access and the walkthrough call. On a refund the prototype is switched off and the fixed prices from the report no longer apply. One such refund per company.
-- Automation Sprint: once the work has started, the first payment is not returned. The exception: if the system does not pass the acceptance test written in the scope of work and I have not corrected it within 30 days of your first written remarks, I return that payment.
+- Automation Sprint and Growth System: once the work has started, the first payment is not returned. The exception: if the system does not pass the acceptance test written in the scope of work and I have not corrected it within 30 days of your first written remarks, I return that payment.
+- AI Product Build: payments follow the stages written in the scope of work. Once the work has started, a stage payment is not returned. If the beta does not pass its acceptance test and I have not corrected it within 30 days of your first written remarks, you can end the project without further payments, and the work done stays in your accounts.
 
 Refunds go back through PayPal to the payment method you used, or by bank transfer if you paid that way. I answer a refund request within 3 business days.
 
