@@ -394,6 +394,8 @@ const assistants = [
          over it; a question picked or typed opens the window with it asked */}
     <div class="cc-bar" id="chat-bar">
       <div class="cc-bar-q" data-starters>
+        {/* the qualifying quiz on top: it opens the window on its first question */}
+        <button type="button" class="cc-bar-quiz" data-quiz style={`--i:${t.chat.starters.length}`}>{t.chat.quiz.start} →</button>
         {t.chat.starters.map((q, i) => <button type="button" style={`--i:${t.chat.starters.length - 1 - i}`}>{q}</button>)}
       </div>
       <form class="cc-bar-field">
@@ -477,6 +479,7 @@ const assistants = [
       });
       bar.querySelector('[data-starters]')!.addEventListener('click', (e) => {
         const q = (e.target as Element).closest('button');
+        if (q?.dataset.quiz !== undefined) return void (open(bar, false), box.dispatchEvent(new Event('quiz')));
         if (q) go(q.textContent!, !matchMedia('(pointer: coarse)').matches);
       });
       field.addEventListener('keydown', (e) => e.key === 'Escape' && field.blur()); // Esc puts the questions away
@@ -507,14 +510,18 @@ const assistants = [
       // its calendar and the Cal.com event of every "Book a call"
       fetch(`/api/chat?lang=${box.dataset.lang}`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
-        .then((c: { on: boolean; starters: boolean; booking: boolean; cal: string; hello?: string; questions?: string[] } | null) => {
+        .then((c: { on: boolean; starters: boolean; quiz?: boolean; booking: boolean; cal: string; hello?: string; questions?: string[] } | null) => {
           if (!c) return;
           off = !c.on;
           for (const b of [bar, ...document.querySelectorAll<HTMLElement>('[data-chat-open]')]) b.hidden = off;
           // the bar's questions are the chat's starter questions, the owner's own in their places
           const chips = bar.querySelector<HTMLElement>('[data-starters]')!;
-          chips.hidden = !c.starters;
-          chips.querySelectorAll('button').forEach((b, i) => c.questions?.[i] && (b.textContent = c.questions[i]));
+          // the quiz and the questions are switched off apart in the CRM
+          const quiz = chips.querySelector<HTMLElement>('[data-quiz]')!;
+          const questions = [...chips.querySelectorAll<HTMLElement>('button:not([data-quiz])')];
+          quiz.hidden = c.quiz === false;
+          questions.forEach((b, i) => ((b.hidden = !c.starters), c.questions?.[i] && (b.textContent = c.questions[i])));
+          chips.hidden = !c.starters && quiz.hidden;
           if (off && dialog.open) dialog.close();
           box.dispatchEvent(new CustomEvent('settings', { detail: c }));
           if (c.booking) box.dataset.cal = c.cal;

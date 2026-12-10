@@ -619,6 +619,8 @@ class AiBox extends HTMLElement {
       show(m.blocks![0], m); // the card alone: no empty answer bubble over it
       save();
     };
+    // the quiz from the bar at the foot of the page (Base.astro); one already begun goes on where it stopped
+    this.addEventListener('quiz', () => log.querySelector('.ai-quiz') || startQuiz());
 
     // a question from the bar at the foot of the page (Base.astro); while an answer still comes it waits in the field
     this.addEventListener('ask', (e) => {

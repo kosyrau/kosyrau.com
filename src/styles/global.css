@@ -510,6 +510,8 @@ body:has(#chat .ai-user) .cc-bar-q { display: none; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
 :root:not([data-theme='dark']) :is(.cc, .cc-bar-field, .cc-bar-q button) { background: #fff; } /* by day the window, its bar and the bar's questions are white paper; the page keeps its cream around them */
+:root .cc-bar .cc-bar-q button.cc-bar-quiz { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 500; } /* the quiz stands out from the questions */
+.cc-bar-q button[hidden] { display: none; }
 :root:not([data-theme='dark']) .cc > * { --bg: #fff; --surface: color-mix(in srgb, var(--ink) 6%, #fff); --surface-2: color-mix(in srgb, var(--ink) 11%, #fff); --accent-ink: #fff; }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
 .cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
