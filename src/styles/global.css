@@ -280,6 +280,7 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 /* a client's words: larger than a card's text, in the ink of the page */
 .quote { margin: 0; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
 .case-quotes { margin: calc(-1 * clamp(16px, 3vw, 40px)) 0 clamp(40px, 6vw, 80px); }
+.case-ref { margin: calc(-1 * clamp(16px, 3vw, 40px)) 0 clamp(40px, 6vw, 80px); color: var(--muted); }
 /* the tasks of a page by kind of business: what is automated, with the systems named under it */
 .tasks li { display: grid; gap: 8px; align-content: start; color: var(--text); font-size: 1.125rem; }
 /* a list with long labels: on a narrow screen each value goes under its label */

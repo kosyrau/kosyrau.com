@@ -85,6 +85,7 @@ const next = cases[(at + 1) % cases.length];
           ))}
         </div>
       )}
+      {p.reference && <p class="case-ref">{t.work.reference.replace('{name}', p.reference)} <a class="link" href={href(lang, '/contact')}>{t.work.referenceCta}</a></p>}
       <div class="case-facts">
         {text.scope && (
           <div class="head">

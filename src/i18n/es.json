@@ -230,7 +230,8 @@
           "Funciones de IA, pagos y hosting",
           "Apoyo en el lanzamiento"
         ],
-        "duration": "6–12 semanas"
+        "duration": "6–12 semanas",
+        "note": "Pago en tres etapas fijadas en la propuesta: 40 % al inicio, 30 % cuando la beta supera su prueba y 30 % tras el lanzamiento y su aceptación en un plazo de 10 días hábiles. Si la beta sigue sin superar su prueba después de 30 días de correcciones, puede detenerse: no paga nada más y el trabajo hecho queda en sus cuentas."
       },
       "growth": {
         "name": "Sistema de crecimiento",
@@ -242,14 +243,15 @@
           "Analítica y seguimiento de conversiones",
           "CRM y automatización del seguimiento"
         ],
-        "duration": "3–6 semanas"
+        "duration": "3–6 semanas",
+        "note": "Pago: 50 % al inicio y 50 % cuando el sistema supera la prueba de aceptación y usted lo acepta. La prueba: una solicitud de prueba llega desde el clic en el anuncio hasta su CRM con su origen, los anuncios están aprobados y en marcha, y las conversiones se ven en la analítica. El presupuesto de publicidad lo paga usted directamente a Google y Meta. No prometo un número de solicitudes: depende de su mercado y de su presupuesto."
       }
     },
     "faqTitle": "Preguntas sobre la colaboración",
     "faq": [
       {
         "q": "¿Cómo se paga?",
-        "a": "La Sesión de estrategia y la auditoría se pagan en línea con PayPal, donde también puede pagar con tarjeta; si lo pide, emito una factura para transferencia bancaria. Los sprints y los proyectos más grandes se pagan por transferencia bancaria contra factura, en USD o EUR: en un sprint, la mitad al inicio y la mitad cuando usted acepta el sistema."
+        "a": "La Sesión de estrategia y la auditoría se pagan en línea con PayPal, donde también puede pagar con tarjeta; si lo pide, emito una factura para transferencia bancaria. Los sprints y los proyectos más grandes se pagan por transferencia bancaria contra factura, en USD o EUR: en un sprint y en un Sistema de crecimiento, la mitad al inicio y la mitad cuando usted acepta el sistema; en el Desarrollo de productos de IA, 40 % al inicio, 30 % cuando la beta supera su prueba y 30 % tras el lanzamiento."
       },
       {
         "q": "¿Puedo recuperar mi dinero?",
@@ -261,7 +263,7 @@
       },
       {
         "q": "¿Dónde están mis datos?",
-        "a": "En sus propias cuentas. Construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Los modelos de IA se conectan a través de su API, donde sus datos no se usan para entrenarlos. El prototipo de la auditoría es una demostración que funciona de mi lado con una muestra de sus datos: puede anonimizarla, la elimino dentro de los 14 días posteriores a la llamada final y le confirmo la eliminación por escrito. Si los datos incluyen información personal, firmamos un acuerdo de tratamiento de datos."
+        "a": "En sus propias cuentas. Construyo el sistema en cuentas abiertas a su nombre y con sus propias claves de API. Uso la API de Claude y la API de Gemini con planes de pago, en los que sus datos no se usan para entrenar los modelos. El prototipo de la auditoría es una demostración que funciona de mi lado con una muestra de sus datos: puede anonimizarla, la elimino dentro de los 14 días posteriores a la llamada final y le confirmo la eliminación por escrito. Si los datos incluyen información personal, firmamos un acuerdo de tratamiento de datos."
       },
       {
         "q": "¿De quién son el código y los datos?",
@@ -371,6 +373,8 @@
     "nextCase": "Proyecto siguiente",
     "results": "Resultados",
     "review": "Reseña en Google",
+    "reference": "¿Quiere oírlo del cliente? Si lo pide, le pongo en contacto: {name}.",
+    "referenceCta": "Pedir el contacto",
     "period": "Periodo",
     "stack": "Sistemas"
   },

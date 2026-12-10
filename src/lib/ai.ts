@@ -47,7 +47,7 @@ export const knowledgeOf = (hidden: Set<string>) => {
   ...(shown.projects.length ? ['Projects:'] : []),
   ...shown.projects.map((p) => {
     const text = (en.projects as Record<string, { d: string; results?: { v: string; l: string }[] } | undefined>)[p.slug];
-    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}`;
+    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}${p.reference ? ` A reference on request: ${p.reference} agreed to talk to future clients; Vitali makes the introduction.` : ''}`;
   }),
   `Contact: ${en.contact.facts.join('. ')}. Email ${site.email}. Telegram @${site.telegram.chat}, Telegram bot @${site.telegram.bot}. Request form and call booking on /contact.`,
   'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy, /data (how client data is handled in an audit and a project).',
