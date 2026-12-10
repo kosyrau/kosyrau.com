@@ -616,8 +616,7 @@ class AiBox extends HTMLElement {
       const m: Msg = { role: 'assistant', content: '', blocks: [{ type: 'quiz', note: '[quiz shown]' }] };
       m.ctx = m.blocks![0].note;
       history.push(m);
-      add('ai-bot', m.content);
-      show(m.blocks![0], m);
+      show(m.blocks![0], m); // the card alone: no empty answer bubble over it
       save();
     };
 
