@@ -3,6 +3,7 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
+const bare = (u) => (new URL(u).pathname === '/' ? u : u.replace(/\/$/, ''));
 const secret = () => envField.string({ context: 'server', access: 'secret', optional: true });
 
 export default defineConfig({
@@ -18,7 +19,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es', de: 'de', fr: 'fr', ru: 'ru' } },
-      filter: (page) => !page.includes('/checkout/') && !page.includes('/pay/'),
+      // the CRM is private and closed to crawlers in robots.txt, so it is not offered to them here either
+      filter: (page) => !page.includes('/checkout/') && !page.includes('/pay/') && !new URL(page).pathname.startsWith('/crm/'),
+      // the pages' canonical and hreflang URLs have no trailing slash (kosyrau.com/about); the sitemap lists the same URLs,
+      // or Google sees two addresses for each page and picks its own canonical
+      serialize: (item) => ({ ...item, url: bare(item.url), links: item.links?.map((l) => ({ ...l, url: bare(l.url) })) }),
     }),
   ],
   fonts: [
