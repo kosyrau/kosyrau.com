@@ -19,4 +19,4 @@ Allow: /
 Disallow: /crm
 Disallow: /api/
 
-Sitemap: https://kosyrau.com/sitemap-index.xml
+Sitemap: https://kosyrau.com/sitemap.xml
