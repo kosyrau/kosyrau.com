@@ -841,10 +841,29 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 .ai-quiz-foot { display: flex; align-items: center; gap: 16px; }
 .ai-quiz-foot .btn { margin-left: auto; }
 .ai-quiz-foot:empty { display: none; }
+.ai-quiz-foot > .ai-note { margin: 0; }
 .ai-quiz-back { padding: 4px 0; border: 0; background: none; color: var(--muted); font: 400 0.875rem/1.4 var(--font); cursor: pointer; }
 .ai-quiz-back:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .ai-quiz-of:empty { display: none; }
 .ai-opts button[aria-pressed='true'] b::after { content: ' ✓'; }
+/* the quiz's offer: what the visitor gets and for which answers, the form, then the call as the other way */
+.ai-ideas { gap: 12px; }
+.ai-ideas > strong { margin: 0; font-size: 1.0625rem; }
+.ai-ideas-for { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 0.8125rem; }
+.ai-ideas-for b { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--text); font-weight: 400; }
+.ai-ideas ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+.ai-ideas li { display: grid; grid-template-columns: 1.25em 1fr; }
+.ai-ideas li::before { content: '✓'; color: var(--accent); font-weight: 500; }
+.cc .ai-ideas .ai-lead { padding: 14px 0 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+.ai-ideas-opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.ai-ideas .ai-lead .ai-note { margin: -2px 0 0; }
+.ai-ideas-call { display: grid; justify-items: start; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.ai-ideas-or { color: var(--muted); font-size: 0.8125rem; }
+.ai-ideas-done { display: grid; gap: 4px; padding: 14px 0 0; border-top: 1px solid var(--line-2); outline: none; }
+.ai-ideas-done > b { font-weight: 500; }
+.ai-ideas-done p { font-size: 0.9375rem; line-height: 1.45; }
+.ai-ideas-done p b { font-weight: 500; white-space: nowrap; }
+.ai-ideas-done > b::before { content: '✓ '; color: var(--accent); }
 @media (max-width: 560px) {
   .ai-quiz-head { grid-template-columns: 56px 1fr; gap: 12px; }
   .ai-quiz-head img, .ai-intro img { width: 56px; height: 56px; }
@@ -853,4 +872,5 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
   .ai-intro p .btn { flex: 1 0 100%; justify-content: center; }
   .ai-intro p .ai-note { flex: 1 0 100%; text-align: center; }
   .ai-quiz-foot .btn { flex: 1; justify-content: center; }
+  .ai-ideas :is(.ai-lead, .ai-ideas-call) .btn { justify-self: stretch; justify-content: center; }
 }

@@ -93,6 +93,32 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
             <p class="status" role="status" data-failed={c.chat.notSent} />
           </form>
         </template>
+        {/* the quiz's offer (ai-box.ts fills in what it is for, the date and the call): what the visitor gets, the form, then the call */}
+        <template data-block="ideas">
+          <div class="ai-sheet ai-ideas" data-bad={q!.ideas.bad} data-done={q!.ideas.done} data-next={q!.ideas.next} data-after={q!.ideas.after}>
+            <strong>{q!.ideas.title}</strong>
+            <p class="ai-ideas-for"><span>{q!.ideas.for}:</span></p>
+            <ul>{q!.ideas.get.map((x) => <li>{x}</li>)}</ul>
+            <form class="ai-lead">
+              <label>{q!.ideas.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
+              <label>{q!.ideas.contact}<input name="contact" inputmode="email" autocomplete="email" maxlength="120" placeholder={q!.ideas.contactPh} required /></label>
+              <label>
+                <span class="ai-ideas-opt">{q!.ideas.site} <span class="ai-note">({c.contact.optional})</span></span>
+                <input name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder={q!.ideas.sitePh} />
+              </label>
+              <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+              <label class="ai-agree"><input type="checkbox" required /><span set:html={privacy(c.chat.agree)} /></label>
+              <button class="btn btn-s" type="submit" data-sending={c.contact.sending}>{q!.ideas.cta}</button>
+              <p class="ai-note" data-due={q!.ideas.due} />
+              <p class="status" role="status" data-failed={c.chat.notSent} />
+            </form>
+            <div class="ai-ideas-call">
+              <span class="ai-ideas-or">{q!.ideas.or}</span>
+              <button class="btn btn-ghost btn-s" type="button">{q!.ideas.call}</button>
+              <p class="ai-note">{q!.ideas.callNote}</p>
+            </div>
+          </div>
+        </template>
         {/* the value is read out by the slider itself, so the printed one is kept out of its name */}
         <template data-block="slider">
           <div class="ai-slider">

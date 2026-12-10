@@ -2,6 +2,7 @@
 // The site's consultant also gets blocks to show under its answer: cards, a request form, a slider, questions to press.
 import type { Block } from '../lib/chat';
 import { leaks, roi } from '../lib/roi';
+import { dueOf, reachOf } from '../lib/ideas';
 
 /** `ctx` stands for the blocks shown with an answer when the conversation goes back to the model */
 type Msg = { role: 'user' | 'assistant'; content: string; ctx?: string; blocks?: Block[] };
@@ -184,7 +185,7 @@ class AiBox extends HTMLElement {
 
     // ── the qualifying quiz (lib/quiz.ts): questions with answers to tap, then the answers go to the consultant ──
     type QuizData = {
-      of: string; back: string; done: string;
+      of: string; back: string; done: string; time: string;
       steps: { id: string; s: string; q: string; hint: string; img: string; options: { id: string; l: string; h: string }[] }[];
       details: { q: string; hint: string; placeholder: string; img: string };
     };
@@ -223,7 +224,7 @@ class AiBox extends HTMLElement {
           const back = Object.assign(el('button', 'ai-quiz-back', `← ${q.back}`), { type: 'button' });
           back.addEventListener('click', () => go(at - 1));
           foot.append(back);
-        }
+        } else foot.append(el('p', 'ai-note', q.time)); // opened from the bar the card is skipped: the first question says what comes at the end
         let body: HTMLElement;
         if (step) {
           body = el('div', 'ai-opts');
@@ -270,6 +271,70 @@ class AiBox extends HTMLElement {
         ask(said, { ...Object.fromEntries(q.steps.map((s) => [s.id, chosen[s.id]])), details });
       };
       paint();
+      return node;
+    };
+
+    // the quiz's offer under its recommendation: what the visitor gets and for which of their answers, the form and the date;
+    // or a 15-minute call. Sent, the form gives way to what happens next, kept on the block.
+    const ideasSheet = (b: Extract<Block, { type: 'ideas' }>, of: Msg) => {
+      const node = copyOf('ideas');
+      const form = node.querySelector('form')!;
+      const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'long' });
+      // what the ideas are for, in the visitor's words: the business, the task, the hours (a bare "5–15" says nothing, so with its question)
+      const tags = node.querySelector<HTMLElement>('.ai-ideas-for')!;
+      for (const s of quizData?.steps ?? []) {
+        const o = b.about[s.id] !== 'unknown' && s.options.find((x) => x.id === b.about[s.id]);
+        if (o) tags.append(el('b', '', s.id === 'hours' ? `${s.s}: ${o.l}` : o.l));
+      }
+      tags.hidden = tags.children.length < 2;
+      const due = form.querySelector<HTMLElement>('[data-due]')!;
+      due.textContent = due.dataset.due!.replace('{date}', date(dueOf(new Date())));
+      const call = node.querySelector<HTMLElement>('.ai-ideas-call')!;
+      call.hidden = !b.cal;
+      call.querySelector('button')!.addEventListener('click', () => this.dispatchEvent(new Event('book')));
+      const done = (sent: NonNullable<typeof b.sent>) => {
+        const box = el('div', 'ai-ideas-done');
+        box.tabIndex = -1;
+        // the contact as one piece: a phone number does not break across lines
+        const [before, after] = node.dataset.next!.replace('{date}', date(sent.due)).split('{contact}');
+        const next = el('p', '', before);
+        next.append(el('b', '', sent.contact), after ?? '');
+        box.append(el('b', '', node.dataset.done), next, el('p', 'ai-note', node.dataset.after));
+        form.replaceWith(box);
+        return box;
+      };
+      if (b.sent) done(b.sent);
+      const contact = form.elements.namedItem('contact') as HTMLInputElement;
+      contact.addEventListener('input', () => contact.setCustomValidity(''));
+      const status = form.querySelector<HTMLElement>('.status')!;
+      const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // an email, a Telegram @username or a WhatsApp number: the same check as the server's
+        const reach = reachOf(contact.value);
+        if (!reach) return void (contact.setCustomValidity(node.dataset.bad!), contact.reportValidity());
+        button.disabled = true;
+        status.dataset.state = '';
+        status.textContent = button.dataset.sending!;
+        let by = '';
+        try {
+          // "new": the dialog has no deal (the CRM did not save it), the request still says it came from the chat
+          const body = { ...Object.fromEntries(new FormData(form)), kind: 'ideas', lang, chat: deal ?? 'new', first: localStorage.getItem('first') };
+          const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+          if (res.ok) by = ((await res.json()) as { due?: string }).due ?? dueOf(new Date());
+        } catch {}
+        if (!by) {
+          status.dataset.state = 'err';
+          status.textContent = status.dataset.failed!;
+          button.disabled = false;
+          return;
+        }
+        b.sent = { contact: reach.email || reach.phone, due: by };
+        b.note = `[the visitor asked for the 5 ideas: Vitali sends them by ${by}]`;
+        of.ctx = of.blocks?.map((x) => x.note).filter(Boolean).join('\n');
+        done(b.sent).focus({ preventScroll: true }); // the pressed button went with the form
+        save();
+      });
       return node;
     };
 
@@ -390,6 +455,8 @@ class AiBox extends HTMLElement {
         log.querySelectorAll('.ai-quiz').forEach((n) => n.remove());
         history.forEach((m) => m.blocks && m !== of && (m.blocks = m.blocks.filter((x) => x.type !== 'quiz')));
         node = quizSheet(quizData, b, of);
+      } else if (b.type === 'ideas') {
+        node = ideasSheet(b, of);
       } else if (b.type === 'booking') {
         // day and time in one view: Cal.com's open slots as a strip of days over a grid of times; a time picked opens
         // Cal.com's own form on that slot (name, email, confirm). Any trouble with the slots: Cal.com's month calendar.

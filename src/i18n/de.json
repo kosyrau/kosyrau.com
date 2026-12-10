@@ -755,7 +755,7 @@
         }
       ],
       "start": "Meine Aufgabe klären",
-      "time": "6 Fragen · etwa eine Minute",
+      "time": "6 Fragen · etwa eine Minute · am Ende 5 Ideen von Vitali",
       "of": "Frage {n} von {total}",
       "back": "Zurück",
       "done": "Empfehlung erhalten",
@@ -931,6 +931,29 @@
         "q": "Möchten Sie etwas ergänzen?",
         "hint": "Ein, zwei Sätze zur Aufgabe und zu Ihren Systemen (CRM, Tabellen, Telefonie). Optional.",
         "placeholder": "Zum Beispiel: Anfragen kommen per E-Mail und Telefon, wir übertragen sie in Excel"
+      },
+      "ideas": {
+        "title": "5 persönliche Ideen für Ihre Aufgabe",
+        "for": "Passend zu Ihren Antworten",
+        "get": [
+          "Fünf konkrete Ideen für Ihre Aufgabe, keine allgemeine Liste",
+          "Jede leicht umzusetzen: was zu tun ist, wo Sie anfangen und was es bringt",
+          "Vitali sieht sich Ihr Unternehmen und Ihre Website selbst an. Kostenlos und unverbindlich"
+        ],
+        "name": "Ihr Name",
+        "contact": "E-Mail, Telegram oder WhatsApp",
+        "contactPh": "sie@firma.de oder @username",
+        "site": "Website oder Unternehmensseite",
+        "sitePh": "firma.de",
+        "cta": "5 persönliche Ideen erhalten",
+        "due": "Vitali schickt sie bis {date}. An Ihren Kontakt gehen die Ideen: per E-Mail oder Messenger, wie Sie möchten.",
+        "bad": "Bitte geben Sie eine E-Mail, Ihren Telegram-@username oder Ihre WhatsApp-Nummer an.",
+        "or": "oder",
+        "call": "15-minütiges Gespräch buchen",
+        "callNote": "Unverbindlich: Sie lernen sich kennen und gehen die fünf Ideen durch; wenn Sie zusammenarbeiten möchten, nennt Vitali den Preis.",
+        "done": "Anfrage erhalten",
+        "next": "Vitali schickt 5 Ideen an {contact} bis {date}.",
+        "after": "Er sieht sich Ihre Website und Antworten an, schreibt die Ideen und schickt sie. Passt eine, können Sie sie in einem 15-minütigen Gespräch besprechen."
       }
     }
   },

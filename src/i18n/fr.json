@@ -755,7 +755,7 @@
         }
       ],
       "start": "Analyser mon besoin",
-      "time": "6 questions · environ une minute",
+      "time": "6 questions · environ une minute · à la fin, 5 idées de Vitali",
       "of": "Question {n} sur {total}",
       "back": "Retour",
       "done": "Voir ma recommandation",
@@ -931,6 +931,29 @@
         "q": "Quelque chose à ajouter ?",
         "hint": "Une ou deux phrases sur la tâche et vos outils (CRM, tableurs, téléphonie). Facultatif.",
         "placeholder": "Par exemple : les demandes arrivent par e-mail et téléphone, nous les recopions dans Excel"
+      },
+      "ideas": {
+        "title": "5 idées personnalisées pour votre besoin",
+        "for": "D'après vos réponses",
+        "get": [
+          "Cinq idées concrètes pour votre besoin, pas une liste générique",
+          "Chacune facile à mettre en place : quoi faire, par où commencer et ce que ça apporte",
+          "Vitali regarde lui-même votre activité et votre site. Gratuit et sans engagement"
+        ],
+        "name": "Votre nom",
+        "contact": "E-mail, Telegram ou WhatsApp",
+        "contactPh": "vous@entreprise.fr ou @username",
+        "site": "Site ou page de l'entreprise",
+        "sitePh": "entreprise.fr",
+        "cta": "Recevoir 5 idées personnalisées",
+        "due": "Vitali vous les envoie d'ici le {date}. Votre contact sert à vous envoyer les idées : par e-mail ou messagerie, comme vous préférez.",
+        "bad": "Indiquez un e-mail, votre @username Telegram ou votre numéro WhatsApp.",
+        "or": "ou",
+        "call": "Réserver un appel de 15 minutes",
+        "callNote": "Sans engagement : vous faites connaissance et passez en revue les cinq idées ; si vous voulez travailler ensemble, Vitali annonce le prix.",
+        "done": "Demande reçue",
+        "next": "Vitali enverra 5 idées à {contact} d'ici le {date}.",
+        "after": "Il regarde votre site et vos réponses, rédige les idées et vous les envoie. Si l'une vous parle, vous pourrez en discuter lors d'un appel de 15 minutes."
       }
     }
   },

@@ -755,7 +755,7 @@
         }
       ],
       "start": "Analizar mi tarea",
-      "time": "6 preguntas · un minuto",
+      "time": "6 preguntas · un minuto · al final, 5 ideas de Vitali",
       "of": "Pregunta {n} de {total}",
       "back": "Atrás",
       "done": "Ver mi recomendación",
@@ -931,6 +931,29 @@
         "q": "¿Algo que añadir?",
         "hint": "Una o dos frases sobre la tarea y los sistemas que usas (CRM, hojas de cálculo, telefonía). Opcional.",
         "placeholder": "Por ejemplo: las solicitudes llegan por correo y teléfono y las pasamos a Excel"
+      },
+      "ideas": {
+        "title": "5 ideas personalizadas para tu tarea",
+        "for": "Según tus respuestas",
+        "get": [
+          "Cinco ideas concretas para tu tarea, no una lista genérica",
+          "Cada una fácil de poner en marcha: qué hacer, por dónde empezar y qué aporta",
+          "Vitali revisa personalmente tu negocio y tu web. Gratis y sin compromiso"
+        ],
+        "name": "¿Cómo te llamas?",
+        "contact": "Email, Telegram o WhatsApp",
+        "contactPh": "tu@empresa.com o @usuario",
+        "site": "Web o página del negocio",
+        "sitePh": "empresa.com",
+        "cta": "Recibir 5 ideas personalizadas",
+        "due": "Vitali te las envía a más tardar el {date}. El contacto es para enviarte las ideas: por email o por mensajería, como prefieras.",
+        "bad": "Escribe un email, tu @usuario de Telegram o tu número de WhatsApp.",
+        "or": "o",
+        "call": "Reservar una llamada de 15 minutos",
+        "callNote": "Sin compromiso: se conocen, repasan las cinco ideas y, si quieres trabajar con él, Vitali te dice el precio.",
+        "done": "Solicitud recibida",
+        "next": "Vitali enviará 5 ideas a {contact} a más tardar el {date}.",
+        "after": "Revisa tu web y tus respuestas, escribe las ideas y te las envía. Si alguna encaja, pueden comentarla en una llamada de 15 minutos."
       }
     }
   },

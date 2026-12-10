@@ -8,7 +8,7 @@ import { isLang, langFrom, langNames } from '../../i18n';
 import { allow } from '../../lib/limit';
 import { json, readJson, str } from '../../lib/http';
 import { isMode, systemFor, agentTools, runAgentTool, consultantFor } from '../../lib/ai';
-import { toBlock, hear, chatDeal } from '../../lib/chat';
+import { toBlock, hear, chatDeal, type Block } from '../../lib/chat';
 import { store, arrived } from '../../lib/crm';
 import { MODELS, publicSettings, settings } from '../../lib/assistant';
 import { answersOf, briefOf, saveQuiz, summaryOf } from '../../lib/quiz';
@@ -67,7 +67,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (quiz) asked.content = briefOf(quiz, new Set(set!.hidden));
   const consultant = set && consultantFor(set, lang);
   const model = set?.model ?? 'claude-opus-5-5';
-  const tools = consultant ? consultant.tools : mode === 'agent' ? agentTools : [];
+  // after the quiz the answer shows the case's project card at most: the offer under it comes by itself (below)
+  const tools = consultant ? consultant.tools.filter((x) => !quiz || x.name === 'show_cards') : mode === 'agent' ? agentTools : [];
   const allowed = new Set(tools.map((x) => x.name));
 
   const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
@@ -114,10 +115,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
             if (consultant) {
               // the model only names what to show: the block is built from the site's data and checked before it goes out;
               // a block the owner switched off is never shown
-              const shown = allowed.has(block.name) ? toBlock(block.name, block.input, consultant.catalog) : null;
+              const project = (block.input as { kind?: unknown } | null)?.kind === 'project';
+              const shown = allowed.has(block.name) && (!quiz || project) ? toBlock(block.name, block.input, consultant.catalog) : null;
               if (shown) send({ t: 'block', v: shown });
               if (shown?.note) said.push(shown.note);
-              if (!shown) missed = true;
+              if (!shown && !quiz) missed = true; // after the quiz a card it may not show is just left out: the offer follows
               results.push({ type: 'tool_result', tool_use_id: block.id, content: shown ? 'shown' : 'not shown: nothing on the site matches this input', is_error: !shown });
               continue;
             }
@@ -129,6 +131,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           // seconds and a line after the blocks. Its blocks are kept as notes in the next turn's context, so nothing is left dangling.
           if (consultant && !missed && message.content.some((b) => b.type === 'text' && b.text.trim())) break;
           messages.push({ role: 'user', content: results });
+        }
+        if (quiz && consultant) {
+          // the quiz ends on the offer: five personal ideas from Vitali (the form in the chat, /api/lead), or a 15-minute call
+          const offer: Block = { type: 'ideas', about: { business: quiz.business, goal: quiz.goal, hours: quiz.hours }, cal: consultant.catalog.booking, note: '[offer shown: 5 personal ideas from Vitali, or a 15-minute call]' };
+          send({ t: 'block', v: offer });
+          said.push(offer.note);
         }
       } catch (err) {
         if (!request.signal.aborted) {
