@@ -23,6 +23,9 @@ export type Block = { note: string } & (
   | ({ type: 'leaks' } & Leaks)
   | { type: 'booking'; link: string }
   | { type: 'quiz'; /** where the visitor is, kept in the browser: the answers so far and the step */ chosen?: Record<string, string>; at?: number }
+  /** the quiz's offer under its recommendation: five personal ideas by a date, or a 15-minute call (`cal`, empty when booking is off);
+   *  `about` = the quiz answers it is for, `sent` = what the visitor left, kept in the browser */
+  | { type: 'ideas'; about: Record<string, string>; cal: string; sent?: { contact: string; due: string } }
 );
 export type Catalog = { cards: Record<'service' | 'plan' | 'project', Record<string, Card>>; sliders: Record<string, Slider>; calc: Calc; leaks: Leaks; /** the Cal.com "user/event", empty when booking is off */ booking: string };
 

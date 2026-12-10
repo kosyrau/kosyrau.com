@@ -755,7 +755,7 @@
         }
       ],
       "start": "Sort out my task",
-      "time": "6 questions · about a minute",
+      "time": "6 questions · about a minute · then 5 ideas from Vitali",
       "of": "Question {n} of {total}",
       "back": "Back",
       "done": "Get my recommendation",
@@ -931,6 +931,30 @@
         "q": "Anything to add?",
         "hint": "A sentence or two about the task and the systems you use (CRM, spreadsheets, telephony). Optional.",
         "placeholder": "For example: requests come by email and phone, we copy them into Excel"
+      },
+      "ideas": {
+        "title": "5 personal ideas for your task",
+        "lead": "Vitali looks at your business and website himself and sends you the ideas. Free, no strings attached.",
+        "for": "Based on your answers",
+        "hours": "{n} routine hours a week",
+        "get": [
+          "Five concrete ideas for your task, not a generic list",
+          "Each one easy to put in place: what to do, where to start, what it gives",
+          "They arrive by {date}, by email or in the messenger you give"
+        ],
+        "name": "Your name",
+        "contact": "Email, Telegram or WhatsApp",
+        "contactPh": "you@company.com or @username",
+        "site": "Website or business page",
+        "sitePh": "company.com",
+        "cta": "Get 5 personal ideas",
+        "bad": "Enter an email, a Telegram @username or a WhatsApp number.",
+        "or": "or",
+        "call": "Book a 15-minute call",
+        "callNote": "No obligation: you get to know each other and go through the five ideas; if you want to work together, Vitali names the price.",
+        "done": "Request received",
+        "next": "Vitali will send 5 ideas to {contact} by {date}.",
+        "after": "He looks at your website and answers, writes the ideas and sends them. If one fits, you can talk it through on a 15-minute call."
       }
     }
   },
