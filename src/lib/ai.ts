@@ -50,7 +50,9 @@ export const knowledgeOf = (hidden: Set<string>) => {
     return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}`;
   }),
   // checked in open sources (Dec 2026); the quiz's recommendation may cite them, naming the source
-  'Where the case figures come from: Boosted Movers publishes the Dependable Movers figure on boostedmovers.com as Dependable\'s own figure from their CRM; the Belcert BY figures are Vitali\'s own business data, published on its case page.',
+  // a case the owner hid stays out here too
+  ...(shown.projects.some((p) => p.slug === 'boosted-movers') ? ['The Boosted Movers case figure for Dependable Movers is published on boostedmovers.com as Dependable\'s own figure from their CRM.'] : []),
+  ...(shown.projects.some((p) => p.slug === 'belcert') ? ['The Belcert BY case figures are Vitali\'s own business data, published on its case page.'] : []),
   'Research figures you may cite, always with the source, as industry averages and never as a promise for one business:',
   '- Harvard Business Review, "The Short Life of Online Sales Leads" (Oldroyd, McElheran, Elkington, 2011): companies that tried to contact a lead within an hour were nearly seven times as likely to qualify it as those that tried even an hour later, and more than 60 times as likely as those that waited 24 hours or more; the average first response of the companies audited was 42 hours.',
   '- McKinsey Global Institute, "The economic potential of generative AI" (June 2023): current generative AI and other technologies have the potential to automate work activities that absorb 60 to 70 percent of employees\' time today.',

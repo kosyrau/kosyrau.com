@@ -729,7 +729,7 @@ class AiBox extends HTMLElement {
               again.addEventListener('click', () => {
                 bubble.remove();
                 mine?.remove();
-                ask(q);
+                ask(q, quiz); // a quiz's answers go again with it
               });
               bubble.append(' ', again);
             }

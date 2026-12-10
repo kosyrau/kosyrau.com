@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore } from './db.ts';
 import { hear } from './chat.ts';
-import { answersOf, briefOf, fitOf, saveQuiz, scoreOf, temperatureOf, FIELDS, type Answers } from './quiz.ts';
+import { QUIZ, answersOf, briefOf, fitOf, saveQuiz, scoreOf, temperatureOf, FIELDS, type Answers } from './quiz.ts';
 
 const a = (over: Partial<Answers> = {}): Answers => ({ business: 'service', goal: 'leads', hours: '15-40', team: '6-20', budget: '3.5-8k', start: 'now', details: '', ...over });
 
@@ -49,7 +49,9 @@ test('the quiz fills the deal’s fields, creating them once with their kinds', 
   const by = Object.fromEntries(fields.map((f) => [f.name, JSON.parse(lead.extra)[f.id]]));
   assert.deepEqual(
     [by['Business type'], by['Main task'], by.Budget, by['Lead score'], by['Lead temperature'], by['Recommended service'], by['Quiz completed'], by['Task in their words']],
-    ['Service business (calls, bookings)', 'Answer every lead fast', '$8,000–25,000', '95', 'Hot', 'Automation Sprint', '2026-12-11', ''],
+    ['Service business (calls and bookings)', 'Answer every lead fast', '$8k–25k', '95', 'Hot', 'Automation Sprint', '2026-12-11', ''],
   );
   assert.equal(lead.tags, 'quiz');
+  // every option of a list field survives the CRM's comma-separated options
+  for (const f of FIELDS.filter((x) => x.kind === 'list')) assert.ok(!Object.values(f.key in QUIZ ? QUIZ[f.key as keyof typeof QUIZ].options : {}).some((o) => o.includes(',')), f.name);
 });

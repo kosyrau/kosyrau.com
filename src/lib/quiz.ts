@@ -1,15 +1,15 @@
 // The consultant's qualifying quiz: six questions with answers to tap, then a recommendation.
 // The visitor's browser sends option ids only; everything else is decided here: the score, the service that fits,
 // the case to cite, the CRM fields of the dialog's deal. Texts the visitor sees live in src/i18n/*.json under chat.quiz;
-// the English labels below are what the CRM shows (the CRM is in English).
+// the English labels below are what the CRM shows (the CRM is in English). No commas in them: a list field's options are comma-separated.
 import { tagsOf, type Store } from './db.ts';
 
 export const QUIZ = {
-  business: { name: 'Business type', options: { service: 'Service business (calls, bookings)', office: 'Office and documents', shop: 'Online store', product: 'Building a product', other: 'Other' } },
+  business: { name: 'Business type', options: { service: 'Service business (calls and bookings)', office: 'Office and documents', shop: 'Online store', product: 'Building a product', other: 'Other' } },
   goal: { name: 'Main task', options: { leads: 'Answer every lead fast', docs: 'Documents and data entry', reports: 'Reports and analytics', build: 'Launch an app or MVP', growth: 'More clients', unsure: 'Not sure yet' } },
   hours: { name: 'Routine hours a week', options: { lt5: 'Under 5', '5-15': '5–15', '15-40': '15–40', '40+': '40+', unknown: 'Not sure' } },
   team: { name: 'Team size', options: { '1': 'Just me', '2-5': '2–5', '6-20': '6–20', '21-100': '21–100', '100+': '100+' } },
-  budget: { name: 'Budget', options: { lt1k: 'Under $1,000', '1-3.5k': '$1,000–3,500', '3.5-8k': '$3,500–8,000', '8-25k': '$8,000–25,000', '25k+': '$25,000+', unknown: 'Not sure yet' } },
+  budget: { name: 'Budget', options: { lt1k: 'Under $1k', '1-3.5k': '$1k–3.5k', '3.5-8k': '$3.5k–8k', '8-25k': '$8k–25k', '25k+': '$25k+', unknown: 'Not sure yet' } },
   start: { name: 'Start', options: { now: 'This month', soon: 'In 1–3 months', later: 'Later', exploring: 'Just exploring' } },
 } as const;
 export type Step = keyof typeof QUIZ;
