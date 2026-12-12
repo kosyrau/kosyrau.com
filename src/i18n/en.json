@@ -270,6 +270,10 @@
         "a": "You do. The accounts are opened in your name from day one, you can read the code at any time, and with the final payment the rights to the code, the handover document and the guides pass to you."
       },
       {
+        "q": "What will the system cost each month after launch?",
+        "a": "The running costs are paid from your own accounts, straight to the providers: the AI models, hosting and the other services the system uses. The amount depends on the volume: at Belcert BY, with about 160 requests a month, all the AI services together cost about $100 a month. Support is optional: the Care plan, $500 a month, includes monitoring, fixes within one business day and up to 4 small changes a month."
+      },
+      {
         "q": "What happens after the audit?",
         "a": "You get a list of automations with fixed prices that stay valid for 30 days. Carry it out with me, with your own team or with another contractor: there is no obligation to continue. If a sprint with me starts within 30 days, the $950 for the audit comes off its price."
       },

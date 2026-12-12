@@ -51,7 +51,7 @@ export const projects: Project[] = [
   { slug: 'greeklife', name: 'GreekLife.Store', url: 'https://greeklife.store/', tags: 'Shopify · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'grumpy-dad-co', name: 'Grumpy Dad Co.', url: 'https://grumpydadco.com/', tags: 'WooCommerce · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'completesoft', name: 'CompleteSoft', url: 'https://completesoft.net/', tags: 'Web development · DevOps', pillar: 'build', kind: 'client', detailed: true },
-  { slug: 'mural-artist', name: 'Mural artist website', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true },
+  { slug: 'mural-artist', name: 'Jenny Rozalsky Custom Murals', url: 'https://jennyrozalsky.com/', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', featured: true, detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'], links: [{ label: 'Instagram', url: 'https://www.instagram.com/boostedmovers/' }], reference: 'Dmitry Krotov, CEO, Boosted Movers' },
   { slug: 'dependable-movers', name: 'Dependable Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true },
 

@@ -270,6 +270,10 @@
         "a": "Son suyos. Las cuentas se abren a su nombre desde el primer día, puede leer el código en cualquier momento y, con el pago final, pasan a usted los derechos sobre el código, el documento de traspaso y las guías."
       },
       {
+        "q": "¿Cuánto cuesta el sistema al mes después del lanzamiento?",
+        "a": "Los costes de funcionamiento se pagan desde sus propias cuentas, directamente a los proveedores: los modelos de IA, el alojamiento y los demás servicios que usa el sistema. La cantidad depende del volumen: en Belcert BY, con unas 160 solicitudes al mes, todos los servicios de IA juntos cuestan unos 100 US$ al mes. El soporte es opcional: el plan Care, por 500 US$ al mes, incluye monitorización, correcciones en un día laborable y hasta 4 cambios pequeños al mes."
+      },
+      {
         "q": "¿Qué pasa después de la auditoría?",
         "a": "Recibe una lista de automatizaciones con precios fijos que valen durante 30 días. Puede ejecutarla conmigo, con su propio equipo o con otro proveedor: no hay obligación de continuar. Si un sprint conmigo empieza en un plazo de 30 días, los 950 US$ de la auditoría se descuentan de su precio."
       },

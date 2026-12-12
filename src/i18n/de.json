@@ -270,6 +270,10 @@
         "a": "Ihnen. Die Konten laufen vom ersten Tag an auf Ihren Namen, den Code können Sie jederzeit einsehen, und mit der Schlusszahlung gehen die Rechte am Code, das Übergabedokument und die Anleitungen auf Sie über."
       },
       {
+        "q": "Was kostet das System nach dem Start im Monat?",
+        "a": "Die laufenden Kosten zahlen Sie aus Ihren eigenen Konten direkt an die Anbieter: KI-Modelle, Hosting und die anderen Dienste, die das System nutzt. Die Höhe hängt vom Volumen ab: Bei Belcert BY mit etwa 160 Anfragen im Monat kosten alle KI-Dienste zusammen etwa 100 $ im Monat. Support ist optional: Der Care-Plan für 500 $ im Monat umfasst Monitoring, Fehlerbehebung innerhalb eines Werktags und bis zu 4 kleine Änderungen pro Monat."
+      },
+      {
         "q": "Was passiert nach dem Audit?",
         "a": "Sie erhalten eine Liste von Automatisierungen mit Festpreisen, die 30 Tage gelten. Umsetzen können Sie sie mit mir, mit Ihrem eigenen Team oder mit einem anderen Dienstleister: Sie sind nicht verpflichtet, weiterzumachen. Beginnt ein Sprint mit mir innerhalb von 30 Tagen, werden die 950 $ für das Audit auf dessen Preis angerechnet."
       },
