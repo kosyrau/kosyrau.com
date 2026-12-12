@@ -47,7 +47,7 @@ export const knowledgeOf = (hidden: Set<string>) => {
   ...(shown.projects.length ? ['Projects:'] : []),
   ...shown.projects.map((p) => {
     const text = (en.projects as Record<string, { d: string; results?: { v: string; l: string }[] } | undefined>)[p.slug];
-    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}`;
+    return `- ${p.name} (${en.work.kinds[p.kind]}; ${p.tags})${text ? `: ${text.d}${text.results ? ` Results: ${text.results.map((r) => `${r.v} ${r.l}`).join('; ')}.` : ''}` : ''}${p.reference ? ` A reference on request: ${p.reference} agreed to talk to future clients; Vitali makes the introduction.` : ''}`;
   }),
   // checked in open sources (Dec 2026); the quiz's recommendation may cite them, naming the source
   // a case the owner hid stays out here too

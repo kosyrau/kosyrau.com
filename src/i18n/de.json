@@ -230,7 +230,8 @@
           "KI-Funktionen, Zahlungen und Hosting",
           "Begleitung beim Start"
         ],
-        "duration": "6–12 Wochen"
+        "duration": "6–12 Wochen",
+        "note": "Zahlung in drei Stufen, die im Angebot festgelegt sind: 40 % zum Start, 30 %, wenn die Beta ihren Test besteht, 30 % nach dem Start und Ihrer Abnahme innerhalb von 10 Werktagen. Besteht die Beta ihren Test auch nach 30 Tagen Korrekturen nicht, können Sie aufhören: Sie zahlen nichts weiter, und die geleistete Arbeit bleibt in Ihren Konten."
       },
       "growth": {
         "name": "Growth System",
@@ -242,14 +243,15 @@
           "Analytics und Conversion-Tracking",
           "CRM und automatisches Nachfassen"
         ],
-        "duration": "3–6 Wochen"
+        "duration": "3–6 Wochen",
+        "note": "Zahlung: 50 % zum Start, 50 %, nachdem das System den Abnahmetest bestanden hat und Sie es abgenommen haben. Der Test: Eine Testanfrage gelangt vom Klick auf die Anzeige mit ihrer Quelle in Ihr CRM, die Anzeigen sind freigegeben und laufen, und die Conversions erscheinen in der Analytics. Das Werbebudget zahlen Sie direkt an Google und Meta. Eine bestimmte Zahl von Anfragen verspreche ich nicht: Sie hängt von Ihrem Markt und Budget ab."
       }
     },
     "faqTitle": "Fragen zur Zusammenarbeit",
     "faq": [
       {
         "q": "Wie bezahle ich?",
-        "a": "Das Strategiegespräch und das Audit bezahlen Sie online über PayPal, dort auch mit Karte; auf Wunsch stelle ich eine Rechnung für eine Banküberweisung aus. Sprints und größere Projekte bezahlen Sie per Banküberweisung gegen Rechnung, in USD oder EUR: beim Sprint die Hälfte zum Start und die Hälfte, nachdem Sie das System abgenommen haben."
+        "a": "Das Strategiegespräch und das Audit bezahlen Sie online über PayPal, dort auch mit Karte; auf Wunsch stelle ich eine Rechnung für eine Banküberweisung aus. Sprints und größere Projekte bezahlen Sie per Banküberweisung gegen Rechnung, in USD oder EUR: beim Sprint und beim Growth System die Hälfte zum Start und die Hälfte, nachdem Sie das System abgenommen haben; beim AI Product Build 40 % zum Start, 30 % nach dem Test der Beta und 30 % nach dem Start."
       },
       {
         "q": "Bekomme ich mein Geld zurück?",
@@ -261,7 +263,7 @@
       },
       {
         "q": "Wo liegen meine Daten?",
-        "a": "In Ihren eigenen Konten. Ich baue das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. KI-Modelle werden über ihre API angebunden, dort werden Ihre Daten nicht zum Training verwendet. Der Prototyp im Audit ist eine Demo auf meiner Seite mit einer Stichprobe Ihrer Daten: Sie können sie anonymisieren, ich lösche sie innerhalb von 14 Tagen nach dem Abschlussgespräch und bestätige die Löschung schriftlich. Enthalten die Daten personenbezogene Angaben, schließen wir einen Vertrag zur Auftragsverarbeitung."
+        "a": "In Ihren eigenen Konten. Ich baue das System in Konten, die auf Ihren Namen laufen, und mit Ihren eigenen API-Schlüsseln. Ich nutze die Claude API und die Gemini API mit kostenpflichtigen Tarifen, bei denen Ihre Daten nicht zum Training der Modelle verwendet werden. Der Prototyp im Audit ist eine Demo auf meiner Seite mit einer Stichprobe Ihrer Daten: Sie können sie anonymisieren, ich lösche sie innerhalb von 14 Tagen nach dem Abschlussgespräch und bestätige die Löschung schriftlich. Enthalten die Daten personenbezogene Angaben, schließen wir einen Vertrag zur Auftragsverarbeitung."
       },
       {
         "q": "Wem gehören der Code und die Daten?",
@@ -371,6 +373,8 @@
     "nextCase": "Nächstes Projekt",
     "results": "Ergebnisse",
     "review": "Google-Bewertung",
+    "reference": "Sie möchten es vom Kunden hören? Auf Wunsch stelle ich den Kontakt her: {name}.",
+    "referenceCta": "Kontakt anfragen",
     "period": "Zeitraum",
     "stack": "Systeme"
   },

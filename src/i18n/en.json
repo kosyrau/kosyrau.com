@@ -230,7 +230,8 @@
           "AI features, payments and hosting",
           "Launch support"
         ],
-        "duration": "6–12 weeks"
+        "duration": "6–12 weeks",
+        "note": "Payment in three stages written into the proposal: 40% at the start, 30% when the beta passes its test, 30% after launch and your acceptance within 10 business days. If the beta still fails its test after 30 days of fixes, you can stop: you pay nothing more, and the work done stays in your accounts."
       },
       "growth": {
         "name": "Growth System",
@@ -242,14 +243,15 @@
           "Analytics and conversion tracking",
           "CRM and follow-up automation"
         ],
-        "duration": "3–6 weeks"
+        "duration": "3–6 weeks",
+        "note": "Payment: 50% at the start, 50% after the system passes the acceptance test and you accept it. The test: a test lead goes from an ad click to your CRM with its source, the ads are approved and running, and conversions show in analytics. You pay the ad budget to Google and Meta directly. The number of leads is not promised: it depends on your market and budget."
       }
     },
     "faqTitle": "Questions about working together",
     "faq": [
       {
         "q": "How do I pay?",
-        "a": "The Strategy session and the audit are paid for online through PayPal, where a card works too; an invoice for a bank transfer is available on request. Sprints and larger projects are paid by bank transfer against an invoice, in USD or EUR: for a sprint, half at the start and half after you accept the system."
+        "a": "The Strategy session and the audit are paid for online through PayPal, where a card works too; an invoice for a bank transfer is available on request. Sprints and larger projects are paid by bank transfer against an invoice, in USD or EUR: for a sprint and a Growth System, half at the start and half after you accept the system; for an AI Product Build, 40% at the start, 30% after the beta passes its test and 30% after launch."
       },
       {
         "q": "Can I get my money back?",
@@ -261,7 +263,7 @@
       },
       {
         "q": "Where does my data live?",
-        "a": "In your own accounts. I build the system in accounts opened in your name and on your own API keys. AI models are connected through their API, where your data is not used to train them. The audit prototype is a demo on my side that runs on a sample of your data: you can anonymise it, I delete it within 14 days of the walkthrough call and confirm the deletion in writing. If the data includes personal information, we sign a data processing agreement."
+        "a": "In your own accounts. I build the system in accounts opened in your name and on your own API keys. I use the Claude API and the Gemini API on paid plans, where your data is not used to train the models. The audit prototype is a demo on my side that runs on a sample of your data: you can anonymise it, I delete it within 14 days of the walkthrough call and confirm the deletion in writing. If the data includes personal information, we sign a data processing agreement."
       },
       {
         "q": "Who owns the code and the data?",
@@ -371,6 +373,8 @@
     "nextCase": "Next project",
     "results": "Results",
     "review": "Google review",
+    "reference": "Want to hear it from the client? On request I'll put you in touch: {name}.",
+    "referenceCta": "Ask for an introduction",
     "period": "Period",
     "stack": "Systems"
   },

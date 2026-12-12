@@ -230,7 +230,8 @@
           "Fonctions IA, paiements et hébergement",
           "Accompagnement au lancement"
         ],
-        "duration": "6 à 12 semaines"
+        "duration": "6 à 12 semaines",
+        "note": "Paiement en trois étapes fixées dans la proposition : 40 % au démarrage, 30 % quand la bêta réussit son test, 30 % après le lancement et votre acceptation sous 10 jours ouvrés. Si la bêta échoue encore à son test après 30 jours de corrections, vous pouvez arrêter : vous ne payez plus rien, et le travail réalisé reste dans vos comptes."
       },
       "growth": {
         "name": "Système de croissance",
@@ -242,14 +243,15 @@
           "Statistiques et suivi des conversions",
           "CRM et relances automatisées"
         ],
-        "duration": "3 à 6 semaines"
+        "duration": "3 à 6 semaines",
+        "note": "Paiement : 50 % au démarrage, 50 % une fois que le système a réussi le test d'acceptation et que vous l'avez accepté. Le test : une demande test va du clic sur l'annonce jusqu'à votre CRM avec sa source, les annonces sont approuvées et diffusées, et les conversions apparaissent dans les statistiques. Vous payez le budget publicitaire directement à Google et Meta. Je ne promets pas de nombre de demandes : il dépend de votre marché et de votre budget."
       }
     },
     "faqTitle": "Questions sur la collaboration",
     "faq": [
       {
         "q": "Comment puis-je payer ?",
-        "a": "La Séance stratégique et l'audit se paient en ligne avec PayPal, où la carte est aussi acceptée ; sur demande, j'émets une facture pour un virement bancaire. Les sprints et les projets plus importants se règlent par virement bancaire sur facture, en USD ou en EUR : pour un sprint, la moitié au démarrage et la moitié une fois que vous avez accepté le système."
+        "a": "La Séance stratégique et l'audit se paient en ligne avec PayPal, où la carte est aussi acceptée ; sur demande, j'émets une facture pour un virement bancaire. Les sprints et les projets plus importants se règlent par virement bancaire sur facture, en USD ou en EUR : pour un sprint et un Système de croissance, la moitié au démarrage et la moitié une fois que vous avez accepté le système ; pour un Développement de produit IA, 40 % au démarrage, 30 % quand la bêta réussit son test et 30 % après le lancement."
       },
       {
         "q": "Puis-je être remboursé ?",
@@ -261,7 +263,7 @@
       },
       {
         "q": "Où se trouvent mes données ?",
-        "a": "Dans vos propres comptes. Je construis le système dans des comptes ouverts à votre nom et avec vos propres clés API. Les modèles d'IA sont connectés par leur API, où vos données ne servent pas à les entraîner. Le prototype de l'audit est une démonstration qui tourne de mon côté sur un échantillon de vos données : vous pouvez l'anonymiser, je le supprime dans les 14 jours suivant l'appel de restitution et je confirme la suppression par écrit. Si les données contiennent des informations personnelles, nous signons un accord de traitement des données."
+        "a": "Dans vos propres comptes. Je construis le système dans des comptes ouverts à votre nom et avec vos propres clés API. J'utilise l'API Claude et l'API Gemini avec des offres payantes, où vos données ne servent pas à entraîner les modèles. Le prototype de l'audit est une démonstration qui tourne de mon côté sur un échantillon de vos données : vous pouvez l'anonymiser, je le supprime dans les 14 jours suivant l'appel de restitution et je confirme la suppression par écrit. Si les données contiennent des informations personnelles, nous signons un accord de traitement des données."
       },
       {
         "q": "À qui appartiennent le code et les données ?",
@@ -371,6 +373,8 @@
     "nextCase": "Projet suivant",
     "results": "Résultats",
     "review": "Avis Google",
+    "reference": "Vous voulez l'entendre du client ? Sur demande, je vous mets en contact : {name}.",
+    "referenceCta": "Demander une mise en relation",
     "period": "Période",
     "stack": "Systèmes"
   },

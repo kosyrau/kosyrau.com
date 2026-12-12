@@ -1,7 +1,7 @@
 ---
 title: Conditions d'utilisation
 description: "Les conditions dans lesquelles les services sont vendus sur kosyrau.com : commandes, paiement via PayPal, remboursements et responsabilité."
-updated: "Dernière mise à jour : 9 décembre 2026"
+updated: "Dernière mise à jour : 10 décembre 2026"
 ---
 
 Ces conditions s'appliquent au site web kosyrau.com et aux services qui y sont achetés. Veuillez les lire avant de payer.
@@ -34,7 +34,8 @@ Après le paiement, j'écris à l'adresse e-mail que vous avez indiquée pour co
 - Si ce que vous avez reçu n'est pas ce que promettait la description du service, écrivez-moi dans les 14 jours suivant sa réception. Je corrigerai ce qui ne va pas ou je rembourserai intégralement le paiement.
 - Si vous avez été débité deux fois ou sans votre consentement, je rembourserai intégralement le paiement en trop.
 - Audit Hours-Back : si le rapport ne vous est pas utile, dites-moi ce qui manque dans les 14 jours suivant l'appel de restitution. Je le corrigerai sous 7 jours et, s'il ne vous est toujours pas utile, je rembourserai intégralement le paiement. Cela s'applique si vous avez fait votre part : l'appel de lancement, le relevé de temps, les accès et l'appel de restitution. En cas de remboursement, le prototype est désactivé et les prix fixes du rapport ne sont plus valables. Un seul remboursement de ce type par entreprise.
-- Sprint d'automatisation : une fois le travail commencé, le premier paiement n'est pas remboursé. L'exception : si le système ne réussit pas le test d'acceptation fixé dans l'annexe du contrat et que je ne l'ai pas corrigé dans les 30 jours suivant vos premières remarques écrites, je rembourse ce paiement.
+- Sprint d'automatisation et Système de croissance : une fois le travail commencé, le premier paiement n'est pas remboursé. L'exception : si le système ne réussit pas le test d'acceptation fixé dans l'annexe du contrat et que je ne l'ai pas corrigé dans les 30 jours suivant vos premières remarques écrites, je rembourse ce paiement.
+- Développement de produit IA : les paiements suivent les étapes inscrites dans l'annexe du contrat. Une fois le travail commencé, le paiement d'une étape n'est pas remboursé. Si la bêta ne réussit pas son test d'acceptation et que je ne l'ai pas corrigée dans les 30 jours suivant vos premières remarques écrites, vous pouvez mettre fin au projet sans autre paiement, et le travail réalisé reste dans vos comptes.
 
 Les remboursements sont versés via PayPal sur le moyen de paiement que vous avez utilisé, ou par virement bancaire si vous avez payé ainsi. Je réponds à une demande de remboursement dans un délai de 3 jours ouvrés.
 
