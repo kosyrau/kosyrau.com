@@ -43,7 +43,8 @@ export const knowledgeOf = (hidden: Set<string>) => {
   }),
   `Why clients choose Vitali: ${en.home.why.map((w) => `${w.t}. ${w.d}`).join(' ')}`,
   'Working terms:',
-  ...en.services.faq.map((f) => `- ${f.q} ${f.a}`),
+  // an answer that names a project or plan the owner hid stays out, as with the About story
+  ...en.services.faq.filter((f) => ![...projects.filter((p) => hidden.has(p.slug)).map((p) => p.name), ...plans.filter((p) => hidden.has(p.id)).map((p) => en.plans.items[p.id].name)].some((n) => f.a.includes(n))).map((f) => `- ${f.q} ${f.a}`),
   ...(shown.projects.length ? ['Projects:'] : []),
   ...shown.projects.map((p) => {
     const text = (en.projects as Record<string, { d: string; results?: { v: string; l: string }[] } | undefined>)[p.slug];
