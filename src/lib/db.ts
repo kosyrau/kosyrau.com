@@ -276,7 +276,7 @@ export function createStore(path: string) {
      * A deal that began without a contact (a dialog in the site's chat) gets the name and email its visitor left in the form:
      * it goes to the contact with that email, an existing one included, and the nameless contact it began with is removed.
      */
-    identify(id: number, p: { name: string; email: string; company?: string; message: string; service?: string }) {
+    identify(id: number, p: { name: string; email: string; phone?: string; company?: string; message: string; service?: string }) {
       const was = one<{ client_id: number; status: string }>(`SELECT client_id, status FROM leads WHERE id = ?`, id);
       if (!was) return;
       const at = now();

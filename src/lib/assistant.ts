@@ -57,6 +57,11 @@ export const WIDGETS = [
     shows: 'Two or three buttons under an answer with questions the visitor may want to ask next.',
     when: 'with most answers, two or three short questions the visitor may want to ask next.',
   },
+  {
+    id: 'quiz', tool: 'show_quiz', name: 'Qualifying quiz',
+    shows: 'Six quick questions with answers to tap (business, task, hours, team, budget, start), then a recommendation with a case, then the offer: 5 personal ideas from you within 2 working days (name, email or messenger, website), or a 15-minute call. Its "Sort out my task" button is in the empty chat and in the bar at the foot of every page. The answers fill the deal’s fields: Business type, Main task, Routine hours a week, Team size, Budget, Start, Task in their words, Lead score, Lead temperature, Recommended service, Quiz completed; a request for the ideas adds Website, Ideas due, the tag "ideas" and a task due that day.',
+    when: 'when the visitor does not yet know what they need, asks what can be done for their business or what fits them, or describes a task too vaguely to recommend a service. Six quick questions with answers to tap; the answers come back to you with the service that fits and the case to cite.',
+  },
 ] as const;
 export type WidgetId = (typeof WIDGETS)[number]['id'];
 
@@ -167,7 +172,7 @@ export function fromForm(f: FormData, known: readonly string[]): Settings {
 export const publicSettings = (s: Settings, calLink: string, lang = 'en') => {
   const cal = s.cal || calLink;
   const own = s.texts[lang] ?? {};
-  return { on: s.on, starters: s.on && s.starters, booking: s.on && s.widgets.booking.on && !!cal, cal, ...(own.hello && { hello: own.hello }), ...(own.starters && { questions: own.starters }) };
+  return { on: s.on, starters: s.on && s.starters, quiz: s.on && s.widgets.quiz.on, booking: s.on && s.widgets.booking.on && !!cal, cal, ...(own.hello && { hello: own.hello }), ...(own.starters && { questions: own.starters }) };
 };
 
 /** The consultant's system prompt: the owner's role and rules around the site's knowledge, and a line for each block that is on. */
@@ -235,5 +240,6 @@ export function consultantTools(s: Settings, ids: Shown): Anthropic.Beta.BetaToo
       tool('suggest', 'Offer short follow-up questions as buttons under your answer.', {
         questions: { type: 'array', items: { type: 'string' }, description: "Two or three questions in the visitor's language, each under 60 characters, worded as the visitor would ask them" },
       }),
+    on('quiz') && tool('show_quiz', 'Show the qualifying quiz: six quick questions with answers to tap. The answers come back as the next message.', {}),
   ].filter((t): t is Anthropic.Beta.BetaTool => !!t);
 }

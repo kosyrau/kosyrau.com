@@ -704,7 +704,7 @@
     "expand": "Chat öffnen",
     "resume": "Gespräch fortsetzen",
     "title": "KI-Berater",
-    "hello": "Hallo, ich bin Vitalis KI-Assistent. Fragen Sie mich nach Leistungen, Preisen oder dem Ablauf eines Projekts. Für ein verbindliches Angebot brauchen Sie allerdings Vitali selbst.",
+    "hello": "Hallo, ich bin Vitalis KI-Berater. Wählen Sie einen Einstieg oder stellen Sie einfach Ihre Frage.",
     "placeholder": "Ihre Frage eingeben",
     "send": "Senden",
     "close": "Schließen",
@@ -741,7 +741,226 @@
     "calAgain": "Andere Zeit",
     "calTz": "Zeitzone: {tz}",
     "cardsPrev": "Zurück",
-    "cardsNext": "Weiter"
+    "cardsNext": "Weiter",
+    "quiz": {
+      "intro": "Wobei ich helfen kann",
+      "can": [
+        {
+          "t": "Routine vom Team nehmen",
+          "d": "KI-Agenten beantworten Anfragen, füllen Dokumente aus und erstellen Berichte."
+        },
+        {
+          "t": "Ein KI-Produkt starten",
+          "d": "App, Bot oder MVP, von der Idee bis in die Stores."
+        },
+        {
+          "t": "Mehr Kunden gewinnen",
+          "d": "Anzeigen, Website und Nachfassen als ein System."
+        }
+      ],
+      "start": "Meine Aufgabe klären",
+      "time": "6 Fragen · etwa eine Minute · am Ende 5 Ideen von Vitali",
+      "of": "Frage {n} von {total}",
+      "back": "Zurück",
+      "done": "Empfehlung erhalten",
+      "steps": {
+        "business": {
+          "s": "Unternehmen",
+          "q": "Was für ein Unternehmen führen Sie?",
+          "hint": "Damit ich Sie mit ähnlichen Fällen vergleiche, nicht mit allen.",
+          "options": {
+            "service": {
+              "l": "Dienstleister",
+              "h": "Anrufe, Termine, Teams: Umzüge, Handwerk, Praxen"
+            },
+            "office": {
+              "l": "Büro und Dokumente",
+              "h": "Verträge, Anträge, Zertifikate, Buchhaltung"
+            },
+            "shop": {
+              "l": "Onlineshop",
+              "h": "Bestellungen, Versand, Kundenfragen"
+            },
+            "product": {
+              "l": "Ich baue ein Produkt",
+              "h": "App, SaaS, Bot oder neuer Dienst"
+            },
+            "other": {
+              "l": "Etwas anderes",
+              "h": "Mehr dazu im letzten Schritt"
+            }
+          }
+        },
+        "goal": {
+          "s": "Hauptaufgabe",
+          "q": "Was soll sich zuerst ändern?",
+          "hint": "Wählen Sie, was Sie heute am meisten kostet.",
+          "options": {
+            "leads": {
+              "l": "Anfragen warten auf Antwort",
+              "h": "Verpasste Anrufe, Antworten erst nach Stunden"
+            },
+            "docs": {
+              "l": "Dokumente von Hand",
+              "h": "Verträge, Formulare und Daten werden abgetippt"
+            },
+            "reports": {
+              "l": "Berichte von Hand",
+              "h": "Zahlen jede Woche aus mehreren Systemen gesammelt"
+            },
+            "build": {
+              "l": "App oder MVP starten",
+              "h": "Eine Idee, die zu Nutzern muss"
+            },
+            "growth": {
+              "l": "Mehr Kunden",
+              "h": "Anzeigen, Website und Nachfassen bringen zu wenig"
+            },
+            "unsure": {
+              "l": "Noch unklar",
+              "h": "Herausfinden, wo das Team Zeit verliert"
+            }
+          }
+        },
+        "hours": {
+          "s": "Routinestunden pro Woche",
+          "q": "Wie viele Stunden pro Woche gehen in Routine?",
+          "hint": "Für das ganze Team: Daten kopieren, gleiche Fragen beantworten, Papieren nachlaufen. Eine Schätzung genügt.",
+          "options": {
+            "lt5": {
+              "l": "Unter 5",
+              "h": ""
+            },
+            "5-15": {
+              "l": "5–15",
+              "h": ""
+            },
+            "15-40": {
+              "l": "15–40",
+              "h": ""
+            },
+            "40+": {
+              "l": "40 oder mehr",
+              "h": "Etwa eine Vollzeitstelle"
+            },
+            "unknown": {
+              "l": "Weiß nicht",
+              "h": "Das Audit misst es"
+            }
+          }
+        },
+        "team": {
+          "s": "Personen im Team",
+          "q": "Wie groß ist das Team?",
+          "hint": "Daran sieht man, was eine gesparte Stunde pro Person ausmacht.",
+          "options": {
+            "1": {
+              "l": "Nur ich",
+              "h": ""
+            },
+            "2-5": {
+              "l": "2–5",
+              "h": ""
+            },
+            "6-20": {
+              "l": "6–20",
+              "h": ""
+            },
+            "21-100": {
+              "l": "21–100",
+              "h": ""
+            },
+            "100+": {
+              "l": "Mehr als 100",
+              "h": ""
+            }
+          }
+        },
+        "budget": {
+          "s": "Budget",
+          "q": "Welches Budget passt für einen ersten Schritt?",
+          "hint": "Zur Orientierung: Strategiesitzung $150, Audit $950, Automation Sprint $3.500–8.000.",
+          "options": {
+            "lt1k": {
+              "l": "Unter $1.000",
+              "h": ""
+            },
+            "1-3.5k": {
+              "l": "$1.000–3.500",
+              "h": ""
+            },
+            "3.5-8k": {
+              "l": "$3.500–8.000",
+              "h": ""
+            },
+            "8-25k": {
+              "l": "$8.000–25.000",
+              "h": ""
+            },
+            "25k+": {
+              "l": "Mehr als $25.000",
+              "h": ""
+            },
+            "unknown": {
+              "l": "Noch unklar",
+              "h": "Ich zeige, was jeder Schritt kostet"
+            }
+          }
+        },
+        "start": {
+          "s": "Start",
+          "q": "Wann möchten Sie starten?",
+          "hint": "Unverbindlich: Es ändert nur, was ich zuerst vorschlage.",
+          "options": {
+            "now": {
+              "l": "Diesen Monat",
+              "h": ""
+            },
+            "soon": {
+              "l": "In 1–3 Monaten",
+              "h": ""
+            },
+            "later": {
+              "l": "Später",
+              "h": ""
+            },
+            "exploring": {
+              "l": "Ich schaue mich nur um",
+              "h": ""
+            }
+          }
+        }
+      },
+      "details": {
+        "q": "Möchten Sie etwas ergänzen?",
+        "hint": "Ein, zwei Sätze zur Aufgabe und zu Ihren Systemen (CRM, Tabellen, Telefonie). Optional.",
+        "placeholder": "Zum Beispiel: Anfragen kommen per E-Mail und Telefon, wir übertragen sie in Excel"
+      },
+      "ideas": {
+        "title": "5 persönliche Ideen für Ihre Aufgabe",
+        "lead": "Vitali sieht sich Ihr Unternehmen und Ihre Website selbst an und schickt Ihnen die Ideen. Kostenlos und unverbindlich.",
+        "for": "Passend zu Ihren Antworten",
+        "hours": "{n} Std. Routine pro Woche",
+        "get": [
+          "Fünf konkrete Ideen für Ihre Aufgabe, keine allgemeine Liste",
+          "Jede leicht umzusetzen: was zu tun ist, wo Sie anfangen und was es bringt",
+          "Sie kommen bis {date}, per E-Mail oder über den Messenger, den Sie angeben"
+        ],
+        "name": "Ihr Name",
+        "contact": "E-Mail, Telegram oder WhatsApp",
+        "contactPh": "sie@firma.de oder @username",
+        "site": "Website oder Unternehmensseite",
+        "sitePh": "firma.de",
+        "cta": "5 persönliche Ideen erhalten",
+        "bad": "Bitte geben Sie eine E-Mail, Ihren Telegram-@username oder Ihre WhatsApp-Nummer an.",
+        "or": "oder",
+        "call": "15-minütiges Gespräch buchen",
+        "callNote": "Unverbindlich: Sie lernen sich kennen und gehen die fünf Ideen durch; wenn Sie zusammenarbeiten möchten, nennt Vitali den Preis.",
+        "done": "Anfrage erhalten",
+        "next": "Vitali schickt 5 Ideen an {contact} bis {date}.",
+        "after": "Er sieht sich Ihre Website und Antworten an, schreibt die Ideen und schickt sie. Passt eine, können Sie sie in einem 15-minütigen Gespräch besprechen."
+      }
+    }
   },
   "about": {
     "h1": "Über Vitali Kosyrau",

@@ -2,6 +2,7 @@
 // The site's consultant also gets blocks to show under its answer: cards, a request form, a slider, questions to press.
 import type { Block } from '../lib/chat';
 import { leaks, roi } from '../lib/roi';
+import { dueOf, reachOf } from '../lib/ideas';
 
 /** `ctx` stands for the blocks shown with an answer when the conversation goes back to the model */
 type Msg = { role: 'user' | 'assistant'; content: string; ctx?: string; blocks?: Block[] };
@@ -182,6 +183,163 @@ class AiBox extends HTMLElement {
     };
     let calNo = 0;
 
+    // ── the qualifying quiz (lib/quiz.ts): questions with answers to tap, then the answers go to the consultant ──
+    type QuizData = {
+      of: string; back: string; done: string; time: string;
+      steps: { id: string; s: string; q: string; hint: string; img: string; options: { id: string; l: string; h: string }[] }[];
+      details: { q: string; hint: string; placeholder: string; img: string };
+    };
+    const quizData = (() => {
+      try {
+        return JSON.parse(this.querySelector('[data-quiz-data]')?.textContent || 'null') as QuizData | null;
+      } catch {
+        return null;
+      }
+    })();
+    // the quiz keeps its answers and its step on its block, so a reload or a closed window resumes where the visitor was
+    const quizSheet = (q: QuizData, b: Extract<Block, { type: 'quiz' }>, of: Msg) => {
+      const node = el('div', 'ai-sheet ai-quiz');
+      const chosen: Record<string, string> = (b.chosen ??= {});
+      const total = q.steps.length; // the closing "anything to add?" is not one of the six questions
+      const go = (to: number) => {
+        b.at = Math.max(0, Math.min(total, to));
+        save();
+        paint(true);
+      };
+      const paint = (moved = false) => {
+        const at = b.at ?? 0;
+        const step = q.steps[at];
+        const head = el('div', 'ai-quiz-head');
+        const img = Object.assign(document.createElement('img'), { src: step?.img ?? q.details.img, alt: '', width: 72, height: 72 });
+        const bar = el('span', 'ai-quiz-bar');
+        bar.style.setProperty('--p', String(Math.min(1, (at + 1) / total)));
+        const meta = el('span', 'ai-quiz-of', step ? q.of.replace('{n}', String(at + 1)).replace('{total}', String(total)) : '');
+        const title = el('strong', '', step?.q ?? q.details.q);
+        title.tabIndex = -1;
+        const text = el('div');
+        text.append(meta, bar, title, el('p', 'ai-note', step?.hint ?? q.details.hint));
+        head.append(img, text);
+        const foot = el('div', 'ai-quiz-foot');
+        if (at) {
+          const back = Object.assign(el('button', 'ai-quiz-back', `← ${q.back}`), { type: 'button' });
+          back.addEventListener('click', () => go(at - 1));
+          foot.append(back);
+        } else foot.append(el('p', 'ai-note', q.time)); // opened from the bar the card is skipped: the first question says what comes at the end
+        let body: HTMLElement;
+        if (step) {
+          body = el('div', 'ai-opts');
+          let picked = false;
+          for (const o of step.options) {
+            const btn = Object.assign(el('button'), { type: 'button' });
+            btn.setAttribute('aria-pressed', String(chosen[step.id] === o.id));
+            btn.append(el('b', '', o.l), ...(o.h ? [el('span', '', o.h)] : []));
+            btn.addEventListener('click', () => {
+              if (picked) return; // a second tap during the short confirmation does not skip a question
+              picked = true;
+              chosen[step.id] = o.id;
+              body.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+              // the tapped answer lights up for a moment before the next question: the visitor sees what was taken
+              setTimeout(() => go(at + 1), still() ? 0 : 220);
+            });
+            body.append(btn);
+          }
+        } else {
+          body = el('div', 'ai-quiz-more');
+          const area = Object.assign(document.createElement('textarea'), { rows: 3, maxLength: 400, placeholder: q.details.placeholder, value: chosen.details ?? '' });
+          area.setAttribute('aria-label', q.details.q);
+          area.addEventListener('input', () => ((chosen.details = area.value), save()));
+          // Ctrl/Cmd+Enter sends, as the field is optional the button works with it empty too
+          area.addEventListener('keydown', (e) => e.key === 'Enter' && (e.ctrlKey || e.metaKey) && finish(area.value.trim()));
+          const send = Object.assign(el('button', 'btn btn-s', q.done), { type: 'button' });
+          send.addEventListener('click', () => finish(area.value.trim()));
+          body.append(area);
+          foot.append(send);
+        }
+        node.replaceChildren(head, body, foot);
+        if (moved && !still()) node.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
+        // the keyboard follows the questions: a new question is read from its title
+        if (node.isConnected) title.focus({ preventScroll: true });
+        down();
+      };
+      const finish = (details: string) => {
+        if (busy) return;
+        // the visitor's line lists their answers, one a line; the server gets the option ids and decides the rest
+        const said = [...q.steps.map((s) => `${s.s}: ${s.options.find((o) => o.id === chosen[s.id])!.l}`), ...(details ? [details] : [])].join('\n');
+        of.blocks = of.blocks?.filter((x) => x !== b);
+        node.remove();
+        save();
+        ask(said, { ...Object.fromEntries(q.steps.map((s) => [s.id, chosen[s.id]])), details });
+      };
+      paint();
+      return node;
+    };
+
+    // the quiz's offer under its recommendation: what the visitor gets and for which of their answers, the form and the date;
+    // or a 15-minute call. Sent, the form gives way to what happens next, kept on the block.
+    const ideasSheet = (b: Extract<Block, { type: 'ideas' }>, of: Msg) => {
+      const node = copyOf('ideas');
+      const form = node.querySelector('form')!;
+      const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'long' });
+      // what the ideas are for, in the visitor's words: the business, the task, the hours (a bare "5–15" says nothing, so with its unit)
+      const why = quizData?.steps.flatMap((s) => {
+        const o = b.about[s.id] !== 'unknown' && s.options.find((x) => x.id === b.about[s.id]);
+        return o ? [s.id === 'hours' ? node.dataset.hours!.replace('{n}', o.l) : o.l] : [];
+      }) ?? [];
+      const tags = node.querySelector<HTMLElement>('.ai-ideas-for')!;
+      tags.querySelector('b')!.textContent = why.join(' · ');
+      tags.hidden = why.length < 2;
+      const due = node.querySelector<HTMLElement>('[data-due]')!;
+      due.textContent = due.dataset.due!.replace('{date}', date(dueOf(new Date())));
+      const call = node.querySelector<HTMLElement>('.ai-ideas-call')!;
+      call.hidden = !b.cal;
+      call.querySelector('button')!.addEventListener('click', () => this.dispatchEvent(new Event('book')));
+      const done = (sent: NonNullable<typeof b.sent>) => {
+        const box = el('div', 'ai-ideas-done');
+        box.tabIndex = -1;
+        // the contact as one piece: a phone number does not break across lines
+        const [before, after] = node.dataset.next!.replace('{date}', date(sent.due)).split('{contact}');
+        const next = el('p', '', before);
+        next.append(el('b', '', sent.contact), after ?? '');
+        box.append(el('b', '', node.dataset.done), next, el('p', 'ai-note', node.dataset.after));
+        form.replaceWith(box);
+        node.classList.add('ai-ideas-sent'); // what the ideas are was read: what comes next takes its place
+        return box;
+      };
+      if (b.sent) done(b.sent);
+      const contact = form.elements.namedItem('contact') as HTMLInputElement;
+      contact.addEventListener('input', () => contact.setCustomValidity(''));
+      const status = form.querySelector<HTMLElement>('.status')!;
+      const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // an email, a Telegram @username or a WhatsApp number: the same check as the server's
+        const reach = reachOf(contact.value);
+        if (!reach) return void (contact.setCustomValidity(node.dataset.bad!), contact.reportValidity());
+        button.disabled = true;
+        status.dataset.state = '';
+        status.textContent = button.dataset.sending!;
+        let by = '';
+        try {
+          // "new": the dialog has no deal (the CRM did not save it), the request still says it came from the chat
+          const body = { ...Object.fromEntries(new FormData(form)), kind: 'ideas', lang, chat: deal ?? 'new', first: localStorage.getItem('first') };
+          const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+          if (res.ok) by = ((await res.json()) as { due?: string }).due ?? dueOf(new Date());
+        } catch {}
+        if (!by) {
+          status.dataset.state = 'err';
+          status.textContent = status.dataset.failed!;
+          button.disabled = false;
+          return;
+        }
+        b.sent = { contact: reach.email || reach.phone, due: by };
+        b.note = `[the visitor asked for the 5 ideas: Vitali sends them by ${by}]`;
+        of.ctx = of.blocks?.map((x) => x.note).filter(Boolean).join('\n');
+        done(b.sent).focus({ preventScroll: true }); // the pressed button went with the form
+        save();
+      });
+      return node;
+    };
+
     /** A block of an answer, under its text. `of` is the answer it belongs to: a form that was sent leaves it. */
     const show = (b: Block, of: Msg, at = -1) => {
       let node: HTMLElement;
@@ -293,6 +451,14 @@ class AiBox extends HTMLElement {
         node.addEventListener('change', paint);
         go.addEventListener('click', () => ask(said));
         paint();
+      } else if (b.type === 'quiz') {
+        if (!quizData) return;
+        // one quiz at a time: one the consultant opens again replaces the unfinished one
+        log.querySelectorAll('.ai-quiz').forEach((n) => n.remove());
+        history.forEach((m) => m.blocks && m !== of && (m.blocks = m.blocks.filter((x) => x.type !== 'quiz')));
+        node = quizSheet(quizData, b, of);
+      } else if (b.type === 'ideas') {
+        node = ideasSheet(b, of);
       } else if (b.type === 'booking') {
         // day and time in one view: Cal.com's open slots as a strip of days over a grid of times; a time picked opens
         // Cal.com's own form on that slot (name, email, confirm). Any trouble with the slots: Cal.com's month calendar.
@@ -411,12 +577,16 @@ class AiBox extends HTMLElement {
     // the CRM's settings for the empty chat (Base.astro): the owner's greeting and starter questions (an empty one keeps the translation), or none;
     // now and in every new conversation
     this.addEventListener('settings', (e) => {
-      const c = (e as CustomEvent<{ starters: boolean; hello?: string; questions?: string[] }>).detail;
+      const c = (e as CustomEvent<{ starters: boolean; quiz?: boolean; hello?: string; questions?: string[] }>).detail;
       const greeting = (nodes: Node[]) => nodes.find((n): n is Element => n instanceof Element && n.matches('.ai-bot'));
       const chips = (nodes: Node[]) => nodes.find((n): n is Element => n instanceof Element && n.matches('[data-starters]'));
       for (const nodes of [blank, [...log.childNodes]]) {
         if (c.hello) greeting(nodes)?.replaceChildren(c.hello);
         chips(nodes)?.querySelectorAll('button').forEach((b, i) => c.questions?.[i] && (b.textContent = c.questions[i]));
+      }
+      if (c.quiz === false) {
+        log.querySelector('[data-quiz-intro]')?.remove();
+        blank = blank.filter((n) => !(n instanceof Element && n.matches('[data-quiz-intro]')));
       }
       if (!c.starters) {
         chips([...log.childNodes])?.remove();
@@ -428,12 +598,13 @@ class AiBox extends HTMLElement {
       if (m.content) add(m.role === 'user' ? 'ai-user' : 'ai-bot', m.content);
       m.blocks?.forEach((b) => show(b, m));
     });
-    if (history.length) log.querySelector('[data-starters]')?.remove();
+    if (history.length) log.querySelectorAll('[data-starters], [data-quiz-intro]').forEach((n) => n.remove());
 
     // example chips put a ready prompt into the field (the Lab) or ask it at once (the consultant); a button copies the answer
     this.addEventListener('click', (e) => {
-      const hit = (e.target as Element).closest<HTMLElement>('[data-ask], [data-fill], [data-copy]');
+      const hit = (e.target as Element).closest<HTMLElement>('[data-ask], [data-fill], [data-copy], [data-quiz]');
       if (!hit) return;
+      if (hit.dataset.quiz !== undefined) return startQuiz();
       if (hit.dataset.ask !== undefined) return void ask(hit.textContent!);
       if (hit.dataset.fill !== undefined) {
         field.value = hit.dataset.fill;
@@ -507,6 +678,19 @@ class AiBox extends HTMLElement {
       save();
     });
 
+    // "Sort out my task" in the empty chat: the quiz takes the place of the card, no model call needed
+    const startQuiz = () => {
+      if (busy || !quizData) return;
+      log.querySelectorAll('[data-starters], [data-quiz-intro]').forEach((n) => n.remove());
+      const m: Msg = { role: 'assistant', content: '', blocks: [{ type: 'quiz', note: '[quiz shown]' }] };
+      m.ctx = m.blocks![0].note;
+      history.push(m);
+      show(m.blocks![0], m); // the card alone: no empty answer bubble over it
+      save();
+    };
+    // the quiz from the bar at the foot of the page (Base.astro); one already begun goes on where it stopped
+    this.addEventListener('quiz', () => log.querySelector('.ai-quiz') || startQuiz());
+
     // a question from the bar at the foot of the page (Base.astro); while an answer still comes it waits in the field
     this.addEventListener('ask', (e) => {
       const q = (e as CustomEvent<string>).detail;
@@ -530,7 +714,7 @@ class AiBox extends HTMLElement {
       field.focus();
     });
 
-    const ask = async (text: string) => {
+    const ask = async (text: string, quiz?: Record<string, string>) => {
       const q = text.trim();
       if (!q || busy) return;
       setBusy(true);
@@ -540,7 +724,8 @@ class AiBox extends HTMLElement {
       if (chat) {
         // what was offered with the last answer is no longer on offer: the questions to press, a slider left alone
         const held = log.contains(document.activeElement);
-        log.querySelectorAll('.ai-chips, .ai-slider').forEach((n) => n.remove());
+        // (an unfinished quiz stays: a question asked meanwhile does not throw its answers away)
+        log.querySelectorAll('.ai-chips, .ai-slider, [data-quiz-intro]').forEach((n) => n.remove());
         history.forEach((m) => m.blocks && (m.blocks = m.blocks.filter((b) => b.type !== 'suggest' && b.type !== 'slider')));
         if (held && !log.contains(document.activeElement)) log.focus({ preventScroll: true }); // the pressed button is gone: the keyboard stays in the chat
         mine = add('ai-user', q);
@@ -563,7 +748,7 @@ class AiBox extends HTMLElement {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ mode, lang, chat: deal, page: location.pathname, first: deal ? undefined : localStorage.getItem('first'), messages: history.map((m) => ({ role: m.role, content: [m.content, m.ctx].filter(Boolean).join('\n') })) }),
+          body: JSON.stringify({ mode, lang, chat: deal, page: location.pathname, first: deal ? undefined : localStorage.getItem('first'), quiz, messages: history.map((m) => ({ role: m.role, content: [m.content, m.ctx].filter(Boolean).join('\n') })) }),
           signal: stop.signal,
         });
         if (!res.ok || !res.body) throw new Error(res.status === 429 ? 'limit' : res.status === 503 ? 'offline' : 'failed');
@@ -630,7 +815,7 @@ class AiBox extends HTMLElement {
               again.addEventListener('click', () => {
                 bubble.remove();
                 mine?.remove();
-                ask(q);
+                ask(q, quiz); // a quiz's answers go again with it
               });
               bubble.append(' ', again);
             }

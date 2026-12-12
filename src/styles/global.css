@@ -511,6 +511,8 @@ body:has(#chat .ai-user) .cc-bar-q { display: none; }
 .cc[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .cc::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); }
 :root:not([data-theme='dark']) :is(.cc, .cc-bar-field, .cc-bar-q button) { background: #fff; } /* by day the window, its bar and the bar's questions are white paper; the page keeps its cream around them */
+:root .cc-bar .cc-bar-q button.cc-bar-quiz { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 500; } /* the quiz stands out from the questions */
+.cc-bar-q button[hidden] { display: none; }
 :root:not([data-theme='dark']) .cc > * { --bg: #fff; --surface: color-mix(in srgb, var(--ink) 6%, #fff); --surface-2: color-mix(in srgb, var(--ink) 11%, #fff); --accent-ink: #fff; }
 html:has(.cc[open]) { overflow: hidden; } /* the page under the window stays where it is */
 .cc-head { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); font-weight: 500; }
@@ -812,4 +814,68 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
   @view-transition { navigation: none; }
   .think-dots i { opacity: calc(1 - var(--d) * 0.4); }
   .think-label { color: var(--muted); background: none; }
+}
+/* the consultant's qualifying quiz (lib/quiz.ts): what it can help with in the empty chat, then a question at a time with answers to tap */
+.ai-intro { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: color-mix(in srgb, var(--surface) 35%, var(--bg)); }
+.ai-intro img { grid-column: 2; grid-row: 1 / 3; width: 72px; height: 72px; filter: url(#print); }
+.ai-intro strong { grid-column: 1; font-weight: 500; letter-spacing: -0.01em; }
+.ai-intro ul { grid-column: 1; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.ai-intro li { display: grid; }
+.ai-intro li b { color: var(--text); font-weight: 500; }
+.ai-intro p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.ai-quiz { gap: 12px; }
+.ai-quiz-head { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: start; }
+.ai-quiz-head img { width: 72px; height: 72px; filter: url(#print); }
+.ai-quiz-head > div { display: grid; gap: 4px; }
+.ai-quiz-head strong { font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.01em; line-height: 1.3; }
+.ai-quiz-head strong:focus { outline: none; }
+.ai-quiz-of { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.ai-quiz-bar { height: 2px; margin-bottom: 4px; background: linear-gradient(var(--ink) 0 0) no-repeat 0 0 / calc(var(--p) * 100%) 100%, var(--line-2); transition: background-size 0.3s var(--out); }
+.ai-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.ai-opts button { display: grid; gap: 2px; align-content: start; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); color: var(--text); font: 400 0.9375rem/1.35 var(--font); text-align: left; cursor: pointer; transition: border-color 0.15s, translate 0.15s; }
+.ai-opts button:hover, .ai-opts button[aria-pressed='true'] { border-color: var(--ink); }
+.ai-opts button[aria-pressed='true'] { box-shadow: inset 0 0 0 1px var(--ink); }
+.ai-opts button:active { translate: 0 1px; }
+.ai-opts b { font-weight: 500; }
+.ai-opts span { color: var(--muted); font-size: 0.8125rem; }
+.ai-quiz-more textarea { width: 100%; min-height: 76px; padding: 9px 12px; }
+.ai-quiz-foot { display: flex; align-items: center; gap: 16px; }
+.ai-quiz-foot .btn { margin-left: auto; }
+.ai-quiz-foot:empty { display: none; }
+.ai-quiz-foot > .ai-note { margin: 0; }
+.ai-quiz-back { padding: 4px 0; border: 0; background: none; color: var(--muted); font: 400 0.875rem/1.4 var(--font); cursor: pointer; }
+.ai-quiz-back:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.ai-quiz-of:empty { display: none; }
+.ai-opts button[aria-pressed='true'] b::after { content: ' ✓'; }
+/* the quiz's offer: what the visitor gets and for which answers, the form, then the call as the other way */
+.ai-ideas { gap: 14px; }
+.ai-ideas .ai-quiz-head p { margin: 0; }
+.ai-ideas-for { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+.ai-ideas-for b { color: var(--text); font-weight: 500; }
+.ai-ideas ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+.ai-ideas li { display: grid; grid-template-columns: 1.4em 1fr; }
+.ai-ideas li::before { content: '✓'; color: var(--accent); font-weight: 500; }
+.cc .ai-ideas .ai-lead { gap: 12px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+.ai-ideas .ai-lead label { font-size: 0.8125rem; }
+.ai-ideas-opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.ai-ideas-call { display: grid; justify-items: start; gap: 10px; }
+.ai-ideas-call .ai-note { margin: 0; }
+.ai-ideas-or { display: flex; align-items: center; gap: 12px; justify-self: stretch; color: var(--muted); font-size: 0.8125rem; }
+.ai-ideas-or::before, .ai-ideas-or::after { content: ''; flex: 1; border-top: 1px solid var(--line-2); }
+.ai-ideas-sent :is(.ai-ideas-for, ul, .ai-ideas-or) { display: none; } /* sent: no "or" left, the call is simply the next step */
+.ai-ideas-sent .ai-ideas-call { padding-top: 16px; border-top: 1px solid var(--line-2); }
+.ai-ideas-done { display: grid; gap: 6px; padding: 16px 0 0; border-top: 1px solid var(--line-2); outline: none; }
+.ai-ideas-done > b { font-weight: 500; }
+.ai-ideas-done > b::before { content: '✓ '; color: var(--accent); }
+.ai-ideas-done p { margin: 0; font-size: 0.9375rem; line-height: 1.45; }
+.ai-ideas-done p b { font-weight: 500; white-space: nowrap; }
+@media (max-width: 560px) {
+  .ai-quiz-head { grid-template-columns: 56px 1fr; gap: 12px; }
+  .ai-quiz-head img, .ai-intro img { width: 56px; height: 56px; }
+  /* on a phone the card is the three directions and one button a thumb reaches */
+  .ai-intro li span { display: none; }
+  .ai-intro p .btn { flex: 1 0 100%; justify-content: center; }
+  .ai-intro p .ai-note { flex: 1 0 100%; text-align: center; }
+  .ai-quiz-foot .btn { flex: 1; justify-content: center; }
+  .ai-ideas :is(.ai-lead, .ai-ideas-call) .btn { justify-self: stretch; justify-content: center; }
 }

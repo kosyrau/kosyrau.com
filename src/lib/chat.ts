@@ -22,6 +22,10 @@ export type Block = { note: string } & (
   | ({ type: 'calc'; picked: string[] } & Calc)
   | ({ type: 'leaks' } & Leaks)
   | { type: 'booking'; link: string }
+  | { type: 'quiz'; /** where the visitor is, kept in the browser: the answers so far and the step */ chosen?: Record<string, string>; at?: number }
+  /** the quiz's offer under its recommendation: five personal ideas by a date, or a 15-minute call (`cal`, empty when booking is off);
+   *  `about` = the quiz answers it is for, `sent` = what the visitor left, kept in the browser */
+  | { type: 'ideas'; about: Record<string, string>; cal: string; sent?: { contact: string; due: string } }
 );
 export type Catalog = { cards: Record<'service' | 'plan' | 'project', Record<string, Card>>; sliders: Record<string, Slider>; calc: Calc; leaks: Leaks; /** the Cal.com "user/event", empty when booking is off */ booking: string };
 
@@ -54,6 +58,7 @@ export function toBlock(name: string, input: unknown, cat: Catalog): Block | nul
     return { type: 'calc', ...cat.calc, start, picked, note: `[cost calculator shown${said.length ? `: ${said.join(', ')}` : ''}]` };
   }
   if (name === 'show_booking') return cat.booking ? { type: 'booking', link: cat.booking, note: '[booking calendar shown]' } : null;
+  if (name === 'show_quiz') return { type: 'quiz', note: '[quiz shown]' };
   if (name === 'show_checklist') return { type: 'leaks', ...cat.leaks, note: '[hours checklist shown]' };
   if (name === 'suggest') {
     const items = [...new Set((Array.isArray(i.questions) ? i.questions : []).map((q) => line(q, 90)))].filter(Boolean).slice(0, 3);

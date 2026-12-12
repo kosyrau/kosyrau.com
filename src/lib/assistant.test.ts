@@ -47,10 +47,10 @@ test('the CRM form: unticked boxes switch off, unticked items are hidden, a rese
 });
 
 test('the site follows the settings: tools only for widgets that are on, only the items that are shown', () => {
-  assert.deepEqual(names(), ['show_cards', 'show_form', 'show_booking', 'show_calculator', 'show_checklist', 'ask_number', 'suggest']);
+  assert.deepEqual(names(), ['show_cards', 'show_form', 'show_booking', 'show_calculator', 'show_checklist', 'ask_number', 'suggest', 'show_quiz']);
   const d = clean({});
   const off = (...ids: string[]) => clean({ widgets: Object.fromEntries(ids.map((id) => [id, { on: false }])) });
-  assert.deepEqual(names(off('booking', 'suggest', 'slider')), ['show_cards', 'show_form', 'show_calculator', 'show_checklist']);
+  assert.deepEqual(names(off('booking', 'suggest', 'slider')), ['show_cards', 'show_form', 'show_calculator', 'show_checklist', 'show_quiz']);
   // nothing left to show: the tool goes, rather than an empty list the model could not fill
   assert.ok(!names(d, { ...all, booking: '' }).includes('show_booking'));
   assert.ok(!names(d, { ...all, calc: [] }).includes('show_calculator'));
@@ -71,8 +71,8 @@ test('the site follows the settings: tools only for widgets that are on, only th
   assert.ok(!consultantPrompt(s, 'K', 'S', []).includes('The chat can show more than text'));
 
   // what every page gets: a chat switched off shows nothing; the calendar needs its widget and a Cal.com event
-  assert.deepEqual(publicSettings(d, 'me/30min'), { on: true, starters: true, booking: true, cal: 'me/30min' });
-  assert.deepEqual(publicSettings(clean({ on: false }), 'me/30min'), { on: false, starters: false, booking: false, cal: 'me/30min' });
+  assert.deepEqual(publicSettings(d, 'me/30min'), { on: true, starters: true, quiz: true, booking: true, cal: 'me/30min' });
+  assert.deepEqual(publicSettings(clean({ on: false }), 'me/30min'), { on: false, starters: false, quiz: false, booking: false, cal: 'me/30min' });
   assert.deepEqual(publicSettings(off('booking'), 'me/30min').booking, false);
   assert.deepEqual(publicSettings(d, '').booking, false);
 });
@@ -83,8 +83,8 @@ test('own greeting and starter questions per language, and the Cal.com event cho
   assert.equal(s.cal, 'me/intro');
   assert.deepEqual([clean({ cal: 'javascript:alert(1)' }).cal, clean({ cal: 'me' }).cal, clean({ cal: 'me/30 min' }).cal], ['', '', '']);
   // a page gets its own language's words, and the event that replaces the one in the code
-  assert.deepEqual(publicSettings(s, 'site/30min', 'en'), { on: true, starters: true, booking: true, cal: 'me/intro', hello: 'Hi there', questions: ['A', '', 'B'] });
-  assert.deepEqual(publicSettings(s, 'site/30min', 'de'), { on: true, starters: true, booking: true, cal: 'me/intro' });
+  assert.deepEqual(publicSettings(s, 'site/30min', 'en'), { on: true, starters: true, quiz: true, booking: true, cal: 'me/intro', hello: 'Hi there', questions: ['A', '', 'B'] });
+  assert.deepEqual(publicSettings(s, 'site/30min', 'de'), { on: true, starters: true, quiz: true, booking: true, cal: 'me/intro' });
   assert.equal(publicSettings(clean({}), 'site/30min').cal, 'site/30min');
 
   const f = new FormData();
