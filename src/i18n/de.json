@@ -11,7 +11,8 @@
       "blog": "Blog über KI-Automatisierung, KI-Agenten für kleine Unternehmen, Leitfäden zur Automatisierung, SaaS-Entwicklung, SEO für KI-Suche, Software für kleine Unternehmen",
       "lab": "ROI-Rechner für Automatisierung, Amortisationsrechner für Automatisierung, KI-Agent Demo, KI-Tools Demo",
       "about": "Vitali Kosyrau, KI-Systemarchitekt, Automatisierungsentwickler, SaaS-Gründer, Full-Stack-Entwickler, Unternehmer",
-      "contact": "Kontakt Vitali Kosyrau, Gespräch buchen, Beratung zur KI-Automatisierung, KI-Entwickler beauftragen, Angebot für Automatisierung"
+      "contact": "Kontakt Vitali Kosyrau, Gespräch buchen, Beratung zur KI-Automatisierung, KI-Entwickler beauftragen, Angebot für Automatisierung",
+      "cases": "KI-Automatisierung Anwendungsfälle, KI für KMU nach Branche, KI-Agenten Beispiele, Prozessautomatisierung Beispiele, KI für Praxen, KI für Immobilienmakler, KI für Kanzleien"
     }
   },
   "nav": {
@@ -29,7 +30,8 @@
     "language": "Sprache",
     "theme": "Zwischen Tag und Nacht wechseln",
     "day": "Tag",
-    "night": "Nacht"
+    "night": "Nacht",
+    "cases": "Anwendungsfälle"
   },
   "home": {
     "h1": "Ihr Team wurde nicht zum Abtippen eingestellt.",
@@ -1117,6 +1119,1490 @@
       "ai": "KI-Modelle",
       "automation": "Automatisierungsplattformen",
       "hosting": "Hosting"
+    }
+  },
+  "cases": {
+    "nav": "Anwendungsfälle",
+    "h1": "Was ich für ein Unternehmen wie Ihres bauen würde",
+    "sub": "{n} Situationen, die ich immer wieder sehe, nach Branche: was schiefläuft, welche Lösung heute am besten funktioniert und was ich Schritt für Schritt tue.",
+    "honest": "Das sind typische Szenarien, keine früheren Kunden. Die Zahlen auf diesen Seiten sind veröffentlichte Ergebnisse anderer Unternehmen, jeweils mit Link zur Quelle; meine eigenen gemessenen Ergebnisse finden Sie unter Projekte. Ihre eigenen Stunden und Zahlen werden im Audit ermittelt.",
+    "homeTitle": "Finden Sie Ihr Unternehmen",
+    "homeSub": "{n} Anwendungsfälle nach Branche. Jeder nennt das Problem, die Lösung, die am besten funktioniert, und meine Schritte, mit dem Preis für den Start.",
+    "homeAll": "Alle Anwendungsfälle, mit Filtern",
+    "filterSector": "Branche",
+    "filterProblem": "Problem",
+    "filterStart": "Beginnt mit",
+    "all": "Alle",
+    "found": "{n} von {total}",
+    "empty": "Zu diesen Filtern passt nichts.",
+    "reset": "Alle zeigen",
+    "pain": "Was heute passiert",
+    "cost": "Was es kostet",
+    "fix": "Die Lösung, die am besten funktioniert",
+    "parts": "Was gebaut wird",
+    "systems": "Typische Systeme",
+    "systemsNote": "Andere Systeme? Wenn ein System eine API hat, kann ich es anbinden.",
+    "proof": "Was andere bereits erreicht haben",
+    "proofSub": "Veröffentlichte Ergebnisse anderer Unternehmen und aus der Forschung, jeweils mit Link zur Quelle. Es sind nicht meine Ergebnisse und kein Versprechen: Die Wirkung hängt von Ihrem Volumen und Ihrem Ablauf ab. Fallstudien, die der Anbieter des Werkzeugs selbst veröffentlicht hat, sind gekennzeichnet.",
+    "proofLand": "Sechs der veröffentlichten Ergebnisse, die auf den Branchenseiten stehen, aus Studien und aus eigenen Berichten der Unternehmen, jedes mit Link zur Quelle. Es sind nicht meine Ergebnisse und kein Versprechen. Jede Branchenseite hat ihre eigenen.",
+    "same": "Was ich genauso mache",
+    "kinds": {
+      "company": "Angaben des Unternehmens",
+      "study": "Studie",
+      "vendor": "Fallstudie des Anbieters"
+    },
+    "steps": "Was ich tue, Schritt für Schritt",
+    "stepsSub": "Die gleichen sechs Schritte wie in jedem Projekt, angewandt auf dieses Geschäft.",
+    "measure": "Was wir messen",
+    "measureSub": "Vor dem Start vereinbart und in den Abnahmetest geschrieben.",
+    "guard": "Schutzmechanismen",
+    "needs": "Was ich von Ihnen brauche",
+    "start": "Wo man anfängt",
+    "startSub": "Das ist der übliche Einstieg. Wenn Sie nicht sicher sind, welche Aufgabe zuerst automatisiert werden soll, findet das Audit sie, und sein Preis wird auf den Sprint angerechnet.",
+    "term": "Dauer",
+    "related": "Meine Arbeit, die dem am nächsten kommt",
+    "notSure": "Unsicher, wo Sie anfangen sollen?",
+    "other": "Weitere Anwendungsfälle",
+    "notListed": "Ihre Branche ist nicht dabei?",
+    "notListedSub": "Die Methode ist überall gleich, wo sich Arbeit wiederholt: die Stunden finden, das System bauen, messen. Erzählen Sie mir, was Ihr Team Zeit kostet.",
+    "starts": {
+      "ready": "Fertiger Sprint",
+      "automation": "Individueller Sprint",
+      "product": "Produktentwicklung"
+    },
+    "sectors": {
+      "local": "Lokale Dienstleister",
+      "trade": "Handel",
+      "professional": "Freie Berufe und Beratung",
+      "operations": "Logistik und Bau",
+      "startups": "Startups",
+      "finance": "Finanzen und Versicherung",
+      "education": "Bildung"
+    },
+    "problems": {
+      "leads": "Anfragen und Vertrieb",
+      "bookings": "Termine",
+      "support": "Kundenservice",
+      "quotes": "Angebote und Kalkulationen",
+      "documents": "Dokumente",
+      "data": "Dateneingabe",
+      "reports": "Berichte",
+      "product": "Ein neues Produkt",
+      "hiring": "Personalsuche"
+    },
+    "items": {
+      "home-services": {
+        "name": "Handwerk und Hausdienste",
+        "h1": "Jeder Anruf angenommen, auch wenn das Team auf der Baustelle ist.",
+        "sub": "Für Umzugs-, Reinigungs-, Heizungs-, Sanitär- und Reparaturbetriebe, die von eingehenden Anrufen leben. Ein Sprachagent nimmt ab, klärt den Auftrag, bucht den Besichtigungstermin und trägt alles ins CRM ein.",
+        "pain": [
+          "Anrufe kommen, während das Team vor Ort oder schon im Feierabend ist, und viele landen auf der Mailbox.",
+          "Wer niemanden erreicht, ruft den nächsten Betrieb auf der Liste an.",
+          "Was am Telefon gesagt wurde, steckt in jemandes Kopf; das CRM wird spät oder gar nicht gepflegt.",
+          "Niemand weiß, wie viele Anfragen letzten Monat verloren gingen."
+        ],
+        "cost": "Tempo entscheidet, wer den Auftrag bekommt. In der Studie der Harvard Business Review zu Online-Anfragen qualifizierten Unternehmen, die innerhalb einer Stunde antworteten, die Anfrage fast siebenmal häufiger als solche, die länger warteten. Ein verpasster Anruf ist meist ein Kunde für die Konkurrenz.",
+        "fix": "Ein Sprachagent auf Ihrer Nummer antwortet in Sekunden, stellt die Fragen Ihres besten Disponenten, bucht den Besichtigungstermin in den Kalender und gibt ungewöhnliche oder schwierige Anrufe sofort an einen Menschen weiter. Alles, was er hört, landet als Deal mit Zusammenfassung im CRM, und das Team startet mit Fakten statt mit einem Rückruf.",
+        "parts": [
+          "Ein Sprachagent auf Ihrer Nummer, mit Ihrem Gesprächsleitfaden",
+          "Fragen und Preisregeln von Ihrem Disponenten übernommen",
+          "Deals, Kontakte und Gesprächszusammenfassungen im CRM",
+          "Termin im Kalender, SMS-Bestätigung, Übergabe an einen Menschen"
+        ],
+        "steps": [
+          {
+            "t": "Ihre Anrufe anhören",
+            "d": "Ich höre 20–30 aufgezeichnete Anrufe und Ihren besten Disponenten an und schreibe den Leitfaden, die Fragen und die Momente, in denen ein Mensch übernehmen muss."
+          },
+          {
+            "t": "Das CRM ordnen",
+            "d": "Wir legen fest, welche Felder der Agent füllt, in welche Phase ein neuer Deal kommt und wer die Aufgabe bekommt."
+          },
+          {
+            "t": "Den Agenten bauen",
+            "d": "Die Stimme, der Leitfaden und was er sagen darf: Leistungen, Gebiete und die Preise, die er nennen darf. Dann die Telefonie."
+          },
+          {
+            "t": "Die Systeme verbinden",
+            "d": "Deals und Zusammenfassungen ins CRM, Termine in den Kalender, eine Bestätigung an den Kunden."
+          },
+          {
+            "t": "Mit echten Anrufen testen",
+            "d": "Erst Testanrufe, dann ein Teil der echten Anrufe. Ich passe die Antworten an das an, was Anrufer wirklich sagen."
+          },
+          {
+            "t": "Übergeben und beobachten",
+            "d": "Sie bekommen die Anleitung, das Video und Alarme bei Störungen. 30 Tage lang behebe ich alles, was auftaucht."
+          }
+        ],
+        "measure": [
+          "Anteil angenommener Anrufe",
+          "Zeit bis zur ersten Antwort",
+          "Besichtigungen aus Anrufen",
+          "An Menschen übergebene Anrufe und warum"
+        ],
+        "guard": [
+          "Der Agent sagt auf Nachfrage, dass er ein KI-Assistent ist, und verbindet auf Wunsch mit einem Menschen.",
+          "Er nennt nur die Preise und Termine, die Sie freigegeben haben.",
+          "Aufnahmen und Daten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Zugang zur Telefonie und zum CRM",
+          "20–30 aufgezeichnete Anrufe oder eine Stunde mit Ihrem Disponenten",
+          "Ihre Preisregeln und Einsatzgebiete"
+        ],
+        "proof": [
+          {
+            "v": "+80%",
+            "l": "Buchungen bei einem Heizungs- und Sanitärbetrieb in Texas nach dem Wechsel vom Anrufbeantworter zu einem KI-Sprachagenten: über 90 Termine im Monat aus 200–300 Anrufen",
+            "src": "Shafer Services · Hatch"
+          },
+          {
+            "v": "26%",
+            "l": "der Anrufe, die sonst unbeantwortet geblieben wären, wurden im ersten Monat mit KI-Annahme zu Aufträgen; vorher gingen 16% aller Anrufe verloren",
+            "src": "Einstein Pros · Workiz"
+          },
+          {
+            "v": "600+",
+            "l": "Aufträge und über 1 Million Dollar Umsatz aus Anrufen, die ein KI-Agent bei einem Sanitär- und Heizungsbetrieb in Denver annahm; abgebrochene Anrufe sanken von rund 30% auf 5–10%",
+            "src": "Brothers Plumbing · ServiceTitan, 2026"
+          }
+        ],
+        "same": "Der Kern ist derselbe: Kein Anruf wartet auf eine freie Hand. Der Agent nimmt in Sekunden ab, Tag und Nacht, und bucht den Vor-Ort-Termin. Zusätzlich landet jeder Anruf mit Zusammenfassung im CRM, und alles Ungewöhnliche geht sofort an einen Menschen."
+      },
+      "clinics": {
+        "name": "Praxen und Zahnarztpraxen",
+        "h1": "Weniger leere Stühle, weniger Zeit am Telefon.",
+        "sub": "Für Praxen, Zahnarztpraxen und Kosmetikstudios, deren Empfang den ganzen Tag Termine vergibt, bestätigt und verschiebt. Patienten buchen per Messenger, Erinnerungen gehen von selbst raus, ein frei gewordener Termin geht an die Warteliste.",
+        "pain": [
+          "Der Empfang beantwortet den ganzen Tag dieselben Fragen zu Preisen, Zeiten und Vorbereitung.",
+          "Patienten vergessen Termine, und ein kurzfristig abgesagter Termin bleibt leer.",
+          "Buchen geht nur telefonisch und nur zu Öffnungszeiten.",
+          "Einen Termin zu verschieben kostet mehrere Anrufe und Nachrichten."
+        ],
+        "cost": "Jeder nicht wahrgenommene Termin ist eine bezahlte Stunde ohne Behandlung, und jede Stunde am Telefon fehlt dem Patienten, der vor dem Empfang steht. Wie viele Termine Sie verlieren, wird im Audit anhand Ihres eigenen Kalenders ermittelt.",
+        "fix": "Ein Buchungsassistent in den Kanälen, die Patienten schon nutzen (WhatsApp, Telegram, Website-Chat), arbeitet direkt mit Ihrem Kalender: Er zeigt echte freie Zeiten, bucht, erinnert einen Tag und zwei Stunden vorher, verschiebt einen Termin mit einer Nachricht und bietet einen frei gewordenen Termin der Warteliste an. Medizinische Fragen beantwortet er nie: Die gehen ans Personal.",
+        "parts": [
+          "Ein Buchungsassistent in WhatsApp, Telegram und im Website-Chat",
+          "Erinnerungen mit Bestätigen und Verschieben per Fingertipp",
+          "Eine Warteliste, die abgesagte Termine füllt",
+          "Antworten zu Preisen, Adressen und Vorbereitung aus von Ihnen freigegebenen Texten"
+        ],
+        "steps": [
+          {
+            "t": "Anliegen erfassen",
+            "d": "Ein Tag am Empfang oder eine Woche Nachrichten: Buchung, Verschiebung, Preise, Vorbereitung, alles andere."
+          },
+          {
+            "t": "Den Kalender anbinden",
+            "d": "Ihre Praxissoftware oder Ihr Kalender, damit der Assistent echte freie Zeiten sieht und Buchungen zurückschreibt."
+          },
+          {
+            "t": "Festlegen, was er sagen darf",
+            "d": "Preise, Leistungen, Adressen und Vorbereitungsregeln, von Ihnen freigegeben. Alles Medizinische ist als Übergabe markiert."
+          },
+          {
+            "t": "Erinnerungen und Warteliste",
+            "d": "Wann Erinnerungen rausgehen, wie verschoben wird und wer einen freien Termin zuerst bekommt."
+          },
+          {
+            "t": "Pilot mit einem Arzt",
+            "d": "Eine Woche mit dem Kalender einer Fachkraft, im Vergleich mit den anderen."
+          },
+          {
+            "t": "Ausrollen und übergeben",
+            "d": "Die übrigen Kalender, eine Schulung fürs Team, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Ausfallquote",
+          "Buchungen außerhalb der Öffnungszeiten",
+          "Anrufe am Empfang pro Tag",
+          "Wieder belegte abgesagte Termine"
+        ],
+        "guard": [
+          "Keine Diagnosen und keine medizinischen Ratschläge: Solche Fragen gehen ans Personal.",
+          "Patientendaten bleiben in Ihren Systemen; der Assistent sieht nur, was die Buchung braucht.",
+          "Vor jedem Zugriff auf Patientendaten wird ein Auftragsverarbeitungsvertrag geschlossen."
+        ],
+        "needs": [
+          "Zugang zur Buchungssoftware oder zum Kalender",
+          "Ihre Preise, Leistungen und Vorbereitungstexte",
+          "Eine Person am Empfang für Rückfragen"
+        ],
+        "proof": [
+          {
+            "v": "21% → 15%",
+            "l": "nicht wahrgenommene Termine mit Erinnerungen per SMS oder App, zusammengefasst aus 16 randomisierten Studien",
+            "src": "BMJ Open, 2016"
+          },
+          {
+            "v": "11,1% → 8,4%",
+            "l": "versäumte Klinik-Termine, wenn die SMS-Erinnerung nannte, was ein versäumter Termin den NHS kostet; Studie mit rund 10.000 Patienten",
+            "src": "PLoS ONE, 2015"
+          },
+          {
+            "v": "−23%",
+            "l": "nicht wahrgenommene Termine nach automatischen Erinnerungen, in 64 Zahnarztpraxen mit 1,6 Millionen Terminen",
+            "src": "Sesame Communications · Dental Tribune, 2013"
+          }
+        ],
+        "same": "Beide Befunde fließen in die Einrichtung ein: zwei Erinnerungen statt einer, weil im Review mehrere besser wirkten als eine, und ein Text, der an Ihren eigenen Patienten getestet wird, weil in der NHS-Studie ein einziger Satz das Ergebnis veränderte. Ein frei gewordener Termin geht sofort an die Warteliste."
+      },
+      "hospitality": {
+        "name": "Hotels und Restaurants",
+        "h1": "Gäste bekommen um 3 Uhr nachts eine Antwort. Ihr Team schläft.",
+        "sub": "Für Hotels, Pensionen und Restaurants, die dieselben Fragen in fünf Kanälen und mehreren Sprachen beantworten. Ein Assistent antwortet in der Sprache des Gastes, nimmt Wünsche und Reservierungen auf und entwirft die Antworten auf Bewertungen.",
+        "pain": [
+          "Fragen zu Check-in, Parken, Speisekarte und Buchungen kommen per E-Mail, WhatsApp, Instagram und über Buchungsportale.",
+          "Gäste schreiben in verschiedenen Sprachen, oft nachts.",
+          "Bewertungen bleiben wochenlang unbeantwortet, oder jede Antwort klingt gleich.",
+          "Wünsche wie ein später Check-out oder ein Tisch für acht gehen zwischen den Schichten verloren."
+        ],
+        "cost": "Langsame Antworten treiben Direktbuchungen zu Portalen mit Provision, und unbeantwortete Bewertungen kosten das Vertrauen des nächsten Gastes. Das Audit zählt Ihre Nachrichten pro Kanal und wie lange jede wartet.",
+        "fix": "Ein Posteingang für alle Kanäle, mit einem Assistenten, der Routinefragen in der Sprache des Gastes aus Ihren freigegebenen Texten beantwortet, Reservierungen in Ihr Buchungssystem einträgt, Wünsche zu Aufgaben der richtigen Schicht macht und für jede Bewertung eine Antwort entwirft, die eine Führungskraft mit einem Tipp freigibt.",
+        "parts": [
+          "Ein Posteingang für E-Mail, WhatsApp, Instagram und den Website-Chat",
+          "Antworten in der Sprache des Gastes aus freigegebenen Texten",
+          "Reservierungen und Wünsche im Buchungssystem und in den Aufgaben der Schicht",
+          "Antwortentwürfe auf Bewertungen, von einer Führungskraft freigegeben"
+        ],
+        "steps": [
+          {
+            "t": "Die Fragen sammeln",
+            "d": "Ein Monat Nachrichten, nach Themen gruppiert, um zu sehen, welche die meiste Zeit kosten."
+          },
+          {
+            "t": "Das Wissen schreiben",
+            "d": "Hausregeln, Speisekarte, Preise, Anfahrt und Bedingungen, in Ihren Worten und von Ihnen freigegeben."
+          },
+          {
+            "t": "Die Kanäle verbinden",
+            "d": "E-Mail, WhatsApp, Instagram und Website-Chat in einen Posteingang, das Buchungssystem für die Verfügbarkeit."
+          },
+          {
+            "t": "Übergaben festlegen",
+            "d": "Beschwerden, Erstattungen, Stammgäste und alles Unklare gehen mit einer Zusammenfassung an einen Menschen."
+          },
+          {
+            "t": "Bewertungen",
+            "d": "Ein Entwurf für jede neue Bewertung bei Google und auf den Portalen, in Ihrem Ton; eine Führungskraft gibt ihn vor der Veröffentlichung frei."
+          },
+          {
+            "t": "Pilot und Übergabe",
+            "d": "Zwei Wochen mit echten Nachrichten und täglicher Kontrolle, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit bis zur ersten Antwort",
+          "Anteil ohne Personal beantwortet",
+          "Direktbuchungen aus Nachrichten",
+          "Beantwortete Bewertungen"
+        ],
+        "guard": [
+          "Der Assistent verspricht nie Erstattungen oder Rabatte: Das entscheidet eine Führungskraft.",
+          "Jede Antwort auf eine Bewertung wird vor der Veröffentlichung von einem Menschen freigegeben.",
+          "Gästedaten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Zugang zu den Kanälen und zum Buchungssystem",
+          "Ein Monat bisheriger Nachrichten",
+          "Ihre Hausregeln und Bedingungen"
+        ],
+        "proof": [
+          {
+            "v": "89%",
+            "l": "von 21.526 Gästegesprächen im Jahr 2024 löste ein KI-Assistent ohne Personal, in 12 Hotels an der katalanischen Küste",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "733.000 €",
+            "l": "an Direktbuchungen über denselben Assistenten im Jahr 2024: 1.427 Buchungen, 16% der Direktbuchungen der Website",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "+54%",
+            "l": "Zusatzumsatz im Schnitt in den ersten sechs Monaten bei Hotels, die KI-Messaging einführten, laut einer Auswertung von über 10 Millionen Gästegesprächen",
+            "src": "Canary Technologies · Hospitality Net, 2026"
+          },
+          {
+            "v": "3,5–3,9×",
+            "l": "mehr Reservierungsanrufe nahm ein KI-Sprachagent an als das Personal, in zwei Hotels einer Kette; der Telefonumsatz drehte in zwei Monaten von 32–41% unter Vorjahr auf 3–6% darüber",
+            "src": "Dextr AI · Hospitality Net, 2026"
+          }
+        ],
+        "same": "Dieselben zwei Aufgaben: Routinefragen in der Sprache des Gastes zu jeder Uhrzeit beantworten und zur Direktbuchung führen statt zu einer Plattform mit Provision. Erstattungen, Beschwerden und Antworten auf Bewertungen bleiben bei einem Manager."
+      },
+      "auto": {
+        "name": "Autohäuser und Werkstätten",
+        "h1": "Jeder Anruf beim Service angenommen, jeder Termin gebucht.",
+        "sub": "Für Autohäuser, Werkstätten und Reifenzentren, bei denen das Telefon den ganzen Tag klingelt, während die Serviceberater bei Kunden sind. Ein Sprach- und Chat-Assistent beantwortet jeden Anruf und jede Nachricht, bucht den Werkstatttermin, bestätigt und erinnert und gibt Kaufinteressenten und schwierige Fälle an einen Menschen weiter.",
+        "pain": [
+          "Anrufe beim Service bleiben unbeantwortet, während die Berater bei Kunden sind.",
+          "Wer nicht durchkommt, bucht bei der nächsten Werkstatt.",
+          "Kaufanfragen von der Website warten bis zum nächsten Tag auf einen Rückruf.",
+          "Nicht wahrgenommene Termine lassen Hebebühnen und Mechaniker leer stehen."
+        ],
+        "cost": "Ein unbeantworteter Anruf beim Service ist meist ein Werkstattauftrag für jemand anderen, und eine leere Hebebühne sind verlorene Stunden. Das Audit zählt Anrufe, verpasste Anrufe und Ausfälle aus Ihrer eigenen Telefonanlage und Terminplanung.",
+        "fix": "Ein Sprachassistent auf Ihrer Servicenummer und ein Chat auf der Website und in Messengern antworten sofort, finden einen freien Termin im Werkstattplan, buchen ihn, bestätigen und erinnern am Vortag. Erinnerungen an Wartung und Rückrufaktionen gehen von allein raus. Kaufanfragen bekommen in Minuten eine Antwort und gehen mit Zusammenfassung an einen Verkäufer. Alles Ungewöhnliche wird an einen Menschen übergeben, und die Übergabe wird geprüft, damit kein Anrufer verloren geht.",
+        "parts": [
+          "Jeder Anruf und jede Nachricht beantwortet, Tag und Nacht",
+          "Werkstatttermine im Werkstattplan gebucht",
+          "Bestätigungen und Erinnerungen, auch an Wartung und Rückrufe",
+          "Kaufanfragen mit Zusammenfassung an einen Verkäufer"
+        ],
+        "steps": [
+          {
+            "t": "Anrufe zählen",
+            "d": "Ein Monat Anrufprotokoll: wie viele, wann, wie viele unbeantwortet und warum Kunden anrufen."
+          },
+          {
+            "t": "Skripte schreiben",
+            "d": "Terminbuchung, die von Ihnen freigegebenen Preise, Öffnungszeiten und was an einen Menschen geht."
+          },
+          {
+            "t": "Terminplan anbinden",
+            "d": "Das Terminsystem der Werkstatt oder den Kalender und das CRM."
+          },
+          {
+            "t": "Assistenten bauen",
+            "d": "Sprache auf Ihrer Nummer, Chat auf der Website und in Messengern, mit getesteten Übergaben."
+          },
+          {
+            "t": "Pilot außerhalb der Öffnungszeiten",
+            "d": "Zuerst Abende und Wochenenden, dann der Überlauf tagsüber."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Die Skripte, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Anteil angenommener Anrufe",
+          "Termine ohne Personal gebucht",
+          "Nicht wahrgenommene Termine",
+          "Übergaben, die einen Menschen erreichten"
+        ],
+        "guard": [
+          "Der Assistent sagt, dass er eine KI ist, und verbindet auf Wunsch mit einem Menschen.",
+          "Er nennt nur die Preise, die Sie freigegeben haben.",
+          "Aufnahmen und Kundendaten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Zugang zur Telefonanlage, zum Werkstattplan und zum CRM",
+          "Ihre Preise und Buchungsregeln",
+          "Ein Monat Anrufprotokolle oder Aufnahmen"
+        ],
+        "proof": [
+          {
+            "v": "91%",
+            "l": "der Serviceanrufe erledigte die KI ohne Menschen bei Händlern, die sie einsetzen, in einer Testanruf-Studie bei 2.105 Autohäusern; wenn die KI an einen Menschen übergab, scheiterte die Übergabe in 56% der Fälle",
+            "src": "Pied Piper, 2025"
+          },
+          {
+            "v": "70%",
+            "l": "der Anrufe endeten beim KI-Assistenten mit einem Termin, gegenüber 63% beim eigenen Team des Autohauses; 22% der Werkstatttermine buchte er ohne Personal",
+            "src": "Juneks CDJR · Numa, 2026"
+          }
+        ],
+        "same": "Dieselbe Lehre von beiden Seiten: Die KI antwortet und bucht gut, die Schwachstelle ist die Übergabe an einen Menschen. Deshalb wird die Übergabe im Pilot getestet, und wenn niemand abnimmt, bekommt der Anrufer einen gebuchten Rückruf statt eines verlorenen Anrufs."
+      },
+      "online-stores": {
+        "name": "Onlineshops",
+        "h1": "„Wo ist meine Bestellung?“ beantwortet, bevor jemand den Posteingang öffnet.",
+        "sub": "Für Shopify- und WooCommerce-Shops, deren Support vor allem aus Bestellstatus, Retouren und Größen besteht. Ein Agent antwortet mit echten Bestelldaten, startet Retouren nach Ihren Regeln und gibt den Rest mit Kontext an einen Menschen.",
+        "pain": [
+          "Die meisten Tickets sind gleich: Wo ist meine Bestellung, wie sende ich zurück, welche Größe.",
+          "Für eine Antwort müssen Shop-Backend, Website des Versanddienstleisters und Postfach gleichzeitig offen sein.",
+          "Der Support wird im Sale langsamer, genau dann, wenn es am meisten zählt.",
+          "Produkttexte und Antworten werden von Hand geschrieben."
+        ],
+        "cost": "Jedes Routineticket kostet Minuten, und jede langsame Antwort riskiert eine Rückbuchung oder eine schlechte Bewertung. Das Audit zählt Ihre Tickets nach Art und die Zeit für jedes.",
+        "fix": "Ein Agent, der mit Shop und Versanddienstleistern verbunden ist, kein allgemeiner Chatbot: Er sucht die Bestellung, antwortet mit echtem Status und Sendungsverfolgung, startet eine Retoure oder einen Umtausch im Rahmen Ihrer Regeln und entwirft Antworten auf alles andere, sodass ein Mensch nur prüft und sendet. Außerdem schreibt er Produkttexte aus Ihren Daten, zur Prüfung.",
+        "parts": [
+          "Ein Support-Agent im Website-Chat und per E-Mail, der Bestellungen und Sendungen liest",
+          "Retouren und Umtausch nach Ihren Regeln gestartet",
+          "Entwürfe für die übrigen Tickets, mit der Bestellung daneben",
+          "Produkttexte aus Ihren Daten, zur Prüfung"
+        ],
+        "steps": [
+          {
+            "t": "Die Tickets sortieren",
+            "d": "Zwei bis drei Monate Tickets, nach Art und Zeitaufwand sortiert."
+          },
+          {
+            "t": "Den Shop anbinden",
+            "d": "Lesezugriff auf Bestellungen, Kunden und Sendungsverfolgung in Shopify oder WooCommerce und bei Ihren Versanddienstleistern."
+          },
+          {
+            "t": "Die Regeln schreiben",
+            "d": "Retouren, Umtausch, Lieferzeiten und Ausnahmen als Regeln, denen der Agent folgt. Sie geben sie frei."
+          },
+          {
+            "t": "Den Agenten bauen",
+            "d": "Antworten im Chat und per E-Mail, Aktionen innerhalb der Regeln, Entwürfe für den Rest."
+          },
+          {
+            "t": "Eine Woche im Schatten",
+            "d": "Der Agent entwirft, ein Mensch sendet. Wir vergleichen seine Entwürfe mit dem, was Menschen geschrieben haben."
+          },
+          {
+            "t": "Live gehen und übergeben",
+            "d": "Routineantworten gehen von selbst raus. Anleitung, Video, Alarme und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Ohne Menschen geschlossene Tickets",
+          "Zeit bis zur ersten Antwort",
+          "Bearbeitungszeit einer Retoure",
+          "Bewertung der Antworten durch Kunden"
+        ],
+        "guard": [
+          "Erstattungen über Ihrem Limit und verärgerte Kunden gehen an einen Menschen.",
+          "Der Agent liest Bestellungen und ändert nichts über die freigegebenen Regeln hinaus.",
+          "Kundendaten bleiben in Ihrem Shop und Helpdesk."
+        ],
+        "needs": [
+          "Zugang zum Shop-Backend und zum Support-Postfach",
+          "Zwei bis drei Monate Tickets",
+          "Ihre Retouren- und Versandregeln"
+        ],
+        "proof": [
+          {
+            "v": "2/3",
+            "l": "der Kundenservice-Chats übernahm ein KI-Assistent im ersten Monat: 2,3 Millionen Gespräche in über 35 Sprachen",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "11 → 2 Min.",
+            "l": "bis zur Lösung einer Kundenanfrage, mit 25% weniger Wiederholungsanfragen",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "+14%",
+            "l": "gelöste Anfragen pro Stunde bei 5.179 Support-Mitarbeitern mit KI-Assistent; +34% bei neueren Mitarbeitern",
+            "src": "NBER, 2023"
+          },
+          {
+            "v": "97%",
+            "l": "der Gespräche löste der eigene KI-Agent eines Softwareunternehmens ohne menschlichen Mitarbeiter; Kundenzufriedenheit +28%",
+            "src": "Zoom · CX Today, 2025"
+          }
+        ],
+        "same": "Dasselbe wie bei Klarna, in Ihrer Größe: Der Agent beantwortet Bestellstatus, Lieferung und Retouren aus den Daten des Shops. Und wie in der NBER-Studie schreibt die KI für alles andere Entwürfe für Ihr Team, sodass Menschen sich um Erstattungen, Beschwerden und schwierige Fälle kümmern."
+      },
+      "wholesale": {
+        "name": "Großhandel und Produktion",
+        "h1": "Bestellungen aus E-Mails und PDFs im System, ohne Abtippen.",
+        "sub": "Für Händler und Hersteller, die Bestellungen und Preisanfragen als E-Mails, PDFs und Tabellen erhalten. KI liest sie, ordnet jede Position Ihrem Katalog zu und legt einen Bestellentwurf an, den ein Sachbearbeiter bestätigt.",
+        "pain": [
+          "Bestellungen kommen in jedem Format: E-Mail-Text, PDF, Excel, Foto eines ausgedruckten Formulars.",
+          "Ein Sachbearbeiter tippt jede Position ins ERP oder die Buchhaltung ab.",
+          "Kunden verwenden eigene Produktnamen und Nummern.",
+          "Tippfehler kommen später als falsche Lieferungen zurück."
+        ],
+        "cost": "Abtippen kostet Stunden einer qualifizierten Kraft, und jeder Fehler ist eine zweite Lieferung oder eine Gutschrift. Das Audit zählt, wie viele Bestellungen eingehen und wie lange die Erfassung jeder dauert.",
+        "fix": "Dokumenten-KI mit Prüfschritt: Jede eingehende Bestellung wird gelesen, jede Position Ihrem Katalog zugeordnet (mit den eigenen Nummern jedes Kunden, die das System aus Ihren Bestätigungen lernt), Preise und Bestand werden geprüft, und ein Bestellentwurf erscheint in Ihrem System. Der Sachbearbeiter sieht das Original neben dem Entwurf und bestätigt; nur unsichere Positionen brauchen Aufmerksamkeit.",
+        "parts": [
+          "Bestellungen aus E-Mail, PDF, Excel und Fotos gelesen",
+          "Positionen Ihrem Katalog und den Nummern jedes Kunden zugeordnet",
+          "Bestell- oder Angebotsentwürfe im ERP oder in der Buchhaltung",
+          "Eine Prüfansicht: Original neben dem Entwurf"
+        ],
+        "steps": [
+          {
+            "t": "Beispiele sammeln",
+            "d": "50–100 echte Bestellungen verschiedener Kunden, mit der Art, wie jede erfasst wurde."
+          },
+          {
+            "t": "Den Katalog abbilden",
+            "d": "Ihre Produkte, Einheiten, Preislisten und die bereits bekannten Kundennummern."
+          },
+          {
+            "t": "Den Leser bauen",
+            "d": "Kunde, Positionen, Mengen und Termine werden ausgelesen, mit einer Sicherheitsmarke an jedem Feld."
+          },
+          {
+            "t": "Das System anbinden",
+            "d": "Entwürfe werden per API in 1C, QuickBooks, Xero oder Ihr ERP geschrieben."
+          },
+          {
+            "t": "Mit Altdaten testen",
+            "d": "Die Bestellungen des letzten Monats laufen durch und werden mit der manuellen Erfassung verglichen."
+          },
+          {
+            "t": "Live gehen und übergeben",
+            "d": "Sachbearbeiter bestätigen die Entwürfe; 30 Tage lang verfeinere ich die Zuordnung. Anleitung und Video."
+          }
+        ],
+        "measure": [
+          "Zeit pro Bestellung",
+          "Positionen mit Korrekturbedarf",
+          "Am selben Tag erfasste Bestellungen",
+          "Falsche Lieferungen"
+        ],
+        "guard": [
+          "Anfangs wird nichts ohne Bestätigung gebucht; automatisch nur für die Kunden und Positionen, die Sie freigeben.",
+          "Ein unsicheres Feld wird markiert, nie stillschweigend geraten.",
+          "Dokumente bleiben in Ihrem Postfach und Ihrem System."
+        ],
+        "needs": [
+          "Zugang zum Bestellpostfach und zum ERP oder zur Buchhaltung",
+          "50–100 Beispielbestellungen",
+          "Katalog und Preislisten"
+        ],
+        "proof": [
+          {
+            "v": "8 Min. → 60 s",
+            "l": "pro Bestellung bei einem Verpackungshändler: rund 2.000 Bestellungen im Monat per E-Mail, ~99% der strukturierten ohne Menschen erfasst, ~267 Stunden im Monat frei",
+            "src": "AmerCareRoyal · MACH Alliance"
+          },
+          {
+            "v": "15–20 → <1 Min.",
+            "l": "pro Bestellung bei einem Teilehersteller in Hamburg: Die KI überträgt Bestellungen aus der E-Mail in die Buchhaltung, ein Mensch prüft abschließend",
+            "src": "hagel IT · Zapier, 2025"
+          },
+          {
+            "v": "2 Min. → 8 s",
+            "l": "pro Bestellung bei einer Metzgerei in Yorkshire, die Köche beliefert, mit 97% Genauigkeit; 70% ihrer Bestellungen kommen per WhatsApp",
+            "src": "Swaledale Butchers · Choco"
+          }
+        ],
+        "same": "Dieselbe Methode: Die KI liest die Bestellung aus E-Mail oder PDF und legt einen Entwurf in Ihrem System an, ein Mensch bestätigt. Wie bei AmerCareRoyal laufen strukturierte Bestellungen von Stammkunden von allein durch, sobald die Zahlen zeigen, dass es sicher ist; der Rest wartet auf einen Menschen."
+      },
+      "law-firms": {
+        "name": "Kanzleien, Zertifizierung und Beratung",
+        "h1": "Verträge und Unterlagen in Minuten entworfen, von Ihrem Experten geprüft.",
+        "sub": "Für Büros, die Verträge, Anträge und Unterlagenpakete aus denselben Vorlagen erstellen. KI sammelt die Daten des Mandanten, füllt die Vorlagen und gibt jeder Anfrage eine erste Antwort; Ihr Experte prüft und unterschreibt.",
+        "pain": [
+          "Jeder neue Mandant bedeutet dieselben Fragen und dieselben Vorlagen, von Hand ausgefüllt.",
+          "Experten verbringen ihre Stunden mit Tippen statt mit Urteilen.",
+          "Eine Anfrage wartet, bis jemand Qualifiziertes Zeit für eine Antwort hat.",
+          "Kleine Abweichungen zwischen Dokumenten eines Pakets rutschen durch."
+        ],
+        "cost": "Expertenstunden fließen in Arbeit, die eine Vorlage erledigen könnte, und eine langsame erste Antwort schickt den Mandanten woandershin. Das Audit misst, wie lange ein typisches Unterlagenpaket heute dauert.",
+        "fix": "Dokumente aus Ihren Vorlagen mit Freigabe durch einen Menschen: Der Mandant füllt ein kluges Formular aus, oder die Daten kommen aus dem CRM und seinen eigenen Unterlagen; KI füllt jede Vorlage des Pakets einheitlich, prüft auf fehlende und widersprüchliche Angaben und entwirft das Anschreiben. Der Experte prüft ein fertiges Paket, statt es zu schreiben, und nichts geht ohne seine Freigabe raus.",
+        "parts": [
+          "Ein Mandantenformular oder ein CRM-Auslöser, der die Daten einmal erfasst",
+          "Jede Vorlage des Pakets einheitlich gefüllt",
+          "Prüfung auf fehlende und widersprüchliche Angaben",
+          "Eine erste Antwort auf jede Anfrage, als Entwurf für den Experten"
+        ],
+        "steps": [
+          {
+            "t": "Die Dokumente wählen",
+            "d": "Wir wählen die Pakete, die die meisten Stunden kosten; ich sammle die Vorlagen und ausgefüllte Beispiele."
+          },
+          {
+            "t": "Die Vorlagen auszeichnen",
+            "d": "Jedes variable Feld und jede Regel, etwa welche Klausel in welchen Fall gehört, schriftlich festgehalten."
+          },
+          {
+            "t": "Die Erfassung bauen",
+            "d": "Ein Formular oder ein CRM-Auslöser sammelt die Daten; die Unterlagen des Mandanten werden gelesen, wo möglich."
+          },
+          {
+            "t": "Füllen und prüfen",
+            "d": "Das Paket wird gefüllt und auf Lücken geprüft; der Experte sieht das Ergebnis mit markierten Zweifelsstellen."
+          },
+          {
+            "t": "Mit früheren Fällen testen",
+            "d": "Zehn frühere Pakete werden neu erstellt und mit dem Versendeten verglichen."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Eine Schulung fürs Team, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit pro Unterlagenpaket",
+          "Korrekturen des Experten",
+          "Zeit bis zur ersten Antwort",
+          "Am selben Tag versandte Pakete"
+        ],
+        "guard": [
+          "Ihr Experte prüft und unterschreibt jedes Dokument; KI versendet nie selbst einen Rechtstext.",
+          "Modelle werden über die API genutzt, ohne Training mit Ihren Daten.",
+          "Mandantendaten bleiben in Ihren Konten; NDA und AVV auf Anfrage."
+        ],
+        "needs": [
+          "Die Vorlagen und 10 ausgefüllte Beispiele",
+          "Zugang zum CRM und zur Dokumentenablage",
+          "Einen Experten für zwei Prüftermine"
+        ],
+        "proof": [
+          {
+            "v": "−80%",
+            "l": "Zeit für Entwürfe von Unterlagen für das britische Handelsregister, in einem Test mit 411 Anwälten und Mitarbeitern in 23 Büros",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−45%",
+            "l": "Zeit für erste Entwürfe juristischer Memos, −59% für Branchenberichte; KI-Entwürfe erreichten 1–4 von 5 Punkten bei der Genauigkeit, die der Anwälte 3–4",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−19 Pp.",
+            "l": "richtige Antworten, als rund 750 Berater KI bei einer Aufgabe jenseits ihrer Stärken nutzten; bei Aufgaben in ihrer Reichweite stieg die Qualität um 40%",
+            "src": "Harvard Business School & BCG, 2023"
+          }
+        ],
+        "same": "Dieselbe Arbeitsteilung wie bei Ashurst: Die KI schreibt den ersten Entwurf aus Ihren Vorlagen und den Unterlagen des Mandanten, ein Anwalt prüft und unterschreibt. Der Unterschied in der Genauigkeit in ihrem Test ist der Grund, warum nichts ohne diese Prüfung die Kanzlei verlässt."
+      },
+      "accounting": {
+        "name": "Buchhaltungs- und Steuerbüros",
+        "h1": "Belege und Rechnungen sortiert, bevor der Monat schließt.",
+        "sub": "Für Buchhalter und Büros, deren Mandanten Belege in jeder Form schicken. KI liest Rechnungen und Belege, schlägt das Konto vor und bucht Entwürfe in QuickBooks, Xero oder 1C; der Buchhalter prüft nur die Ausnahmen.",
+        "pain": [
+          "Mandanten schicken Fotos, PDFs und weitergeleitete E-Mails, oft spät und unvollständig.",
+          "Jeder Beleg wird von Hand in die Buchhaltung getippt.",
+          "Fehlenden Belegen hinterherzulaufen dauert an jedem Monatsende Tage.",
+          "Das Konto hängt davon ab, wer bucht."
+        ],
+        "cost": "Dateneingabe ist der Teil der Arbeit, den Mandanten am wenigsten schätzen und am wenigsten bezahlen. Das Audit zählt die Belege pro Mandant und die Minuten für jeden.",
+        "fix": "Ein Belegkanal pro Mandant (eine E-Mail-Adresse oder ein Messenger-Bot), Dokumenten-KI, die jede Rechnung und jeden Beleg liest und das Konto aus Ihren bisherigen Buchungen vorschlägt, Buchungsentwürfe im Hauptbuch und Erinnerungen an alles, was fehlt. Der Buchhalter prüft eine Liste von Ausnahmen statt jedes Belegs.",
+        "parts": [
+          "Eine Beleg-Adresse oder ein Bot für jeden Mandanten",
+          "Rechnungen und Belege gelesen, mit vorgeschlagenem Konto",
+          "Buchungsentwürfe in QuickBooks, Xero oder 1C",
+          "Erinnerungen an fehlende Belege"
+        ],
+        "steps": [
+          {
+            "t": "Pilotmandanten wählen",
+            "d": "Zwei oder drei Mandanten mit typischem Belegfluss; ich sammle einen Monat ihrer Belege."
+          },
+          {
+            "t": "Ihre Konten lernen",
+            "d": "Aus Ihren bisherigen Buchungen schreibe ich die Regeln für Konten und Geschäftspartner."
+          },
+          {
+            "t": "Die Sammlung bauen",
+            "d": "Eine Adresse oder ein Bot pro Mandant; Belege werden abgelegt und gelesen, sobald sie eintreffen."
+          },
+          {
+            "t": "Entwürfe buchen",
+            "d": "Entwürfe gehen per API ins Hauptbuch; nichts ist endgültig, bis Sie es bestätigen."
+          },
+          {
+            "t": "Erinnerungen",
+            "d": "Vor dem Abschluss bekommt jeder Mandant eine Liste des Fehlenden, mit einem Link zum Einsenden."
+          },
+          {
+            "t": "Ausrollen und übergeben",
+            "d": "Die übrigen Mandanten, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Minuten pro Beleg",
+          "Belege mit Korrekturbedarf",
+          "Tage bis zum Monatsabschluss",
+          "Fehlende Belege zum Abschluss"
+        ],
+        "guard": [
+          "Nur Entwürfe: Anfangs bestätigt der Buchhalter jede Buchung.",
+          "Der Zugriff beschränkt sich auf die Mandanten, die Sie wählen.",
+          "Belege bleiben in Ihrer Ablage; Modelle werden nicht damit trainiert."
+        ],
+        "needs": [
+          "Zugang zur Buchhaltungssoftware",
+          "Einen Monat Belege von zwei oder drei Mandanten",
+          "Ihren Kontenrahmen und Ihre Kontierungsregeln"
+        ],
+        "proof": [
+          {
+            "v": "−7,5 Tage",
+            "l": "bis zum Monatsabschluss in Kanzleien, die KI nutzen, in einer Studie mit 79 kleinen und mittleren Kanzleien",
+            "src": "MIT Sloan & Stanford, 2025"
+          },
+          {
+            "v": "+55%",
+            "l": "Mandanten pro Woche je Buchhalter mit KI; 8,5% ihrer Zeit gingen von der Dateneingabe zur Arbeit für Mandanten",
+            "src": "CFO Dive, 2025"
+          },
+          {
+            "v": "7 → 1–2 Tage",
+            "l": "für eine Lieferantenrechnung in einem Kreditorenteam mit über 30 Personen, nachdem KI die Rechnungen zu lesen begann",
+            "src": "Belden · Basware"
+          }
+        ],
+        "same": "Dieselbe Verschiebung: Die KI übernimmt Dateneingabe und Abgleich, der Buchhalter bearbeitet die Ausnahmen und spricht mit Mandanten. In derselben Studie sorgten sich 62% der Buchhalter um KI-Fehler, daher bleibt anfangs jede Buchung ein Entwurf, bis der Buchhalter sie bestätigt."
+      },
+      "financial-advisors": {
+        "name": "Finanzberater und Vermögensverwalter",
+        "h1": "Notizen, Nachfassmail und CRM fertig vor dem nächsten Termin.",
+        "sub": "Für unabhängige Berater und Vermögensverwaltungsteams, die so viel Zeit mit Vorbereitung und Papierkram verbringen wie mit den Gesprächen selbst. Die KI bereitet jedes Gespräch aus Ihrem CRM vor, schreibt Notizen und Nachfassmail und aktualisiert die Daten, die der Berater dann prüft.",
+        "pain": [
+          "Die Vorbereitung eines Gesprächs bedeutet Suchen in CRM, E-Mails und alten Notizen.",
+          "Nach jedem Gespräch geht eine Stunde für Notizen, Aufgaben und die Nachfassmail drauf.",
+          "Das CRM hinkt hinterher, und Zusagen an Kunden gehen verloren.",
+          "Die Compliance verlangt eine Aufzeichnung, was besprochen und empfohlen wurde."
+        ],
+        "cost": "Jede Stunde Papierkram nach einem Gespräch ist eine Stunde ohne Kunden, und eine vergessene Zusage kostet Vertrauen. Das Audit zählt die Stunden rund um jedes Gespräch und was unterwegs verloren geht.",
+        "fix": "Vor jedem Gespräch erstellt die KI ein einseitiges Briefing aus dem CRM und früheren Notizen. Während des Gesprächs zeichnet sie mit Einwilligung des Kunden auf und transkribiert. Danach entwirft sie die Notizen in Ihrem Format, die Aufgaben, die Nachfassmail und die CRM-Aktualisierung, und der Berater prüft und versendet. Alles wird für die Compliance in Ihren eigenen Systemen gespeichert.",
+        "parts": [
+          "Ein einseitiges Briefing vor jedem Gespräch",
+          "Notizen in Ihrem Format, mit Aufgaben und Zusagen",
+          "Ein Entwurf der Nachfassmail für den Berater",
+          "Das CRM aktualisiert, sobald der Berater es geprüft hat"
+        ],
+        "steps": [
+          {
+            "t": "Ein Gespräch zerlegen",
+            "d": "Vorbereitung, Gespräch und Nachbereitung: wohin die Zeit geht und was verloren geht."
+          },
+          {
+            "t": "Formate schreiben",
+            "d": "Ihre Vorlagen für Briefing, Notizen und Nachfassmail und was die Compliance festhalten muss."
+          },
+          {
+            "t": "Werkzeuge anbinden",
+            "d": "CRM, Kalender, Videogespräche und E-Mail."
+          },
+          {
+            "t": "Ablauf bauen",
+            "d": "Briefing davor, Transkript und Entwürfe danach, mit dem Freigabeschritt des Beraters."
+          },
+          {
+            "t": "Pilot mit einem Berater",
+            "d": "Zwei Wochen echte Gespräche, jeder Entwurf wird geprüft."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Die Formate, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Minuten Papierkram pro Gespräch",
+          "Nachfassmails am selben Tag",
+          "Aktuelle CRM-Einträge",
+          "Zusagen mit Aufgabe und Datum"
+        ],
+        "guard": [
+          "Nichts erreicht einen Kunden ohne Freigabe des Beraters.",
+          "Aufzeichnung nur mit Einwilligung des Kunden, gespeichert in Ihren Konten.",
+          "Die KI gibt keine Anlageempfehlungen: Sie zeichnet auf und entwirft."
+        ],
+        "needs": [
+          "Zugang zu CRM, Kalender und Gesprächswerkzeug",
+          "Ihre Vorlagen für Notizen und Nachfassmails",
+          "Ihre Compliance-Anforderungen"
+        ],
+        "proof": [
+          {
+            "v": "98%",
+            "l": "der Beraterteams eines großen Vermögensverwalters nutzen dessen KI-Assistenten; ein Berater berichtet, dass das Gesprächswerkzeug ihm pro Termin etwa eine halbe Stunde Notizen spart",
+            "src": "Morgan Stanley, 2024"
+          },
+          {
+            "v": "621 Std.",
+            "l": "sparte die Leiterin des operativen Geschäfts einer Beratungsfirma mit 200 Haushalten bei 276 Kundengesprächen mit einem KI-Assistenten für Gespräche",
+            "src": "Hoffman Wealth Management · Jump, 2026"
+          }
+        ],
+        "same": "Dieselbe Arbeitsteilung wie bei Morgan Stanley: Die KI bereitet vor, zeichnet auf und entwirft, der Berater prüft und versendet. Nichts geht an einen Kunden oder in die Akte ohne Freigabe des Beraters."
+      },
+      "insurance": {
+        "name": "Versicherungsagenturen und Makler",
+        "h1": "Anträge und Policen lesen sich selbst ein, ein Mensch prüft.",
+        "sub": "Für Versicherungsagenturen und Makler, deren Mitarbeiter Anträge abtippen, Policen mit Angeboten vergleichen und Kunden fehlenden Unterlagen hinterherlaufen. Dokumenten-KI liest, was eingeht, füllt Ihr System und markiert jede Abweichung für einen Menschen.",
+        "pain": [
+          "Anträge und Unterlagen kommen per E-Mail und Messenger in jedem Format.",
+          "Mitarbeiter tippen dieselben Daten in die Portale der Versicherer und ins eigene System.",
+          "Die Police wird Zeile für Zeile von Hand mit dem Angebot verglichen.",
+          "Kunden warten tagelang auf ein Angebot oder Neuigkeiten zu ihrem Schaden."
+        ],
+        "cost": "Abtippen und Prüfen kosten die Stunden, die Ihr Team für Verkauf und Verlängerungen nutzen könnte, und eine unbemerkte Abweichung zwischen Angebot und Police wird später zum Streitfall. Das Audit zählt die Dokumente pro Woche und die Minuten für jedes.",
+        "fix": "Dokumenten-KI liest jeden eingehenden Antrag, jede Police und jede Schadenmeldung, schreibt die Daten in Ihr System, fordert beim Kunden an, was fehlt, und vergleicht jede Police Zeile für Zeile mit ihrem Angebot, wobei jede Abweichung markiert wird. Routinefragen zum Stand werden aus Ihren Daten beantwortet. Ein Mensch bestätigt jedes Dokument vor der Buchung und trifft jede Schadenentscheidung.",
+        "parts": [
+          "Anträge und Policen in Ihr System eingelesen",
+          "Anforderungen fehlender Unterlagen bei Kunden",
+          "Jede Police mit ihrem Angebot verglichen, jede Abweichung markiert",
+          "Antworten auf Routinefragen zum Stand"
+        ],
+        "steps": [
+          {
+            "t": "Dokumente sammeln",
+            "d": "30–50 echte Anträge, Policen und Schadenmeldungen: was ankommt und wohin es geht."
+          },
+          {
+            "t": "Regeln schreiben",
+            "d": "Welche Felder zählen, was als Abweichung gilt, wer was prüft."
+          },
+          {
+            "t": "Einlesen bauen",
+            "d": "Dokumenten-KI mit Sicherheitsprüfung: unsichere Felder gehen an einen Menschen, nie ins System."
+          },
+          {
+            "t": "System anbinden",
+            "d": "Ihr Agentursystem oder Tabellen, das Postfach und die Messenger."
+          },
+          {
+            "t": "Pilot mit einem Produkt",
+            "d": "Zwei Wochen mit einer Policenart, jedes Ergebnis wird geprüft."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Die Regeln, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Minuten pro Dokument",
+          "Anteil korrekt gelesener Felder",
+          "Abweichungen, gefunden bevor der Kunde sie fand",
+          "Zeit bis zum Angebot"
+        ],
+        "guard": [
+          "Jedes Dokument wird vor der Buchung von einem Menschen bestätigt.",
+          "Schadenentscheidungen und Beratung bleiben bei zugelassenen Mitarbeitern.",
+          "Kundendaten bleiben in Ihren Systemen; Modelle werden nicht damit trainiert."
+        ],
+        "needs": [
+          "30–50 echte Dokumente jeder Art",
+          "Zugang zum Postfach und zum System, in das die Daten gehen",
+          "Wer die Zweifelsfälle prüft"
+        ],
+        "proof": [
+          {
+            "v": "55%",
+            "l": "der Schäden bearbeitet ein digitaler Versicherer automatisch; die Kosten für die Bearbeitung eines Tierversicherungsschadens sanken von 65 auf 19 Dollar",
+            "src": "Lemonade · Claims Journal, 2025"
+          },
+          {
+            "v": "−60%",
+            "l": "Zeit für manuelle Bearbeitung und −50% ihrer Kosten bei einer digitalen Versicherungsagentur nach der Automatisierung des Backoffice; ihr Assistent beantwortet rund 60% der Kundenfragen",
+            "src": "Nsure.com · Microsoft, 2024"
+          },
+          {
+            "v": "−90%",
+            "l": "Zeit für den Abgleich einer Police mit ihrer Deckungszusage bei einem der drei größten Versicherungsgroßhändler; Aufwand für Angebote −67%",
+            "src": "IntellectAI · FinTech Global, 2026"
+          }
+        ],
+        "same": "Dieselbe Aufteilung wie bei diesen Unternehmen: Die KI liest, füllt aus und vergleicht, Menschen entscheiden. Die Zahlen von Lemonade stammen aus Jahren der Automatisierung, deshalb beginnt eine kleinere Agentur mit den Dokumenten, die die meisten Minuten kosten, und nimmt den Rest dazu, sobald die Prüfungen zeigen, dass es sicher ist."
+      },
+      "agencies": {
+        "name": "Marketingagenturen",
+        "h1": "Kundenberichte, die sich bis Montagmorgen selbst schreiben.",
+        "sub": "Für Agenturen, die jede Woche Stunden damit verbringen, Zahlen aus Werbekonten in Folien zu übertragen. Die Daten werden automatisch gesammelt, KI schreibt, was sich geändert hat und warum, der Kundenbetreuer prüft und versendet.",
+        "pain": [
+          "Jeder Kunde braucht einen Wochen- oder Monatsbericht aus Google Ads, Meta, GA4 und dem CRM.",
+          "Kundenbetreuer kopieren die Zahlen von Hand in Folien.",
+          "Die Kommentare entstehen in letzter Minute und sagen wenig.",
+          "Ein Problem einer Kampagne fällt erst beim Bauen des Berichts auf."
+        ],
+        "cost": "Berichtsstunden sind selten abrechenbar, und sie fehlen bei der eigentlichen Optimierung. Das Audit zählt die Stunden pro Bericht und pro Kunde.",
+        "fix": "Ein Datenfluss aus jedem Werbe- und Analysekonto an einen Ort, eine Berichtsvorlage pro Kunde und KI, die den Kommentar schreibt: was sich geändert hat, der wahrscheinliche Grund und der nächste Schritt, in einfachen Worten. Alarme melden eine einbrechende Kampagne, bevor der Kunde es sieht.",
+        "parts": [
+          "Daten aus den Werbekonten, GA4 und dem CRM gesammelt",
+          "Eine Berichtsvorlage pro Kunde, die sich selbst füllt",
+          "Ein Kommentar, was sich geändert hat und was zu tun ist",
+          "Alarme bei plötzlichen Einbrüchen bei Budget oder Ergebnissen"
+        ],
+        "steps": [
+          {
+            "t": "Die Berichte wählen",
+            "d": "Ihre drei aufwendigsten Berichte und die Quellen dahinter."
+          },
+          {
+            "t": "Die Quellen anbinden",
+            "d": "Google Ads, Meta Ads, GA4 und das CRM, nur lesend."
+          },
+          {
+            "t": "Die Vorlage bauen",
+            "d": "Das Layout, das Ihre Kunden schon kennen, füllt sich selbst."
+          },
+          {
+            "t": "Regeln für den Kommentar",
+            "d": "Welche Änderung ein Wort wert ist, Ihr Ton und was einem Kunden nie gesagt wird."
+          },
+          {
+            "t": "Parallel laufen lassen",
+            "d": "Zwei Zyklen neben dem manuellen Bericht; jede Abweichung wird behoben."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Alle Kunden auf der Vorlage, Alarme aktiv, Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Stunden pro Bericht",
+          "Pünktlich versandte Berichte",
+          "Durch Alarme erkannte Probleme",
+          "Korrekturen des Betreuers pro Bericht"
+        ],
+        "guard": [
+          "Ein Kundenbetreuer prüft jeden Bericht, bevor er den Kunden erreicht.",
+          "Nur Lesezugriff auf die Werbekonten.",
+          "Kundendaten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Lesezugriff auf die Werbe- und Analysekonten",
+          "Ihre aktuellen Berichte für drei Kunden",
+          "Einen Kundenbetreuer für die Prüfung"
+        ],
+        "proof": [
+          {
+            "v": "45 Std.",
+            "l": "im Monat spart eine britische Agentur mit 30 Kunden beim Reporting, die dafür von Hand 75 Stunden im Monat brauchte",
+            "src": "We Are Marketable · AgencyAnalytics"
+          },
+          {
+            "v": "200+ Std.",
+            "l": "im Monat spart eine US-Agentur mit 13 Mitarbeitern und über 100 Kunden beim Reporting",
+            "src": "Click Control · AgencyAnalytics"
+          },
+          {
+            "v": "−40%",
+            "l": "Zeit für Schreibaufgaben bei 18% höherer Qualität für 453 Fachleute aus Marketing, Beratung und Analyse mit ChatGPT, in einem kontrollierten Experiment",
+            "src": "MIT, Science, 2023"
+          },
+          {
+            "v": "−65%",
+            "l": "Zeit bis zum Kampagnenstart, nachdem eine Mediaagentur KI-Agenten den Einkauf bei Google, Meta und Amazon übergab",
+            "src": "Jellyfish · Adweek"
+          }
+        ],
+        "same": "Dieselbe automatische Datensammlung und ein Schritt mehr: Die KI schreibt den Kommentar, was sich geändert hat, warum und was als Nächstes zu tun ist, und der Account Manager bearbeitet und versendet ihn nur noch."
+      },
+      "recruiting": {
+        "name": "Personalvermittlungen und HR-Teams",
+        "h1": "Jeder Bewerber am selben Tag vorausgewählt, Gespräche buchen sich selbst.",
+        "sub": "Für Personalvermittlungen und Unternehmen, die in großer Zahl einstellen: Vertrieb, Kundenservice, Lager und Filialen. Ein Assistent antwortet jedem Bewerber sofort, stellt die Auswahlfragen, bucht das Gespräch im Kalender eines Recruiters und bleibt bis zum ersten Arbeitstag mit dem Kandidaten in Kontakt.",
+        "pain": [
+          "Hunderte Bewerbungen pro Woche, von Hand gelesen.",
+          "Gute Kandidaten nehmen ein anderes Angebot an, während sie auf einen Rückruf warten.",
+          "Recruiter verbringen Stunden damit, Gesprächstermine per Telefon und Messenger abzustimmen.",
+          "Kandidaten verschwinden zwischen Zusage und erstem Arbeitstag."
+        ],
+        "cost": "Bei Masseneinstellungen entscheidet die Geschwindigkeit, wer den Kandidaten bekommt, und jede Woche mit offener Stelle kostet das Unternehmen Leistung. Das Audit zählt die Bewerbungen, die Zeit bis zum ersten Kontakt und wo Kandidaten abspringen.",
+        "fix": "Ein Assistent antwortet jedem Bewerber in Minuten im Messenger oder am Telefon, stellt die von Ihnen freigegebenen Auswahlfragen, prüft die Muss-Kriterien, bucht das Gespräch im Kalender des passenden Recruiters und schickt Erinnerungen. Nach der Zusage bleibt er bis zum ersten Tag in Kontakt und sammelt die Unterlagen. Recruiter sehen eine sortierte Liste mit einer Zusammenfassung jedes Gesprächs, und jede Entscheidung bleibt bei ihnen.",
+        "parts": [
+          "Eine Antwort an jeden Bewerber in Minuten",
+          "Dieselben Auswahlfragen für alle, mit Zusammenfassung",
+          "Gespräche in den Kalendern der Recruiter, mit Erinnerungen",
+          "Unterlagen und Erinnerungen zwischen Zusage und erstem Tag"
+        ],
+        "steps": [
+          {
+            "t": "Den Trichter aufnehmen",
+            "d": "Woher Bewerbungen kommen, wie lange jeder Schritt dauert und wo Kandidaten abspringen."
+          },
+          {
+            "t": "Die Auswahl schreiben",
+            "d": "Die Muss-Kriterien und die Fragen Ihres besten Recruiters, von Ihnen freigegeben."
+          },
+          {
+            "t": "Quellen anbinden",
+            "d": "Jobbörsen, die Karriereseite, das ATS und die Kalender."
+          },
+          {
+            "t": "Assistenten bauen",
+            "d": "Messenger und Telefon, die Zusammenfassung für den Recruiter und die Erinnerungen."
+          },
+          {
+            "t": "Pilot mit einer Stelle",
+            "d": "Zwei Wochen, ein Recruiter liest jedes Gespräch mit."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Wie man die Fragen ändert, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Zeit von der Bewerbung bis zum ersten Kontakt",
+          "Gespräche ohne Recruiter gebucht",
+          "Kandidaten, die zum Gespräch kommen",
+          "Eingestellte, die am ersten Tag erscheinen"
+        ],
+        "guard": [
+          "Der Assistent lehnt niemanden selbst ab: Die Entscheidung trifft der Recruiter.",
+          "Er sagt, dass er eine KI ist, und gibt den Kandidaten auf Wunsch an einen Menschen weiter.",
+          "Bewerberdaten bleiben in Ihrem ATS, mit den Einwilligungen, die Ihr Recht verlangt."
+        ],
+        "needs": [
+          "Zugang zu Jobbörsen, ATS und Kalendern",
+          "Ihre Muss-Kriterien und Auswahlfragen",
+          "Ein Recruiter für eine Stunde pro Woche während des Pilots"
+        ],
+        "proof": [
+          {
+            "v": "+12%",
+            "l": "Jobangebote, +18% Arbeitsantritte und +17% nach 30 Tagen noch im Job bei Kandidaten, die eine Sprach-KI statt eines Recruiters interviewte, in einem Feldexperiment mit 70.000 Bewerbern",
+            "src": "Chicago Booth & Erasmus University, 2026"
+          },
+          {
+            "v": "7%",
+            "l": "der KI-geführten Gespräche derselben Studie hatten technische Probleme",
+            "src": "Erasmus University, 2025"
+          }
+        ],
+        "same": "Derselbe Aufbau wie in der Studie: Der Assistent führt das erste Gespräch mit jedem Kandidaten, jedes Mal gleich, und der Recruiter entscheidet mit der Zusammenfassung in der Hand. Weil manche KI-Gespräche aus technischen Gründen scheitern, kann ein Kandidat immer einen Menschen erreichen."
+      },
+      "real-estate": {
+        "name": "Immobilienmakler",
+        "h1": "Jede Anfrage aus den Portalen in unter einer Minute beantwortet.",
+        "sub": "Für Makler und Bauträger, deren Anfragen aus Immobilienportalen, von der Website und aus Anzeigen kommen. Ein Agent antwortet sofort, fragt nach Budget, Lage und Zeitrahmen, bietet passende Objekte an und bucht die Besichtigung im Kalender des richtigen Maklers.",
+        "pain": [
+          "Anfragen kommen aus mehreren Portalen, von der Website und aus Anzeigen, jede in ein eigenes Postfach.",
+          "Makler sind bei Besichtigungen und antworten Stunden später.",
+          "Die meisten Anfragen sind noch nicht kaufbereit, und Makler verbringen Zeit damit, das herauszufinden.",
+          "Nachfassen hört nach dem ersten oder zweiten Versuch auf."
+        ],
+        "cost": "Interessenten schreiben oft mehrere Makler gleichzeitig an. In der Studie der Harvard Business Review zu Online-Anfragen machte eine Antwort innerhalb einer Stunde die Qualifizierung fast siebenmal wahrscheinlicher. Das Audit misst Ihre Antwortzeit pro Quelle.",
+        "fix": "Ein Agent empfängt die Anfragen aus allen Quellen, antwortet in unter einer Minute in der Sprache des Interessenten, stellt die Qualifizierungsfragen, bietet passende Objekte aus Ihrer Datenbank an, bucht die Besichtigung im Kalender des richtigen Maklers und fasst über Wochen nach Plan nach. Makler bekommen die Anfragen, die so weit sind, mit einer Zusammenfassung.",
+        "parts": [
+          "Anfragen aus allen Portalen, der Website und Anzeigen in einem CRM",
+          "Eine Antwort in unter einer Minute, mit den Qualifizierungsfragen",
+          "Passende Objekte aus Ihrer Datenbank",
+          "Besichtigungen in den Kalendern der Makler und Nachfassen über Wochen"
+        ],
+        "steps": [
+          {
+            "t": "Die Quellen erfassen",
+            "d": "Jedes Portal und Formular: wo seine Anfragen heute landen und wie schnell sie beantwortet werden."
+          },
+          {
+            "t": "Die Qualifizierung schreiben",
+            "d": "Budget, Lage, Zeitrahmen, Finanzierung: die Fragen Ihres besten Maklers und was eine Anfrage heiß macht."
+          },
+          {
+            "t": "Objekte und Kalender anbinden",
+            "d": "Der Agent liest Ihre Objekte und die freien Zeiten jedes Maklers."
+          },
+          {
+            "t": "Agent und Nachfassen bauen",
+            "d": "Antworten per E-Mail, WhatsApp und SMS; ein Nachfassplan für Anfragen, die noch nicht so weit sind."
+          },
+          {
+            "t": "Pilot mit einer Quelle",
+            "d": "Ein Portal für eine Woche, dann der Rest."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Die Regeln, wer welche Anfrage bekommt, Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit bis zur ersten Antwort",
+          "Anteil qualifizierter Anfragen",
+          "Gebuchte Besichtigungen",
+          "Anfragen, die nach 30 Tagen noch betreut werden"
+        ],
+        "guard": [
+          "Der Agent bestätigt nie einen Preis oder eine Verfügbarkeit, die Sie nicht veröffentlicht haben.",
+          "Ein Interessent kann jederzeit einen Menschen verlangen.",
+          "Anfragedaten bleiben in Ihrem CRM."
+        ],
+        "needs": [
+          "Zugang zum CRM, zu den Portalbenachrichtigungen und Kalendern",
+          "Ihr Objekt-Feed oder Ihre Datenbank",
+          "Die Qualifizierungsregeln Ihres besten Maklers"
+        ],
+        "proof": [
+          {
+            "v": "+50%",
+            "l": "Leads für ein RE/MAX-Team, nachdem ein KI-Assistent die Nachrichten an jeden Lead übernahm; etwa die Hälfte der Termine des Teams kam von Leads, die er kontaktiert hatte",
+            "src": "RE/MAX Plus · Structurely, 2023"
+          },
+          {
+            "v": "17%",
+            "l": "der ersten 300 Portal-Leads, 50 Personen, buchten über einen KI-Assistenten einen Termin bei einem eXp-Realty-Team",
+            "src": "eXp Realty · Structurely"
+          }
+        ],
+        "same": "Dieselbe Regel: Jeder Lead bekommt in Minuten eine Antwort und wochenlang Nachfassen, von einem Assistenten, der nichts vergisst. Makler bekommen nur kaufbereite Interessenten, mit Zusammenfassung."
+      },
+      "property-management": {
+        "name": "Hausverwaltungen und Vermieter",
+        "h1": "Jede Mieteranfrage beantwortet, jede Reparaturmeldung erfasst.",
+        "sub": "Für Hausverwaltungen und Vermieter mit Dutzenden oder Hunderten Einheiten, deren Mitarbeiter Besichtigungsanfragen, Fragen zur Miete und Schadensmeldungen per Telefon und Messenger bearbeiten. Ein Assistent antwortet Interessenten und Mietern zu jeder Uhrzeit, bucht Besichtigungen, erfasst Reparaturmeldungen mit Fotos und gibt Dringendes an einen Menschen weiter.",
+        "pain": [
+          "Interessenten rufen abends an und schreiben, und bis zum Morgen antwortet niemand.",
+          "Einen Besichtigungstermin abzustimmen kostet mehrere Runden Nachrichten.",
+          "Reparaturmeldungen kommen per Telefon, ohne Fotos und Details.",
+          "Mieter stellen immer wieder dieselben Fragen zu Miete, Hausordnung und Kaution."
+        ],
+        "cost": "Eine leere Einheit kostet jeden Tag ihre Miete, und ein Interessent ohne Antwort mietet woanders. Das Audit zählt die Anfragen nach Uhrzeit, die unbeantworteten und die Tage von der ersten Anfrage bis zum Mietvertrag.",
+        "fix": "Ein Assistent auf Ihrer Nummer, Website und in Messengern antwortet Interessenten sofort, stellt die von Ihnen freigegebenen Fragen, bucht Besichtigungen in Ihrem Kalender und fasst nach jeder nach. Mietern beantwortet er Routinefragen nach Ihren Regeln und macht aus jeder Reparaturmeldung ein Ticket mit Fotos, Adresse und Dringlichkeit; Notfälle gehen sofort an die diensthabende Person.",
+        "parts": [
+          "Antworten an Interessenten und Mieter zu jeder Uhrzeit",
+          "Besichtigungen gebucht und nachgefasst",
+          "Reparaturmeldungen als Tickets mit Fotos und Dringlichkeit",
+          "Notfälle sofort an die diensthabende Person"
+        ],
+        "steps": [
+          {
+            "t": "Anfragen zählen",
+            "d": "Ein Monat Anrufe und Nachrichten: von wem, wann und worüber."
+          },
+          {
+            "t": "Regeln schreiben",
+            "d": "Fragen an Interessenten, Besichtigungszeiten, Hausordnung und was als Notfall gilt."
+          },
+          {
+            "t": "Systeme anbinden",
+            "d": "Die Verwaltungssoftware oder Tabellen, den Kalender und die Handwerker."
+          },
+          {
+            "t": "Assistenten bauen",
+            "d": "Telefon, Website und Messenger, mit Tickets und dem Notfallweg."
+          },
+          {
+            "t": "Pilot in einem Gebäude",
+            "d": "Zwei Wochen, ein Verwalter liest jede Antwort mit."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Die Regeln, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Zeit bis zur ersten Antwort",
+          "Gebuchte und wahrgenommene Besichtigungen",
+          "Tage von der Anfrage bis zum Mietvertrag",
+          "Reparaturmeldungen mit vollständigen Angaben"
+        ],
+        "guard": [
+          "Der Assistent nimmt nie selbst einen Mieter an und ändert keinen Preis.",
+          "Notfälle gehen immer sofort an einen Menschen.",
+          "Mieterdaten bleiben in Ihren Systemen."
+        ],
+        "needs": [
+          "Zugang zur Verwaltungssoftware, zum Kalender und zum Telefon",
+          "Ihre Hausordnung, Fragen an Interessenten und Preise",
+          "Wer für Notfälle Dienst hat"
+        ],
+        "proof": [
+          {
+            "v": "38%",
+            "l": "von 8.338 neuen Mietverträgen eines Jahres stammten aus Anfragen außerhalb der Geschäftszeiten, bei einem Verwalter von Studentenwohnungen mit KI-Assistenten für Vermietung und Anrufe; das Unternehmen zählt über 85.000 gesparte Arbeitsstunden",
+            "src": "Landmark Properties · EliseAI"
+          },
+          {
+            "v": "+24%",
+            "l": "häufiger unterschrieben Mieter auf Zillow einen Vertrag, wenn sie mit einem KI-Vermietungsassistenten sprachen; +43% häufiger bewarben sie sich, +19% häufiger buchten sie eine Besichtigung",
+            "src": "EliseAI & Zillow, 2026"
+          }
+        ],
+        "same": "Der Kern ist derselbe: Keine Anfrage wartet bis zum Morgen, denn ein großer Teil der Mietverträge beginnt außerhalb der Geschäftszeiten. Der Assistent bucht die Besichtigungen, Reparaturmeldungen kommen vollständig an, und die Entscheidungen über Mieter und Preise bleiben bei Menschen."
+      },
+      "logistics": {
+        "name": "Logistik und Spedition",
+        "h1": "Eine Frachtanfrage kalkuliert, während der Kunde noch wartet.",
+        "sub": "Für Speditionen und Frachtführer, die Preisanfragen per E-Mail erhalten und von Hand kalkulieren. KI liest die Anfrage, fragt Fehlendes nach, berechnet den Preis aus Ihren Tarifen und entwirft das Angebot; Statusmeldungen gehen von selbst an die Kunden.",
+        "pain": [
+          "Preisanfragen kommen als Freitext-E-Mails, in denen Angaben fehlen.",
+          "Kalkulieren heißt, Tarife, Frachtführerpreise und Zuschläge von Hand zu prüfen.",
+          "Kunden fragen oft mehrere Speditionen gleichzeitig an.",
+          "Kunden rufen an und schreiben, um zu erfahren, wo ihre Ware ist."
+        ],
+        "cost": "Stunden fließen in Angebote, die nie angenommen werden, und in Statusmeldungen, die niemand bezahlt. Das Audit zählt Anfragen, Angebote und die Zeit dazwischen.",
+        "fix": "Ein Agent am Angebotspostfach liest jede Anfrage, fragt beim Kunden Fehlendes nach, berechnet den Preis aus Ihren Tariftabellen und Frachtführerpreisen und entwirft das Angebot, das ein Disponent mit einem Klick freigibt. Tracking-Ereignisse werden zu kurzen Meldungen an den Kunden, sodass weniger Leute anrufen.",
+        "parts": [
+          "Preisanfragen aus E-Mail und Formularen gelesen",
+          "Rückfragen an den Kunden zu fehlenden Angaben",
+          "Der Preis aus Ihren Tarifen berechnet, das Angebot entworfen",
+          "Statusmeldungen zur Sendung an den Kunden"
+        ],
+        "steps": [
+          {
+            "t": "Die Anfragen sammeln",
+            "d": "Ein Monat Anfragen und die dazu versandten Angebote."
+          },
+          {
+            "t": "Tarife in Regeln übersetzen",
+            "d": "Ihre Tariftabellen, Zuschläge und Margen in einer Form, mit der das System rechnen kann."
+          },
+          {
+            "t": "Die Erfassung bauen",
+            "d": "Abgangsort, Ziel, Ware und Termine werden ausgelesen; der Kunde wird zu Lücken befragt."
+          },
+          {
+            "t": "Angebote entwerfen",
+            "d": "Ein Angebot in Ihrem Format, das der Disponent freigibt oder anpasst."
+          },
+          {
+            "t": "Statusmeldungen",
+            "d": "Ereignisse aus Ihrem TMS oder von Frachtführern werden zu Nachrichten an den Kunden."
+          },
+          {
+            "t": "Testen und übergeben",
+            "d": "Zwei Wochen Entwürfe im Vergleich mit manuellen Angeboten, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit von der Anfrage zum Angebot",
+          "Versandte Angebote pro Tag",
+          "Angenommene Angebote",
+          "Anrufe und E-Mails zum Status"
+        ],
+        "guard": [
+          "Ein Disponent gibt jedes Angebot vor dem Versand frei.",
+          "Sonderfracht und neue Kunden gehen immer an einen Menschen.",
+          "Daten bleiben in Ihrem Postfach und Ihrem TMS."
+        ],
+        "needs": [
+          "Zugang zum Angebotspostfach und zum TMS oder zu den Tabellen",
+          "Tariftabellen und Margen",
+          "Ein Monat Anfragen mit den versandten Angeboten"
+        ],
+        "proof": [
+          {
+            "v": "32 s",
+            "l": "für ein Frachtangebot auf eine E-Mail-Anfrage, 2.600 Angebote am Tag",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "90 s",
+            "l": "von der Bestellung per E-Mail bis zur gebuchten Sendung, vorher bis zu 4 Stunden; 5.500 Bestellungen am Tag",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "320 Mio. $+",
+            "l": "sparte UPS bis Ende 2015 mit seinem System zur Routenoptimierung; bei voller Einführung wurden 10 Millionen Gallonen Treibstoff weniger pro Jahr erwartet",
+            "src": "UPS · INFORMS"
+          }
+        ],
+        "same": "Derselbe Ablauf in Ihrer Größe: Die KI liest die Anfrage aus der E-Mail, berechnet den Preis nach Ihren Tarifen und bereitet das Angebot vor, ein Disponent versendet es mit einem Klick. Sondergut und neue Kunden gehen weiterhin an einen Menschen."
+      },
+      "construction": {
+        "name": "Bau und Renovierung",
+        "h1": "Ein Kostenvoranschlag an einem Tag, und Kunden, die wissen, wie es auf der Baustelle läuft.",
+        "sub": "Für Bau- und Renovierungsbetriebe, deren Kalkulationen Tage dauern und deren Kunden nach Neuigkeiten anrufen. KI macht aus Baustellennotizen, Fotos und Aufmaßen einen Angebotsentwurf aus Ihrer Preisliste und schickt dem Kunden jede Woche eine kurze Notiz zum Fortschritt.",
+        "pain": [
+          "Kostenvoranschläge werden von Hand aus Notizen, Fotos und Aufmaßen zusammengestellt und dauern Tage.",
+          "Die Preise hängen davon ab, wer kalkuliert hat.",
+          "Kunden rufen an und fragen, wie es läuft.",
+          "Änderungen werden am Telefon vereinbart und sind bei der Rechnung vergessen."
+        ],
+        "cost": "Ein langsamer Kostenvoranschlag gibt den Auftrag einem schnelleren Betrieb, und eine Änderung, die niemand notiert hat, ist verlorener Umsatz. Das Audit misst die Zeit pro Kalkulation und wie viele Änderungen auf der Rechnung landen.",
+        "fix": "Ein Kalkulationsassistent, der an Ihre eigene Preisliste gebunden ist: Der Kalkulator diktiert oder tippt die Baustellennotizen und fügt Fotos hinzu, der Assistent baut Position für Position einen Entwurf mit Mengen und Ihren Preisen und markiert, was fehlt, und der Kalkulator prüft. Während der Arbeiten werden Meldungen von der Baustelle zu einer wöchentlichen Notiz an den Kunden, und jede Änderung wird notiert, bepreist und freigegeben.",
+        "parts": [
+          "Angebotsentwürfe aus Notizen, Fotos und Aufmaßen, zu Ihren Preisen",
+          "Gleiche Positionen und Preise, egal wer kalkuliert",
+          "Eine wöchentliche Notiz an den Kunden aus den Baustellenmeldungen",
+          "Änderungen notiert, bepreist und auf die Rechnung übernommen"
+        ],
+        "steps": [
+          {
+            "t": "Frühere Kalkulationen sammeln",
+            "d": "20–30 frühere Kostenvoranschläge und Ihre Preisliste."
+          },
+          {
+            "t": "Die Preisliste ordnen",
+            "d": "Leistungen, Einheiten, Material und Aufschläge in einer Tabelle."
+          },
+          {
+            "t": "Den Assistenten bauen",
+            "d": "Notizen und Fotos rein, ein Angebotsentwurf mit markierten Lücken raus."
+          },
+          {
+            "t": "Meldungen von der Baustelle",
+            "d": "Der Polier schickt eine Sprachnachricht oder Fotos per Messenger; der Kunde bekommt jede Woche eine kurze Notiz."
+          },
+          {
+            "t": "Änderungen",
+            "d": "Eine Änderung wird notiert, bepreist und vom Kunden in einer Nachricht freigegeben."
+          },
+          {
+            "t": "Testen und übergeben",
+            "d": "Kalkulationen für echte Aufträge neben den manuellen, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit pro Kalkulation",
+          "Innerhalb von 48 Stunden versandte Angebote",
+          "Kundenanrufe zum Fortschritt",
+          "Änderungen, die auf der Rechnung landen"
+        ],
+        "guard": [
+          "Ihr Kalkulator prüft und unterschreibt jeden Kostenvoranschlag.",
+          "Preise kommen nur aus Ihrer Preisliste.",
+          "Fotos und Dokumente bleiben in Ihrer Ablage."
+        ],
+        "needs": [
+          "Ihre Preisliste und 20–30 frühere Kostenvoranschläge",
+          "Zugang zum CRM oder Projekttool",
+          "Einen Kalkulator für Prüftermine"
+        ],
+        "proof": [
+          {
+            "v": "−60–70%",
+            "l": "Zeit für eine erste Kostenschätzung: 13–20 statt 32–40 Stunden bei einem typischen Projekt mit 28–30 Geschossen",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "140–230 Std.",
+            "l": "Ersparnis pro Projekt in der Phase vor dem Bau",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "1–2 → 4–5",
+            "l": "Angebote pro Woche bei einem Generalunternehmer, nachdem die Mengenermittlung an KI ging; die Zeit dafür sank um mehr als die Hälfte",
+            "src": "Tactical Construction · Beam AI"
+          }
+        ],
+        "same": "Dasselbe Prinzip für einen kleineren Betrieb: Die KI ermittelt die Mengen und den ersten Entwurf des Angebots aus Ihren Baustellennotizen und Ihrer Preisliste, der Kalkulator prüft und unterschreibt. Änderungen während der Arbeiten werden festgehalten und bepreist und landen so auf der Rechnung."
+      },
+      "education": {
+        "name": "Online-Schulen und Bildungszentren",
+        "h1": "Jeder Interessent bekommt eine Antwort, jeder Lernende Hilfe, auch nachts.",
+        "sub": "Für Online-Schulen, Kursanbieter, Hochschulen und Bildungszentren, in denen das Team immer wieder dieselben Fragen zu Programmen, Preisen und Fristen beantwortet und Interessenten zwischen Anmeldung und erster Stunde abspringen. Ein Assistent antwortet aus Ihren eigenen Unterlagen, führt jeden Interessenten durch die Schritte und gibt schwierige Fälle an einen Menschen weiter.",
+        "pain": [
+          "Interessenten stellen in fünf Kanälen dieselben Fragen zu Preis, Zeitplan und Zertifikaten.",
+          "Viele Fragen kommen abends und am Wochenende, wenn niemand antwortet.",
+          "Interessenten springen zwischen Anmeldung und erster Zahlung oder Stunde ab.",
+          "Lernende warten tagelang auf eine Antwort zu Fristen und Aufgaben."
+        ],
+        "cost": "Jeder Interessent, der vor der ersten Stunde abspringt, ist ein bezahlter Lead weniger, und jede Stunde des Teams für wiederholte Fragen fehlt im Vertrieb. Das Audit zählt Ihre Fragen nach Thema und den Anteil der Interessenten, die nie anfangen.",
+        "fix": "Ein Assistent auf der Website, in Telegram und in WhatsApp antwortet aus Ihren freigegebenen Unterlagen: Programme, Preise, Zeitplan, Dokumente. Er führt jeden Interessenten mit einer Erinnerung vor jeder Frist durch die Schritte bis zur Einschreibung, bucht ein Gespräch mit dem Team, wenn ein Mensch nötig ist, und beantwortet Tag und Nacht Routinefragen der Lernenden zu Fristen und Zugängen. Was er nicht beantworten kann, geht mit dem Verlauf an die richtige Person.",
+        "parts": [
+          "Antworten aus Ihren Programmen, Preisen und Regeln in allen Kanälen",
+          "Eine Checkliste für jeden Interessenten, mit Erinnerungen vor jeder Frist",
+          "Ein Gespräch mit dem Team, wenn ein Mensch nötig ist",
+          "Eine wöchentliche Liste unbeantworteter Fragen, um die Unterlagen zu ergänzen"
+        ],
+        "steps": [
+          {
+            "t": "Fragen sammeln",
+            "d": "Ein Monat Chats und E-Mails nach Thema: was gefragt wird und wo Interessenten abspringen."
+          },
+          {
+            "t": "Antworten schreiben",
+            "d": "Ihre Programme, Preise und Regeln werden zu einer freigegebenen Wissensbasis."
+          },
+          {
+            "t": "Die Einschreibung abbilden",
+            "d": "Von der Anmeldung bis zur ersten Stunde: jeder Schritt, seine Frist und seine Erinnerung."
+          },
+          {
+            "t": "Assistenten bauen",
+            "d": "Website-Chat, Telegram und WhatsApp, verbunden mit CRM und Kalender."
+          },
+          {
+            "t": "Pilot mit einem Programm",
+            "d": "Ein Durchgang über zwei Wochen, jemand aus dem Team liest jede Antwort mit."
+          },
+          {
+            "t": "Übergeben",
+            "d": "Wie man Antworten aktualisiert, die Anleitung, das Video und 30 Tage Nachbesserung."
+          }
+        ],
+        "measure": [
+          "Anteil der Fragen ohne das Team beantwortet",
+          "Zeit bis zur ersten Antwort",
+          "Interessenten, die die erste Stunde erreichen",
+          "Unbeantwortete Fragen nach Thema"
+        ],
+        "guard": [
+          "Der Assistent antwortet nur aus Ihren freigegebenen Unterlagen und sagt, wenn er etwas nicht weiß.",
+          "Erstattungen, Rabatte und Beschwerden gehen an einen Menschen.",
+          "Daten der Lernenden bleiben in Ihrem CRM und Ihrer Lernplattform."
+        ],
+        "needs": [
+          "Zugang zu CRM, Chat-Kanälen und Kalender",
+          "Ihre Programme, Preise und Regeln",
+          "Ein Monat echter Fragen von Interessenten und Lernenden"
+        ],
+        "proof": [
+          {
+            "v": "−21%",
+            "l": "zugelassene Studierende, die nie anfingen, als der KI-Assistent einer Universität ihre Fragen per SMS beantwortete und an jeden Schritt erinnerte; 3.745 Studierende gegenüber 3.744 in einer Kontrollgruppe",
+            "src": "Georgia State · Harvard GSE, 2017"
+          },
+          {
+            "v": "76%",
+            "l": "der Fragen von Interessenten löste ein KI-Assistent auf den Programmseiten einer Business School; 42% der Gespräche fanden außerhalb der Arbeitszeit statt",
+            "src": "Eller College · Gravyty"
+          },
+          {
+            "v": "+9,45%",
+            "l": "bessere Prüfungsergebnisse bei Studierenden, die den KI-Lernassistenten einer Universität nutzten, als bei denen, die es nicht taten, unter Berücksichtigung früherer Leistungen; 80% der Nachrichten kamen außerhalb der Arbeitszeit",
+            "src": "Macquarie University · Microsoft, 2025"
+          }
+        ],
+        "same": "Derselbe Ansatz wie an der Georgia State: sofort und zu jeder Uhrzeit antworten und jeden Interessenten mit Erinnerungen durch die Schritte führen, damit weniger Menschen zwischen Anmeldung und erster Stunde abspringen. Fragen, die der Assistent nicht beantworten kann, gehen an einen Menschen und auf die wöchentliche Liste."
+      },
+      "startups": {
+        "name": "Gründer und Startups",
+        "h1": "Von der Idee zu einem Produkt, für das Menschen zahlen, in Wochen.",
+        "sub": "Für Gründer, die ein funktionierendes Produkt brauchen, kein Pitch-Deck: eine Web- oder Mobile-App, einen Telegram-Bot oder ein KI-Werkzeug, mit Zahlungen, Analytics und der Routine drumherum vom ersten Tag an automatisiert.",
+        "pain": [
+          "Die Idee ist klar, aber eine Agentur nennt Monate und ein großes Budget.",
+          "Freelancer liefern Teile, die nicht zusammenpassen.",
+          "Zahlungen, Onboarding und Support werden aufgeschoben und werden zu Handarbeit.",
+          "Niemand misst, ob Nutzer wiederkommen."
+        ],
+        "cost": "Jeder Monat vor dem Start ist ein Monat ohne Rückmeldung zahlender Nutzer. Der Umfang der ersten Version bestimmt Preis und Termin.",
+        "fix": "Eine schmale erste Version rund um die eine Aufgabe, für die Nutzer zahlen, gebaut aus bewährten Teilen (Anmeldung, Zahlungen, Analytics) statt von null, in wöchentlichen Versionen geliefert, die Sie ausprobieren können, mit dem Betrieb drumherum (Zahlungen, Erstattungen, Zusammenfassungen, Alarme) von Anfang an automatisiert, damit der Gründer verkauft statt zu verwalten.",
+        "parts": [
+          "Eine erste Version rund um eine bezahlte Aufgabe",
+          "Eine Web-, Mobile- oder Telegram-App mit Zahlungen",
+          "Analytics zu Aktivierung und Wiederkehr",
+          "Betrieb, der von selbst läuft: Zahlungen, Erstattungen, Zusammenfassungen und Alarme"
+        ],
+        "steps": [
+          {
+            "t": "Die erste Version festlegen",
+            "d": "Ein Workshop: der Nutzer, die bezahlte Aufgabe, was hineinkommt und was wartet. Ein schriftlicher Umfang und ein Festpreis."
+          },
+          {
+            "t": "Ein klickbarer Prototyp",
+            "d": "Bildschirme zum Durchklicken und Zeigen, bevor Code entsteht."
+          },
+          {
+            "t": "Woche für Woche bauen",
+            "d": "Jede Woche eine Version zum Ausprobieren: Sie sehen den Fortschritt, nicht einen Bericht darüber."
+          },
+          {
+            "t": "Zahlungen und Betrieb",
+            "d": "Zahlungen, Erstattungen, E-Mails, Zusammenfassungen und Alarme, automatisiert."
+          },
+          {
+            "t": "Start",
+            "d": "App Stores, Domains und Analytics; die ersten Nutzer an Bord."
+          },
+          {
+            "t": "Übergeben oder wachsen",
+            "d": "Code und Konten auf Ihren Namen, Dokumentation; danach ein Monatsplan, wenn Sie weitermachen wollen."
+          }
+        ],
+        "measure": [
+          "Wochen bis zum Start",
+          "Neue Nutzer, die das erste Ergebnis erreichen",
+          "Nutzer, die nach einem Monat wiederkommen",
+          "Stunden des Gründers für den Betrieb"
+        ],
+        "guard": [
+          "Code, Konten und Daten laufen ab dem ersten Tag auf Ihren Namen.",
+          "Ein Festpreis für den vereinbarten Umfang; alles Zusätzliche wird schriftlich bepreist.",
+          "Der Abnahmetest wird vor Beginn der Arbeit geschrieben."
+        ],
+        "needs": [
+          "Eine Stunde für den Umfangs-Workshop",
+          "Ihre Marke und die Konten, in denen gebaut wird",
+          "Jede Woche eine 30-minütige Durchsicht"
+        ],
+        "proof": [
+          {
+            "v": "55,8%",
+            "l": "schneller: Entwickler mit einem KI-Programmierassistenten bauten einen Webserver in JavaScript schneller als eine Kontrollgruppe ohne ihn, in einem kontrollierten Experiment",
+            "src": "Peng et al., arXiv, 2023"
+          },
+          {
+            "v": "+26%",
+            "l": "erledigte Aufgaben für Entwickler mit KI-Assistent in drei Feldexperimenten bei Microsoft, Accenture und einem Fortune-100-Unternehmen; +27–39% bei Junioren, +8–13% bei Senioren",
+            "src": "MIT Sloan, 2024"
+          },
+          {
+            "v": "+19%",
+            "l": "länger brauchten 16 erfahrene Open-Source-Entwickler mit KI-Werkzeugen von Anfang 2025 für echte Aufgaben, obwohl sie glaubten, 20% schneller zu sein",
+            "src": "METR, 2025"
+          }
+        ],
+        "same": "Ich arbeite genauso: Routinecode schreibt die KI, ich entwerfe, prüfe und teste jedes Teil. Das METR-Ergebnis ist der Grund, warum ich messe statt annehme: Das Tempo fließt in wöchentliche Versionen, die Sie ausprobieren können, nicht in ausgelassene Prüfungen."
+      }
     }
   },
   "packages": {

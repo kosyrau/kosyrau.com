@@ -1,0 +1,153 @@
+---
+// Use cases by industry, with filters by industry, problem and what the work starts with.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import UseCaseCard from '../../../components/UseCaseCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { langPaths, langFrom, useT, href } from '../../../i18n';
+import { cases, sectors, problems, startKind } from '../../../data/cases';
+import { bookingUrl, site } from '../../../data/site';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const c = t.cases;
+const cta = bookingUrl || href(lang, '/contact');
+// only the values some case has, in the order of the lists
+const used = <T extends string>(all: readonly T[], of: (x: (typeof cases)[number]) => string) => all.filter((v) => cases.some((x) => of(x) === v));
+const groups = [
+  { key: 'sector', label: c.filterSector, values: used(sectors, (x) => x.sector).map((v) => [v, c.sectors[v]]) },
+  { key: 'problem', label: c.filterProblem, values: used(problems, (x) => x.problem).map((v) => [v, c.problems[v]]) },
+  { key: 'start', label: c.filterStart, values: used(['ready', 'automation', 'product'] as const, startKind).map((v) => [v, c.starts[v]]) },
+];
+const sub = c.sub.replace('{n}', String(cases.length));
+// the landing's facts: one published result from six industries, research and companies' own reports only (no vendor case studies)
+const top = (['online-stores', 'clinics', 'logistics', 'accounting', 'education', 'recruiting'] as const).map((slug) => ({ slug, x: c.items[slug], src: cases.find((u) => u.slug === slug)!.proof[0] }));
+const [sectorGroup, ...dropGroups] = groups;
+const opts = (g: (typeof groups)[number]) => [['', c.all], ...g.values] as [string, string][];
+const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: c.items[x.slug as keyof typeof c.items].name, url: new URL(href(lang, `/cases/${x.slug}`), Astro.site).href })) }];
+---
+
+<Base lang={lang} path="/cases" title={c.h1} description={sub} ld={ld}>
+  <PageHero title={c.h1} sub={sub}>
+    <p class="uc-honest">{c.honest} <a class="link" href={href(lang, '/work')}>{t.nav.work}</a></p>
+    {/* a shelf of the objects the use cases are drawn with */}
+    <div class="uc-shelf" slot="media">{cases.slice(0, 6).map((x) => <Icon name={x.icon} />)}</div>
+  </PageHero>
+  <section>
+    <div class="wrap">
+      {/* industry as tabs (how a visitor finds a business like theirs), problem and start as two dropdowns beside the count */}
+      <div class="uc-filters" id="uc-filters">
+        <div class="uc-tabs" role="group" aria-label={sectorGroup.label}>
+          {opts(sectorGroup).map(([v, label]) => <button type="button" data-group={sectorGroup.key} data-value={v} aria-pressed={v ? 'false' : 'true'}><span class="t">{label}</span><span class="n"></span></button>)}
+        </div>
+        <div class="uc-bar">
+          {dropGroups.map((g) => (
+            <details class="drop uc-drop" data-for={g.key}>
+              <summary><span class="k">{g.label}</span><span class="v">{c.all}</span></summary>
+              <div class="menu" role="group" aria-label={g.label}>
+                {opts(g).map(([v, label]) => <button type="button" data-group={g.key} data-value={v} aria-pressed={v ? 'false' : 'true'}><span class="t">{label}</span><span class="n"></span></button>)}
+              </div>
+            </details>
+          ))}
+          <span class="uc-meta">
+            <span class="note" id="uc-found" aria-live="polite" data-tpl={c.found} data-total={cases.length}></span>
+            <button type="button" class="link uc-clear" id="uc-clear" hidden>{c.reset}</button>
+          </span>
+        </div>
+      </div>
+      <div class="grid cols-3 uc-grid" id="uc-list">{cases.map((x) => <UseCaseCard c={x} lang={lang} h="h2" />)}</div>
+      <p class="uc-empty" id="uc-empty" hidden>{c.empty} <button type="button" class="link" id="uc-reset">{c.reset}</button></p>
+    </div>
+  </section>
+  <section class="uc-proof uc-top">
+    <div class="wrap">
+      <div class="head"><h2>{c.proof}</h2><p>{c.proofLand}</p></div>
+      <ul class="facts">
+        {top.map(({ slug, x, src }) => (
+          <li>
+            <b class="price">{x.proof[0].v}</b>
+            <span>{x.proof[0].l}</span>
+            <a class="note" href={src.url} target="_blank" rel="noopener">{x.proof[0].src} · {c.kinds[src.kind]} ↗</a>
+            <a class="link" href={href(lang, `/cases/${slug}`)}>{x.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <div class="head">
+        <h2>{c.notListed}</h2>
+        <p>{c.notListedSub}</p>
+      </div>
+      <div class="row">
+        <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+        <a class="btn btn-ghost" href={href(lang, '/services#audit')}>{t.services.items.audit.name}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Filters: one value per group, all groups at once; the choice is kept in the address (?sector=&problem=&start=)
+  // so a filtered list can be shared and survives going back from a case.
+  const box = document.getElementById('uc-filters')!;
+  const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-group]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#uc-list > .uc')];
+  const found = document.getElementById('uc-found')!;
+  const empty = document.getElementById('uc-empty')!;
+  const keys = ['sector', 'problem', 'start'] as const;
+  const pick: Record<string, string> = {};
+  const tabs = box.querySelector<HTMLElement>('.uc-tabs')!;
+  const drops = [...box.querySelectorAll<HTMLDetailsElement>('details[data-for]')];
+  const clear = document.getElementById('uc-clear')!;
+  const fits = (c: HTMLElement, p: Record<string, string>) => keys.every((k) => !p[k] || c.dataset[k] === p[k]);
+  const show = () => {
+    buttons.forEach((b) => {
+      const g = b.dataset.group!, v = b.dataset.value!;
+      const on = (pick[g] ?? '') === v;
+      // how many cases this choice would show with the other filters kept
+      const n = cards.filter((c) => fits(c, { ...pick, [g]: v })).length;
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.n')!.textContent = String(n);
+      b.disabled = !n && !on;
+    });
+    drops.forEach((d) => {
+      const on = buttons.find((b) => b.dataset.group === d.dataset.for && b.getAttribute('aria-pressed') === 'true')!;
+      d.querySelector('.v')!.textContent = on.querySelector('.t')!.textContent;
+      d.classList.toggle('is-set', !!on.dataset.value);
+    });
+    clear.hidden = !keys.some((k) => pick[k]);
+    let n = 0;
+    cards.forEach((c) => {
+      const on = fits(c, pick);
+      c.hidden = !on;
+      n += +on;
+    });
+    found.textContent = found.dataset.tpl!.replace('{n}', String(n)).replace('{total}', found.dataset.total!);
+    empty.hidden = n > 0;
+    const q = new URLSearchParams(Object.entries(pick).filter(([, v]) => v)).toString();
+    history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash);
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      pick[b.dataset.group!] = b.dataset.value!;
+      drops.forEach((d) => (d.open = false));
+      if (b.parentElement === tabs) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      show();
+    }),
+  );
+  const reset = () => { keys.forEach((k) => (pick[k] = '')); show(); };
+  document.getElementById('uc-reset')!.addEventListener('click', reset);
+  clear.addEventListener('click', reset);
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && drops.forEach((d) => d.open && ((d.open = false), d.querySelector('summary')!.focus())));
+  // the tabs fade at the right edge while more of them are hidden there
+  const edge = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
+  tabs.addEventListener('scroll', edge, { passive: true });
+  addEventListener('resize', edge);
+  edge();
+  const q = new URLSearchParams(location.search);
+  keys.forEach((k) => { const v = q.get(k); if (v && buttons.some((b) => b.dataset.group === k && b.dataset.value === v)) pick[k] = v; });
+  show();
+</script>

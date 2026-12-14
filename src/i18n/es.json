@@ -11,7 +11,8 @@
       "blog": "blog de automatización con IA, agentes de IA para pymes, guías de automatización, desarrollo SaaS, SEO para búsqueda con IA, software para pequeñas empresas",
       "lab": "calculadora de ROI de automatización, calculadora de retorno de la automatización, demo de agente de IA, demo de herramientas de IA",
       "about": "Vitali Kosyrau, arquitecto de sistemas de IA, desarrollador de automatización, fundador de SaaS, desarrollador full-stack, emprendedor",
-      "contact": "contactar con Vitali Kosyrau, reservar una llamada, consulta de automatización con IA, contratar desarrollador de IA, presupuesto de automatización"
+      "contact": "contactar con Vitali Kosyrau, reservar una llamada, consulta de automatización con IA, contratar desarrollador de IA, presupuesto de automatización",
+      "cases": "casos de uso de automatización con IA, IA para pymes por sector, ejemplos de agentes de IA, automatización de procesos, IA para clínicas, IA para inmobiliarias, IA para despachos"
     }
   },
   "nav": {
@@ -29,7 +30,8 @@
     "language": "Idioma",
     "theme": "Cambiar entre día y noche",
     "day": "Día",
-    "night": "Noche"
+    "night": "Noche",
+    "cases": "Casos de uso"
   },
   "home": {
     "h1": "A su equipo no lo contrataron para copiar y pegar.",
@@ -1117,6 +1119,1490 @@
       "ai": "Modelos de IA",
       "automation": "Plataformas de automatización",
       "hosting": "Hosting"
+    }
+  },
+  "cases": {
+    "nav": "Casos de uso",
+    "h1": "Lo que construiría para un negocio como el suyo",
+    "sub": "{n} situaciones que veo una y otra vez, por sector: qué falla, la solución que mejor funciona hoy y lo que hago paso a paso.",
+    "honest": "Son escenarios típicos, no clientes anteriores. Las cifras de estas páginas son resultados publicados de otras empresas, cada uno con enlace a su fuente; mis resultados medidos están en Proyectos. Sus horas y sus cifras se calculan en la auditoría.",
+    "homeTitle": "Encuentre su negocio",
+    "homeSub": "{n} casos de uso por sector. Cada uno nombra el problema, la solución que mejor funciona y lo que hago paso a paso, con el precio para empezar.",
+    "homeAll": "Todos los casos de uso, con filtros",
+    "filterSector": "Sector",
+    "filterProblem": "Problema",
+    "filterStart": "Empieza con",
+    "all": "Todos",
+    "found": "{n} de {total}",
+    "empty": "Nada coincide con estos filtros.",
+    "reset": "Mostrar todos",
+    "pain": "Qué pasa hoy",
+    "cost": "Lo que cuesta",
+    "fix": "La solución que mejor funciona",
+    "parts": "Qué se construye",
+    "systems": "Sistemas habituales",
+    "systemsNote": "¿Usa otros sistemas? Si un sistema tiene API, puedo conectarlo.",
+    "proof": "Lo que otros ya consiguieron",
+    "proofSub": "Resultados publicados de otras empresas y de investigaciones, cada uno con enlace a la fuente. No son mis resultados ni una promesa: el efecto depende de su volumen y de su proceso. Los casos publicados por el propio proveedor de la herramienta están marcados.",
+    "proofLand": "Seis de los resultados publicados que citan las páginas de cada sector, de investigaciones y de informes de las propias empresas, cada uno con enlace a su fuente. No son mis resultados ni una promesa. Cada sector tiene los suyos en su página.",
+    "same": "Lo que haré igual",
+    "kinds": {
+      "company": "datos de la propia empresa",
+      "study": "investigación",
+      "vendor": "caso del proveedor"
+    },
+    "steps": "Lo que hago, paso a paso",
+    "stepsSub": "Los mismos seis pasos de cada proyecto, aplicados a este negocio.",
+    "measure": "Qué medimos",
+    "measureSub": "Se acuerda antes de empezar y se escribe en la prueba de aceptación.",
+    "guard": "Salvaguardas",
+    "needs": "Lo que necesito de usted",
+    "start": "Por dónde empezar",
+    "startSub": "Es la entrada habitual. Si no sabe qué tarea automatizar primero, la auditoría lo encuentra y su precio se descuenta del sprint.",
+    "term": "Plazo",
+    "related": "Mi trabajo más cercano a esto",
+    "notSure": "¿No sabe por dónde empezar?",
+    "other": "Otros casos de uso",
+    "notListed": "¿Su sector no está aquí?",
+    "notListedSub": "El método es el mismo donde el trabajo se repite: encontrar las horas, construir el sistema, medirlo. Cuénteme qué le quita tiempo a su equipo.",
+    "starts": {
+      "ready": "Sprint listo",
+      "automation": "Sprint a medida",
+      "product": "Desarrollo de producto"
+    },
+    "sectors": {
+      "local": "Servicios locales",
+      "trade": "Comercio",
+      "professional": "Servicios profesionales",
+      "operations": "Logística y construcción",
+      "startups": "Startups",
+      "finance": "Finanzas y seguros",
+      "education": "Educación"
+    },
+    "problems": {
+      "leads": "Leads y ventas",
+      "bookings": "Citas",
+      "support": "Atención al cliente",
+      "quotes": "Cotizaciones y presupuestos",
+      "documents": "Documentos",
+      "data": "Entrada de datos",
+      "reports": "Informes",
+      "product": "Un producto nuevo",
+      "hiring": "Contratación"
+    },
+    "items": {
+      "home-services": {
+        "name": "Servicios para el hogar",
+        "h1": "Cada llamada atendida, aunque el equipo esté en una obra.",
+        "sub": "Para empresas de mudanzas, limpieza, climatización, fontanería y reparaciones que viven de las llamadas entrantes. Un agente de voz contesta, califica el trabajo, agenda la visita de presupuesto y lo registra todo en el CRM.",
+        "pain": [
+          "Las llamadas llegan mientras el equipo está en la obra o fuera de horario, y muchas acaban en el buzón de voz.",
+          "Quien no recibe respuesta llama a la siguiente empresa de la lista.",
+          "Lo que se dijo en la llamada queda en la cabeza de alguien; el CRM se rellena tarde o nunca.",
+          "Nadie sabe cuántos leads se perdieron el mes pasado."
+        ],
+        "cost": "La rapidez decide quién se queda el trabajo. En el estudio de Harvard Business Review sobre leads online, las empresas que respondían en menos de una hora tenían casi siete veces más probabilidades de calificar el lead que las que tardaban más. Una llamada perdida suele ser un cliente para la competencia.",
+        "fix": "Un agente de voz en su número contesta en segundos, hace las preguntas que haría su mejor operador, agenda el presupuesto en el calendario y pasa a una persona al instante las llamadas inusuales o difíciles. Todo lo que oye entra en el CRM como un trato con un resumen, y el equipo parte de hechos, no de una devolución de llamada.",
+        "parts": [
+          "Un agente de voz en su número, con su guion",
+          "Preguntas y reglas de precio tomadas de su operador",
+          "Tratos, contactos y resúmenes de llamadas en el CRM",
+          "Cita en el calendario, confirmación por SMS, paso a una persona"
+        ],
+        "steps": [
+          {
+            "t": "Escucho sus llamadas",
+            "d": "Escucho 20–30 llamadas grabadas y a su mejor operador, y escribo el guion, las preguntas y los momentos en que debe intervenir una persona."
+          },
+          {
+            "t": "Ordeno el CRM",
+            "d": "Acordamos qué campos rellena el agente, en qué etapa entra un trato nuevo y quién recibe la tarea."
+          },
+          {
+            "t": "Construyo el agente",
+            "d": "La voz, el guion y lo que puede decir: servicios, zonas y los precios que le permita nombrar. Luego la telefonía."
+          },
+          {
+            "t": "Conecto los sistemas",
+            "d": "Tratos y resúmenes al CRM, citas al calendario, una confirmación al cliente."
+          },
+          {
+            "t": "Pruebo con llamadas reales",
+            "d": "Primero llamadas de prueba, luego una parte de las reales. Ajusto las respuestas según lo que dicen de verdad quienes llaman."
+          },
+          {
+            "t": "Entrego y vigilo",
+            "d": "Recibe la guía, el vídeo y alertas de fallos. Durante 30 días corrijo lo que surja."
+          }
+        ],
+        "measure": [
+          "Porcentaje de llamadas atendidas",
+          "Tiempo hasta la primera respuesta",
+          "Presupuestos agendados desde llamadas",
+          "Llamadas pasadas a una persona, y por qué"
+        ],
+        "guard": [
+          "El agente dice que es un asistente de IA si se lo preguntan, y pasa a una persona si se lo piden.",
+          "Solo nombra los precios y fechas que aprobó.",
+          "Las grabaciones y los datos quedan en sus cuentas."
+        ],
+        "needs": [
+          "Acceso a la telefonía y al CRM",
+          "20–30 llamadas grabadas o una hora con su operador",
+          "Sus reglas de precio y zonas de servicio"
+        ],
+        "proof": [
+          {
+            "v": "+80%",
+            "l": "de reservas en una empresa de climatización y fontanería de Texas al pasar del buzón de voz a un agente de voz con IA: más de 90 citas al mes de 200–300 llamadas",
+            "src": "Shafer Services · Hatch"
+          },
+          {
+            "v": "26%",
+            "l": "de las llamadas que se habrían quedado sin respuesta se convirtieron en trabajos en el primer mes de atención con IA; antes se perdía el 16% de todas las llamadas",
+            "src": "Einstein Pros · Workiz"
+          },
+          {
+            "v": "600+",
+            "l": "trabajos y más de 1 millón de dólares de ingresos de llamadas que atendió un agente virtual con IA en una empresa de fontanería y climatización de Denver; las llamadas abandonadas bajaron de un 30% a un 5–10%",
+            "src": "Brothers Plumbing · ServiceTitan, 2026"
+          }
+        ],
+        "same": "Lo esencial, igual: ninguna llamada espera a que alguien quede libre. El agente contesta en segundos, de día y de noche, y agenda la visita. Además, cada llamada entra en el CRM con un resumen, y todo lo inusual pasa de inmediato a una persona."
+      },
+      "clinics": {
+        "name": "Clínicas y consultas dentales",
+        "h1": "Menos sillones vacíos, menos tiempo al teléfono.",
+        "sub": "Para clínicas, consultas dentales y centros de estética donde la recepción pasa el día dando citas, confirmando y reprogramando. Los pacientes reservan por mensajería, los recordatorios salen solos y un hueco libre va a la lista de espera.",
+        "pain": [
+          "La recepción responde todo el día las mismas preguntas sobre precios, horarios y preparación.",
+          "Los pacientes olvidan la cita, y un hueco cancelado a última hora queda vacío.",
+          "Solo se puede reservar por teléfono y en horario laboral.",
+          "Cambiar una cita requiere varias llamadas y mensajes."
+        ],
+        "cost": "Cada ausencia es una hora de especialista pagada para nada, y cada hora al teléfono es una hora que la recepción no dedica al paciente que tiene delante. Cuántos huecos pierdes se calcula en la auditoría con su propia agenda.",
+        "fix": "Un asistente de citas en los canales que los pacientes ya usan (WhatsApp, Telegram, el chat de la web) trabaja directamente con su agenda: muestra huecos libres reales, reserva, recuerda un día y dos horas antes, cambia una cita con un solo mensaje y ofrece el hueco liberado a la lista de espera. Nunca responde preguntas médicas: esas van al personal.",
+        "parts": [
+          "Un asistente de citas en WhatsApp, Telegram y el chat de la web",
+          "Recordatorios con confirmar y reprogramar en un toque",
+          "Una lista de espera que llena los huecos cancelados",
+          "Respuestas sobre precios, direcciones y preparación con textos que aprueba"
+        ],
+        "steps": [
+          {
+            "t": "Mapeo las solicitudes",
+            "d": "Un día con la recepción, o una semana de mensajes: citas, cambios, precios, preparación y todo lo demás."
+          },
+          {
+            "t": "Conecto la agenda",
+            "d": "Su software de gestión o calendario, para que el asistente vea huecos reales y anote las citas."
+          },
+          {
+            "t": "Escribo lo que puede decir",
+            "d": "Precios, servicios, direcciones y normas de preparación, aprobados por usted. Todo lo médico se marca como paso al personal."
+          },
+          {
+            "t": "Recordatorios y lista de espera",
+            "d": "Cuándo salen los recordatorios, cómo se cambia una cita y quién recibe primero un hueco libre."
+          },
+          {
+            "t": "Piloto con un médico",
+            "d": "Una semana con la agenda de un especialista, comparada con las demás."
+          },
+          {
+            "t": "Despliegue y entrega",
+            "d": "Las demás agendas, una sesión para el personal, la guía y el vídeo, 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tasa de ausencias",
+          "Citas fuera del horario laboral",
+          "Llamadas a recepción al día",
+          "Huecos cancelados que se vuelven a llenar"
+        ],
+        "guard": [
+          "Ni diagnósticos ni consejos médicos: esas preguntas van al personal.",
+          "Los datos de los pacientes quedan en sus sistemas; el asistente ve solo lo que necesita para la cita.",
+          "Se firma un acuerdo de tratamiento de datos antes de cualquier acceso a datos de pacientes."
+        ],
+        "needs": [
+          "Acceso al software de citas o al calendario",
+          "Sus precios, servicios y textos de preparación",
+          "Una persona de recepción para dudas"
+        ],
+        "proof": [
+          {
+            "v": "21% → 15%",
+            "l": "de inasistencias con recordatorios por SMS o app, en conjunto de 16 estudios aleatorizados",
+            "src": "BMJ Open, 2016"
+          },
+          {
+            "v": "11,1% → 8,4%",
+            "l": "de citas hospitalarias perdidas cuando el SMS decía cuánto le cuesta al NHS una cita perdida, en un ensayo con unos 10.000 pacientes",
+            "src": "PLoS ONE, 2015"
+          },
+          {
+            "v": "−23%",
+            "l": "de inasistencias tras activar recordatorios automáticos, en 64 clínicas dentales y 1,6 millones de citas",
+            "src": "Sesame Communications · Dental Tribune, 2013"
+          }
+        ],
+        "same": "Las dos conclusiones entran en la configuración: dos recordatorios en lugar de uno, porque en la revisión varios funcionaron mejor que uno solo, y un texto probado con sus propios pacientes, porque en el ensayo del NHS una sola frase cambió el resultado. Un hueco libre se ofrece de inmediato a la lista de espera."
+      },
+      "hospitality": {
+        "name": "Hoteles y restaurantes",
+        "h1": "Sus huéspedes reciben respuesta a las 3 de la mañana. Su equipo duerme.",
+        "sub": "Para hoteles, casas de huéspedes y restaurantes que responden las mismas preguntas en cinco canales y varios idiomas. Un asistente responde en el idioma del huésped, recoge peticiones y reservas, y redacta las respuestas a las reseñas.",
+        "pain": [
+          "Las preguntas sobre check-in, aparcamiento, menú y reservas llegan por email, WhatsApp, Instagram y plataformas de reservas.",
+          "Los huéspedes escriben en distintos idiomas, a menudo de noche.",
+          "Las reseñas pasan semanas sin respuesta, o todas las respuestas suenan igual.",
+          "Peticiones como una salida tardía o una mesa para ocho se pierden entre turnos."
+        ],
+        "cost": "Las respuestas lentas desvían reservas directas a plataformas con comisión, y las reseñas sin respuesta cuestan la confianza del siguiente huésped. La auditoría cuenta sus mensajes por canal y cuánto espera cada uno.",
+        "fix": "Una bandeja para todos los canales, con un asistente que responde las preguntas habituales en el idioma del huésped con sus textos aprobados, registra reservas en su sistema, convierte peticiones en tareas del turno correcto y redacta una respuesta a cada reseña para que un responsable la apruebe con un toque.",
+        "parts": [
+          "Una bandeja para email, WhatsApp, Instagram y el chat de la web",
+          "Respuestas en el idioma del huésped con sus textos aprobados",
+          "Reservas y peticiones en el sistema de reservas y en las tareas del turno",
+          "Borradores de respuesta a reseñas, aprobados por un responsable"
+        ],
+        "steps": [
+          {
+            "t": "Recojo las preguntas",
+            "d": "Un mes de mensajes, agrupados por tema, para ver cuáles se llevan más tiempo."
+          },
+          {
+            "t": "Escribo la base de conocimiento",
+            "d": "Normas de la casa, menú, precios, cómo llegar y políticas, con sus palabras y aprobados por usted."
+          },
+          {
+            "t": "Conecto los canales",
+            "d": "Email, WhatsApp, Instagram y el chat de la web en una bandeja, y el sistema de reservas para la disponibilidad."
+          },
+          {
+            "t": "Defino los relevos",
+            "d": "Quejas, reembolsos, clientes habituales y todo lo dudoso pasan a una persona con un resumen de la conversación."
+          },
+          {
+            "t": "Reseñas",
+            "d": "Un borrador para cada reseña nueva en Google y las plataformas, con su tono; un responsable lo aprueba antes de publicarlo."
+          },
+          {
+            "t": "Piloto y entrega",
+            "d": "Dos semanas con mensajes reales y revisión diaria, luego la guía, el vídeo y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tiempo hasta la primera respuesta",
+          "Porcentaje respondido sin personal",
+          "Reservas directas desde mensajes",
+          "Reseñas respondidas"
+        ],
+        "guard": [
+          "El asistente nunca promete reembolsos ni descuentos: eso lo decide un responsable.",
+          "Una persona aprueba cada respuesta a una reseña antes de publicarla.",
+          "Los datos de los huéspedes quedan en sus cuentas."
+        ],
+        "needs": [
+          "Acceso a los canales y al sistema de reservas",
+          "Un mes de mensajes anteriores",
+          "Sus normas y políticas"
+        ],
+        "proof": [
+          {
+            "v": "89%",
+            "l": "de 21.526 conversaciones con huéspedes en 2024 resueltas por un asistente de IA sin personal, en 12 hoteles de la costa catalana",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "733.000 €",
+            "l": "en reservas directas a través del mismo asistente en 2024: 1.427 reservas, el 16% de las reservas directas de la web",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "+54%",
+            "l": "de ingresos por ventas adicionales de media en los primeros seis meses en hoteles que añadieron mensajería con IA, según un análisis de más de 10 millones de conversaciones con huéspedes",
+            "src": "Canary Technologies · Hospitality Net, 2026"
+          },
+          {
+            "v": "3,5–3,9×",
+            "l": "más llamadas de reserva atendidas por un agente de voz con IA que por el personal en dos hoteles de una cadena; los ingresos por teléfono pasaron de ir un 32–41% por detrás del año anterior a un 3–6% por delante en dos meses",
+            "src": "Dextr AI · Hospitality Net, 2026"
+          }
+        ],
+        "same": "Las mismas dos tareas: responder las preguntas habituales en el idioma del huésped a cualquier hora y llevar a la reserva directa, no a una plataforma con comisión. Reembolsos, quejas y respuestas a reseñas quedan en manos de un responsable."
+      },
+      "auto": {
+        "name": "Concesionarios y talleres",
+        "h1": "Cada llamada al taller atendida, cada hueco reservado.",
+        "sub": "Para concesionarios, talleres y centros de neumáticos cuyo teléfono suena todo el día mientras los asesores atienden a clientes. Un asistente de voz y chat responde cada llamada y mensaje, reserva la cita, la confirma y la recuerda, y pasa a una persona los clientes de venta y los casos difíciles.",
+        "pain": [
+          "Las llamadas al taller quedan sin respuesta mientras los asesores atienden a clientes.",
+          "Quien no consigue hablar reserva en el taller de al lado.",
+          "Las solicitudes de compra de la web esperan una llamada hasta el día siguiente.",
+          "Las inasistencias dejan elevadores y mecánicos sin trabajo."
+        ],
+        "cost": "Una llamada sin respuesta al taller suele acabar en una orden de reparación para otro, y un elevador vacío son horas perdidas. La auditoría cuenta llamadas, llamadas perdidas e inasistencias con los datos de su propia centralita y agenda.",
+        "fix": "Un asistente de voz en el número del taller y un chat en la web y en mensajería responden al momento, buscan un hueco libre en la agenda del taller, lo reservan, lo confirman y lo recuerdan el día antes. Los recordatorios de mantenimiento y de llamadas a revisión salen solos. Las solicitudes de compra reciben respuesta en minutos y pasan a un vendedor con un resumen. Todo lo inusual se transfiere a una persona, y la transferencia se comprueba para que el cliente no se pierda.",
+        "parts": [
+          "Respuesta a cada llamada y mensaje, de día y de noche",
+          "Citas reservadas en la agenda del taller",
+          "Confirmaciones y recordatorios, también de mantenimiento y revisiones",
+          "Solicitudes de compra a un vendedor con un resumen"
+        ],
+        "steps": [
+          {
+            "t": "Contar las llamadas",
+            "d": "Un mes de registro de llamadas: cuántas, cuándo, cuántas sin respuesta y para qué llaman."
+          },
+          {
+            "t": "Escribir los guiones",
+            "d": "Reservas, los precios que usted aprueba, el horario y lo que pasa a una persona."
+          },
+          {
+            "t": "Conectar la agenda",
+            "d": "El sistema de citas del taller o el calendario, y el CRM."
+          },
+          {
+            "t": "Construir el asistente",
+            "d": "Voz en su número, chat en la web y en mensajería, con transferencias probadas."
+          },
+          {
+            "t": "Piloto fuera de horario",
+            "d": "Primero noches y fines de semana, después el exceso de llamadas durante el día."
+          },
+          {
+            "t": "Entregar",
+            "d": "Los guiones, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Porcentaje de llamadas atendidas",
+          "Citas reservadas sin personal",
+          "Inasistencias",
+          "Transferencias que llegaron a una persona"
+        ],
+        "guard": [
+          "El asistente dice que es una IA y transfiere a una persona si se lo piden.",
+          "Solo da los precios que usted aprobó.",
+          "Las grabaciones y los datos de clientes se quedan en sus cuentas."
+        ],
+        "needs": [
+          "Acceso a la centralita, la agenda del taller y el CRM",
+          "Sus precios y reglas de reserva",
+          "Un mes de registro o grabaciones de llamadas"
+        ],
+        "proof": [
+          {
+            "v": "91%",
+            "l": "de las llamadas al taller resueltas por la IA sin una persona en los concesionarios que la usan, en un estudio con cliente misterioso en 2.105 concesionarios; cuando la IA pasaba la llamada a una persona, la transferencia fallaba el 56% de las veces",
+            "src": "Pied Piper, 2025"
+          },
+          {
+            "v": "70%",
+            "l": "de llamadas terminadas en cita con un asistente de IA frente al 63% del propio equipo del concesionario; el 22% de las citas de taller las reservó sin personal",
+            "src": "Juneks CDJR · Numa, 2026"
+          }
+        ],
+        "same": "La misma lección desde los dos lados: la IA responde y reserva bien, y el punto débil es el paso a una persona. Por eso la transferencia se prueba en el piloto, y si nadie contesta, el cliente recibe una devolución de llamada agendada en lugar de una llamada perdida."
+      },
+      "online-stores": {
+        "name": "Tiendas online",
+        "h1": "«¿Dónde está mi pedido?» respondido antes de que nadie abra la bandeja.",
+        "sub": "Para tiendas en Shopify y WooCommerce cuyo soporte es sobre todo estado de pedidos, devoluciones y tallas. Un agente responde con los datos reales del pedido, inicia devoluciones según sus reglas y pasa el resto a una persona con el contexto.",
+        "pain": [
+          "La mayoría de los tickets son iguales: dónde está mi pedido, cómo lo devuelvo, qué talla.",
+          "Responder uno obliga a abrir a la vez el panel de la tienda, la web del transportista y el correo.",
+          "El soporte se ralentiza en temporada de rebajas, justo cuando más importa.",
+          "Las descripciones de producto y las respuestas se escriben a mano."
+        ],
+        "cost": "Cada ticket rutinario cuesta minutos de alguien, y cada respuesta lenta arriesga un contracargo o una mala reseña. La auditoría cuenta sus tickets por tipo y el tiempo de cada uno.",
+        "fix": "Un agente conectado a la tienda y a los transportistas, no un chatbot genérico: busca el pedido, responde con el estado y el seguimiento reales, inicia una devolución o un cambio dentro de su política y redacta las demás respuestas para que una persona solo revise y envíe. También escribe descripciones de producto a partir de sus especificaciones, para revisar.",
+        "parts": [
+          "Un agente de soporte en el chat y el email que lee pedidos y seguimiento",
+          "Devoluciones y cambios iniciados según su política",
+          "Borradores para los demás tickets, con el pedido al lado",
+          "Descripciones de producto a partir de especificaciones, para revisar"
+        ],
+        "steps": [
+          {
+            "t": "Clasifico los tickets",
+            "d": "Dos o tres meses de tickets, ordenados por tipo y por el tiempo que llevan."
+          },
+          {
+            "t": "Conecto la tienda",
+            "d": "Acceso de lectura a pedidos, clientes y seguimiento en Shopify o WooCommerce y en sus transportistas."
+          },
+          {
+            "t": "Escribo las políticas",
+            "d": "Devoluciones, cambios, plazos de entrega y excepciones como reglas que sigue el agente. Usted las aprueba."
+          },
+          {
+            "t": "Construyo el agente",
+            "d": "Respuestas en el chat y por email, acciones dentro de las reglas, borradores para el resto."
+          },
+          {
+            "t": "Una semana en la sombra",
+            "d": "El agente redacta y una persona envía. Comparamos sus borradores con lo que escribió la gente."
+          },
+          {
+            "t": "Lanzamiento y entrega",
+            "d": "Las respuestas rutinarias salen solas. La guía, el vídeo, alertas y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tickets cerrados sin una persona",
+          "Tiempo hasta la primera respuesta",
+          "Tiempo para tramitar una devolución",
+          "Valoración de las respuestas por los clientes"
+        ],
+        "guard": [
+          "Los reembolsos por encima de su límite y los clientes enfadados pasan a una persona.",
+          "El agente lee pedidos y no cambia nada fuera de las reglas que aprobó.",
+          "Los datos de los clientes quedan en su tienda y su herramienta de soporte."
+        ],
+        "needs": [
+          "Acceso al panel de la tienda y al buzón de soporte",
+          "Dos o tres meses de tickets",
+          "Su política de devoluciones y envíos"
+        ],
+        "proof": [
+          {
+            "v": "2/3",
+            "l": "de los chats de atención al cliente gestionados por un asistente de IA en su primer mes: 2,3 millones de conversaciones en más de 35 idiomas",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "11 → 2 min",
+            "l": "para resolver la consulta de un cliente, con un 25% menos de consultas repetidas",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "+14%",
+            "l": "de consultas resueltas por hora en 5.179 agentes de soporte con un asistente de IA; +34% en los agentes nuevos",
+            "src": "NBER, 2023"
+          },
+          {
+            "v": "97%",
+            "l": "de las conversaciones resueltas por el agente de IA propio de una empresa de software sin un agente humano; satisfacción del cliente +28%",
+            "src": "Zoom · CX Today, 2025"
+          }
+        ],
+        "same": "Lo mismo que Klarna, a su escala: el agente responde sobre el estado del pedido, la entrega y las devoluciones con los datos de la propia tienda. Y como en el estudio del NBER, para todo lo demás la IA prepara borradores para su equipo, y las personas se quedan con reembolsos, quejas y casos difíciles."
+      },
+      "wholesale": {
+        "name": "Mayoristas y fabricantes",
+        "h1": "Pedidos de emails y PDF en su sistema, sin volver a teclearlos.",
+        "sub": "Para distribuidores y fabricantes que reciben pedidos y solicitudes de cotización por email, PDF y hojas de cálculo. La IA los lee, empareja cada línea con su catálogo y crea un borrador de pedido para que un gestor lo confirme.",
+        "pain": [
+          "Los pedidos llegan en cualquier formato: texto de email, PDF, Excel, foto de un formulario impreso.",
+          "Un gestor teclea cada línea en el ERP o el sistema contable.",
+          "Los clientes usan sus propios nombres y códigos de producto.",
+          "Los errores de tecleo vuelven después como envíos equivocados."
+        ],
+        "cost": "Volver a teclear se lleva horas del día de una persona cualificada, y cada error es una segunda entrega o una nota de abono. La auditoría cuenta cuántos pedidos llegan y cuánto tarda cada uno en registrarse.",
+        "fix": "IA documental con un paso de revisión: cada pedido entrante se lee, cada línea se empareja con su catálogo (con los códigos propios de cada cliente, aprendidos a medida que los confirma), se comprueban precios y stock, y aparece un borrador de pedido en su sistema. El gestor ve el original junto al borrador y confirma; solo las líneas dudosas requieren atención.",
+        "parts": [
+          "Pedidos leídos de email, PDF, Excel y fotos",
+          "Líneas emparejadas con su catálogo y con los códigos de cada cliente",
+          "Borradores de pedidos o cotizaciones en el ERP o el sistema contable",
+          "Una pantalla de revisión: el original junto al borrador"
+        ],
+        "steps": [
+          {
+            "t": "Reúno muestras",
+            "d": "50–100 pedidos reales de distintos clientes, con cómo se registró cada uno."
+          },
+          {
+            "t": "Mapeo el catálogo",
+            "d": "Sus productos, unidades, tarifas y los códigos de cliente que ya conoce."
+          },
+          {
+            "t": "Construyo el lector",
+            "d": "Cliente, líneas, cantidades y fechas se extraen con una marca de confianza en cada campo."
+          },
+          {
+            "t": "Conecto el sistema",
+            "d": "Los borradores se escriben en 1C, QuickBooks, Xero o su ERP mediante su API."
+          },
+          {
+            "t": "Prueba con el histórico",
+            "d": "Los pedidos del mes pasado pasan por el sistema y se comparan con lo que se registró a mano."
+          },
+          {
+            "t": "Lanzamiento y entrega",
+            "d": "Los gestores confirman los borradores; durante 30 días ajusto el emparejamiento. La guía y el vídeo."
+          }
+        ],
+        "measure": [
+          "Tiempo por pedido",
+          "Líneas que necesitaron corrección",
+          "Pedidos registrados el mismo día",
+          "Envíos equivocados"
+        ],
+        "guard": [
+          "Al principio nada se contabiliza sin la confirmación de un gestor; el registro automático solo para los clientes y líneas que permita.",
+          "Un campo dudoso se marca, nunca se adivina en silencio.",
+          "Los documentos quedan en su buzón y su sistema."
+        ],
+        "needs": [
+          "Acceso al buzón de pedidos y al ERP o sistema contable",
+          "50–100 pedidos de muestra",
+          "El catálogo y las tarifas"
+        ],
+        "proof": [
+          {
+            "v": "8 min → 60 s",
+            "l": "por pedido en un distribuidor de embalaje: unos 2.000 pedidos al mes por correo, ~99% de los estructurados registrados sin intervención humana, ~267 horas al mes liberadas",
+            "src": "AmerCareRoyal · MACH Alliance"
+          },
+          {
+            "v": "15–20 → <1 min",
+            "l": "por pedido en un fabricante de piezas de Hamburgo: la IA pasa los pedidos del correo a la contabilidad y una persona hace la revisión final",
+            "src": "hagel IT · Zapier, 2025"
+          },
+          {
+            "v": "2 min → 8 s",
+            "l": "por pedido en una carnicería de Yorkshire que abastece a chefs, con un 97% de precisión; el 70% de sus pedidos llega por WhatsApp",
+            "src": "Swaledale Butchers · Choco"
+          }
+        ],
+        "same": "El mismo método: la IA lee el pedido del correo o del PDF y crea un borrador en su sistema, y una persona lo confirma. Como en AmerCareRoyal, los pedidos estructurados de clientes habituales pasan solos cuando las cifras muestran que es seguro; el resto espera a una persona."
+      },
+      "law-firms": {
+        "name": "Despachos, certificación y consultoría",
+        "h1": "Contratos y expedientes redactados en minutos, revisados por su experto.",
+        "sub": "Para firmas que preparan contratos, solicitudes y expedientes con las mismas plantillas. La IA recoge los datos del cliente, rellena las plantillas y da una primera respuesta a cada solicitud; su experto revisa y firma.",
+        "pain": [
+          "Cada cliente nuevo implica las mismas preguntas y las mismas plantillas rellenadas a mano.",
+          "Los expertos pasan las horas tecleando en lugar de valorar.",
+          "Una solicitud espera hasta que alguien cualificado tiene tiempo de responderla.",
+          "Pequeñas diferencias entre documentos de un mismo expediente se cuelan."
+        ],
+        "cost": "Las horas de experto se van en trabajo que haría una plantilla, y una primera respuesta lenta manda al cliente a otra parte. La auditoría mide cuánto lleva hoy un expediente típico.",
+        "fix": "Documentos generados con sus plantillas y la firma de una persona: el cliente rellena un formulario inteligente, o los datos salen del CRM y de sus propios documentos; la IA rellena todas las plantillas del expediente de forma coherente, comprueba datos que faltan o se contradicen y redacta la carta de presentación. El experto revisa un expediente terminado en lugar de escribirlo, y nada sale sin su aprobación.",
+        "parts": [
+          "Un formulario de cliente o un disparador del CRM que recoge los datos una vez",
+          "Todas las plantillas del expediente rellenadas de forma coherente",
+          "Comprobación de datos que faltan o se contradicen",
+          "Una primera respuesta a cada solicitud, redactada para el experto"
+        ],
+        "steps": [
+          {
+            "t": "Elegimos los documentos",
+            "d": "Escogemos los expedientes que más horas llevan; reúno las plantillas y ejemplos rellenados."
+          },
+          {
+            "t": "Marco las plantillas",
+            "d": "Cada campo variable y cada regla, por ejemplo qué cláusula va en qué caso, por escrito."
+          },
+          {
+            "t": "Construyo la entrada de datos",
+            "d": "Un formulario o un disparador del CRM recoge los datos; los documentos del cliente se leen cuando es posible."
+          },
+          {
+            "t": "Relleno y compruebo",
+            "d": "El expediente se rellena y se revisa en busca de huecos; el experto ve el resultado con los puntos dudosos marcados."
+          },
+          {
+            "t": "Prueba con casos anteriores",
+            "d": "Diez expedientes anteriores se vuelven a generar y se comparan con lo que se envió."
+          },
+          {
+            "t": "Entrega",
+            "d": "Una sesión para el equipo, la guía y el vídeo, 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tiempo por expediente",
+          "Correcciones del experto",
+          "Tiempo hasta la primera respuesta",
+          "Expedientes enviados el mismo día"
+        ],
+        "guard": [
+          "Su experto revisa y firma cada documento; la IA nunca envía texto jurídico por su cuenta.",
+          "Los modelos se usan por API, sin entrenarse con sus datos.",
+          "Los datos de los clientes quedan en sus cuentas; NDA y DPA bajo petición."
+        ],
+        "needs": [
+          "Las plantillas y 10 ejemplos rellenados",
+          "Acceso al CRM y al almacenamiento de documentos",
+          "Un experto para dos sesiones de revisión"
+        ],
+        "proof": [
+          {
+            "v": "−80%",
+            "l": "de tiempo para redactar escritos societarios en el Reino Unido, en una prueba con 411 abogados y empleados en 23 oficinas",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−45%",
+            "l": "de tiempo en primeros borradores de informes jurídicos, −59% en informes sectoriales; los borradores de la IA puntuaron 1–4 sobre 5 en exactitud, los de abogados 3–4",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−19 pp",
+            "l": "de respuestas correctas cuando unos 750 consultores usaron IA en una tarea fuera de su alcance; en tareas a su alcance, la calidad subió un 40%",
+            "src": "Harvard Business School y BCG, 2023"
+          }
+        ],
+        "same": "El mismo reparto de trabajo que en Ashurst: la IA redacta el primer borrador con sus plantillas y los documentos del cliente, y un abogado lo revisa y firma. La diferencia de exactitud en su prueba es la razón por la que nada sale del despacho sin esa revisión."
+      },
+      "accounting": {
+        "name": "Asesorías contables",
+        "h1": "Tickets y facturas ordenados antes del cierre de mes.",
+        "sub": "Para contables y asesorías cuyos clientes envían documentos de cualquier forma. La IA lee facturas y tickets, sugiere la cuenta y registra borradores en QuickBooks, Xero o 1C; el contable revisa solo las excepciones.",
+        "pain": [
+          "Los clientes envían fotos, PDF y correos reenviados, a menudo tarde e incompletos.",
+          "Cada documento se teclea a mano en el sistema contable.",
+          "Perseguir a los clientes por documentos que faltan lleva días en cada cierre.",
+          "La cuenta depende de quién hace el registro."
+        ],
+        "cost": "La entrada de datos es la parte del trabajo que los clientes menos valoran y por la que menos pagan. La auditoría cuenta los documentos por cliente y los minutos de cada uno.",
+        "fix": "Un canal por cliente para los documentos (una dirección de email o un bot de mensajería), IA documental que lee cada factura y ticket y sugiere la cuenta según sus registros anteriores, borradores en la contabilidad y recordatorios de lo que falta. El contable revisa una lista de excepciones en lugar de cada documento.",
+        "parts": [
+          "Una dirección o un bot de documentos para cada cliente",
+          "Facturas y tickets leídos, con la cuenta sugerida",
+          "Borradores de asientos en QuickBooks, Xero o 1C",
+          "Recordatorios de documentos que faltan"
+        ],
+        "steps": [
+          {
+            "t": "Elegimos clientes piloto",
+            "d": "Dos o tres clientes con un flujo de documentos típico; reúno un mes de sus documentos."
+          },
+          {
+            "t": "Aprendo sus cuentas",
+            "d": "A partir de sus registros anteriores escribo las reglas de cuentas y contrapartes."
+          },
+          {
+            "t": "Construyo la recogida",
+            "d": "Una dirección o un bot por cliente; los documentos se archivan y se leen al llegar."
+          },
+          {
+            "t": "Registro borradores",
+            "d": "Los borradores entran en la contabilidad por su API; nada es definitivo hasta que lo confirma."
+          },
+          {
+            "t": "Recordatorios",
+            "d": "Antes del cierre, cada cliente recibe la lista de lo que falta, con un enlace para enviarlo."
+          },
+          {
+            "t": "Despliegue y entrega",
+            "d": "Los demás clientes, la guía y el vídeo, 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Minutos por documento",
+          "Documentos que necesitaron corrección",
+          "Días hasta cerrar el mes",
+          "Documentos que faltan al cierre"
+        ],
+        "guard": [
+          "Solo borradores: al principio el contable confirma cada asiento.",
+          "El acceso se limita a las contabilidades que elija.",
+          "Los documentos quedan en su almacenamiento; los modelos no se entrenan con ellos."
+        ],
+        "needs": [
+          "Acceso al sistema contable",
+          "Un mes de documentos de dos o tres clientes",
+          "Su plan de cuentas y reglas de clasificación"
+        ],
+        "proof": [
+          {
+            "v": "−7,5 días",
+            "l": "para cerrar el mes en despachos contables que usan IA, en un estudio de 79 despachos pequeños y medianos",
+            "src": "MIT Sloan y Stanford, 2025"
+          },
+          {
+            "v": "+55%",
+            "l": "de clientes por semana por contable que usa IA; el 8,5% de su tiempo pasó de la entrada de datos al trabajo para clientes",
+            "src": "CFO Dive, 2025"
+          },
+          {
+            "v": "7 → 1–2 días",
+            "l": "para procesar una factura de proveedor en un equipo de cuentas a pagar de más de 30 personas, después de que la IA empezara a leer las facturas",
+            "src": "Belden · Basware"
+          }
+        ],
+        "same": "El mismo cambio: la IA se encarga de la entrada de datos y la conciliación, y el contable revisa las excepciones y habla con los clientes. En el mismo estudio, al 62% de los contables le preocupaban los errores de la IA, así que al principio cada asiento es un borrador hasta que el contable lo confirma."
+      },
+      "financial-advisors": {
+        "name": "Asesores financieros y gestores patrimoniales",
+        "h1": "Notas, seguimiento y CRM listos antes de la siguiente reunión.",
+        "sub": "Para asesores independientes y equipos de gestión patrimonial que dedican a la preparación y al papeleo tanto tiempo como a las propias reuniones. La IA prepara cada reunión con su CRM, redacta las notas y el correo de seguimiento y actualiza los registros para que el asesor los revise.",
+        "pain": [
+          "Preparar una reunión significa buscar en el CRM, el correo y notas antiguas.",
+          "Después de cada reunión se va una hora en notas, tareas y el correo de seguimiento.",
+          "El CRM se queda atrás y las promesas a los clientes se pierden.",
+          "Cumplimiento normativo exige un registro de lo que se habló y se recomendó."
+        ],
+        "cost": "Cada hora de papeleo tras una reunión es una hora sin clientes, y una promesa olvidada cuesta confianza. La auditoría cuenta las horas alrededor de cada reunión y lo que se pierde por el camino.",
+        "fix": "Antes de cada reunión, la IA prepara un resumen de una página con el CRM y las notas anteriores. Durante la reunión graba y transcribe con el consentimiento del cliente. Después redacta las notas en su formato, las tareas, el correo de seguimiento y la actualización del CRM, y el asesor los revisa y los envía. Todo se guarda para cumplimiento normativo en sus propios sistemas.",
+        "parts": [
+          "Un resumen de una página antes de cada reunión",
+          "Notas en su formato, con tareas y promesas",
+          "Un borrador del correo de seguimiento para el asesor",
+          "El CRM actualizado una vez que el asesor lo revisa"
+        ],
+        "steps": [
+          {
+            "t": "Analizar una reunión",
+            "d": "La preparación, la reunión y el seguimiento: dónde se va el tiempo y qué se pierde."
+          },
+          {
+            "t": "Escribir los formatos",
+            "d": "Sus plantillas de resumen, notas y seguimiento, y lo que cumplimiento necesita registrar."
+          },
+          {
+            "t": "Conectar las herramientas",
+            "d": "El CRM, el calendario, las videollamadas y el correo."
+          },
+          {
+            "t": "Construir el flujo",
+            "d": "Un resumen antes, transcripción y borradores después, con el paso de aprobación del asesor."
+          },
+          {
+            "t": "Piloto con un asesor",
+            "d": "Dos semanas de reuniones reales, con cada borrador revisado."
+          },
+          {
+            "t": "Entregar",
+            "d": "Los formatos, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Minutos de papeleo por reunión",
+          "Correos de seguimiento enviados el mismo día",
+          "Registros del CRM al día",
+          "Promesas con tarea y fecha"
+        ],
+        "guard": [
+          "Nada llega a un cliente sin la aprobación del asesor.",
+          "Se graba solo con el consentimiento del cliente, y la grabación queda en sus cuentas.",
+          "La IA no da consejos de inversión: registra y redacta borradores."
+        ],
+        "needs": [
+          "Acceso al CRM, el calendario y la herramienta de reuniones",
+          "Sus plantillas de notas y seguimiento",
+          "Sus requisitos de cumplimiento normativo"
+        ],
+        "proof": [
+          {
+            "v": "98%",
+            "l": "de los equipos de asesores de un gran gestor patrimonial usan su asistente de IA; un asesor dice que la herramienta de reuniones le ahorra una media hora de notas por reunión",
+            "src": "Morgan Stanley, 2024"
+          },
+          {
+            "v": "621 h",
+            "l": "ahorró la directora de operaciones de una firma de asesoría con 200 familias en 276 reuniones con clientes gracias a un asistente de reuniones con IA",
+            "src": "Hoffman Wealth Management · Jump, 2026"
+          }
+        ],
+        "same": "El mismo reparto de trabajo que en Morgan Stanley: la IA prepara, registra y redacta, y el asesor revisa y envía. Nada llega al cliente ni al registro sin la aprobación del asesor."
+      },
+      "insurance": {
+        "name": "Agencias y corredurías de seguros",
+        "h1": "Solicitudes y pólizas registradas solas, revisadas por una persona.",
+        "sub": "Para agencias y corredurías de seguros cuyo personal vuelve a teclear solicitudes, compara pólizas con presupuestos y persigue a los clientes por documentos que faltan. La IA documental lee lo que llega, rellena su sistema y marca cada discrepancia para una persona.",
+        "pain": [
+          "Solicitudes y documentos llegan por correo y mensajería en cualquier formato.",
+          "El personal vuelve a teclear los mismos datos en los portales de las aseguradoras y en su propio sistema.",
+          "La póliza se compara con el presupuesto línea por línea, a mano.",
+          "Los clientes esperan días un presupuesto o noticias de su siniestro."
+        ],
+        "cost": "Volver a teclear y revisar se lleva las horas que su equipo podría dedicar a vender y renovar, y una discrepancia entre presupuesto y póliza que nadie vio se convierte después en una disputa. La auditoría cuenta los documentos por semana y los minutos de cada uno.",
+        "fix": "La IA documental lee cada solicitud, póliza y parte de siniestro entrante, escribe los datos en su sistema, pide al cliente lo que falta y compara cada póliza con su presupuesto línea por línea, marcando cada diferencia. Las preguntas habituales sobre el estado reciben respuesta con sus datos. Una persona confirma cada documento antes de registrarlo y toma cada decisión sobre siniestros.",
+        "parts": [
+          "Solicitudes y pólizas registradas en su sistema",
+          "Peticiones a clientes por documentos que faltan",
+          "Cada póliza comparada con su presupuesto, cada diferencia marcada",
+          "Respuestas a preguntas habituales sobre el estado"
+        ],
+        "steps": [
+          {
+            "t": "Reunir los documentos",
+            "d": "30–50 solicitudes, pólizas y partes reales: qué llega y adónde va."
+          },
+          {
+            "t": "Escribir las reglas",
+            "d": "Qué campos importan, qué cuenta como discrepancia, quién revisa qué."
+          },
+          {
+            "t": "Construir la lectura",
+            "d": "IA documental con control de confianza: los campos dudosos van a una persona, nunca al sistema."
+          },
+          {
+            "t": "Conectar el sistema",
+            "d": "Su sistema de agencia u hojas de cálculo, el correo y la mensajería."
+          },
+          {
+            "t": "Piloto en un producto",
+            "d": "Dos semanas con un tipo de póliza, revisando cada resultado."
+          },
+          {
+            "t": "Entregar",
+            "d": "Las reglas, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Minutos por documento",
+          "Porcentaje de campos leídos correctamente",
+          "Discrepancias encontradas antes que el cliente",
+          "Tiempo hasta el presupuesto"
+        ],
+        "guard": [
+          "Una persona confirma cada documento antes de registrarlo.",
+          "Las decisiones sobre siniestros y el asesoramiento quedan en manos de personal con licencia.",
+          "Los datos de clientes se quedan en sus sistemas; los modelos no se entrenan con ellos."
+        ],
+        "needs": [
+          "30–50 documentos reales de cada tipo",
+          "Acceso al correo y al sistema donde van los datos",
+          "Quién revisa los casos dudosos"
+        ],
+        "proof": [
+          {
+            "v": "55%",
+            "l": "de los siniestros gestionados automáticamente en una aseguradora digital; el coste de tramitar un siniestro de seguro de mascotas bajó de 65 a 19 dólares",
+            "src": "Lemonade · Claims Journal, 2025"
+          },
+          {
+            "v": "−60%",
+            "l": "de tiempo en tramitación manual y −50% de su coste en una agencia de seguros digital tras automatizar su trastienda; su asistente responde alrededor del 60% de las preguntas de clientes",
+            "src": "Nsure.com · Microsoft, 2024"
+          },
+          {
+            "v": "−90%",
+            "l": "de tiempo para comparar una póliza con su nota de cobertura en uno de los tres mayores mayoristas de seguros; esfuerzo de cotización −67%",
+            "src": "IntellectAI · FinTech Global, 2026"
+          }
+        ],
+        "same": "El mismo reparto que en estas empresas: la IA lee, rellena y compara, y las personas deciden. Las cifras de Lemonade son fruto de años de automatización, así que una agencia más pequeña empieza por los documentos que más minutos consumen y añade el resto cuando las comprobaciones muestran que es seguro."
+      },
+      "agencies": {
+        "name": "Agencias de marketing",
+        "h1": "Informes para clientes que se escriben solos antes del lunes por la mañana.",
+        "sub": "Para agencias que pasan horas cada semana llevando números de las cuentas publicitarias a diapositivas. Los datos se recogen solos, la IA escribe qué cambió y por qué, y el responsable de cuenta revisa y envía.",
+        "pain": [
+          "Cada cliente necesita un informe semanal o mensual de Google Ads, Meta, GA4 y el CRM.",
+          "Los responsables de cuenta copian los números a mano en diapositivas.",
+          "Los comentarios se escriben a última hora y dicen poco.",
+          "El problema de una campaña se ve solo al montar el informe."
+        ],
+        "cost": "Las horas de informes rara vez se facturan, y salen del tiempo para la optimización real. La auditoría cuenta las horas por informe y por cliente.",
+        "fix": "Un flujo de datos de cada cuenta de publicidad y analítica a un solo lugar, una plantilla de informe por cliente y una IA que escribe el comentario: qué cambió, la causa probable y el siguiente paso, en palabras sencillas. Las alertas avisan de una campaña que cae antes de que la vea el cliente.",
+        "parts": [
+          "Datos recogidos de las cuentas publicitarias, GA4 y el CRM",
+          "Una plantilla de informe por cliente, que se rellena sola",
+          "Un comentario sobre qué cambió y qué hacer",
+          "Alertas ante caídas bruscas de inversión o resultados"
+        ],
+        "steps": [
+          {
+            "t": "Elegimos los informes",
+            "d": "Sus tres informes más laboriosos y las fuentes que hay detrás."
+          },
+          {
+            "t": "Conecto las fuentes",
+            "d": "Google Ads, Meta Ads, GA4 y el CRM, solo lectura."
+          },
+          {
+            "t": "Construyo la plantilla",
+            "d": "El formato que sus clientes ya conocen, rellenado solo."
+          },
+          {
+            "t": "Reglas para el comentario",
+            "d": "Qué cambio merece mención, su tono y lo que nunca se le dice a un cliente."
+          },
+          {
+            "t": "En paralelo",
+            "d": "Dos ciclos junto al informe manual; se corrige cada diferencia."
+          },
+          {
+            "t": "Entrega",
+            "d": "Todos los clientes en la plantilla, alertas activas, la guía, el vídeo y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Horas por informe",
+          "Informes enviados a tiempo",
+          "Problemas detectados por alertas",
+          "Ediciones del responsable por informe"
+        ],
+        "guard": [
+          "Un responsable de cuenta revisa cada informe antes de que llegue al cliente.",
+          "Acceso de solo lectura a las cuentas publicitarias.",
+          "Los datos de los clientes quedan en sus cuentas."
+        ],
+        "needs": [
+          "Acceso de lectura a las cuentas de publicidad y analítica",
+          "Sus informes actuales de tres clientes",
+          "Un responsable de cuenta para la revisión"
+        ],
+        "proof": [
+          {
+            "v": "45 h",
+            "l": "al mes ahorradas en informes por una agencia británica con 30 clientes que dedicaba 75 horas al mes a hacerlos a mano",
+            "src": "We Are Marketable · AgencyAnalytics"
+          },
+          {
+            "v": "200+ h",
+            "l": "al mes ahorradas en informes por una agencia estadounidense de 13 personas con más de 100 clientes",
+            "src": "Click Control · AgencyAnalytics"
+          },
+          {
+            "v": "−40%",
+            "l": "de tiempo en tareas de redacción, con un 18% más de calidad, para 453 profesionales de marketing, consultoría y análisis con ChatGPT, en un experimento controlado",
+            "src": "MIT, Science, 2023"
+          },
+          {
+            "v": "−65%",
+            "l": "de tiempo para lanzar una campaña después de que una agencia de medios pusiera agentes de IA a comprar en Google, Meta y Amazon",
+            "src": "Jellyfish · Adweek"
+          }
+        ],
+        "same": "La misma recogida automática de datos y un paso más: la IA escribe el comentario, qué cambió, por qué y qué hacer después, y el responsable de cuenta solo lo edita y lo envía."
+      },
+      "recruiting": {
+        "name": "Agencias de selección y equipos de RR. HH.",
+        "h1": "Cada candidato filtrado el mismo día, las entrevistas se agendan solas.",
+        "sub": "Para agencias de selección y empresas que contratan en volumen: ventas, atención al cliente, almacén y tiendas. Un asistente responde al momento a cada candidato, hace las preguntas de filtro, agenda la entrevista en el calendario de un reclutador y mantiene el contacto hasta el primer día.",
+        "pain": [
+          "Cientos de candidaturas a la semana, leídas a mano.",
+          "Los buenos candidatos aceptan otra oferta mientras esperan una llamada.",
+          "Los reclutadores pasan horas cuadrando entrevistas por teléfono y mensajería.",
+          "Los candidatos desaparecen entre la oferta y el primer día de trabajo."
+        ],
+        "cost": "En la contratación en volumen, la rapidez decide quién se queda con el candidato, y cada semana con un puesto vacío le cuesta producción a la empresa. La auditoría cuenta las candidaturas, el tiempo hasta el primer contacto y dónde se pierden los candidatos.",
+        "fix": "Un asistente responde a cada candidato en minutos por mensajería o por teléfono, hace las preguntas de filtro que usted aprueba, comprueba los requisitos imprescindibles, agenda la entrevista en el calendario del reclutador adecuado y envía recordatorios. Tras la oferta mantiene el contacto hasta el primer día y reúne los documentos. Los reclutadores ven una lista ordenada con un resumen de cada conversación, y todas las decisiones siguen siendo suyas.",
+        "parts": [
+          "Respuesta a cada candidato en minutos",
+          "Las mismas preguntas de filtro para todos, con un resumen",
+          "Entrevistas en los calendarios de los reclutadores, con recordatorios",
+          "Documentos y recordatorios entre la oferta y el primer día"
+        ],
+        "steps": [
+          {
+            "t": "Analizar el embudo",
+            "d": "De dónde llegan las candidaturas, cuánto dura cada paso y dónde se pierden los candidatos."
+          },
+          {
+            "t": "Escribir el filtro",
+            "d": "Los imprescindibles y las preguntas de su mejor reclutador, aprobados por usted."
+          },
+          {
+            "t": "Conectar las fuentes",
+            "d": "Portales de empleo, la página de empleo, el ATS y los calendarios."
+          },
+          {
+            "t": "Construir el asistente",
+            "d": "Mensajería y teléfono, el resumen para el reclutador y los recordatorios."
+          },
+          {
+            "t": "Piloto en una vacante",
+            "d": "Dos semanas, con un reclutador leyendo cada conversación."
+          },
+          {
+            "t": "Entregar",
+            "d": "Cómo cambiar las preguntas, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Tiempo desde la candidatura hasta el primer contacto",
+          "Entrevistas agendadas sin reclutador",
+          "Candidatos que acuden a la entrevista",
+          "Contratados que llegan al primer día"
+        ],
+        "guard": [
+          "El asistente nunca descarta a nadie por su cuenta: la decisión es del reclutador.",
+          "Dice que es una IA y pasa al candidato a una persona si lo pide.",
+          "Los datos de candidatos se quedan en su ATS, con los consentimientos que exige la ley."
+        ],
+        "needs": [
+          "Acceso a los portales de empleo, el ATS y los calendarios",
+          "Sus requisitos imprescindibles y preguntas de filtro",
+          "Un reclutador una hora a la semana durante el piloto"
+        ],
+        "proof": [
+          {
+            "v": "+12%",
+            "l": "de ofertas, +18% de incorporaciones y +17% de permanencia a los 30 días en candidatos entrevistados por una IA de voz en lugar de un reclutador, en un experimento de campo con 70.000 candidatos",
+            "src": "Chicago Booth y Erasmus University, 2026"
+          },
+          {
+            "v": "7%",
+            "l": "de las entrevistas con IA del mismo estudio tuvieron problemas técnicos",
+            "src": "Erasmus University, 2025"
+          }
+        ],
+        "same": "El mismo esquema que en el estudio: el asistente mantiene la primera conversación con cada candidato, siempre de la misma manera, y el reclutador decide con el resumen en la mano. Como algunas entrevistas con IA fallan por motivos técnicos, el candidato siempre puede hablar con una persona."
+      },
+      "real-estate": {
+        "name": "Inmobiliarias",
+        "h1": "Cada consulta de los portales respondida en menos de un minuto.",
+        "sub": "Para inmobiliarias y promotoras cuyos leads llegan de portales, la web y anuncios. Un agente responde al momento, pregunta presupuesto, zona y plazos, ofrece inmuebles que encajan y agenda la visita en el calendario del agente adecuado.",
+        "pain": [
+          "Los leads llegan de varios portales, la web y anuncios, cada uno a su propia bandeja.",
+          "Los agentes están en visitas y responden horas después.",
+          "La mayoría de las consultas no están listas para comprar, y los agentes gastan tiempo en averiguarlo.",
+          "El seguimiento se detiene tras el primer o segundo intento."
+        ],
+        "cost": "Un comprador suele escribir a varias inmobiliarias a la vez. En el estudio de Harvard Business Review sobre leads online, responder en menos de una hora hacía casi siete veces más probable calificar el lead. La auditoría mide su tiempo de respuesta por fuente.",
+        "fix": "Un agente recibe los leads de todas las fuentes, responde en menos de un minuto en el idioma del comprador, hace las preguntas de calificación, ofrece inmuebles de su base de datos, agenda la visita en el calendario del agente adecuado y sigue el contacto durante semanas según un plan. Los agentes reciben los leads que están listos, con un resumen.",
+        "parts": [
+          "Leads de todos los portales, la web y los anuncios en un solo CRM",
+          "Una respuesta en menos de un minuto, con las preguntas de calificación",
+          "Inmuebles de su base de datos que encajan",
+          "Visitas en los calendarios de los agentes y seguimiento durante semanas"
+        ],
+        "steps": [
+          {
+            "t": "Mapeo las fuentes",
+            "d": "Cada portal y formulario: dónde caen hoy sus leads y qué tan rápido se responden."
+          },
+          {
+            "t": "Escribo la calificación",
+            "d": "Presupuesto, zona, plazos, financiación: las preguntas de su mejor agente y lo que hace caliente un lead."
+          },
+          {
+            "t": "Conecto inmuebles y calendarios",
+            "d": "El agente lee sus inmuebles y el tiempo libre de cada comercial."
+          },
+          {
+            "t": "Construyo el agente y el seguimiento",
+            "d": "Respuestas por email, WhatsApp y SMS; un plan de seguimiento para los que aún no están listos."
+          },
+          {
+            "t": "Piloto con una fuente",
+            "d": "Un portal durante una semana, luego el resto."
+          },
+          {
+            "t": "Entrega",
+            "d": "Las reglas de quién recibe cada lead, la guía, el vídeo y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tiempo hasta la primera respuesta",
+          "Porcentaje de leads calificados",
+          "Visitas agendadas",
+          "Leads que siguen en seguimiento tras 30 días"
+        ],
+        "guard": [
+          "El agente nunca confirma un precio o una disponibilidad que no haya publicado.",
+          "Un comprador puede pedir una persona en cualquier momento.",
+          "Los datos de los leads quedan en su CRM."
+        ],
+        "needs": [
+          "Acceso al CRM, a los avisos de los portales y a los calendarios",
+          "Su feed o base de datos de inmuebles",
+          "Las reglas de calificación de su mejor agente"
+        ],
+        "proof": [
+          {
+            "v": "+50%",
+            "l": "de leads para un equipo de RE/MAX después de que un asistente de IA asumiera los mensajes con cada lead; cerca de la mitad de sus citas salieron de leads que contactó el asistente",
+            "src": "RE/MAX Plus · Structurely, 2023"
+          },
+          {
+            "v": "17%",
+            "l": "de los primeros 300 leads de portales, 50 personas, reservaron una cita a través de un asistente de IA en un equipo de eXp Realty",
+            "src": "eXp Realty · Structurely"
+          }
+        ],
+        "same": "La misma regla: cada lead recibe respuesta en minutos y seguimiento durante semanas, de un asistente que no olvida nada. Los agentes reciben solo a los compradores listos, con un resumen."
+      },
+      "property-management": {
+        "name": "Administradores de fincas y propietarios",
+        "h1": "Cada consulta de inquilinos respondida, cada avería registrada.",
+        "sub": "Para administradores y propietarios con decenas o cientos de viviendas y locales, cuyo personal atiende solicitudes de visita, preguntas sobre el alquiler y avisos de averías por teléfono y mensajería. Un asistente responde a interesados e inquilinos a cualquier hora, agenda visitas, registra las averías con fotos y pasa lo urgente a una persona.",
+        "pain": [
+          "Los interesados llaman y escriben fuera de horario, y nadie responde hasta la mañana.",
+          "Cuadrar una visita exige varias rondas de mensajes.",
+          "Los avisos de averías llegan por teléfono, sin fotos ni detalles.",
+          "Los inquilinos repiten las mismas preguntas sobre el alquiler, las normas y la fianza."
+        ],
+        "cost": "Un inmueble vacío cuesta su alquiler cada día, y un interesado sin respuesta alquila en otro sitio. La auditoría cuenta las consultas por hora, las que quedan sin respuesta y los días desde la primera consulta hasta el contrato.",
+        "fix": "Un asistente en su número, su web y su mensajería responde al momento a los interesados, hace las preguntas que usted aprueba, agenda las visitas en su calendario y hace seguimiento después de cada una. A los inquilinos les responde las dudas habituales con sus normas y convierte cada aviso de avería en una incidencia con fotos, dirección y urgencia, y envía las emergencias de inmediato a la persona de guardia.",
+        "parts": [
+          "Respuestas a interesados e inquilinos a cualquier hora",
+          "Visitas agendadas y con seguimiento",
+          "Averías como incidencias con fotos y urgencia",
+          "Emergencias enviadas de inmediato a la persona de guardia"
+        ],
+        "steps": [
+          {
+            "t": "Contar las consultas",
+            "d": "Un mes de llamadas y mensajes: de quién, cuándo y sobre qué."
+          },
+          {
+            "t": "Escribir las reglas",
+            "d": "Preguntas al interesado, horarios de visita, normas de la finca y qué cuenta como emergencia."
+          },
+          {
+            "t": "Conectar los sistemas",
+            "d": "El sistema de gestión u hojas de cálculo, el calendario y los técnicos de reparación."
+          },
+          {
+            "t": "Construir el asistente",
+            "d": "Teléfono, web y mensajería, con incidencias y la ruta de emergencias."
+          },
+          {
+            "t": "Piloto en un edificio",
+            "d": "Dos semanas, con un gestor leyendo cada respuesta."
+          },
+          {
+            "t": "Entregar",
+            "d": "Las reglas, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Tiempo hasta la primera respuesta",
+          "Visitas agendadas y realizadas",
+          "Días desde la consulta hasta el contrato",
+          "Avisos de avería con todos los datos"
+        ],
+        "guard": [
+          "El asistente nunca aprueba a un inquilino ni un precio por su cuenta.",
+          "Las emergencias van siempre de inmediato a una persona.",
+          "Los datos de inquilinos se quedan en sus sistemas."
+        ],
+        "needs": [
+          "Acceso al sistema de gestión, el calendario y el teléfono",
+          "Sus normas, preguntas al interesado y precios",
+          "Quién está de guardia para emergencias"
+        ],
+        "proof": [
+          {
+            "v": "38%",
+            "l": "de 8.338 contratos nuevos en un año salieron de consultas recibidas fuera de horario, en un gestor de residencias de estudiantes con asistentes de IA para alquiler y llamadas; la empresa cuenta más de 85.000 horas de personal ahorradas",
+            "src": "Landmark Properties · EliseAI"
+          },
+          {
+            "v": "+24%",
+            "l": "más probable que firmaran contrato los inquilinos de Zillow que hablaron con un asistente de alquiler con IA; +43% que presentaran solicitud y +19% que reservaran una visita",
+            "src": "EliseAI y Zillow, 2026"
+          }
+        ],
+        "same": "Lo esencial, igual: ninguna consulta espera a la mañana, porque una gran parte de los contratos empieza fuera de horario. El asistente agenda las visitas, las averías llegan completas y las decisiones sobre inquilinos y precios quedan en manos de personas."
+      },
+      "logistics": {
+        "name": "Logística y transitarios",
+        "h1": "Una solicitud de tarifa cotizada mientras el cliente aún espera.",
+        "sub": "Para transitarios y transportistas que reciben solicitudes de tarifa por email y las cotizan a mano. La IA lee la solicitud, pide lo que falta, calcula la tarifa con sus tablas y redacta la cotización; las novedades del envío llegan solas al cliente.",
+        "pain": [
+          "Las solicitudes de tarifa llegan como emails de texto libre con datos que faltan.",
+          "Cotizar implica revisar a mano tarifas, precios de transportistas y recargos.",
+          "Los clientes suelen consultar a varios transitarios a la vez.",
+          "Los clientes llaman y escriben para saber dónde está su carga."
+        ],
+        "cost": "Se van horas en cotizaciones que nunca se aceptan y en avisos de estado que nadie paga. La auditoría cuenta solicitudes, cotizaciones y el tiempo entre unas y otras.",
+        "fix": "Un agente en el buzón de cotizaciones lee cada solicitud, pide al cliente lo que falta, calcula la tarifa con sus tablas y los precios de los transportistas, y redacta la cotización para que un gestor la apruebe con un clic. Los eventos de seguimiento se convierten en avisos breves al cliente, así que menos gente llama para preguntar.",
+        "parts": [
+          "Solicitudes de tarifa leídas del email y los formularios",
+          "Preguntas al cliente por los datos que faltan",
+          "La tarifa calculada con sus tablas, la cotización redactada",
+          "Avisos de estado del envío al cliente"
+        ],
+        "steps": [
+          {
+            "t": "Reúno las solicitudes",
+            "d": "Un mes de solicitudes y las cotizaciones enviadas."
+          },
+          {
+            "t": "Convierto tarifas en reglas",
+            "d": "Sus tablas de tarifas, recargos y márgenes, en una forma con la que el sistema pueda calcular."
+          },
+          {
+            "t": "Construyo la entrada",
+            "d": "Origen, destino, carga y fechas se extraen; al cliente se le pregunta por los huecos."
+          },
+          {
+            "t": "Redacto las cotizaciones",
+            "d": "Una cotización en su formato, para que el gestor la apruebe o la edite."
+          },
+          {
+            "t": "Avisos de estado",
+            "d": "Los eventos de su TMS o de los transportistas se convierten en mensajes al cliente."
+          },
+          {
+            "t": "Prueba y entrega",
+            "d": "Dos semanas de borradores comparados con cotizaciones manuales, luego la guía, el vídeo y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tiempo de la solicitud a la cotización",
+          "Cotizaciones enviadas al día",
+          "Cotizaciones aceptadas",
+          "Llamadas y emails sobre el estado"
+        ],
+        "guard": [
+          "Un gestor aprueba cada cotización antes de enviarla.",
+          "La carga especial y los clientes nuevos siempre pasan a una persona.",
+          "Los datos quedan en su buzón y su TMS."
+        ],
+        "needs": [
+          "Acceso al buzón de cotizaciones y al TMS o las hojas de cálculo",
+          "Tablas de tarifas y márgenes",
+          "Un mes de solicitudes con las cotizaciones enviadas"
+        ],
+        "proof": [
+          {
+            "v": "32 s",
+            "l": "para cotizar un transporte pedido por correo, 2.600 cotizaciones al día",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "90 s",
+            "l": "de un pedido por correo a un envío reservado, antes hasta 4 horas; 5.500 pedidos al día",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "320 M$+",
+            "l": "ahorró UPS con su sistema de optimización de rutas hasta finales de 2015; se esperaban 10 millones de galones de combustible menos al año con el despliegue completo",
+            "src": "UPS · INFORMS"
+          }
+        ],
+        "same": "El mismo flujo a su escala: la IA lee la solicitud del correo, calcula el precio con sus tarifas y prepara la oferta, y un responsable la envía con un clic. La carga especial y los clientes nuevos siguen yendo a una persona."
+      },
+      "construction": {
+        "name": "Construcción y reformas",
+        "h1": "Un presupuesto en un día, y clientes que saben cómo va la obra.",
+        "sub": "Para constructoras y empresas de reformas cuyos presupuestos tardan días y cuyos clientes llaman para saber novedades. La IA convierte notas de obra, fotos y medidas en un borrador de presupuesto con su lista de precios, y envía al cliente una nota breve de avance cada semana.",
+        "pain": [
+          "Los presupuestos se montan a mano con notas, fotos y medidas, y tardan días.",
+          "Los precios de un presupuesto dependen de quién lo hizo.",
+          "Los clientes llaman para preguntar cómo va la obra.",
+          "Los cambios se acuerdan por teléfono y se olvidan al facturar."
+        ],
+        "cost": "Un presupuesto lento da la obra a un contratista más rápido, y un cambio que nadie anotó es ingreso perdido. La auditoría mide el tiempo por presupuesto y cuántos cambios llegan a la factura.",
+        "fix": "Un asistente de presupuestos ligado a su propia lista de precios: el presupuestador dicta o escribe las notas de obra y añade fotos, el asistente construye un borrador línea a línea con cantidades y sus precios y marca lo que falta, y el presupuestador lo revisa. Durante la obra, las novedades se convierten en una nota semanal al cliente, y cada cambio se anota, se valora y se aprueba.",
+        "parts": [
+          "Borradores de presupuesto a partir de notas, fotos y medidas, con sus precios",
+          "Las mismas partidas y precios, lo escriba quien lo escriba",
+          "Una nota semanal al cliente con las novedades de la obra",
+          "Cambios anotados, valorados y llevados a la factura"
+        ],
+        "steps": [
+          {
+            "t": "Reúno presupuestos anteriores",
+            "d": "20–30 presupuestos anteriores y su lista de precios."
+          },
+          {
+            "t": "Ordeno la lista de precios",
+            "d": "Partidas, unidades, materiales y márgenes en una sola tabla."
+          },
+          {
+            "t": "Construyo el asistente",
+            "d": "Entran notas y fotos, sale un borrador de presupuesto con los huecos marcados."
+          },
+          {
+            "t": "Novedades de obra",
+            "d": "El encargado envía una nota de voz o fotos por mensajería; el cliente recibe una nota breve cada semana."
+          },
+          {
+            "t": "Cambios",
+            "d": "Un cambio se anota, se valora y el cliente lo aprueba en un solo mensaje."
+          },
+          {
+            "t": "Prueba y entrega",
+            "d": "Presupuestos de obras reales junto a los manuales, luego la guía, el vídeo y 30 días de correcciones."
+          }
+        ],
+        "measure": [
+          "Tiempo por presupuesto",
+          "Presupuestos enviados en 48 horas",
+          "Llamadas de clientes sobre el avance",
+          "Cambios que llegaron a la factura"
+        ],
+        "guard": [
+          "Su presupuestador revisa y firma cada presupuesto.",
+          "Los precios salen solo de su lista de precios.",
+          "Las fotos y los documentos quedan en su almacenamiento."
+        ],
+        "needs": [
+          "Su lista de precios y 20–30 presupuestos anteriores",
+          "Acceso al CRM o a la herramienta de proyectos",
+          "Un presupuestador para las sesiones de revisión"
+        ],
+        "proof": [
+          {
+            "v": "−60–70%",
+            "l": "de tiempo para un presupuesto preliminar: de 32–40 horas a 13–20 en un proyecto típico de 28–30 plantas",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "140–230 h",
+            "l": "ahorradas por proyecto en la fase previa a la obra",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "1–2 → 4–5",
+            "l": "ofertas a la semana en una constructora tras pasar las mediciones a la IA; el tiempo de medición se redujo a menos de la mitad",
+            "src": "Tactical Construction · Beam AI"
+          }
+        ],
+        "same": "El mismo principio para un contratista más pequeño: la IA hace las mediciones y el primer borrador del presupuesto a partir de sus notas de obra y su lista de precios, y el presupuestista lo revisa y firma. Los cambios durante la obra se anotan y se valoran, así que llegan a la factura."
+      },
+      "education": {
+        "name": "Escuelas online y centros de formación",
+        "h1": "Cada aspirante con respuesta, cada alumno con ayuda, también de noche.",
+        "sub": "Para escuelas online, academias, colegios y centros de formación donde el equipo responde una y otra vez a las mismas preguntas sobre programas, precios y plazos, y los aspirantes se pierden entre la solicitud y la primera clase. Un asistente responde con sus propios materiales, guía a cada aspirante paso a paso y pasa los casos difíciles a una persona.",
+        "pain": [
+          "Los aspirantes hacen las mismas preguntas sobre precio, horario y certificados en cinco canales.",
+          "Muchas preguntas llegan por la tarde y el fin de semana, cuando nadie responde.",
+          "Los aspirantes se pierden entre la solicitud y el primer pago o la primera clase.",
+          "Los alumnos esperan días una respuesta sobre plazos y tareas."
+        ],
+        "cost": "Cada aspirante que se pierde antes de la primera clase es un lead pagado perdido, y cada hora del equipo en preguntas repetidas es una hora menos de ventas. La auditoría cuenta sus preguntas por tema y el porcentaje de aspirantes que nunca empiezan.",
+        "fix": "Un asistente en la web, en Telegram y en WhatsApp responde con sus materiales aprobados: programas, precios, horarios, documentos. Guía a cada aspirante por los pasos hasta la matrícula con un recordatorio antes de cada plazo, agenda una llamada con el equipo cuando hace falta una persona y responde de día y de noche las dudas habituales de los alumnos sobre plazos y accesos. Lo que no puede responder va a la persona adecuada con la conversación.",
+        "parts": [
+          "Respuestas con sus programas, precios y normas en todos los canales",
+          "Una lista de pasos para cada aspirante, con recordatorios antes de cada plazo",
+          "Una llamada con el equipo cuando hace falta una persona",
+          "Una lista semanal de preguntas sin respuesta para completar los materiales"
+        ],
+        "steps": [
+          {
+            "t": "Reunir las preguntas",
+            "d": "Un mes de chats y correos agrupados por tema: qué preguntan y dónde se pierden."
+          },
+          {
+            "t": "Escribir las respuestas",
+            "d": "Sus programas, precios y normas se convierten en una base de conocimiento aprobada."
+          },
+          {
+            "t": "Trazar la matrícula",
+            "d": "De la solicitud a la primera clase: cada paso, su plazo y su recordatorio."
+          },
+          {
+            "t": "Construir el asistente",
+            "d": "Chat web, Telegram y WhatsApp, conectados a su CRM y calendario."
+          },
+          {
+            "t": "Piloto en un programa",
+            "d": "Una convocatoria durante dos semanas, con alguien del equipo leyendo cada respuesta."
+          },
+          {
+            "t": "Entregar",
+            "d": "Cómo actualizar las respuestas, la guía, el vídeo y 30 días de ajustes."
+          }
+        ],
+        "measure": [
+          "Porcentaje de preguntas resueltas sin el equipo",
+          "Tiempo hasta la primera respuesta",
+          "Aspirantes que llegan a la primera clase",
+          "Preguntas sin respuesta, por tema"
+        ],
+        "guard": [
+          "El asistente responde solo con sus materiales aprobados y dice cuando no lo sabe.",
+          "Reembolsos, descuentos y quejas van a una persona.",
+          "Los datos de los alumnos se quedan en su CRM y su plataforma de formación."
+        ],
+        "needs": [
+          "Acceso al CRM, los canales de chat y el calendario",
+          "Sus programas, precios y normas",
+          "Un mes de preguntas reales de aspirantes y alumnos"
+        ],
+        "proof": [
+          {
+            "v": "−21%",
+            "l": "de admitidos que nunca empezaron, cuando el asistente de IA de una universidad respondía sus preguntas por SMS y les recordaba cada paso; 3.745 estudiantes frente a 3.744 en un grupo de control",
+            "src": "Georgia State · Harvard GSE, 2017"
+          },
+          {
+            "v": "76%",
+            "l": "de las preguntas de aspirantes resueltas por un asistente de IA en las páginas de programas de una escuela de negocios; el 42% de las conversaciones fue fuera de horario",
+            "src": "Eller College · Gravyty"
+          },
+          {
+            "v": "+9,45%",
+            "l": "mejores notas de examen en los alumnos que usaron el asistente de estudio con IA de una universidad frente a los que no, teniendo en cuenta sus notas anteriores; el 80% de sus mensajes llegó fuera de horario",
+            "src": "Macquarie University · Microsoft, 2025"
+          }
+        ],
+        "same": "El mismo enfoque que en Georgia State: responder al momento, a cualquier hora, y guiar a cada aspirante paso a paso con recordatorios, para que menos personas se pierdan entre la solicitud y la primera clase. Las preguntas que el asistente no puede responder van a una persona y a la lista semanal."
+      },
+      "startups": {
+        "name": "Fundadores y startups",
+        "h1": "De la idea a un producto por el que la gente paga, en semanas.",
+        "sub": "Para fundadores que necesitan un producto que funcione, no una presentación: una app web o móvil, un bot de Telegram o una herramienta de IA, con pagos, analítica y la rutina alrededor automatizados desde el primer día.",
+        "pain": [
+          "La idea está clara, pero una agencia pide meses y un gran presupuesto.",
+          "Los freelancers entregan piezas que no encajan entre sí.",
+          "Pagos, onboarding y soporte se dejan para después y se vuelven trabajo manual.",
+          "Nadie mide si los usuarios vuelven."
+        ],
+        "cost": "Cada mes antes del lanzamiento es un mes sin opiniones de usuarios que pagan. El alcance de la primera versión decide el precio y la fecha.",
+        "fix": "Una primera versión estrecha alrededor de la única tarea por la que pagan los usuarios, construida con piezas probadas (acceso, pagos, analítica) en lugar de desde cero, entregada en versiones semanales que puede probar, y con las operaciones alrededor (pagos, reembolsos, resúmenes, alertas) automatizadas desde el principio, para que el fundador venda en lugar de administrar.",
+        "parts": [
+          "Una primera versión centrada en una tarea de pago",
+          "Una app web, móvil o de Telegram con pagos",
+          "Analítica de activación y retorno",
+          "Operaciones que funcionan solas: pagos, reembolsos, resúmenes y alertas"
+        ],
+        "steps": [
+          {
+            "t": "Definimos la primera versión",
+            "d": "Un taller: el usuario, la tarea de pago, qué entra y qué espera. Un alcance por escrito y un precio fijo."
+          },
+          {
+            "t": "Un prototipo navegable",
+            "d": "Pantallas para recorrer y enseñar a usuarios antes de escribir código."
+          },
+          {
+            "t": "Construcción semana a semana",
+            "d": "Cada semana una versión que puede probar: ve el avance, no un informe sobre él."
+          },
+          {
+            "t": "Pagos y operaciones",
+            "d": "Pagos, reembolsos, emails, resúmenes y alertas, automatizados."
+          },
+          {
+            "t": "Lanzamiento",
+            "d": "Tiendas de apps, dominios y analítica; los primeros usuarios dentro."
+          },
+          {
+            "t": "Entrega o crecimiento",
+            "d": "Código y cuentas a su nombre, documentación; después un plan mensual si quiere seguir."
+          }
+        ],
+        "measure": [
+          "Semanas hasta el lanzamiento",
+          "Usuarios nuevos que llegan al primer resultado",
+          "Usuarios que vuelven al mes",
+          "Horas del fundador en operaciones"
+        ],
+        "guard": [
+          "Código, cuentas y datos a su nombre desde el primer día.",
+          "Precio fijo por el alcance acordado; lo adicional se valora por escrito.",
+          "La prueba de aceptación se escribe antes de empezar."
+        ],
+        "needs": [
+          "Una hora para el taller de alcance",
+          "Su marca y las cuentas donde construir",
+          "Una revisión de 30 minutos cada semana"
+        ],
+        "proof": [
+          {
+            "v": "55,8%",
+            "l": "más rápido: desarrolladores con un asistente de programación con IA crearon un servidor web en JavaScript antes que un grupo de control sin él, en un experimento controlado",
+            "src": "Peng et al., arXiv, 2023"
+          },
+          {
+            "v": "+26%",
+            "l": "de tareas completadas por desarrolladores con un asistente de IA en tres experimentos de campo en Microsoft, Accenture y una empresa de Fortune 100; +27–39% en los junior, +8–13% en los senior",
+            "src": "MIT Sloan, 2024"
+          },
+          {
+            "v": "+19%",
+            "l": "de tiempo para terminar tareas reales para 16 desarrolladores open source experimentados con herramientas de IA de principios de 2025, aunque creían ir un 20% más rápido",
+            "src": "METR, 2025"
+          }
+        ],
+        "same": "Trabajo igual: la IA escribe el código rutinario y yo diseño, reviso y pruebo cada parte. El resultado de METR es la razón por la que mido en lugar de suponer: la velocidad va a versiones semanales que usted puede probar, no a saltarse comprobaciones."
+      }
     }
   },
   "packages": {

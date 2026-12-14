@@ -1,0 +1,187 @@
+---
+// One use case: what happens today and what it costs, the solution that works best, what gets built, what others
+// already got from it (published, with sources), my steps, what we measure and the safeguards, then where to start.
+// A scenario, not a past client: the page says so.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import UseCaseCard from '../../../components/UseCaseCard.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { locales, langFrom, useT, href, priceOf } from '../../../i18n';
+import { services } from '../../../data/services';
+import { cases } from '../../../data/cases';
+import { projects } from '../../../data/projects';
+import { startOf } from '../../../lib/cases';
+import { bookingUrl, site } from '../../../data/site';
+
+export const getStaticPaths = () => locales.flatMap((l) => cases.map((c) => ({ params: { lang: l === 'en' ? undefined : l, slug: c.slug } })));
+
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const c = t.cases;
+const uc = cases.find((x) => x.slug === Astro.params.slug)!;
+const x = c.items[uc.slug as keyof typeof c.items];
+const start = startOf(lang, uc);
+const related = uc.related ? projects.find((p) => p.slug === uc.related && p.detailed) : undefined;
+// the same problem first, then the same industry
+const others = cases
+  .filter((o) => o !== uc)
+  .sort((a, b) => +(b.problem === uc.problem) * 2 + +(b.sector === uc.sector) - (+(a.problem === uc.problem) * 2 + +(a.sector === uc.sector)))
+  .slice(0, 3);
+const audit = services.find((s) => s.id === 'audit')!;
+const cta = bookingUrl || href(lang, '/contact');
+const url = new URL(href(lang, `/cases/${uc.slug}`), Astro.site).href;
+// for search engines and AI answers: the service this page offers, to whom, and the steps as a list
+const ld = [
+  { '@type': 'Service', '@id': `${url}#service`, name: `${x.name}: ${x.h1}`, description: x.sub, serviceType: c.problems[uc.problem], audience: { '@type': 'BusinessAudience', name: x.name }, provider: { '@id': `${Astro.site}#person` }, areaServed: 'Worldwide', url },
+  { '@type': 'ItemList', name: c.steps, itemListElement: x.steps.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.t, description: s.d })) },
+];
+---
+
+<Base lang={lang} path={`/cases/${uc.slug}`} title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, c.problems[uc.problem], ...uc.systems].join(', ')} ld={ld}>
+  <PageHero title={x.h1} sub={x.sub}>
+    <p class="eyebrow" slot="before"><a href={href(lang, '/cases')}>{c.nav}</a> · {x.name}</p>
+    <div class="row uc-hero-row">
+      <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+      <a class="btn btn-ghost" href="#start">{start.label}</a>
+    </div>
+    <div class="hero-icon" slot="media"><Icon name={uc.icon} /></div>
+  </PageHero>
+
+  <section>
+    <div class="wrap uc-two">
+      <div>
+        <h2>{c.pain}</h2>
+        <ul class="ticks">{x.pain.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{c.cost}</h2>
+        <p class="uc-text">{x.cost}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.fix}</p>
+        <p class="case-did">{x.fix}</p>
+      </div>
+      <div class="uc-two">
+        <div>
+          <h3>{c.parts}</h3>
+          <ul class="facts uc-parts">{x.parts.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{c.systems}</h3>
+          <p class="uc-systems">{uc.systems.map((s) => <span class="tag-pill">{s}</span>)}</p>
+          <p class="note">{c.systemsNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-proof">
+    <div class="wrap">
+      <div class="head">
+        <h2>{c.proof}</h2>
+        <p>{c.proofSub}</p>
+      </div>
+      <ul class="facts">
+        {x.proof.map((p, i) => (
+          <li>
+            <b class="price">{p.v}</b>
+            <span>{p.l}</span>
+            <a class="note" href={uc.proof[i].url} target="_blank" rel="noopener">{p.src} · {c.kinds[uc.proof[i].kind]} ↗</a>
+          </li>
+        ))}
+      </ul>
+      <div class="uc-same">
+        <h3>{c.same}</h3>
+        <p>{x.same}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{c.steps}</h2>
+        <p>{c.stepsSub}</p>
+      </div>
+      <ol class="case-steps uc-steps">
+        {x.steps.map((s, i) => (
+          <li class="on">
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <b>{s.t}</b>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap uc-three">
+      <div>
+        <h3>{c.measure}</h3>
+        <p class="note">{c.measureSub}</p>
+        <ul class="ticks">{x.measure.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div>
+        <h3>{c.guard}</h3>
+        <ul class="ticks">{x.guard.map((g) => <li>{g}</li>)}</ul>
+      </div>
+      <div>
+        <h3>{c.needs}</h3>
+        <ul class="ticks">{x.needs.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="case-how">
+    <div class="wrap">
+      <div class="head">
+        <h2>{c.start}</h2>
+        <p>{c.startSub}</p>
+      </div>
+      <div class="case-svc">
+        <div>
+          <p class="eyebrow">{start.kind}</p>
+          <h3>{start.name}</h3>
+          <p>{start.d}</p>
+          {start.price && <p class="price">{start.price}</p>}
+          <p class="tag">{c.term}: {start.term}</p>
+          <div class="row">
+            <a class="btn" href={start.url}>{t.work.service}</a>
+            {related && <a class="btn btn-ghost" href={href(lang, '/services#audit')}>{t.services.items.audit.name}</a>}
+          </div>
+        </div>
+        {related ? (
+          <div>
+            <p class="eyebrow">{c.related}</p>
+            <ProjectCard p={related} lang={lang} />
+          </div>
+        ) : (
+          <div>
+            <p class="eyebrow">{c.notSure}</p>
+            <h3>{t.services.items.audit.name}</h3>
+            <p>{t.services.items.audit.d}</p>
+            <p class="price">{priceOf(lang, audit)}</p>
+            <p class="tag">{c.term}: {t.services.items.audit.duration}</p>
+            <a class="btn btn-ghost" href={href(lang, '/services#audit')}>{t.work.service}</a>
+          </div>
+        )}
+      </div>
+      <p class="uc-honest">{c.honest}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{c.other}</h2></div>
+      <div class="grid cols-3">{others.map((o) => <UseCaseCard c={o} lang={lang} />)}</div>
+      <p style="margin-top:40px"><a class="link" href={href(lang, '/cases')}>{c.homeAll}</a></p>
+    </div>
+  </section>
+</Base>

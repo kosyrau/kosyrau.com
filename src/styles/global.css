@@ -879,3 +879,75 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
   .ai-quiz-foot .btn { flex: 1; justify-content: center; }
   .ai-ideas :is(.ai-lead, .ai-ideas-call) .btn { justify-self: stretch; justify-content: center; }
 }
+
+/* use cases (/cases): filters in three rows, cards with an icon, the page of one case */
+.uc-filters { display: grid; gap: 20px; margin-bottom: clamp(32px, 4vw, 48px); }
+/* industry: text tabs on one line with a hairline under them; they scroll sideways when they do not fit */
+.uc-tabs { display: flex; gap: clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: none; }
+.uc-tabs::-webkit-scrollbar { display: none; }
+.uc-tabs.more { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+.uc-tabs button { flex: none; display: flex; align-items: baseline; gap: 6px; padding: 10px 0 14px; margin-bottom: -1px; font: 500 1rem var(--font); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.uc-tabs button:hover:not(:disabled), .uc-tabs button[aria-pressed='true'] { color: var(--text); }
+.uc-tabs button[aria-pressed='true'] { border-bottom-color: currentColor; }
+:is(.uc-tabs, .uc-drop) .n { font-size: 0.8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+:is(.uc-tabs, .uc-drop) button:disabled { opacity: 0.35; cursor: default; }
+/* problem and start: two dropdowns, the chosen value written on the button; the count and "show all" at the right */
+.uc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.uc-drop summary { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; font: 500 0.9375rem var(--font); color: var(--text); border-color: var(--line-2); border-radius: 999px; }
+.uc-drop summary .k { color: var(--muted); font-weight: 400; }
+.uc-drop summary::after { content: ''; width: 6px; height: 6px; margin: -3px 2px 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate 0.2s var(--out), margin 0.2s var(--out); }
+.uc-drop[open] summary::after { rotate: 225deg; margin-top: 3px; }
+.uc-drop summary:hover, .uc-drop[open] summary { border-color: var(--ink); }
+.uc-drop.is-set summary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.uc-drop.is-set summary .k { color: inherit; opacity: 0.75; }
+/* nothing chosen: the button names the filter; chosen: it adds the value */
+.uc-drop:not(.is-set) .v { display: none; }
+.uc-drop .menu { left: 0; right: auto; z-index: 5; min-width: 260px; transform-origin: 0 0; }
+.uc-drop .menu button { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 9px 10px; border: 0; border-radius: 4px; background: none; font: 400 0.9375rem var(--font); color: var(--muted); text-align: left; cursor: pointer; }
+.uc-drop .menu button:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); }
+.uc-drop .menu button[aria-pressed='true'] { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font-weight: 500; }
+.uc-meta { display: flex; align-items: baseline; gap: 16px; margin-left: auto; }
+.uc-bar .uc-clear { font-size: 0.9375rem; }
+.uc h2, .uc h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
+.uc .note { margin-top: 4px; }
+.uc[hidden] { display: none; }
+.uc-empty { color: var(--muted); }
+button.link { border: 0; cursor: pointer; font: inherit; font-weight: 500; }
+.uc-honest { max-width: 44rem; margin-top: 24px; }
+.uc-two, .uc-three { display: grid; gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
+.uc-two h2, .uc-three h3, .uc-two h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+.uc-text { color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 36rem; }
+.uc-parts { grid-template-columns: 1fr; color: var(--text); }
+.uc-systems { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tag-pill { padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 0.9375rem; }
+.uc-steps p { grid-column: 2; }
+.uc-three .note { margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .uc-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.head .uc-honest { font-size: 0.9375rem; line-height: 1.5; max-width: 36rem; margin-top: 22px; padding-left: 16px; border-left: 1px solid var(--line-2); }
+.uc-honest:not(.head *) { color: var(--muted); font-size: 0.875rem; max-width: 44rem; margin-top: 40px; }
+.uc-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; width: min(100%, 460px); justify-self: end; }
+.uc-shelf .icon { display: block; }
+.page-hero .head .uc-hero-row { margin-top: 28px; }
+@media (min-width: 900px) { .uc-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); } }
+@media (max-width: 899px) { .uc-shelf { display: none; } }
+/* narrow: the tabs run to the screen edges, the dropdown menus open across the whole bar */
+@media (max-width: 699px) {
+  .uc-tabs { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .uc-bar { position: relative; }
+  .uc-drop { position: static; }
+  .uc-drop.is-set .k { display: none; }
+  .uc-drop .menu { right: 0; min-width: 0; }
+  .uc-meta { flex-basis: 100%; margin: 4px 0 0; }
+}
+/* others' published results: the figure, what it measures and the link to check it, then what I take from them */
+.uc-proof .facts li { display: grid; gap: 10px; align-content: start; }
+.uc-proof .facts a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.uc-proof .facts a:hover { color: var(--text); text-decoration-color: currentColor; }
+.uc-same { max-width: 44rem; margin-top: clamp(32px, 4vw, 56px); padding-left: 16px; border-left: 1px solid var(--line-2); }
+.uc-same h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 8px; }
+.uc-same p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.45; }
+.uc-proof .facts .link { justify-self: start; text-decoration: none; }
+.uc-top .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }

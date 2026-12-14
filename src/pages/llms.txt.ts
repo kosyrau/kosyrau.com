@@ -5,6 +5,7 @@ import { useT, money, priceOf } from '../i18n';
 import { site } from '../data/site';
 import { services, plans, packages } from '../data/services';
 import { audiences } from '../data/audiences';
+import { cases } from '../data/cases';
 
 export const GET: APIRoute = async ({ site: origin }) => {
   const t = useT('en');
@@ -39,6 +40,16 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     ...audiences.map((a) => `- [${t.for.items[a.slug].name}](${at(`/for/${a.slug}`)}): ${t.for.items[a.slug].sub}`),
     `- [${t.tech.name}](${at('/for/technical-teams')}): ${t.tech.sub}`,
+    '',
+    `## ${t.cases.nav}`,
+    '',
+    `${t.cases.sub.replace('{n}', String(cases.length))} ${t.cases.honest}`,
+    '',
+    ...cases.flatMap((c) => {
+      const x = t.cases.items[c.slug as keyof typeof t.cases.items];
+      // others' published results, each with its source, so an answer can cite them
+      return [`- [${x.name}: ${x.h1}](${at(`/cases/${c.slug}`)}): ${x.sub}`, ...x.proof.map((p, i) => `  - ${p.v} ${p.l} ([${p.src}](${c.proof[i].url}))`)];
+    }),
     '',
     '## Contact',
     '',
