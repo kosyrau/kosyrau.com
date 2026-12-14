@@ -429,6 +429,7 @@ const assistants = [
       const fab = document.getElementById('chat-open')!;
       const box = dialog.querySelector<HTMLElement>('ai-box')!;
       let off = false; // the chat switched off in the CRM
+      let noQuiz = false; // the quiz switched off in the CRM: a page's quiz button goes to its link (the contact page)
       const still = () => document.documentElement.hasAttribute('data-still');
       let from: HTMLElement = bar;
       // the window grows out of the button that opened it and goes back into it: one view transition name passed between the two
@@ -499,7 +500,7 @@ const assistants = [
       // "Answer 6 questions" on a page: the quiz in the chat (the link is the contact page when the chat is off)
       document.querySelectorAll<HTMLElement>('[data-chat-quiz]').forEach((b) =>
         b.addEventListener('click', (e) => {
-          if (off) return;
+          if (off || noQuiz) return;
           e.preventDefault();
           open(b, false);
           box.dispatchEvent(new Event('quiz'));
@@ -528,7 +529,7 @@ const assistants = [
           // the quiz and the questions are switched off apart in the CRM
           const quiz = chips.querySelector<HTMLElement>('[data-quiz]')!;
           const questions = [...chips.querySelectorAll<HTMLElement>('button:not([data-quiz])')];
-          quiz.hidden = c.quiz === false;
+          quiz.hidden = noQuiz = c.quiz === false;
           questions.forEach((b, i) => ((b.hidden = !c.starters), c.questions?.[i] && (b.textContent = c.questions[i])));
           chips.hidden = !c.starters && quiz.hidden;
           if (off && dialog.open) dialog.close();
