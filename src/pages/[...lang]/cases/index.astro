@@ -23,6 +23,8 @@ const groups = [
 const sub = c.sub.replace('{n}', String(cases.length));
 // the landing's facts: one published result from six industries, research and companies' own reports only (no vendor case studies)
 const top = (['online-stores', 'clinics', 'logistics', 'accounting', 'education', 'recruiting'] as const).map((slug) => ({ slug, x: c.items[slug], src: cases.find((u) => u.slug === slug)!.proof[0] }));
+const [sectorGroup, ...dropGroups] = groups;
+const opts = (g: (typeof groups)[number]) => [['', c.all], ...g.values] as [string, string][];
 const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: c.items[x.slug as keyof typeof c.items].name, url: new URL(href(lang, `/cases/${x.slug}`), Astro.site).href })) }];
 ---
 
@@ -34,17 +36,25 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
   </PageHero>
   <section>
     <div class="wrap">
+      {/* industry as tabs (how a visitor finds a business like theirs), problem and start as two dropdowns beside the count */}
       <div class="uc-filters" id="uc-filters">
-        {groups.map((g) => (
-          <div class="filters" role="group" aria-label={g.label}>
-            <span class="note">{g.label}</span>
-            <span class="chips">
-              <button type="button" data-group={g.key} data-value="" aria-pressed="true">{c.all}</button>
-              {g.values.map(([v, label]) => <button type="button" data-group={g.key} data-value={v} aria-pressed="false">{label}</button>)}
-            </span>
-          </div>
-        ))}
-        <p class="note" id="uc-found" aria-live="polite" data-tpl={c.found} data-total={cases.length}></p>
+        <div class="uc-tabs" role="group" aria-label={sectorGroup.label}>
+          {opts(sectorGroup).map(([v, label]) => <button type="button" data-group={sectorGroup.key} data-value={v} aria-pressed={v ? 'false' : 'true'}><span class="t">{label}</span><span class="n"></span></button>)}
+        </div>
+        <div class="uc-bar">
+          {dropGroups.map((g) => (
+            <details class="drop uc-drop" data-for={g.key}>
+              <summary><span class="k">{g.label}</span><span class="v">{c.all}</span></summary>
+              <div class="menu" role="group" aria-label={g.label}>
+                {opts(g).map(([v, label]) => <button type="button" data-group={g.key} data-value={v} aria-pressed={v ? 'false' : 'true'}><span class="t">{label}</span><span class="n"></span></button>)}
+              </div>
+            </details>
+          ))}
+          <span class="uc-meta">
+            <span class="note" id="uc-found" aria-live="polite" data-tpl={c.found} data-total={cases.length}></span>
+            <button type="button" class="link uc-clear" id="uc-clear" hidden>{c.reset}</button>
+          </span>
+        </div>
       </div>
       <div class="grid cols-3 uc-grid" id="uc-list">{cases.map((x) => <UseCaseCard c={x} lang={lang} h="h2" />)}</div>
       <p class="uc-empty" id="uc-empty" hidden>{c.empty} <button type="button" class="link" id="uc-reset">{c.reset}</button></p>
@@ -89,11 +99,29 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
   const empty = document.getElementById('uc-empty')!;
   const keys = ['sector', 'problem', 'start'] as const;
   const pick: Record<string, string> = {};
+  const tabs = box.querySelector<HTMLElement>('.uc-tabs')!;
+  const drops = [...box.querySelectorAll<HTMLDetailsElement>('details[data-for]')];
+  const clear = document.getElementById('uc-clear')!;
+  const fits = (c: HTMLElement, p: Record<string, string>) => keys.every((k) => !p[k] || c.dataset[k] === p[k]);
   const show = () => {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String((pick[b.dataset.group!] ?? '') === b.dataset.value)));
+    buttons.forEach((b) => {
+      const g = b.dataset.group!, v = b.dataset.value!;
+      const on = (pick[g] ?? '') === v;
+      // how many cases this choice would show with the other filters kept
+      const n = cards.filter((c) => fits(c, { ...pick, [g]: v })).length;
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.n')!.textContent = String(n);
+      b.disabled = !n && !on;
+    });
+    drops.forEach((d) => {
+      const on = buttons.find((b) => b.dataset.group === d.dataset.for && b.getAttribute('aria-pressed') === 'true')!;
+      d.querySelector('.v')!.textContent = on.querySelector('.t')!.textContent;
+      d.classList.toggle('is-set', !!on.dataset.value);
+    });
+    clear.hidden = !keys.some((k) => pick[k]);
     let n = 0;
     cards.forEach((c) => {
-      const on = keys.every((k) => !pick[k] || c.dataset[k] === pick[k]);
+      const on = fits(c, pick);
       c.hidden = !on;
       n += +on;
     });
@@ -102,8 +130,23 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
     const q = new URLSearchParams(Object.entries(pick).filter(([, v]) => v)).toString();
     history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash);
   };
-  buttons.forEach((b) => b.addEventListener('click', () => { pick[b.dataset.group!] = b.dataset.value!; show(); }));
-  document.getElementById('uc-reset')!.addEventListener('click', () => { keys.forEach((k) => (pick[k] = '')); show(); });
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      pick[b.dataset.group!] = b.dataset.value!;
+      drops.forEach((d) => (d.open = false));
+      if (b.parentElement === tabs) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      show();
+    }),
+  );
+  const reset = () => { keys.forEach((k) => (pick[k] = '')); show(); };
+  document.getElementById('uc-reset')!.addEventListener('click', reset);
+  clear.addEventListener('click', reset);
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && drops.forEach((d) => d.open && ((d.open = false), d.querySelector('summary')!.focus())));
+  // the tabs fade at the right edge while more of them are hidden there
+  const edge = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
+  tabs.addEventListener('scroll', edge, { passive: true });
+  addEventListener('resize', edge);
+  edge();
   const q = new URLSearchParams(location.search);
   keys.forEach((k) => { const v = q.get(k); if (v && buttons.some((b) => b.dataset.group === k && b.dataset.value === v)) pick[k] = v; });
   show();
