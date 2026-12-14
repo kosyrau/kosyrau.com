@@ -1,6 +1,7 @@
 ---
-// One use case: what happens today and what it costs, the solution that works best, what gets built, my steps,
-// what we measure and the safeguards, then where to start. A scenario, not a past client: the page says so.
+// One use case: what happens today and what it costs, the solution that works best, what gets built, what others
+// already got from it (published, with sources), my steps, what we measure and the safeguards, then where to start.
+// A scenario, not a past client: the page says so.
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Icon from '../../../components/Icon.astro';
@@ -76,6 +77,28 @@ const ld = [
           <p class="uc-systems">{uc.systems.map((s) => <span class="tag-pill">{s}</span>)}</p>
           <p class="note">{c.systemsNote}</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-proof">
+    <div class="wrap">
+      <div class="head">
+        <h2>{c.proof}</h2>
+        <p>{c.proofSub}</p>
+      </div>
+      <ul class="facts">
+        {x.proof.map((p, i) => (
+          <li>
+            <b class="price">{p.v}</b>
+            <span>{p.l}</span>
+            <a class="note" href={uc.proof[i].url} target="_blank" rel="noopener">{p.src} · {c.kinds[uc.proof[i].kind]} ↗</a>
+          </li>
+        ))}
+      </ul>
+      <div class="uc-same">
+        <h3>{c.same}</h3>
+        <p>{x.same}</p>
       </div>
     </div>
   </section>

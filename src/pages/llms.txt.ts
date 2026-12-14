@@ -45,7 +45,11 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     `${t.cases.sub} ${t.cases.honest}`,
     '',
-    ...cases.map((c) => { const x = t.cases.items[c.slug as keyof typeof t.cases.items]; return `- [${x.name}: ${x.h1}](${at(`/cases/${c.slug}`)}): ${x.sub}`; }),
+    ...cases.flatMap((c) => {
+      const x = t.cases.items[c.slug as keyof typeof t.cases.items];
+      // others' published results, each with its source, so an answer can cite them
+      return [`- [${x.name}: ${x.h1}](${at(`/cases/${c.slug}`)}): ${x.sub}`, ...x.proof.map((p, i) => `  - ${p.v} ${p.l} ([${p.src}](${c.proof[i].url}))`)];
+    }),
     '',
     '## Contact',
     '',

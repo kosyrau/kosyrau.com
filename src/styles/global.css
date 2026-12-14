@@ -917,3 +917,10 @@ button.link { border: 0; cursor: pointer; font: inherit; font-weight: 500; }
   .uc-filters .filters > * { flex: none; }
   .uc-filters .filters > .note { min-width: 0; margin-right: 4px; }
 }
+/* others' published results: the figure, what it measures and the link to check it, then what I take from them */
+.uc-proof .facts li { display: grid; gap: 10px; align-content: start; }
+.uc-proof .facts a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.uc-proof .facts a:hover { color: var(--text); text-decoration-color: currentColor; }
+.uc-same { max-width: 44rem; margin-top: clamp(32px, 4vw, 56px); padding-left: 16px; border-left: 1px solid var(--line-2); }
+.uc-same h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 8px; }
+.uc-same p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.45; }

@@ -1125,7 +1125,7 @@
     "nav": "Cas d'usage",
     "h1": "Ce que je construirais pour une entreprise comme la vôtre",
     "sub": "Douze situations que je vois sans cesse, par secteur : ce qui coince, la solution qui marche le mieux aujourd'hui et ce que je fais, étape par étape.",
-    "honest": "Ce sont des scénarios types, pas d'anciens clients : ils n'affichent donc aucun résultat. Les résultats mesurés sont dans Projets. Vos propres heures et vos chiffres sont calculés pendant l'audit.",
+    "honest": "Ce sont des scénarios types, pas d'anciens clients. Les chiffres de ces pages sont des résultats publiés par d'autres entreprises, chacun avec un lien vers sa source ; mes propres résultats mesurés sont dans Projets. Vos heures et vos chiffres sont calculés pendant l'audit.",
     "homeTitle": "Trouvez votre activité",
     "homeSub": "Douze cas d'usage par secteur. Chacun nomme le problème, la solution qui marche le mieux et ce que je fais étape par étape, avec le prix pour démarrer.",
     "homeAll": "Tous les cas d'usage, avec filtres",
@@ -1142,6 +1142,14 @@
     "parts": "Ce qui est construit",
     "systems": "Outils courants",
     "systemsNote": "Vous utilisez d'autres outils ? S'ils ont une API, je peux les connecter.",
+    "proof": "Ce que d'autres ont déjà obtenu",
+    "proofSub": "Des résultats publiés par d'autres entreprises et par la recherche, chacun avec un lien vers la source. Ce ne sont pas mes résultats ni une promesse : l'effet dépend de votre volume et de votre processus. Les études de cas publiées par l'éditeur de l'outil lui-même sont signalées.",
+    "same": "Ce que je ferai de la même façon",
+    "kinds": {
+      "company": "chiffres de l'entreprise",
+      "study": "recherche",
+      "vendor": "étude de cas de l'éditeur"
+    },
     "steps": "Ce que je fais, étape par étape",
     "stepsSub": "Les six mêmes étapes que dans chaque projet, appliquées à cette activité.",
     "measure": "Ce que nous mesurons",
@@ -1238,7 +1246,20 @@
           "Accès à la téléphonie et au CRM",
           "20 à 30 appels enregistrés ou une heure avec votre répartiteur",
           "Vos règles de prix et vos zones d'intervention"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+80 %",
+            "l": "de réservations pour une entreprise de chauffage et de plomberie au Texas après le passage du répondeur à un agent vocal IA : plus de 90 rendez-vous par mois sur 200 à 300 appels",
+            "src": "Shafer Services · Hatch"
+          },
+          {
+            "v": "26 %",
+            "l": "des appels qui seraient restés sans réponse sont devenus des chantiers dès le premier mois de réponse par IA ; avant, 16 % de tous les appels étaient manqués",
+            "src": "Einstein Pros · Workiz"
+          }
+        ],
+        "same": "L'essentiel est le même : aucun appel n'attend qu'une main se libère. L'agent répond en quelques secondes, jour et nuit, et réserve le devis sur place. En plus, chaque appel arrive dans le CRM avec un résumé, et tout ce qui sort de l'ordinaire passe aussitôt à une personne."
       },
       "clinics": {
         "name": "Cliniques et cabinets dentaires",
@@ -1299,7 +1320,20 @@
           "Accès au logiciel de rendez-vous ou à l'agenda",
           "Vos tarifs, prestations et consignes de préparation",
           "Une personne de l'accueil pour les questions"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "21 % → 15 %",
+            "l": "de rendez-vous non honorés avec des rappels par SMS ou par application, sur l'ensemble de 16 études randomisées",
+            "src": "BMJ Open, 2016"
+          },
+          {
+            "v": "11,1 % → 8,4 %",
+            "l": "de rendez-vous hospitaliers manqués quand le SMS de rappel indiquait ce qu'un rendez-vous manqué coûte au NHS, dans un essai avec environ 10 000 patients",
+            "src": "PLoS ONE, 2015"
+          }
+        ],
+        "same": "Les deux constats entrent dans le réglage : deux rappels au lieu d'un, car dans la revue plusieurs rappels ont mieux fonctionné qu'un seul, et un texte testé sur vos propres patients, car dans l'essai du NHS une seule phrase a changé le résultat. Un créneau libéré est proposé aussitôt à la liste d'attente."
       },
       "hospitality": {
         "name": "Hôtels et restaurants",
@@ -1360,7 +1394,20 @@
           "Accès aux canaux et au système de réservation",
           "Un mois de messages passés",
           "Votre règlement et vos conditions"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "89 %",
+            "l": "des 21 526 conversations avec les clients en 2024 résolues par un assistant IA sans le personnel, dans 12 hôtels de la côte catalane",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "733 000 €",
+            "l": "de réservations directes via le même assistant en 2024 : 1 427 réservations, 16 % des réservations directes du site",
+            "src": "GHT Hotels · HiJiffy"
+          }
+        ],
+        "same": "Les deux mêmes missions : répondre aux questions courantes dans la langue du client à toute heure, et mener à une réservation directe plutôt qu'à une plateforme qui prend une commission. Remboursements, réclamations et réponses aux avis restent à un responsable."
       },
       "online-stores": {
         "name": "Boutiques en ligne",
@@ -1421,7 +1468,25 @@
           "Accès à l'administration de la boutique et à la boîte du support",
           "Deux à trois mois de tickets",
           "Votre politique de retours et de livraison"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "2/3",
+            "l": "des chats du service client traités par un assistant IA dès son premier mois : 2,3 millions de conversations dans plus de 35 langues",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "11 → 2 min",
+            "l": "pour résoudre la demande d'un client, avec 25 % de demandes répétées en moins",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "+14 %",
+            "l": "de demandes résolues par heure chez 5 179 agents du support équipés d'un assistant IA ; +34 % chez les agents récents",
+            "src": "NBER, 2023"
+          }
+        ],
+        "same": "Comme Klarna, à votre échelle : l'agent répond sur le statut de la commande, la livraison et les retours à partir des données de la boutique. Et comme dans l'étude du NBER, pour tout le reste l'IA rédige des brouillons pour votre équipe, qui garde les remboursements, les réclamations et les cas difficiles."
       },
       "wholesale": {
         "name": "Négoce et industrie",
@@ -1482,7 +1547,20 @@
           "Accès à la boîte des commandes et à l'ERP ou au logiciel comptable",
           "50 à 100 commandes d'exemple",
           "Le catalogue et les grilles tarifaires"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "8 min → 60 s",
+            "l": "par commande chez un distributeur d'emballages : environ 2 000 commandes par mois par e-mail, ~99 % des commandes structurées saisies sans intervention humaine, ~267 heures libérées par mois",
+            "src": "AmerCareRoyal · MACH Alliance"
+          },
+          {
+            "v": "15–20 → <1 min",
+            "l": "par commande chez un fabricant de pièces à Hambourg : l'IA reporte les commandes reçues par e-mail dans la comptabilité, une personne fait la vérification finale",
+            "src": "hagel IT · Zapier, 2025"
+          }
+        ],
+        "same": "La même méthode : l'IA lit la commande dans l'e-mail ou le PDF et crée un brouillon dans votre système, une personne confirme. Comme chez AmerCareRoyal, les commandes structurées des clients réguliers passent seules une fois que les chiffres montrent que c'est sûr ; le reste attend une personne."
       },
       "law-firms": {
         "name": "Cabinets juridiques, certification et conseil",
@@ -1543,7 +1621,20 @@
           "Les modèles et 10 exemples remplis",
           "Accès au CRM et au stockage des documents",
           "Un expert pour deux séances de relecture"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−80 %",
+            "l": "de temps pour rédiger des dépôts de sociétés au Royaume-Uni, dans un essai avec 411 avocats et collaborateurs répartis dans 23 bureaux",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−45 %",
+            "l": "de temps sur les premiers jets de notes juridiques, −59 % sur les rapports sectoriels ; les brouillons IA ont obtenu 1 à 4 sur 5 en exactitude, ceux des avocats 3 à 4",
+            "src": "Ashurst · City A.M., 2024"
+          }
+        ],
+        "same": "Le même partage du travail que chez Ashurst : l'IA rédige le premier jet à partir de vos modèles et des documents du client, un avocat vérifie et signe. L'écart d'exactitude dans leur essai explique pourquoi rien ne sort du cabinet sans cette vérification."
       },
       "accounting": {
         "name": "Cabinets comptables",
@@ -1604,7 +1695,20 @@
           "Accès au logiciel comptable",
           "Un mois de pièces de deux ou trois clients",
           "Votre plan comptable et vos règles d'imputation"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−7,5 jours",
+            "l": "pour clôturer le mois dans les cabinets comptables qui utilisent l'IA, selon une étude de 79 petits et moyens cabinets",
+            "src": "MIT Sloan et Stanford, 2025"
+          },
+          {
+            "v": "+55 %",
+            "l": "de clients par semaine pour un comptable qui utilise l'IA ; 8,5 % de son temps passé de la saisie au travail pour les clients",
+            "src": "CFO Dive, 2025"
+          }
+        ],
+        "same": "Le même déplacement : l'IA prend la saisie et le rapprochement, le comptable traite les exceptions et parle aux clients. Dans la même étude, 62 % des comptables craignaient les erreurs de l'IA : au début, chaque écriture reste donc un brouillon jusqu'à ce que le comptable la confirme."
       },
       "agencies": {
         "name": "Agences marketing",
@@ -1665,7 +1769,20 @@
           "Accès en lecture aux comptes publicitaires et analytiques",
           "Vos rapports actuels pour trois clients",
           "Un chargé de compte pour la relecture"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "45 h",
+            "l": "par mois économisées sur le reporting par une agence britannique de 30 clients qui y passait 75 heures par mois à la main",
+            "src": "We Are Marketable · AgencyAnalytics"
+          },
+          {
+            "v": "200+ h",
+            "l": "par mois économisées sur le reporting par une agence américaine de 13 personnes avec plus de 100 clients",
+            "src": "Click Control · AgencyAnalytics"
+          }
+        ],
+        "same": "La même collecte automatique des données, avec une étape en plus : l'IA rédige le commentaire, ce qui a changé, pourquoi et quoi faire ensuite, et le chargé de compte n'a plus qu'à relire et envoyer."
       },
       "real-estate": {
         "name": "Agences immobilières",
@@ -1726,7 +1843,15 @@
           "Accès au CRM, aux notifications des portails et aux agendas",
           "Votre flux ou votre base de biens",
           "Les règles de qualification de votre meilleur conseiller"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+50 %",
+            "l": "de leads pour une équipe RE/MAX après qu'un assistant IA a pris en charge les messages à chaque lead ; environ la moitié des rendez-vous de l'équipe venaient de leads qu'il avait contactés",
+            "src": "RE/MAX Plus · Structurely, 2023"
+          }
+        ],
+        "same": "La même règle : chaque lead reçoit une réponse en quelques minutes et des relances pendant des semaines, par un assistant qui n'oublie rien. Les agents ne reçoivent que les acheteurs prêts, avec un résumé."
       },
       "logistics": {
         "name": "Logistique et commission de transport",
@@ -1787,7 +1912,20 @@
           "Accès à la boîte des cotations et au TMS ou aux tableurs",
           "Grilles tarifaires et marges",
           "Un mois de demandes avec les cotations envoyées"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "32 s",
+            "l": "pour chiffrer un transport demandé par e-mail, 2 600 devis par jour",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "90 s",
+            "l": "entre une commande reçue par e-mail et une expédition réservée, contre jusqu'à 4 heures avant ; 5 500 commandes par jour",
+            "src": "C.H. Robinson, 2024"
+          }
+        ],
+        "same": "Le même flux à votre échelle : l'IA lit la demande dans l'e-mail, calcule le prix selon vos tarifs et prépare le devis, qu'un responsable envoie en un clic. Les marchandises hors normes et les nouveaux clients passent toujours par une personne."
       },
       "construction": {
         "name": "BTP et rénovation",
@@ -1848,7 +1986,20 @@
           "Votre bordereau de prix et 20 à 30 devis passés",
           "Accès au CRM ou à l'outil de gestion de projets",
           "Un métreur pour les séances de relecture"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−60–70 %",
+            "l": "de temps pour une estimation préliminaire : 13 à 20 heures au lieu de 32 à 40 sur un projet type de 28 à 30 étages",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "140–230 h",
+            "l": "économisées par projet en phase de préparation",
+            "src": "Coastal Construction · Togal.AI"
+          }
+        ],
+        "same": "Le même principe pour une entreprise plus petite : l'IA fait les métrés et le premier jet du devis à partir de vos notes de chantier et de votre bordereau de prix, l'économiste vérifie et signe. Les modifications en cours de chantier sont notées et chiffrées, et arrivent donc sur la facture."
       },
       "startups": {
         "name": "Fondateurs et startups",
@@ -1909,7 +2060,15 @@
           "Une heure pour l'atelier de cadrage",
           "Votre marque et les comptes dans lesquels construire",
           "Une revue de 30 minutes chaque semaine"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "55,8 %",
+            "l": "plus rapide : des développeurs avec un assistant de programmation IA ont construit un serveur web en JavaScript plus vite qu'un groupe témoin sans assistant, dans une expérience contrôlée",
+            "src": "Peng et al., arXiv, 2023"
+          }
+        ],
+        "same": "Je travaille de la même façon : l'IA écrit le code de routine, et je conçois, relis et teste chaque partie. La vitesse va dans des versions hebdomadaires que vous pouvez essayer, pas dans des vérifications sautées."
       }
     }
   },

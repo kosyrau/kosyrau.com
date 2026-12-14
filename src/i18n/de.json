@@ -1125,7 +1125,7 @@
     "nav": "Anwendungsfälle",
     "h1": "Was ich für ein Unternehmen wie Ihres bauen würde",
     "sub": "Zwölf Situationen, die ich immer wieder sehe, nach Branche: was schiefläuft, welche Lösung heute am besten funktioniert und was ich Schritt für Schritt tue.",
-    "honest": "Das sind typische Szenarien, keine früheren Kunden, daher zeigen sie keine Ergebnisse: gemessene Ergebnisse finden Sie unter Projekte. Ihre eigenen Stunden und Zahlen werden im Audit ermittelt.",
+    "honest": "Das sind typische Szenarien, keine früheren Kunden. Die Zahlen auf diesen Seiten sind veröffentlichte Ergebnisse anderer Unternehmen, jeweils mit Link zur Quelle; meine eigenen gemessenen Ergebnisse finden Sie unter Projekte. Ihre eigenen Stunden und Zahlen werden im Audit ermittelt.",
     "homeTitle": "Finden Sie Ihr Unternehmen",
     "homeSub": "Zwölf Anwendungsfälle nach Branche. Jeder nennt das Problem, die Lösung, die am besten funktioniert, und meine Schritte, mit dem Preis für den Start.",
     "homeAll": "Alle Anwendungsfälle, mit Filtern",
@@ -1142,6 +1142,14 @@
     "parts": "Was gebaut wird",
     "systems": "Typische Systeme",
     "systemsNote": "Andere Systeme? Wenn ein System eine API hat, kann ich es anbinden.",
+    "proof": "Was andere bereits erreicht haben",
+    "proofSub": "Veröffentlichte Ergebnisse anderer Unternehmen und aus der Forschung, jeweils mit Link zur Quelle. Es sind nicht meine Ergebnisse und kein Versprechen: Die Wirkung hängt von Ihrem Volumen und Ihrem Ablauf ab. Fallstudien, die der Anbieter des Werkzeugs selbst veröffentlicht hat, sind gekennzeichnet.",
+    "same": "Was ich genauso mache",
+    "kinds": {
+      "company": "Angaben des Unternehmens",
+      "study": "Studie",
+      "vendor": "Fallstudie des Anbieters"
+    },
     "steps": "Was ich tue, Schritt für Schritt",
     "stepsSub": "Die gleichen sechs Schritte wie in jedem Projekt, angewandt auf dieses Geschäft.",
     "measure": "Was wir messen",
@@ -1238,7 +1246,20 @@
           "Zugang zur Telefonie und zum CRM",
           "20–30 aufgezeichnete Anrufe oder eine Stunde mit Ihrem Disponenten",
           "Ihre Preisregeln und Einsatzgebiete"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+80%",
+            "l": "Buchungen bei einem Heizungs- und Sanitärbetrieb in Texas nach dem Wechsel vom Anrufbeantworter zu einem KI-Sprachagenten: über 90 Termine im Monat aus 200–300 Anrufen",
+            "src": "Shafer Services · Hatch"
+          },
+          {
+            "v": "26%",
+            "l": "der Anrufe, die sonst unbeantwortet geblieben wären, wurden im ersten Monat mit KI-Annahme zu Aufträgen; vorher gingen 16% aller Anrufe verloren",
+            "src": "Einstein Pros · Workiz"
+          }
+        ],
+        "same": "Der Kern ist derselbe: Kein Anruf wartet auf eine freie Hand. Der Agent nimmt in Sekunden ab, Tag und Nacht, und bucht den Vor-Ort-Termin. Zusätzlich landet jeder Anruf mit Zusammenfassung im CRM, und alles Ungewöhnliche geht sofort an einen Menschen."
       },
       "clinics": {
         "name": "Praxen und Zahnarztpraxen",
@@ -1299,7 +1320,20 @@
           "Zugang zur Buchungssoftware oder zum Kalender",
           "Ihre Preise, Leistungen und Vorbereitungstexte",
           "Eine Person am Empfang für Rückfragen"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "21% → 15%",
+            "l": "nicht wahrgenommene Termine mit Erinnerungen per SMS oder App, zusammengefasst aus 16 randomisierten Studien",
+            "src": "BMJ Open, 2016"
+          },
+          {
+            "v": "11,1% → 8,4%",
+            "l": "versäumte Klinik-Termine, wenn die SMS-Erinnerung nannte, was ein versäumter Termin den NHS kostet; Studie mit rund 10.000 Patienten",
+            "src": "PLoS ONE, 2015"
+          }
+        ],
+        "same": "Beide Befunde fließen in die Einrichtung ein: zwei Erinnerungen statt einer, weil im Review mehrere besser wirkten als eine, und ein Text, der an Ihren eigenen Patienten getestet wird, weil in der NHS-Studie ein einziger Satz das Ergebnis veränderte. Ein frei gewordener Termin geht sofort an die Warteliste."
       },
       "hospitality": {
         "name": "Hotels und Restaurants",
@@ -1360,7 +1394,20 @@
           "Zugang zu den Kanälen und zum Buchungssystem",
           "Ein Monat bisheriger Nachrichten",
           "Ihre Hausregeln und Bedingungen"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "89%",
+            "l": "von 21.526 Gästegesprächen im Jahr 2024 löste ein KI-Assistent ohne Personal, in 12 Hotels an der katalanischen Küste",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "733.000 €",
+            "l": "an Direktbuchungen über denselben Assistenten im Jahr 2024: 1.427 Buchungen, 16% der Direktbuchungen der Website",
+            "src": "GHT Hotels · HiJiffy"
+          }
+        ],
+        "same": "Dieselben zwei Aufgaben: Routinefragen in der Sprache des Gastes zu jeder Uhrzeit beantworten und zur Direktbuchung führen statt zu einer Plattform mit Provision. Erstattungen, Beschwerden und Antworten auf Bewertungen bleiben bei einem Manager."
       },
       "online-stores": {
         "name": "Onlineshops",
@@ -1421,7 +1468,25 @@
           "Zugang zum Shop-Backend und zum Support-Postfach",
           "Zwei bis drei Monate Tickets",
           "Ihre Retouren- und Versandregeln"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "2/3",
+            "l": "der Kundenservice-Chats übernahm ein KI-Assistent im ersten Monat: 2,3 Millionen Gespräche in über 35 Sprachen",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "11 → 2 Min.",
+            "l": "bis zur Lösung einer Kundenanfrage, mit 25% weniger Wiederholungsanfragen",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "+14%",
+            "l": "gelöste Anfragen pro Stunde bei 5.179 Support-Mitarbeitern mit KI-Assistent; +34% bei neueren Mitarbeitern",
+            "src": "NBER, 2023"
+          }
+        ],
+        "same": "Dasselbe wie bei Klarna, in Ihrer Größe: Der Agent beantwortet Bestellstatus, Lieferung und Retouren aus den Daten des Shops. Und wie in der NBER-Studie schreibt die KI für alles andere Entwürfe für Ihr Team, sodass Menschen sich um Erstattungen, Beschwerden und schwierige Fälle kümmern."
       },
       "wholesale": {
         "name": "Großhandel und Produktion",
@@ -1482,7 +1547,20 @@
           "Zugang zum Bestellpostfach und zum ERP oder zur Buchhaltung",
           "50–100 Beispielbestellungen",
           "Katalog und Preislisten"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "8 Min. → 60 s",
+            "l": "pro Bestellung bei einem Verpackungshändler: rund 2.000 Bestellungen im Monat per E-Mail, ~99% der strukturierten ohne Menschen erfasst, ~267 Stunden im Monat frei",
+            "src": "AmerCareRoyal · MACH Alliance"
+          },
+          {
+            "v": "15–20 → <1 Min.",
+            "l": "pro Bestellung bei einem Teilehersteller in Hamburg: Die KI überträgt Bestellungen aus der E-Mail in die Buchhaltung, ein Mensch prüft abschließend",
+            "src": "hagel IT · Zapier, 2025"
+          }
+        ],
+        "same": "Dieselbe Methode: Die KI liest die Bestellung aus E-Mail oder PDF und legt einen Entwurf in Ihrem System an, ein Mensch bestätigt. Wie bei AmerCareRoyal laufen strukturierte Bestellungen von Stammkunden von allein durch, sobald die Zahlen zeigen, dass es sicher ist; der Rest wartet auf einen Menschen."
       },
       "law-firms": {
         "name": "Kanzleien, Zertifizierung und Beratung",
@@ -1543,7 +1621,20 @@
           "Die Vorlagen und 10 ausgefüllte Beispiele",
           "Zugang zum CRM und zur Dokumentenablage",
           "Einen Experten für zwei Prüftermine"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−80%",
+            "l": "Zeit für Entwürfe von Unterlagen für das britische Handelsregister, in einem Test mit 411 Anwälten und Mitarbeitern in 23 Büros",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−45%",
+            "l": "Zeit für erste Entwürfe juristischer Memos, −59% für Branchenberichte; KI-Entwürfe erreichten 1–4 von 5 Punkten bei der Genauigkeit, die der Anwälte 3–4",
+            "src": "Ashurst · City A.M., 2024"
+          }
+        ],
+        "same": "Dieselbe Arbeitsteilung wie bei Ashurst: Die KI schreibt den ersten Entwurf aus Ihren Vorlagen und den Unterlagen des Mandanten, ein Anwalt prüft und unterschreibt. Der Unterschied in der Genauigkeit in ihrem Test ist der Grund, warum nichts ohne diese Prüfung die Kanzlei verlässt."
       },
       "accounting": {
         "name": "Buchhaltungs- und Steuerbüros",
@@ -1604,7 +1695,20 @@
           "Zugang zur Buchhaltungssoftware",
           "Einen Monat Belege von zwei oder drei Mandanten",
           "Ihren Kontenrahmen und Ihre Kontierungsregeln"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−7,5 Tage",
+            "l": "bis zum Monatsabschluss in Kanzleien, die KI nutzen, in einer Studie mit 79 kleinen und mittleren Kanzleien",
+            "src": "MIT Sloan & Stanford, 2025"
+          },
+          {
+            "v": "+55%",
+            "l": "Mandanten pro Woche je Buchhalter mit KI; 8,5% ihrer Zeit gingen von der Dateneingabe zur Arbeit für Mandanten",
+            "src": "CFO Dive, 2025"
+          }
+        ],
+        "same": "Dieselbe Verschiebung: Die KI übernimmt Dateneingabe und Abgleich, der Buchhalter bearbeitet die Ausnahmen und spricht mit Mandanten. In derselben Studie sorgten sich 62% der Buchhalter um KI-Fehler, daher bleibt anfangs jede Buchung ein Entwurf, bis der Buchhalter sie bestätigt."
       },
       "agencies": {
         "name": "Marketingagenturen",
@@ -1665,7 +1769,20 @@
           "Lesezugriff auf die Werbe- und Analysekonten",
           "Ihre aktuellen Berichte für drei Kunden",
           "Einen Kundenbetreuer für die Prüfung"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "45 Std.",
+            "l": "im Monat spart eine britische Agentur mit 30 Kunden beim Reporting, die dafür von Hand 75 Stunden im Monat brauchte",
+            "src": "We Are Marketable · AgencyAnalytics"
+          },
+          {
+            "v": "200+ Std.",
+            "l": "im Monat spart eine US-Agentur mit 13 Mitarbeitern und über 100 Kunden beim Reporting",
+            "src": "Click Control · AgencyAnalytics"
+          }
+        ],
+        "same": "Dieselbe automatische Datensammlung und ein Schritt mehr: Die KI schreibt den Kommentar, was sich geändert hat, warum und was als Nächstes zu tun ist, und der Account Manager bearbeitet und versendet ihn nur noch."
       },
       "real-estate": {
         "name": "Immobilienmakler",
@@ -1726,7 +1843,15 @@
           "Zugang zum CRM, zu den Portalbenachrichtigungen und Kalendern",
           "Ihr Objekt-Feed oder Ihre Datenbank",
           "Die Qualifizierungsregeln Ihres besten Maklers"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+50%",
+            "l": "Leads für ein RE/MAX-Team, nachdem ein KI-Assistent die Nachrichten an jeden Lead übernahm; etwa die Hälfte der Termine des Teams kam von Leads, die er kontaktiert hatte",
+            "src": "RE/MAX Plus · Structurely, 2023"
+          }
+        ],
+        "same": "Dieselbe Regel: Jeder Lead bekommt in Minuten eine Antwort und wochenlang Nachfassen, von einem Assistenten, der nichts vergisst. Makler bekommen nur kaufbereite Interessenten, mit Zusammenfassung."
       },
       "logistics": {
         "name": "Logistik und Spedition",
@@ -1787,7 +1912,20 @@
           "Zugang zum Angebotspostfach und zum TMS oder zu den Tabellen",
           "Tariftabellen und Margen",
           "Ein Monat Anfragen mit den versandten Angeboten"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "32 s",
+            "l": "für ein Frachtangebot auf eine E-Mail-Anfrage, 2.600 Angebote am Tag",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "90 s",
+            "l": "von der Bestellung per E-Mail bis zur gebuchten Sendung, vorher bis zu 4 Stunden; 5.500 Bestellungen am Tag",
+            "src": "C.H. Robinson, 2024"
+          }
+        ],
+        "same": "Derselbe Ablauf in Ihrer Größe: Die KI liest die Anfrage aus der E-Mail, berechnet den Preis nach Ihren Tarifen und bereitet das Angebot vor, ein Disponent versendet es mit einem Klick. Sondergut und neue Kunden gehen weiterhin an einen Menschen."
       },
       "construction": {
         "name": "Bau und Renovierung",
@@ -1848,7 +1986,20 @@
           "Ihre Preisliste und 20–30 frühere Kostenvoranschläge",
           "Zugang zum CRM oder Projekttool",
           "Einen Kalkulator für Prüftermine"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−60–70%",
+            "l": "Zeit für eine erste Kostenschätzung: 13–20 statt 32–40 Stunden bei einem typischen Projekt mit 28–30 Geschossen",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "140–230 Std.",
+            "l": "Ersparnis pro Projekt in der Phase vor dem Bau",
+            "src": "Coastal Construction · Togal.AI"
+          }
+        ],
+        "same": "Dasselbe Prinzip für einen kleineren Betrieb: Die KI ermittelt die Mengen und den ersten Entwurf des Angebots aus Ihren Baustellennotizen und Ihrer Preisliste, der Kalkulator prüft und unterschreibt. Änderungen während der Arbeiten werden festgehalten und bepreist und landen so auf der Rechnung."
       },
       "startups": {
         "name": "Gründer und Startups",
@@ -1909,7 +2060,15 @@
           "Eine Stunde für den Umfangs-Workshop",
           "Ihre Marke und die Konten, in denen gebaut wird",
           "Jede Woche eine 30-minütige Durchsicht"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "55,8%",
+            "l": "schneller: Entwickler mit einem KI-Programmierassistenten bauten einen Webserver in JavaScript schneller als eine Kontrollgruppe ohne ihn, in einem kontrollierten Experiment",
+            "src": "Peng et al., arXiv, 2023"
+          }
+        ],
+        "same": "Ich arbeite genauso: Routinecode schreibt die KI, ich entwerfe, prüfe und teste jedes Teil. Das Tempo fließt in wöchentliche Versionen, die Sie ausprobieren können, nicht in ausgelassene Prüfungen."
       }
     }
   },

@@ -1125,7 +1125,7 @@
     "nav": "Use cases",
     "h1": "What I would build for a business like yours",
     "sub": "Twelve situations I see again and again, by industry: what goes wrong, the solution that works best today, and what I do step by step.",
-    "honest": "These are typical scenarios, not past clients, so they show no results: measured results are under Work. Your own hours and numbers are counted in the audit.",
+    "honest": "These are typical scenarios, not past clients. The figures on these pages are other companies' published results, each linked to its source; my own measured results are under Work. Your hours and numbers are counted in the audit.",
     "homeTitle": "Find your business",
     "homeSub": "Twelve use cases by industry. Each names the problem, the solution that works best and what I do step by step, with the price to start.",
     "homeAll": "All use cases, with filters",
@@ -1142,6 +1142,14 @@
     "parts": "What gets built",
     "systems": "Typical systems",
     "systemsNote": "Your systems are different? If a system has an API, I can connect it.",
+    "proof": "What others already got",
+    "proofSub": "Published results of other companies and of research, each with a link to the source. They are not my results and not a promise: the effect depends on your volume and your process. Case studies published by the vendor of the tool are marked as such.",
+    "same": "What I'll do the same way",
+    "kinds": {
+      "company": "the company's own figures",
+      "study": "research",
+      "vendor": "vendor case study"
+    },
     "steps": "What I do, step by step",
     "stepsSub": "The same six steps as every project, applied to this business.",
     "measure": "What we measure",
@@ -1238,7 +1246,20 @@
           "Access to the telephony and the CRM",
           "20–30 recorded calls or an hour with your dispatcher",
           "Your price rules and service areas"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+80%",
+            "l": "bookings after an HVAC and plumbing company in Texas moved its calls from voicemail to an AI voice agent: 90+ appointments a month from 200–300 calls",
+            "src": "Shafer Services · Hatch"
+          },
+          {
+            "v": "26%",
+            "l": "of the calls that would have gone unanswered became jobs in the first month of AI answering; before, 16% of all calls were missed",
+            "src": "Einstein Pros · Workiz"
+          }
+        ],
+        "same": "The same core: no call waits for a free hand. The agent answers in seconds, day and night, and books the estimate. On top of that, every call lands in the CRM with a summary, and anything unusual goes to a person at once."
       },
       "clinics": {
         "name": "Clinics and dental practices",
@@ -1299,7 +1320,20 @@
           "Access to the booking software or calendar",
           "Your prices, services and preparation texts",
           "One person at the front desk for questions"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "21% → 15%",
+            "l": "no-shows with text or app reminders, pooled across 16 randomised studies",
+            "src": "BMJ Open, 2016"
+          },
+          {
+            "v": "11.1% → 8.4%",
+            "l": "missed hospital appointments when the text reminder said what a missed visit costs the NHS, in a trial with about 10,000 patients",
+            "src": "PLoS ONE, 2015"
+          }
+        ],
+        "same": "Both findings go into the setup: two reminders instead of one, because in the review several reminders worked better than a single one, and wording tested on your own patients, because in the NHS trial one sentence changed the result. A freed slot goes to the waitlist at once."
       },
       "hospitality": {
         "name": "Hotels and restaurants",
@@ -1360,7 +1394,20 @@
           "Access to the channels and the booking system",
           "A month of past messages",
           "Your house rules and policies"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "89%",
+            "l": "of 21,526 guest conversations in 2024 resolved by an AI assistant without staff, across 12 hotels on the Catalan coast",
+            "src": "GHT Hotels · HiJiffy"
+          },
+          {
+            "v": "€733,000",
+            "l": "in direct bookings through the same assistant in 2024: 1,427 bookings, 16% of the website's direct bookings",
+            "src": "GHT Hotels · HiJiffy"
+          }
+        ],
+        "same": "The same two jobs: answer routine questions in the guest's language at any hour, and lead to a direct booking instead of a platform that takes a commission. Refunds, complaints and replies to reviews stay with a manager."
       },
       "online-stores": {
         "name": "Online stores",
@@ -1421,7 +1468,25 @@
           "Access to the store admin and the support mailbox",
           "Two or three months of tickets",
           "Your returns and delivery policy"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "2/3",
+            "l": "of customer service chats handled by an AI assistant in its first month: 2.3 million conversations in 35+ languages",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "11 → 2 min",
+            "l": "time to resolve a customer's question, with 25% fewer repeat questions",
+            "src": "Klarna, 2024"
+          },
+          {
+            "v": "+14%",
+            "l": "questions resolved per hour by 5,179 support agents with an AI assistant; +34% for newer agents",
+            "src": "NBER, 2023"
+          }
+        ],
+        "same": "The same as Klarna, at your scale: the agent answers order status, delivery and returns from the store's own data. And as in the NBER study, AI drafts the answers for your team on everything else, so people stay on refunds, complaints and the hard cases."
       },
       "wholesale": {
         "name": "Wholesale and manufacturing",
@@ -1482,7 +1547,20 @@
           "Access to the order mailbox and the ERP or accounting system",
           "50–100 sample orders",
           "The catalogue and price lists"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "8 min → 60 s",
+            "l": "per purchase order at a packaging distributor: about 2,000 emailed orders a month, ~99% of the structured ones entered without a person, ~267 hours a month freed",
+            "src": "AmerCareRoyal · MACH Alliance"
+          },
+          {
+            "v": "15–20 → <1 min",
+            "l": "per order at a parts manufacturer in Hamburg: AI reads the emailed orders into accounting, and a person does a final check",
+            "src": "hagel IT · Zapier, 2025"
+          }
+        ],
+        "same": "The same method: AI reads the order from the email or PDF and drafts it in your system, and a person confirms. As at AmerCareRoyal, structured orders from regular customers go through on their own once the numbers show it is safe; the rest wait for a person."
       },
       "law-firms": {
         "name": "Law, certification and consulting firms",
@@ -1543,7 +1621,20 @@
           "The templates and 10 filled examples",
           "Access to the CRM and document storage",
           "An expert for two review sessions"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−80%",
+            "l": "time to draft UK corporate filings, in a trial with 411 lawyers and staff across 23 offices",
+            "src": "Ashurst · City A.M., 2024"
+          },
+          {
+            "v": "−45%",
+            "l": "time on first drafts of legal briefings, −59% on industry research reports; AI drafts scored 1–4 out of 5 for accuracy, lawyers' 3–4",
+            "src": "Ashurst · City A.M., 2024"
+          }
+        ],
+        "same": "The same division of work as at Ashurst: AI writes the first draft from your templates and the client's documents, and a lawyer checks and signs. The accuracy gap in their trial is the reason nothing leaves the firm without that check."
       },
       "accounting": {
         "name": "Accounting and bookkeeping firms",
@@ -1604,7 +1695,20 @@
           "Access to the accounting system",
           "A month of documents from two or three clients",
           "Your chart of accounts and category rules"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−7.5 days",
+            "l": "to close the month at accounting firms using AI, in a study of 79 small and mid-sized firms",
+            "src": "MIT Sloan & Stanford, 2025"
+          },
+          {
+            "v": "+55%",
+            "l": "clients a week per accountant using AI; 8.5% of their time moved from data entry to work for clients",
+            "src": "CFO Dive, 2025"
+          }
+        ],
+        "same": "The same shift: AI takes the data entry and the matching, and the accountant works through the exceptions and talks to clients. In the same study 62% of accountants worried about AI errors, so at first every entry stays a draft until the accountant confirms it."
       },
       "agencies": {
         "name": "Marketing agencies",
@@ -1665,7 +1769,20 @@
           "Read access to the ad and analytics accounts",
           "Your current reports for three clients",
           "One account manager for the review"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "45 h",
+            "l": "a month saved on client reporting by a UK agency with 30 clients that spent 75 hours a month on it by hand",
+            "src": "We Are Marketable · AgencyAnalytics"
+          },
+          {
+            "v": "200+ h",
+            "l": "a month saved on reporting by a 13-person US agency with 100+ clients",
+            "src": "Click Control · AgencyAnalytics"
+          }
+        ],
+        "same": "The same automatic data collection, plus one step on top: AI writes the comment, what changed, why and what to do next, and the account manager only edits and sends."
       },
       "real-estate": {
         "name": "Real estate agencies",
@@ -1726,7 +1843,15 @@
           "Access to the CRM, the portal notifications and the calendars",
           "Your listings feed or database",
           "Your best agent's qualifying rules"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "+50%",
+            "l": "leads for a RE/MAX team after an AI assistant took over texting every lead; about half of the team's appointments came from leads it contacted",
+            "src": "RE/MAX Plus · Structurely, 2023"
+          }
+        ],
+        "same": "The same rule: every lead gets an answer within minutes and follow-up for weeks, from an assistant that never forgets. Agents get only the buyers who are ready, with a summary."
       },
       "logistics": {
         "name": "Logistics and freight forwarding",
@@ -1787,7 +1912,20 @@
           "Access to the quote mailbox and the TMS or spreadsheets",
           "Tariff tables and margins",
           "A month of requests with the quotes sent"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "32 s",
+            "l": "to price a freight quote requested by email, 2,600 quotes a day",
+            "src": "C.H. Robinson, 2024"
+          },
+          {
+            "v": "90 s",
+            "l": "from an emailed order to a booked shipment, down from up to 4 hours; 5,500 orders a day",
+            "src": "C.H. Robinson, 2024"
+          }
+        ],
+        "same": "The same flow at your scale: AI reads the request from the email, prices it from your tariffs and drafts the quote, and a manager sends it in one click. Unusual cargo and new clients still go to a person."
       },
       "construction": {
         "name": "Construction and renovation",
@@ -1848,7 +1986,20 @@
           "Your price book and 20–30 past estimates",
           "Access to the CRM or project tool",
           "One estimator for review sessions"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "−60–70%",
+            "l": "time for an early cost estimate: 32–40 hours down to 13–20 on a typical 28–30-storey project",
+            "src": "Coastal Construction · Togal.AI"
+          },
+          {
+            "v": "140–230 h",
+            "l": "saved per project in preconstruction",
+            "src": "Coastal Construction · Togal.AI"
+          }
+        ],
+        "same": "The same principle for a smaller contractor: AI does the counting and the first draft of the estimate from your site notes and your price book, and the estimator checks and signs. Changes during the job are written down and priced, so they reach the invoice."
       },
       "startups": {
         "name": "Founders and startups",
@@ -1909,7 +2060,15 @@
           "An hour for the scoping workshop",
           "Your brand and the accounts to build in",
           "A 30-minute review every week"
-        ]
+        ],
+        "proof": [
+          {
+            "v": "55.8%",
+            "l": "faster: developers with an AI pair programmer built a web server in JavaScript sooner than a control group without one, in a controlled experiment",
+            "src": "Peng et al., arXiv, 2023"
+          }
+        ],
+        "same": "I work the same way: AI writes the routine code, and I design, review and test every piece. The speed goes into weekly versions you can try, not into skipped checks."
       }
     }
   },
