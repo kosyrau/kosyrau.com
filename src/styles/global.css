@@ -886,7 +886,7 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 .uc-tabs { display: flex; gap: clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: none; }
 .uc-tabs::-webkit-scrollbar { display: none; }
 .uc-tabs.more { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
-.uc-tabs button { flex: none; display: flex; align-items: baseline; gap: 6px; padding: 10px 0 14px; margin-bottom: -1px; font: 500 1rem var(--font); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.uc-tabs button { flex: none; display: flex; align-items: baseline; gap: 6px; padding: 10px 0 14px; margin-bottom: -1px; font: 500 0.9375rem var(--font); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
 .uc-tabs button:hover:not(:disabled), .uc-tabs button[aria-pressed='true'] { color: var(--text); }
 .uc-tabs button[aria-pressed='true'] { border-bottom-color: currentColor; }
 :is(.uc-tabs, .uc-drop) .n { font-size: 0.8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
