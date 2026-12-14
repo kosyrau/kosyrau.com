@@ -1,0 +1,26 @@
+---
+// A use case on the cases page, the home page and under another use case: its icon, industry, promise and the price to start.
+import Icon from './Icon.astro';
+import { href, useT, type Lang } from '../i18n';
+import { startKind, type UseCase } from '../data/cases';
+import { startOf } from '../lib/cases';
+
+interface Props {
+  c: UseCase;
+  lang: Lang;
+  /** h2 on the cases page, where the cards stand under the h1; h3 elsewhere */
+  h?: 'h2' | 'h3';
+}
+const { c, lang, h = 'h3' } = Astro.props;
+const t = useT(lang);
+const x = t.cases.items[c.slug as keyof typeof t.cases.items];
+const H = h;
+---
+
+<a class="card uc" href={href(lang, `/cases/${c.slug}`)} data-sector={c.sector} data-problem={c.problem} data-start={startKind(c)}>
+  <Icon name={c.icon} />
+  <span class="note">{t.cases.sectors[c.sector]} · {t.cases.problems[c.problem]}</span>
+  <H>{x.name}</H>
+  <p>{x.h1}</p>
+  <span class="tag">{startOf(lang, c).label} →</span>
+</a>

@@ -11,7 +11,8 @@
       "blog": "AI automation blog, AI agents for small business, business automation guides, SaaS development, SEO for AI search, small business software",
       "lab": "automation ROI calculator, automation payback calculator, AI agent demo, AI tools demo, try an AI agent",
       "about": "Vitali Kosyrau, AI systems architect, automation developer, SaaS founder, full-stack developer, entrepreneur",
-      "contact": "contact Vitali Kosyrau, book a call, AI automation consultation, hire an AI developer, automation quote"
+      "contact": "contact Vitali Kosyrau, book a call, AI automation consultation, hire an AI developer, automation quote",
+      "cases": "AI automation use cases, AI for small business by industry, AI agent examples, business automation examples, AI for clinics, AI for real estate, AI for law firms"
     }
   },
   "nav": {
@@ -29,7 +30,8 @@
     "language": "Language",
     "theme": "Switch between day and night",
     "day": "Day",
-    "night": "Night"
+    "night": "Night",
+    "cases": "Use cases"
   },
   "home": {
     "h1": "Your team wasn't hired to copy and paste.",
@@ -1117,6 +1119,798 @@
       "ai": "AI models",
       "automation": "Automation platforms",
       "hosting": "Hosting"
+    }
+  },
+  "cases": {
+    "nav": "Use cases",
+    "h1": "What I would build for a business like yours",
+    "sub": "Twelve situations I see again and again, by industry: what goes wrong, the solution that works best today, and what I do step by step.",
+    "honest": "These are typical scenarios, not past clients, so they show no results: measured results are under Work. Your own hours and numbers are counted in the audit.",
+    "homeTitle": "Find your business",
+    "homeSub": "Twelve use cases by industry. Each names the problem, the solution that works best and what I do step by step, with the price to start.",
+    "homeAll": "All use cases, with filters",
+    "filterSector": "Industry",
+    "filterProblem": "Problem",
+    "filterStart": "Starts with",
+    "all": "All",
+    "found": "{n} of {total}",
+    "empty": "Nothing matches these filters.",
+    "reset": "Show all",
+    "pain": "What happens today",
+    "cost": "What it costs",
+    "fix": "The solution that works best",
+    "parts": "What gets built",
+    "systems": "Typical systems",
+    "systemsNote": "Your systems are different? If a system has an API, I can connect it.",
+    "steps": "What I do, step by step",
+    "stepsSub": "The same six steps as every project, applied to this business.",
+    "measure": "What we measure",
+    "measureSub": "Agreed before the start and written into the acceptance test.",
+    "guard": "Safeguards",
+    "needs": "What I need from you",
+    "start": "Where to start",
+    "startSub": "This is the usual way in. If you are not sure which task to automate first, the audit finds it and its price is credited into the sprint.",
+    "term": "Term",
+    "related": "My work closest to this",
+    "notSure": "Not sure where to start",
+    "other": "Other use cases",
+    "notListed": "Your industry is not here?",
+    "notListedSub": "The method is the same wherever work repeats: find the hours, build the system, measure it. Tell me what takes your team's time.",
+    "starts": {
+      "ready": "Ready-made sprint",
+      "automation": "Custom sprint",
+      "product": "Product build"
+    },
+    "sectors": {
+      "local": "Local services",
+      "trade": "Trade",
+      "professional": "Professional services",
+      "operations": "Logistics and construction",
+      "startups": "Startups"
+    },
+    "problems": {
+      "leads": "Leads and sales",
+      "bookings": "Bookings",
+      "support": "Customer support",
+      "quotes": "Quotes and estimates",
+      "documents": "Documents",
+      "data": "Data entry",
+      "reports": "Reports",
+      "product": "A new product"
+    },
+    "items": {
+      "home-services": {
+        "name": "Home services",
+        "h1": "Every call answered, even when the crew is on a job.",
+        "sub": "For moving, cleaning, HVAC, plumbing and repair companies that live on incoming calls. A voice agent picks up, qualifies the job, books the estimate and puts everything into the CRM.",
+        "pain": [
+          "Calls come in while the team is on site or after hours, and many go to voicemail.",
+          "A caller who gets no answer calls the next company on the list.",
+          "What was said on a call lives in someone's head; the CRM is filled in late or not at all.",
+          "Nobody can say how many leads were lost last month."
+        ],
+        "cost": "Speed decides who gets the job. In Harvard Business Review's study of online leads, companies that answered within an hour were nearly seven times likelier to qualify the lead than those that waited longer. A missed call is usually a customer for a competitor.",
+        "fix": "A voice agent on your number answers in seconds, asks the questions your best dispatcher asks, books the estimate into the calendar and passes unusual or difficult calls to a person at once. Everything it hears goes into the CRM as a deal with a summary, so the team starts from facts instead of a callback.",
+        "parts": [
+          "A voice agent on your phone number, with your script",
+          "Qualifying questions and price rules taken from your dispatcher",
+          "Deals, contacts and call summaries written into the CRM",
+          "Booking into the calendar, an SMS confirmation, a handoff to a person"
+        ],
+        "steps": [
+          {
+            "t": "Listen to your calls",
+            "d": "I listen to 20–30 recorded calls and to your best dispatcher, then write the script, the questions and the moments when a person must take over."
+          },
+          {
+            "t": "Map the CRM",
+            "d": "We agree which fields the agent fills, which stage a new deal gets and who receives the task."
+          },
+          {
+            "t": "Build the agent",
+            "d": "The voice, the script and what it may say: services, areas and the prices you allow it to name. Then the telephony."
+          },
+          {
+            "t": "Connect the systems",
+            "d": "Deals and summaries go into the CRM, bookings into the calendar, a confirmation to the customer."
+          },
+          {
+            "t": "Test on real calls",
+            "d": "Test calls first, then a share of live calls. I tune the answers on what callers actually say."
+          },
+          {
+            "t": "Hand over and watch",
+            "d": "You get the guide, the video and alerts on failures. For 30 days I fix whatever comes up."
+          }
+        ],
+        "measure": [
+          "Share of calls answered",
+          "Time to the first answer",
+          "Estimates booked from calls",
+          "Calls passed to a person, and why"
+        ],
+        "guard": [
+          "The agent says it is an AI assistant when asked, and passes the call to a person on request.",
+          "It names only the prices and dates you approved.",
+          "Recordings and data stay in your accounts."
+        ],
+        "needs": [
+          "Access to the telephony and the CRM",
+          "20–30 recorded calls or an hour with your dispatcher",
+          "Your price rules and service areas"
+        ]
+      },
+      "clinics": {
+        "name": "Clinics and dental practices",
+        "h1": "Fewer empty chairs, less time on the phone.",
+        "sub": "For clinics, dental and beauty practices where the front desk spends the day booking, confirming and rescheduling. Patients book in a messenger, reminders go out by themselves, a freed slot goes to the waitlist.",
+        "pain": [
+          "The front desk answers the same questions about prices, hours and preparation all day.",
+          "Patients forget appointments, and a slot cancelled at short notice stays empty.",
+          "Booking works only by phone, only in working hours.",
+          "Moving an appointment takes several calls and messages."
+        ],
+        "cost": "Every no-show is a specialist's hour paid for nothing, and every hour on the phone is an hour the front desk does not spend on the patient in front of it. How many slots you lose is counted in the audit from your own schedule.",
+        "fix": "A booking assistant in the channels patients already use (WhatsApp, Telegram, the site chat) works straight with your schedule: it shows real free slots, books, reminds a day and two hours before, moves an appointment in one message and offers a freed slot to the waitlist. It never answers medical questions: those go to staff.",
+        "parts": [
+          "A booking assistant in WhatsApp, Telegram and the site chat",
+          "Reminders with confirm and reschedule in one tap",
+          "A waitlist that fills cancelled slots",
+          "Answers on prices, addresses and preparation from texts you approved"
+        ],
+        "steps": [
+          {
+            "t": "Map the requests",
+            "d": "A day with the front desk, or a week of messages: booking, rescheduling, prices, preparation, everything else."
+          },
+          {
+            "t": "Connect the schedule",
+            "d": "Your practice software or calendar, so the assistant sees real free slots and writes bookings back."
+          },
+          {
+            "t": "Write what it may say",
+            "d": "Prices, services, addresses and preparation rules, approved by you. Anything medical is marked as a handoff."
+          },
+          {
+            "t": "Reminders and the waitlist",
+            "d": "When reminders go out, how an appointment is moved, and who gets a freed slot first."
+          },
+          {
+            "t": "Pilot with one doctor",
+            "d": "A week on one specialist's schedule, compared with the others."
+          },
+          {
+            "t": "Roll out and hand over",
+            "d": "The other schedules, a session for the staff, the guide and video, 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "No-show rate",
+          "Bookings made outside working hours",
+          "Front-desk calls a day",
+          "Cancelled slots filled again"
+        ],
+        "guard": [
+          "No diagnoses and no medical advice: such questions go to staff.",
+          "Patient data stays in your systems; the assistant sees only what booking needs.",
+          "A data processing agreement is signed before any access to patient data."
+        ],
+        "needs": [
+          "Access to the booking software or calendar",
+          "Your prices, services and preparation texts",
+          "One person at the front desk for questions"
+        ]
+      },
+      "hospitality": {
+        "name": "Hotels and restaurants",
+        "h1": "Guests get an answer at 3 a.m. Your staff sleep.",
+        "sub": "For hotels, guest houses and restaurants that answer the same questions in five channels and several languages. One assistant answers in the guest's language, takes requests and reservations, and drafts the replies to reviews.",
+        "pain": [
+          "Questions about check-in, parking, the menu and bookings arrive by email, WhatsApp, Instagram and booking platforms.",
+          "Guests write in different languages, often at night.",
+          "Reviews go unanswered for weeks, or every answer sounds the same.",
+          "Requests such as a late check-out or a table for eight get lost between shifts."
+        ],
+        "cost": "Slow answers send direct bookings to platforms that take a commission, and unanswered reviews cost the next guest's trust. The audit counts your messages by channel and how long each one waits.",
+        "fix": "One inbox for every channel, with an assistant that answers routine questions in the guest's language from your approved texts, takes reservations into your booking system, turns requests into tasks for the right shift, and drafts a reply to every review for a manager to approve in one tap.",
+        "parts": [
+          "One inbox for email, WhatsApp, Instagram and the site chat",
+          "Answers in the guest's language from your approved texts",
+          "Reservations and requests in the booking system and the shift's tasks",
+          "Drafted replies to reviews, approved by a manager"
+        ],
+        "steps": [
+          {
+            "t": "Collect the questions",
+            "d": "A month of messages, grouped by topic, to see which take the most time."
+          },
+          {
+            "t": "Write the knowledge",
+            "d": "House rules, menu, prices, directions and policies, in your words, approved by you."
+          },
+          {
+            "t": "Connect the channels",
+            "d": "Email, WhatsApp, Instagram and the site chat into one inbox, and the booking system for availability."
+          },
+          {
+            "t": "Set the handoffs",
+            "d": "Complaints, refunds, regular guests and anything unclear go to a person with a summary of the conversation."
+          },
+          {
+            "t": "Reviews",
+            "d": "A draft for every new review on Google and the booking platforms, in your tone; a manager approves it before it is posted."
+          },
+          {
+            "t": "Pilot and hand over",
+            "d": "Two weeks on live messages with daily checks, then the guide, the video and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Time to the first answer",
+          "Share answered without staff",
+          "Direct bookings from messages",
+          "Reviews answered"
+        ],
+        "guard": [
+          "The assistant never promises refunds or discounts: those go to a manager.",
+          "Every reply to a review is approved by a person before it is posted.",
+          "Guest data stays in your accounts."
+        ],
+        "needs": [
+          "Access to the channels and the booking system",
+          "A month of past messages",
+          "Your house rules and policies"
+        ]
+      },
+      "online-stores": {
+        "name": "Online stores",
+        "h1": "“Where is my order?” answered before anyone opens the inbox.",
+        "sub": "For Shopify and WooCommerce stores whose support is mostly order status, returns and sizes. An agent answers from the real order data, starts returns by your rules and passes the rest to a person with the context.",
+        "pain": [
+          "Most tickets are the same: where is my order, how do I return it, which size.",
+          "One answer means opening the store admin, the carrier's site and the mailbox at once.",
+          "Support slows down in the sales season, exactly when it matters most.",
+          "Product descriptions and replies are written by hand."
+        ],
+        "cost": "Every routine ticket takes minutes of someone's time, and every slow answer risks a chargeback or a bad review. The audit counts your tickets by type and the time each one takes.",
+        "fix": "An agent connected to the store and the carriers, not a generic chatbot: it looks the order up, answers with the real status and tracking, starts a return or an exchange within your policy, and drafts replies to everything else so a person only checks and sends. It also writes product descriptions from your specs, for review.",
+        "parts": [
+          "A support agent in the site chat and email that reads orders and tracking",
+          "Returns and exchanges started by your policy",
+          "Drafts for the other tickets, with the order beside them",
+          "Product descriptions from your specs, for review"
+        ],
+        "steps": [
+          {
+            "t": "Sort the tickets",
+            "d": "Two or three months of tickets, sorted by type and by the time they take."
+          },
+          {
+            "t": "Connect the store",
+            "d": "Read access to orders, customers and tracking in Shopify or WooCommerce and at your carriers."
+          },
+          {
+            "t": "Write the policies",
+            "d": "Returns, exchanges, delivery times and exceptions as rules the agent follows. You approve them."
+          },
+          {
+            "t": "Build the agent",
+            "d": "Answers in the chat and by email, actions within the rules, drafts for the rest."
+          },
+          {
+            "t": "A week in the shadow",
+            "d": "The agent drafts and a person sends. We compare its drafts with what people wrote."
+          },
+          {
+            "t": "Go live and hand over",
+            "d": "Routine answers go out by themselves. The guide, the video, alerts and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Tickets closed without a person",
+          "Time to the first answer",
+          "Time to process a return",
+          "Customers' rating of the answers"
+        ],
+        "guard": [
+          "Refunds above your limit and angry customers go to a person.",
+          "The agent reads orders and changes nothing beyond the rules you approved.",
+          "Customer data stays in your store and help desk."
+        ],
+        "needs": [
+          "Access to the store admin and the support mailbox",
+          "Two or three months of tickets",
+          "Your returns and delivery policy"
+        ]
+      },
+      "wholesale": {
+        "name": "Wholesale and manufacturing",
+        "h1": "Orders from emails and PDFs, in your system without retyping.",
+        "sub": "For distributors and manufacturers who receive orders and requests for quotes as emails, PDFs and spreadsheets. AI reads them, matches every line to your catalogue and creates a draft order for a manager to confirm.",
+        "pain": [
+          "Orders arrive in every format: email text, PDF, Excel, a photo of a printed form.",
+          "A manager retypes every line into the ERP or the accounting system.",
+          "Customers use their own product names and codes.",
+          "Typing mistakes come back later as wrong shipments."
+        ],
+        "cost": "Retyping takes hours of a skilled person's day, and every mistake is a second delivery or a credit note. The audit counts how many orders arrive and how long each takes to enter.",
+        "fix": "Document AI with a check step: every incoming order is read, each line is matched to your catalogue (with each customer's own codes, learned as you confirm them), prices and stock are checked, and a draft order appears in your system. The manager sees the original next to the draft and confirms; only the uncertain lines need attention.",
+        "parts": [
+          "Orders read from email, PDF, Excel and photos",
+          "Lines matched to your catalogue and to each customer's own codes",
+          "Draft orders or quotes in the ERP or accounting system",
+          "A check screen: the original next to the draft"
+        ],
+        "steps": [
+          {
+            "t": "Collect samples",
+            "d": "50–100 real orders from different customers, with the way each was entered."
+          },
+          {
+            "t": "Map the catalogue",
+            "d": "Your products, units, price lists and the customer codes you already know."
+          },
+          {
+            "t": "Build the reader",
+            "d": "Customer, lines, quantities and dates are pulled out, with a confidence mark on every field."
+          },
+          {
+            "t": "Connect the system",
+            "d": "Drafts are written into 1C, QuickBooks, Xero or your ERP through its API."
+          },
+          {
+            "t": "Test on history",
+            "d": "Last month's orders go through it and are compared with what was entered by hand."
+          },
+          {
+            "t": "Go live and hand over",
+            "d": "Managers confirm the drafts; for 30 days I tune the matching. The guide and the video."
+          }
+        ],
+        "measure": [
+          "Time per order",
+          "Lines that needed a correction",
+          "Orders entered the same day",
+          "Wrong shipments"
+        ],
+        "guard": [
+          "At first nothing is posted without a manager's confirmation; posting by itself only for the customers and lines you allow.",
+          "An uncertain field is marked, never guessed silently.",
+          "Documents stay in your mailbox and your system."
+        ],
+        "needs": [
+          "Access to the order mailbox and the ERP or accounting system",
+          "50–100 sample orders",
+          "The catalogue and price lists"
+        ]
+      },
+      "law-firms": {
+        "name": "Law, certification and consulting firms",
+        "h1": "Contracts and document sets drafted in minutes, checked by your expert.",
+        "sub": "For firms that prepare contracts, applications and document sets from the same templates. AI collects the client's data, fills the templates and gives a first answer to every request; your expert checks and signs.",
+        "pain": [
+          "Every new client means the same questions and the same templates filled in by hand.",
+          "Experts spend their hours typing instead of judging.",
+          "A request waits until someone qualified has time to answer it.",
+          "Small differences between documents of one set slip through."
+        ],
+        "cost": "Expert hours go into work a template could do, and a slow first answer sends the client elsewhere. The audit counts how long a typical document set takes today.",
+        "fix": "Documents generated from your templates with a person's sign-off: the client fills one smart form, or the data comes from the CRM and from their own documents; AI fills every template of the set the same way, checks for missing and contradicting data and drafts the cover letter. The expert reviews a finished set instead of writing it, and nothing leaves without their approval.",
+        "parts": [
+          "A client form or a CRM trigger that collects the data once",
+          "Every template of the set filled the same way",
+          "Checks for missing and contradicting data",
+          "A first answer to every request, drafted for the expert"
+        ],
+        "steps": [
+          {
+            "t": "Pick the documents",
+            "d": "We choose the sets that take the most hours; I collect the templates and filled examples."
+          },
+          {
+            "t": "Mark up the templates",
+            "d": "Every variable field and every rule, such as which clause goes into which case, written down."
+          },
+          {
+            "t": "Build the intake",
+            "d": "One form or a CRM trigger collects the data; the client's own documents are read where possible."
+          },
+          {
+            "t": "Fill and check",
+            "d": "The set is filled and checked for gaps; the expert sees the result with the doubtful places marked."
+          },
+          {
+            "t": "Test on past cases",
+            "d": "Ten past sets are filled again and compared with what was sent."
+          },
+          {
+            "t": "Hand over",
+            "d": "A session for the team, the guide and the video, 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Time per document set",
+          "The expert's corrections",
+          "Time to the first answer",
+          "Sets sent the same day"
+        ],
+        "guard": [
+          "Your expert reviews and signs every document; AI never sends legal text on its own.",
+          "Models are used through the API, without training on your data.",
+          "Client data stays in your accounts; NDA and DPA on request."
+        ],
+        "needs": [
+          "The templates and 10 filled examples",
+          "Access to the CRM and document storage",
+          "An expert for two review sessions"
+        ]
+      },
+      "accounting": {
+        "name": "Accounting and bookkeeping firms",
+        "h1": "Receipts and invoices sorted before the month closes.",
+        "sub": "For bookkeepers and accounting firms whose clients send documents in every form. AI reads invoices and receipts, suggests the category and posts drafts into QuickBooks, Xero or 1C; the accountant reviews only the exceptions.",
+        "pain": [
+          "Clients send photos, PDFs and forwarded emails, often late and incomplete.",
+          "Every document is typed into the accounting system by hand.",
+          "Chasing clients for missing documents takes days at every month end.",
+          "The category depends on who does the entry."
+        ],
+        "cost": "Data entry is the part of the work clients value least and pay least for. The audit counts the documents per client and the minutes each takes.",
+        "fix": "A channel per client for documents (an email address or a messenger bot), document AI that reads every invoice and receipt and suggests the category from your past entries, drafts posted to the ledger, and reminders for whatever is missing. The accountant reviews a list of exceptions instead of every document.",
+        "parts": [
+          "A document address or bot for every client",
+          "Invoices and receipts read, with the category suggested",
+          "Draft entries in QuickBooks, Xero or 1C",
+          "Reminders for missing documents"
+        ],
+        "steps": [
+          {
+            "t": "Choose pilot clients",
+            "d": "Two or three clients with a typical flow of documents; I collect a month of them."
+          },
+          {
+            "t": "Learn your categories",
+            "d": "From your past entries I write the rules for categories and counterparties."
+          },
+          {
+            "t": "Build the collection",
+            "d": "An address or a bot per client; documents are filed and read as they arrive."
+          },
+          {
+            "t": "Post drafts",
+            "d": "Drafts go into the ledger through its API; nothing is final until you confirm it."
+          },
+          {
+            "t": "Reminders",
+            "d": "Before the close, each client gets a list of what is missing, with a link to send it."
+          },
+          {
+            "t": "Roll out and hand over",
+            "d": "The other clients, the guide and the video, 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Minutes per document",
+          "Documents that needed a correction",
+          "Days to close the month",
+          "Documents missing at the close"
+        ],
+        "guard": [
+          "Drafts only: at first the accountant confirms every entry.",
+          "Access is limited to the ledgers you choose.",
+          "Documents stay in your storage; models do not train on them."
+        ],
+        "needs": [
+          "Access to the accounting system",
+          "A month of documents from two or three clients",
+          "Your chart of accounts and category rules"
+        ]
+      },
+      "agencies": {
+        "name": "Marketing agencies",
+        "h1": "Client reports that write themselves by Monday morning.",
+        "sub": "For agencies that spend hours every week moving numbers from ad accounts into slides. The data is collected by itself, AI writes what changed and why, the account manager checks and sends.",
+        "pain": [
+          "Every client needs a weekly or monthly report from Google Ads, Meta, GA4 and the CRM.",
+          "Account managers copy the numbers into slides by hand.",
+          "The comments are written at the last minute and say little.",
+          "A campaign's problem is noticed only when the report is built."
+        ],
+        "cost": "Reporting hours are rarely billable, and they come out of the time for the actual optimisation. The audit counts the hours per report and per client.",
+        "fix": "A data pipeline from every ad and analytics account into one place, a report template per client, and AI that writes the comment: what changed, the likely reason and the next step, in plain words. Alerts flag a campaign that drops before the client sees it.",
+        "parts": [
+          "Data collected from the ad accounts, GA4 and the CRM",
+          "A report template per client, filled by itself",
+          "A comment on what changed and what to do",
+          "Alerts on sudden drops in spend or results"
+        ],
+        "steps": [
+          {
+            "t": "Pick the reports",
+            "d": "Your three most time-consuming reports and the sources behind them."
+          },
+          {
+            "t": "Connect the sources",
+            "d": "Google Ads, Meta Ads, GA4 and the CRM, read-only."
+          },
+          {
+            "t": "Build the template",
+            "d": "The layout your clients already know, filled by itself."
+          },
+          {
+            "t": "Rules for the comment",
+            "d": "Which change is worth a word, your tone, and what is never said to a client."
+          },
+          {
+            "t": "Run side by side",
+            "d": "Two cycles next to the manual report; every difference is fixed."
+          },
+          {
+            "t": "Hand over",
+            "d": "All clients on the template, alerts on, the guide, the video and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Hours per report",
+          "Reports sent on time",
+          "Problems caught by alerts",
+          "The manager's edits per report"
+        ],
+        "guard": [
+          "An account manager checks every report before it reaches the client.",
+          "Read-only access to the ad accounts.",
+          "Client data stays in your accounts."
+        ],
+        "needs": [
+          "Read access to the ad and analytics accounts",
+          "Your current reports for three clients",
+          "One account manager for the review"
+        ]
+      },
+      "real-estate": {
+        "name": "Real estate agencies",
+        "h1": "Every enquiry from the portals answered within a minute.",
+        "sub": "For agencies and developers whose leads come from listing portals, the website and ads. An agent answers at once, asks about budget, area and timing, offers matching listings and books the viewing in the right agent's calendar.",
+        "pain": [
+          "Leads come from several portals, the site and ads, each into its own inbox.",
+          "Agents are at viewings and answer hours later.",
+          "Most enquiries are not ready to buy, and agents spend their time finding that out.",
+          "Follow-ups stop after the first or second try."
+        ],
+        "cost": "A buyer often writes to several agencies at once. In Harvard Business Review's study of online leads, an answer within an hour made qualifying the lead nearly seven times likelier. The audit measures your response time by source.",
+        "fix": "One agent receives the leads from every source, answers within a minute in the buyer's language, asks the qualifying questions, offers matching listings from your database, books the viewing in the right agent's calendar and keeps following up for weeks on a schedule. Agents get the leads that are ready, with a summary.",
+        "parts": [
+          "Leads from every portal, the site and ads in one CRM",
+          "An answer within a minute, with the qualifying questions",
+          "Matching listings from your database",
+          "Viewings booked in the agents' calendars, and follow-ups for weeks"
+        ],
+        "steps": [
+          {
+            "t": "Map the sources",
+            "d": "Every portal and form: where its leads land now and how fast they get an answer."
+          },
+          {
+            "t": "Write the qualification",
+            "d": "Budget, area, timing, financing: the questions your best agent asks, and what makes a lead hot."
+          },
+          {
+            "t": "Connect listings and calendars",
+            "d": "The agent reads your listings and every agent's free time."
+          },
+          {
+            "t": "Build the agent and follow-ups",
+            "d": "Answers by email, WhatsApp and SMS; a follow-up schedule for leads that are not ready yet."
+          },
+          {
+            "t": "Pilot on one source",
+            "d": "One portal for a week, then the rest."
+          },
+          {
+            "t": "Hand over",
+            "d": "The rules for who gets which lead, the guide, the video and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Time to the first answer",
+          "Share of leads qualified",
+          "Viewings booked",
+          "Leads still followed up after 30 days"
+        ],
+        "guard": [
+          "The agent never confirms a price or availability you have not published.",
+          "A buyer can ask for a person at any moment.",
+          "Lead data stays in your CRM."
+        ],
+        "needs": [
+          "Access to the CRM, the portal notifications and the calendars",
+          "Your listings feed or database",
+          "Your best agent's qualifying rules"
+        ]
+      },
+      "logistics": {
+        "name": "Logistics and freight forwarding",
+        "h1": "A quote request priced while the client is still waiting.",
+        "sub": "For forwarders and carriers that get rate requests by email and price them by hand. AI reads the request, asks for what is missing, calculates the rate from your tariffs and drafts the quote; shipment updates go to clients by themselves.",
+        "pain": [
+          "Rate requests arrive as free-text emails with details missing.",
+          "Pricing means checking tariffs, carrier rates and surcharges by hand.",
+          "Clients often ask several forwarders at once.",
+          "Clients call and write to ask where their cargo is."
+        ],
+        "cost": "Hours go into quotes that are never accepted and into status updates nobody pays for. The audit counts requests, quotes and the time from one to the other.",
+        "fix": "An intake agent on the quote mailbox reads every request, asks the client for what is missing, calculates the rate from your tariff tables and carrier rates, and drafts the quote for a manager to approve in one click. Tracking events become short updates to the client, so fewer people call to ask.",
+        "parts": [
+          "Rate requests read from email and forms",
+          "Questions to the client for missing details",
+          "The rate calculated from your tariffs, the quote drafted",
+          "Shipment status updates to the client"
+        ],
+        "steps": [
+          {
+            "t": "Collect the requests",
+            "d": "A month of requests and the quotes sent for them."
+          },
+          {
+            "t": "Turn tariffs into rules",
+            "d": "Your tariff tables, surcharges and margins, in a form the system can calculate with."
+          },
+          {
+            "t": "Build the intake",
+            "d": "Origin, destination, cargo and dates are pulled out; the client is asked about the gaps."
+          },
+          {
+            "t": "Draft the quotes",
+            "d": "A quote in your format, for the manager to approve or edit."
+          },
+          {
+            "t": "Status updates",
+            "d": "Events from your TMS or carriers become messages to the client."
+          },
+          {
+            "t": "Test and hand over",
+            "d": "Two weeks of drafts checked against manual quotes, then the guide, the video and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Time from request to quote",
+          "Quotes sent a day",
+          "Quotes accepted",
+          "Calls and emails about status"
+        ],
+        "guard": [
+          "A manager approves every quote before it is sent.",
+          "Unusual cargo and new clients always go to a person.",
+          "Data stays in your mailbox and your TMS."
+        ],
+        "needs": [
+          "Access to the quote mailbox and the TMS or spreadsheets",
+          "Tariff tables and margins",
+          "A month of requests with the quotes sent"
+        ]
+      },
+      "construction": {
+        "name": "Construction and renovation",
+        "h1": "An estimate in a day, and clients who know how the job is going.",
+        "sub": "For contractors and renovation companies whose estimates take days and whose clients call for news. AI turns site notes, photos and measurements into a draft estimate from your price book, and sends the client a short note on progress every week.",
+        "pain": [
+          "Estimates are put together by hand from notes, photos and measurements, and take days.",
+          "Prices in an estimate depend on who wrote it.",
+          "Clients call to ask how the job is going.",
+          "Changes are agreed by phone and forgotten by the time of the invoice."
+        ],
+        "cost": "A slow estimate gives the job to a faster contractor, and a change nobody wrote down is revenue lost. The audit measures the time per estimate and how many changes reach the invoice.",
+        "fix": "An estimating assistant tied to your own price book: the estimator dictates or types the site notes and adds photos, the assistant builds a draft estimate line by line with quantities and your prices and marks what is missing, and the estimator reviews it. During the job, updates from the site become a weekly note to the client, and every change is written down, priced and approved.",
+        "parts": [
+          "Draft estimates from notes, photos and measurements, at your prices",
+          "The same items and prices whoever writes the estimate",
+          "A weekly note to the client from the site's updates",
+          "Changes written down, priced and carried to the invoice"
+        ],
+        "steps": [
+          {
+            "t": "Collect past estimates",
+            "d": "20–30 past estimates and your price book."
+          },
+          {
+            "t": "Order the price book",
+            "d": "Work items, units, materials and markups in one table."
+          },
+          {
+            "t": "Build the assistant",
+            "d": "Notes and photos in, a draft estimate out, with the gaps marked."
+          },
+          {
+            "t": "Updates from the site",
+            "d": "The foreman sends a voice note or photos in a messenger; the client gets a short note every week."
+          },
+          {
+            "t": "Changes",
+            "d": "A change is written down, priced and approved by the client in one message."
+          },
+          {
+            "t": "Test and hand over",
+            "d": "Estimates for real jobs next to the manual ones, then the guide, the video and 30 days of fixes."
+          }
+        ],
+        "measure": [
+          "Time per estimate",
+          "Estimates sent within 48 hours",
+          "Clients' calls about progress",
+          "Changes that reached the invoice"
+        ],
+        "guard": [
+          "Your estimator reviews and signs every estimate.",
+          "Prices come only from your price book.",
+          "Photos and documents stay in your storage."
+        ],
+        "needs": [
+          "Your price book and 20–30 past estimates",
+          "Access to the CRM or project tool",
+          "One estimator for review sessions"
+        ]
+      },
+      "startups": {
+        "name": "Founders and startups",
+        "h1": "From the idea to a product people pay for, in weeks.",
+        "sub": "For founders who need a working product, not a deck: a web or mobile app, a Telegram bot or an AI tool, with payments, analytics and the routine around them automated from the first day.",
+        "pain": [
+          "The idea is clear, but an agency quotes months and a large budget.",
+          "Freelancers deliver parts that do not fit together.",
+          "Payments, onboarding and support are left for later and become manual work.",
+          "Nobody measures whether users come back."
+        ],
+        "cost": "Every month before launch is a month without feedback from paying users. The scope of the first version decides both the price and the date.",
+        "fix": "A narrow first version around the one job users pay for, built on proven parts (sign-in, payments, analytics) rather than from scratch, delivered in weekly versions you can try, with the operations around it (payments, refunds, digests, alerts) automated from the start, so the founder sells instead of administering.",
+        "parts": [
+          "A first version scoped around one paid job",
+          "A web, mobile or Telegram app with payments",
+          "Analytics on activation and return",
+          "Operations that run by themselves: payments, refunds, digests and alerts"
+        ],
+        "steps": [
+          {
+            "t": "Scope the first version",
+            "d": "One workshop: the user, the paid job, what goes in and what waits. A written scope and a fixed price."
+          },
+          {
+            "t": "A clickable prototype",
+            "d": "Screens to click through and show users before any code."
+          },
+          {
+            "t": "Build week by week",
+            "d": "Every week a version you can try: you see the progress, not a report about it."
+          },
+          {
+            "t": "Payments and operations",
+            "d": "Payments, refunds, emails, digests and alerts, automated."
+          },
+          {
+            "t": "Launch",
+            "d": "App stores, domains and analytics; the first users onboarded."
+          },
+          {
+            "t": "Hand over or grow",
+            "d": "Code and accounts in your name, documentation; then a monthly plan if you want to keep going."
+          }
+        ],
+        "measure": [
+          "Weeks to launch",
+          "New users who reach the first result",
+          "Users who come back after a month",
+          "The founder's hours on operations"
+        ],
+        "guard": [
+          "Code, accounts and data are in your name from the first day.",
+          "A fixed price for the agreed scope; anything extra is priced in writing.",
+          "The acceptance test is written before the work starts."
+        ],
+        "needs": [
+          "An hour for the scoping workshop",
+          "Your brand and the accounts to build in",
+          "A 30-minute review every week"
+        ]
+      }
     }
   },
   "packages": {

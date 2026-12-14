@@ -11,7 +11,8 @@
       "blog": "blog sur l'automatisation par l'IA, agents IA pour les petites entreprises, guides d'automatisation, développement SaaS, SEO pour la recherche par IA, logiciels pour petites entreprises",
       "lab": "calculateur de ROI de l'automatisation, calculateur de rentabilité de l'automatisation, démo d'agent IA, démo d'outils IA",
       "about": "Vitali Kosyrau, architecte de systèmes d'IA, développeur d'automatisations, fondateur de SaaS, développeur full-stack, entrepreneur",
-      "contact": "contacter Vitali Kosyrau, réserver un appel, conseil en automatisation par l'IA, engager un développeur IA, devis d'automatisation"
+      "contact": "contacter Vitali Kosyrau, réserver un appel, conseil en automatisation par l'IA, engager un développeur IA, devis d'automatisation",
+      "cases": "cas d'usage automatisation IA, IA pour PME par secteur, exemples d'agents IA, automatisation des processus, IA pour cliniques, IA pour agences immobilières, IA pour cabinets"
     }
   },
   "nav": {
@@ -29,7 +30,8 @@
     "language": "Langue",
     "theme": "Basculer entre le jour et la nuit",
     "day": "Jour",
-    "night": "Nuit"
+    "night": "Nuit",
+    "cases": "Cas d'usage"
   },
   "home": {
     "h1": "Vous n'avez pas recruté votre équipe pour faire du copier-coller.",
@@ -1117,6 +1119,798 @@
       "ai": "Modèles d'IA",
       "automation": "Plateformes d'automatisation",
       "hosting": "Hébergement"
+    }
+  },
+  "cases": {
+    "nav": "Cas d'usage",
+    "h1": "Ce que je construirais pour une entreprise comme la vôtre",
+    "sub": "Douze situations que je vois sans cesse, par secteur : ce qui coince, la solution qui marche le mieux aujourd'hui et ce que je fais, étape par étape.",
+    "honest": "Ce sont des scénarios types, pas d'anciens clients : ils n'affichent donc aucun résultat. Les résultats mesurés sont dans Projets. Vos propres heures et vos chiffres sont calculés pendant l'audit.",
+    "homeTitle": "Trouvez votre activité",
+    "homeSub": "Douze cas d'usage par secteur. Chacun nomme le problème, la solution qui marche le mieux et ce que je fais étape par étape, avec le prix pour démarrer.",
+    "homeAll": "Tous les cas d'usage, avec filtres",
+    "filterSector": "Secteur",
+    "filterProblem": "Problème",
+    "filterStart": "Commence par",
+    "all": "Tous",
+    "found": "{n} sur {total}",
+    "empty": "Rien ne correspond à ces filtres.",
+    "reset": "Tout afficher",
+    "pain": "Ce qui se passe aujourd'hui",
+    "cost": "Ce que cela coûte",
+    "fix": "La solution qui marche le mieux",
+    "parts": "Ce qui est construit",
+    "systems": "Outils courants",
+    "systemsNote": "Vous utilisez d'autres outils ? S'ils ont une API, je peux les connecter.",
+    "steps": "Ce que je fais, étape par étape",
+    "stepsSub": "Les six mêmes étapes que dans chaque projet, appliquées à cette activité.",
+    "measure": "Ce que nous mesurons",
+    "measureSub": "Convenu avant le démarrage et inscrit dans le test de recette.",
+    "guard": "Garde-fous",
+    "needs": "Ce dont j'ai besoin de vous",
+    "start": "Par où commencer",
+    "startSub": "C'est l'entrée habituelle. Si vous ne savez pas quelle tâche automatiser d'abord, l'audit la trouve, et son prix est déduit du sprint.",
+    "term": "Délai",
+    "related": "Mon travail le plus proche",
+    "notSure": "Vous ne savez pas par où commencer ?",
+    "other": "Autres cas d'usage",
+    "notListed": "Votre secteur n'est pas là ?",
+    "notListedSub": "La méthode est la même partout où le travail se répète : trouver les heures, construire le système, le mesurer. Dites-moi ce qui prend le temps de votre équipe.",
+    "starts": {
+      "ready": "Sprint prêt à l'emploi",
+      "automation": "Sprint sur mesure",
+      "product": "Développement de produit"
+    },
+    "sectors": {
+      "local": "Services de proximité",
+      "trade": "Commerce",
+      "professional": "Services professionnels",
+      "operations": "Logistique et BTP",
+      "startups": "Startups"
+    },
+    "problems": {
+      "leads": "Prospects et ventes",
+      "bookings": "Rendez-vous",
+      "support": "Service client",
+      "quotes": "Devis et chiffrages",
+      "documents": "Documents",
+      "data": "Saisie de données",
+      "reports": "Reporting",
+      "product": "Un nouveau produit"
+    },
+    "items": {
+      "home-services": {
+        "name": "Services à domicile",
+        "h1": "Chaque appel décroché, même quand l'équipe est sur un chantier.",
+        "sub": "Pour les entreprises de déménagement, de nettoyage, de chauffage, de plomberie et de dépannage qui vivent des appels entrants. Un agent vocal décroche, qualifie le besoin, fixe la visite de devis et enregistre tout dans le CRM.",
+        "pain": [
+          "Les appels arrivent pendant que l'équipe est sur place ou après les heures, et beaucoup tombent sur la messagerie.",
+          "Celui qui n'obtient pas de réponse appelle l'entreprise suivante sur la liste.",
+          "Ce qui s'est dit au téléphone reste dans la tête de quelqu'un ; le CRM est rempli tard, ou jamais.",
+          "Personne ne sait combien de demandes ont été perdues le mois dernier."
+        ],
+        "cost": "La rapidité décide qui obtient le chantier. Dans l'étude de la Harvard Business Review sur les demandes en ligne, les entreprises qui répondaient en moins d'une heure avaient presque sept fois plus de chances de qualifier la demande que celles qui attendaient plus longtemps. Un appel manqué est le plus souvent un client pour un concurrent.",
+        "fix": "Un agent vocal sur votre numéro répond en quelques secondes, pose les questions de votre meilleur répartiteur, fixe la visite de devis dans l'agenda et passe aussitôt à une personne les appels inhabituels ou difficiles. Tout ce qu'il entend arrive dans le CRM sous forme d'affaire avec un résumé : l'équipe part des faits, pas d'un rappel.",
+        "parts": [
+          "Un agent vocal sur votre numéro, avec votre script",
+          "Questions et règles de prix reprises de votre répartiteur",
+          "Affaires, contacts et résumés d'appels dans le CRM",
+          "Rendez-vous dans l'agenda, confirmation par SMS, relais à une personne"
+        ],
+        "steps": [
+          {
+            "t": "J'écoute vos appels",
+            "d": "J'écoute 20 à 30 appels enregistrés et votre meilleur répartiteur, puis j'écris le script, les questions et les moments où une personne doit reprendre la main."
+          },
+          {
+            "t": "Je cadre le CRM",
+            "d": "Nous décidons quels champs l'agent remplit, à quelle étape arrive une nouvelle affaire et qui reçoit la tâche."
+          },
+          {
+            "t": "Je construis l'agent",
+            "d": "La voix, le script et ce qu'il a le droit de dire : prestations, zones et les prix que vous l'autorisez à donner. Puis la téléphonie."
+          },
+          {
+            "t": "Je connecte les outils",
+            "d": "Affaires et résumés dans le CRM, rendez-vous dans l'agenda, confirmation au client."
+          },
+          {
+            "t": "Je teste sur de vrais appels",
+            "d": "D'abord des appels de test, puis une partie des appels réels. J'ajuste les réponses à ce que disent vraiment les appelants."
+          },
+          {
+            "t": "Je livre et je surveille",
+            "d": "Vous recevez le guide, la vidéo et des alertes en cas de panne. Pendant 30 jours, je corrige tout ce qui se présente."
+          }
+        ],
+        "measure": [
+          "Part des appels décrochés",
+          "Délai avant la première réponse",
+          "Visites de devis issues des appels",
+          "Appels passés à une personne, et pourquoi"
+        ],
+        "guard": [
+          "L'agent dit qu'il est un assistant IA si on le lui demande, et passe l'appel à une personne sur demande.",
+          "Il ne donne que les prix et les dates que vous avez validés.",
+          "Les enregistrements et les données restent dans vos comptes."
+        ],
+        "needs": [
+          "Accès à la téléphonie et au CRM",
+          "20 à 30 appels enregistrés ou une heure avec votre répartiteur",
+          "Vos règles de prix et vos zones d'intervention"
+        ]
+      },
+      "clinics": {
+        "name": "Cliniques et cabinets dentaires",
+        "h1": "Moins de fauteuils vides, moins de temps au téléphone.",
+        "sub": "Pour les cliniques, cabinets dentaires et instituts où l'accueil passe la journée à prendre, confirmer et déplacer des rendez-vous. Les patients réservent par messagerie, les rappels partent seuls, un créneau libéré va à la liste d'attente.",
+        "pain": [
+          "L'accueil répond toute la journée aux mêmes questions sur les tarifs, les horaires et la préparation.",
+          "Les patients oublient leur rendez-vous, et un créneau annulé au dernier moment reste vide.",
+          "On ne peut réserver que par téléphone, et seulement aux heures d'ouverture.",
+          "Déplacer un rendez-vous demande plusieurs appels et messages."
+        ],
+        "cost": "Chaque absence est une heure de praticien payée pour rien, et chaque heure au téléphone est une heure que l'accueil ne consacre pas au patient en face. Le nombre de créneaux perdus est calculé pendant l'audit à partir de votre propre planning.",
+        "fix": "Un assistant de prise de rendez-vous dans les canaux que les patients utilisent déjà (WhatsApp, Telegram, le chat du site) travaille directement avec votre planning : il montre les vrais créneaux libres, réserve, rappelle la veille et deux heures avant, déplace un rendez-vous en un message et propose le créneau libéré à la liste d'attente. Il ne répond jamais aux questions médicales : elles vont au personnel.",
+        "parts": [
+          "Un assistant de rendez-vous dans WhatsApp, Telegram et le chat du site",
+          "Des rappels avec confirmation et report en un geste",
+          "Une liste d'attente qui remplit les créneaux annulés",
+          "Des réponses sur les tarifs, les adresses et la préparation à partir de textes que vous validez"
+        ],
+        "steps": [
+          {
+            "t": "Je recense les demandes",
+            "d": "Une journée à l'accueil ou une semaine de messages : prise de rendez-vous, report, tarifs, préparation, tout le reste."
+          },
+          {
+            "t": "Je connecte le planning",
+            "d": "Votre logiciel de cabinet ou votre agenda, pour que l'assistant voie les vrais créneaux et y inscrive les rendez-vous."
+          },
+          {
+            "t": "J'écris ce qu'il peut dire",
+            "d": "Tarifs, prestations, adresses et consignes de préparation, validés par vous. Tout ce qui est médical est marqué comme relais au personnel."
+          },
+          {
+            "t": "Rappels et liste d'attente",
+            "d": "Quand partent les rappels, comment se déplace un rendez-vous et qui reçoit en premier un créneau libéré."
+          },
+          {
+            "t": "Pilote avec un praticien",
+            "d": "Une semaine sur le planning d'un praticien, comparée aux autres."
+          },
+          {
+            "t": "Déploiement et livraison",
+            "d": "Les autres plannings, une séance pour l'équipe, le guide et la vidéo, 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Taux d'absence",
+          "Rendez-vous pris hors heures d'ouverture",
+          "Appels à l'accueil par jour",
+          "Créneaux annulés à nouveau remplis"
+        ],
+        "guard": [
+          "Aucun diagnostic ni conseil médical : ces questions vont au personnel.",
+          "Les données des patients restent dans vos systèmes ; l'assistant ne voit que ce dont la prise de rendez-vous a besoin.",
+          "Un accord de traitement des données est signé avant tout accès aux données des patients."
+        ],
+        "needs": [
+          "Accès au logiciel de rendez-vous ou à l'agenda",
+          "Vos tarifs, prestations et consignes de préparation",
+          "Une personne de l'accueil pour les questions"
+        ]
+      },
+      "hospitality": {
+        "name": "Hôtels et restaurants",
+        "h1": "Vos clients ont une réponse à 3 heures du matin. Votre équipe dort.",
+        "sub": "Pour les hôtels, maisons d'hôtes et restaurants qui répondent aux mêmes questions sur cinq canaux et en plusieurs langues. Un assistant répond dans la langue du client, prend les demandes et les réservations, et rédige les réponses aux avis.",
+        "pain": [
+          "Les questions sur l'arrivée, le parking, le menu et les réservations arrivent par e-mail, WhatsApp, Instagram et les plateformes de réservation.",
+          "Les clients écrivent dans différentes langues, souvent la nuit.",
+          "Les avis restent sans réponse pendant des semaines, ou toutes les réponses se ressemblent.",
+          "Les demandes, comme un départ tardif ou une table pour huit, se perdent entre deux équipes."
+        ],
+        "cost": "Les réponses lentes envoient les réservations directes vers des plateformes à commission, et les avis sans réponse coûtent la confiance du client suivant. L'audit compte vos messages par canal et le temps d'attente de chacun.",
+        "fix": "Une boîte unique pour tous les canaux, avec un assistant qui répond aux questions courantes dans la langue du client à partir de vos textes validés, enregistre les réservations dans votre système, transforme les demandes en tâches pour la bonne équipe et rédige une réponse à chaque avis, qu'un responsable valide d'un geste.",
+        "parts": [
+          "Une boîte unique pour l'e-mail, WhatsApp, Instagram et le chat du site",
+          "Des réponses dans la langue du client à partir de vos textes validés",
+          "Réservations et demandes dans le système de réservation et les tâches de l'équipe",
+          "Des brouillons de réponse aux avis, validés par un responsable"
+        ],
+        "steps": [
+          {
+            "t": "Je rassemble les questions",
+            "d": "Un mois de messages, regroupés par thème, pour voir lesquels prennent le plus de temps."
+          },
+          {
+            "t": "J'écris la base de connaissances",
+            "d": "Règlement, menu, tarifs, accès et conditions, avec vos mots, validés par vous."
+          },
+          {
+            "t": "Je connecte les canaux",
+            "d": "E-mail, WhatsApp, Instagram et chat du site dans une seule boîte, et le système de réservation pour les disponibilités."
+          },
+          {
+            "t": "Je règle les relais",
+            "d": "Réclamations, remboursements, habitués et tout ce qui est flou vont à une personne avec un résumé de l'échange."
+          },
+          {
+            "t": "Avis",
+            "d": "Un brouillon pour chaque nouvel avis sur Google et les plateformes, dans votre ton ; un responsable le valide avant publication."
+          },
+          {
+            "t": "Pilote et livraison",
+            "d": "Deux semaines sur de vrais messages avec un contrôle quotidien, puis le guide, la vidéo et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Délai avant la première réponse",
+          "Part traitée sans le personnel",
+          "Réservations directes issues des messages",
+          "Avis ayant reçu une réponse"
+        ],
+        "guard": [
+          "L'assistant ne promet jamais de remboursement ni de remise : c'est au responsable de décider.",
+          "Chaque réponse à un avis est validée par une personne avant d'être publiée.",
+          "Les données des clients restent dans vos comptes."
+        ],
+        "needs": [
+          "Accès aux canaux et au système de réservation",
+          "Un mois de messages passés",
+          "Votre règlement et vos conditions"
+        ]
+      },
+      "online-stores": {
+        "name": "Boutiques en ligne",
+        "h1": "« Où est ma commande ? » : la réponse part avant que quelqu'un n'ouvre la boîte.",
+        "sub": "Pour les boutiques Shopify et WooCommerce dont le support porte surtout sur le suivi, les retours et les tailles. Un agent répond avec les vraies données de commande, lance les retours selon vos règles et passe le reste à une personne avec le contexte.",
+        "pain": [
+          "La plupart des tickets se ressemblent : où est ma commande, comment la retourner, quelle taille.",
+          "Pour répondre, il faut ouvrir en même temps l'administration de la boutique, le site du transporteur et la messagerie.",
+          "Le support ralentit pendant les soldes, au moment où il compte le plus.",
+          "Les fiches produit et les réponses sont écrites à la main."
+        ],
+        "cost": "Chaque ticket de routine prend des minutes à quelqu'un, et chaque réponse lente risque une rétrofacturation ou un mauvais avis. L'audit compte vos tickets par type et le temps de chacun.",
+        "fix": "Un agent relié à la boutique et aux transporteurs, pas un chatbot générique : il retrouve la commande, répond avec le vrai statut et le suivi, lance un retour ou un échange dans le cadre de votre politique et rédige les autres réponses pour qu'une personne n'ait qu'à vérifier et envoyer. Il rédige aussi les fiches produit à partir de vos caractéristiques, pour relecture.",
+        "parts": [
+          "Un agent de support dans le chat du site et par e-mail, qui lit commandes et suivis",
+          "Retours et échanges lancés selon votre politique",
+          "Des brouillons pour les autres tickets, avec la commande à côté",
+          "Des fiches produit à partir de vos caractéristiques, pour relecture"
+        ],
+        "steps": [
+          {
+            "t": "Je trie les tickets",
+            "d": "Deux à trois mois de tickets, classés par type et par temps passé."
+          },
+          {
+            "t": "Je connecte la boutique",
+            "d": "Accès en lecture aux commandes, clients et suivis dans Shopify ou WooCommerce et chez vos transporteurs."
+          },
+          {
+            "t": "J'écris les règles",
+            "d": "Retours, échanges, délais de livraison et exceptions, sous forme de règles que l'agent suit. Vous les validez."
+          },
+          {
+            "t": "Je construis l'agent",
+            "d": "Réponses dans le chat et par e-mail, actions dans le cadre des règles, brouillons pour le reste."
+          },
+          {
+            "t": "Une semaine dans l'ombre",
+            "d": "L'agent rédige, une personne envoie. Nous comparons ses brouillons avec ce que l'équipe a écrit."
+          },
+          {
+            "t": "Mise en service et livraison",
+            "d": "Les réponses de routine partent seules. Le guide, la vidéo, les alertes et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Tickets clos sans intervention humaine",
+          "Délai avant la première réponse",
+          "Temps de traitement d'un retour",
+          "Note des réponses par les clients"
+        ],
+        "guard": [
+          "Les remboursements au-dessus de votre limite et les clients mécontents vont à une personne.",
+          "L'agent lit les commandes et ne modifie rien au-delà des règles que vous avez validées.",
+          "Les données des clients restent dans votre boutique et votre outil de support."
+        ],
+        "needs": [
+          "Accès à l'administration de la boutique et à la boîte du support",
+          "Deux à trois mois de tickets",
+          "Votre politique de retours et de livraison"
+        ]
+      },
+      "wholesale": {
+        "name": "Négoce et industrie",
+        "h1": "Des commandes reçues par e-mail et en PDF, dans votre système sans ressaisie.",
+        "sub": "Pour les distributeurs et fabricants qui reçoivent commandes et demandes de prix par e-mail, en PDF et en tableur. L'IA les lit, rapproche chaque ligne de votre catalogue et crée un brouillon de commande qu'un gestionnaire confirme.",
+        "pain": [
+          "Les commandes arrivent sous toutes les formes : texte d'e-mail, PDF, Excel, photo d'un bon imprimé.",
+          "Un gestionnaire ressaisit chaque ligne dans l'ERP ou le logiciel comptable.",
+          "Les clients utilisent leurs propres noms et références produit.",
+          "Les fautes de frappe reviennent plus tard sous forme de livraisons erronées."
+        ],
+        "cost": "La ressaisie prend des heures à une personne qualifiée, et chaque erreur coûte une seconde livraison ou un avoir. L'audit compte le nombre de commandes reçues et le temps de saisie de chacune.",
+        "fix": "Une IA documentaire avec une étape de contrôle : chaque commande entrante est lue, chaque ligne est rapprochée de votre catalogue (avec les références propres à chaque client, apprises au fil de vos confirmations), prix et stocks sont vérifiés, et un brouillon de commande apparaît dans votre système. Le gestionnaire voit l'original à côté du brouillon et confirme ; seules les lignes incertaines demandent de l'attention.",
+        "parts": [
+          "Commandes lues depuis l'e-mail, le PDF, Excel et les photos",
+          "Lignes rapprochées de votre catalogue et des références de chaque client",
+          "Brouillons de commandes ou de devis dans l'ERP ou le logiciel comptable",
+          "Un écran de contrôle : l'original à côté du brouillon"
+        ],
+        "steps": [
+          {
+            "t": "Je rassemble des exemples",
+            "d": "50 à 100 vraies commandes de différents clients, avec la façon dont chacune a été saisie."
+          },
+          {
+            "t": "Je cartographie le catalogue",
+            "d": "Vos produits, unités, grilles tarifaires et les références clients déjà connues."
+          },
+          {
+            "t": "Je construis la lecture",
+            "d": "Client, lignes, quantités et dates sont extraits, avec un indice de confiance sur chaque champ."
+          },
+          {
+            "t": "Je connecte le système",
+            "d": "Les brouillons sont écrits dans 1C, QuickBooks, Xero ou votre ERP via son API."
+          },
+          {
+            "t": "Test sur l'historique",
+            "d": "Les commandes du mois dernier passent par le système et sont comparées à la saisie manuelle."
+          },
+          {
+            "t": "Mise en service et livraison",
+            "d": "Les gestionnaires confirment les brouillons ; pendant 30 jours j'affine le rapprochement. Le guide et la vidéo."
+          }
+        ],
+        "measure": [
+          "Temps par commande",
+          "Lignes à corriger",
+          "Commandes saisies le jour même",
+          "Livraisons erronées"
+        ],
+        "guard": [
+          "Au début, rien n'est validé sans la confirmation d'un gestionnaire ; la validation automatique seulement pour les clients et lignes que vous autorisez.",
+          "Un champ incertain est signalé, jamais deviné en silence.",
+          "Les documents restent dans votre boîte et votre système."
+        ],
+        "needs": [
+          "Accès à la boîte des commandes et à l'ERP ou au logiciel comptable",
+          "50 à 100 commandes d'exemple",
+          "Le catalogue et les grilles tarifaires"
+        ]
+      },
+      "law-firms": {
+        "name": "Cabinets juridiques, certification et conseil",
+        "h1": "Contrats et dossiers rédigés en quelques minutes, vérifiés par votre expert.",
+        "sub": "Pour les cabinets qui préparent contrats, demandes et dossiers à partir des mêmes modèles. L'IA recueille les données du client, remplit les modèles et apporte une première réponse à chaque demande ; votre expert vérifie et signe.",
+        "pain": [
+          "Chaque nouveau client, ce sont les mêmes questions et les mêmes modèles remplis à la main.",
+          "Les experts passent leurs heures à taper au lieu de juger.",
+          "Une demande attend qu'une personne qualifiée ait le temps d'y répondre.",
+          "De petites incohérences entre les documents d'un même dossier passent inaperçues."
+        ],
+        "cost": "Des heures d'expert partent dans un travail qu'un modèle pourrait faire, et une première réponse lente envoie le client ailleurs. L'audit mesure le temps que prend aujourd'hui un dossier type.",
+        "fix": "Des documents générés à partir de vos modèles, avec la validation d'une personne : le client remplit un formulaire intelligent, ou les données viennent du CRM et de ses propres pièces ; l'IA remplit tous les modèles du dossier de façon cohérente, repère les données manquantes ou contradictoires et rédige la lettre d'accompagnement. L'expert relit un dossier terminé au lieu de l'écrire, et rien ne part sans son accord.",
+        "parts": [
+          "Un formulaire client ou un déclencheur CRM qui recueille les données une fois",
+          "Tous les modèles du dossier remplis de façon cohérente",
+          "Détection des données manquantes ou contradictoires",
+          "Une première réponse à chaque demande, rédigée pour l'expert"
+        ],
+        "steps": [
+          {
+            "t": "Nous choisissons les documents",
+            "d": "Les dossiers qui prennent le plus d'heures ; je rassemble les modèles et des exemples remplis."
+          },
+          {
+            "t": "Je balise les modèles",
+            "d": "Chaque champ variable et chaque règle, par exemple quelle clause va dans quel cas, mis par écrit."
+          },
+          {
+            "t": "Je construis la collecte",
+            "d": "Un formulaire ou un déclencheur CRM recueille les données ; les pièces du client sont lues quand c'est possible."
+          },
+          {
+            "t": "Remplir et contrôler",
+            "d": "Le dossier est rempli et contrôlé ; l'expert voit le résultat avec les points douteux signalés."
+          },
+          {
+            "t": "Test sur des dossiers passés",
+            "d": "Dix dossiers passés sont régénérés et comparés à ce qui a été envoyé."
+          },
+          {
+            "t": "Livraison",
+            "d": "Une séance pour l'équipe, le guide et la vidéo, 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Temps par dossier",
+          "Corrections de l'expert",
+          "Délai avant la première réponse",
+          "Dossiers envoyés le jour même"
+        ],
+        "guard": [
+          "Votre expert relit et signe chaque document ; l'IA n'envoie jamais seule un texte juridique.",
+          "Les modèles sont utilisés via l'API, sans entraînement sur vos données.",
+          "Les données des clients restent dans vos comptes ; NDA et DPA sur demande."
+        ],
+        "needs": [
+          "Les modèles et 10 exemples remplis",
+          "Accès au CRM et au stockage des documents",
+          "Un expert pour deux séances de relecture"
+        ]
+      },
+      "accounting": {
+        "name": "Cabinets comptables",
+        "h1": "Tickets et factures classés avant la clôture du mois.",
+        "sub": "Pour les comptables et cabinets dont les clients envoient leurs pièces sous toutes les formes. L'IA lit factures et tickets, propose le compte et passe des brouillons dans QuickBooks, Xero ou 1C ; le comptable ne revoit que les exceptions.",
+        "pain": [
+          "Les clients envoient photos, PDF et e-mails transférés, souvent en retard et incomplets.",
+          "Chaque pièce est saisie à la main dans le logiciel comptable.",
+          "Relancer les clients pour les pièces manquantes prend des jours à chaque fin de mois.",
+          "Le compte dépend de qui fait la saisie."
+        ],
+        "cost": "La saisie est la partie du travail que les clients valorisent le moins et paient le moins. L'audit compte les pièces par client et les minutes de chacune.",
+        "fix": "Un canal par client pour les pièces (une adresse e-mail ou un bot de messagerie), une IA documentaire qui lit chaque facture et chaque ticket et propose le compte d'après vos écritures passées, des brouillons dans la comptabilité et des relances pour ce qui manque. Le comptable revoit une liste d'exceptions au lieu de chaque pièce.",
+        "parts": [
+          "Une adresse ou un bot de dépôt pour chaque client",
+          "Factures et tickets lus, avec le compte proposé",
+          "Brouillons d'écritures dans QuickBooks, Xero ou 1C",
+          "Relances pour les pièces manquantes"
+        ],
+        "steps": [
+          {
+            "t": "Nous choisissons des clients pilotes",
+            "d": "Deux ou trois clients au flux de pièces typique ; je rassemble un mois de leurs documents."
+          },
+          {
+            "t": "J'apprends vos comptes",
+            "d": "À partir de vos écritures passées, j'écris les règles de comptes et de tiers."
+          },
+          {
+            "t": "Je construis la collecte",
+            "d": "Une adresse ou un bot par client ; les pièces sont classées et lues dès leur arrivée."
+          },
+          {
+            "t": "Je passe des brouillons",
+            "d": "Les brouillons entrent dans la comptabilité via son API ; rien n'est définitif avant votre confirmation."
+          },
+          {
+            "t": "Relances",
+            "d": "Avant la clôture, chaque client reçoit la liste de ce qui manque, avec un lien pour l'envoyer."
+          },
+          {
+            "t": "Déploiement et livraison",
+            "d": "Les autres clients, le guide et la vidéo, 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Minutes par pièce",
+          "Pièces à corriger",
+          "Jours jusqu'à la clôture",
+          "Pièces manquantes à la clôture"
+        ],
+        "guard": [
+          "Des brouillons seulement : au début, le comptable confirme chaque écriture.",
+          "L'accès se limite aux dossiers que vous choisissez.",
+          "Les pièces restent dans votre stockage ; les modèles ne s'entraînent pas dessus."
+        ],
+        "needs": [
+          "Accès au logiciel comptable",
+          "Un mois de pièces de deux ou trois clients",
+          "Votre plan comptable et vos règles d'imputation"
+        ]
+      },
+      "agencies": {
+        "name": "Agences marketing",
+        "h1": "Des rapports clients qui s'écrivent seuls avant lundi matin.",
+        "sub": "Pour les agences qui passent des heures chaque semaine à recopier les chiffres des comptes publicitaires dans des slides. Les données se collectent seules, l'IA écrit ce qui a changé et pourquoi, le chargé de compte vérifie et envoie.",
+        "pain": [
+          "Chaque client attend un rapport hebdomadaire ou mensuel tiré de Google Ads, Meta, GA4 et du CRM.",
+          "Les chargés de compte recopient les chiffres à la main dans des slides.",
+          "Les commentaires s'écrivent à la dernière minute et disent peu de chose.",
+          "Le problème d'une campagne n'apparaît qu'au moment de monter le rapport."
+        ],
+        "cost": "Les heures de reporting sont rarement facturables, et elles sont prises sur le temps d'optimisation réelle. L'audit compte les heures par rapport et par client.",
+        "fix": "Un flux de données depuis chaque compte publicitaire et analytique vers un seul endroit, un modèle de rapport par client et une IA qui écrit le commentaire : ce qui a changé, la cause probable et la prochaine étape, en mots simples. Des alertes signalent une campagne qui décroche avant que le client ne le voie.",
+        "parts": [
+          "Données collectées depuis les comptes publicitaires, GA4 et le CRM",
+          "Un modèle de rapport par client, rempli automatiquement",
+          "Un commentaire sur ce qui a changé et ce qu'il faut faire",
+          "Des alertes en cas de chute brutale des dépenses ou des résultats"
+        ],
+        "steps": [
+          {
+            "t": "Nous choisissons les rapports",
+            "d": "Vos trois rapports les plus chronophages et les sources derrière eux."
+          },
+          {
+            "t": "Je connecte les sources",
+            "d": "Google Ads, Meta Ads, GA4 et le CRM, en lecture seule."
+          },
+          {
+            "t": "Je construis le modèle",
+            "d": "La mise en page que vos clients connaissent déjà, remplie automatiquement."
+          },
+          {
+            "t": "Règles du commentaire",
+            "d": "Quel changement mérite un mot, votre ton et ce qu'on ne dit jamais à un client."
+          },
+          {
+            "t": "En parallèle",
+            "d": "Deux cycles à côté du rapport manuel ; chaque écart est corrigé."
+          },
+          {
+            "t": "Livraison",
+            "d": "Tous les clients sur le modèle, alertes actives, le guide, la vidéo et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Heures par rapport",
+          "Rapports envoyés à temps",
+          "Problèmes repérés par les alertes",
+          "Retouches du chargé de compte par rapport"
+        ],
+        "guard": [
+          "Un chargé de compte vérifie chaque rapport avant qu'il n'arrive chez le client.",
+          "Accès en lecture seule aux comptes publicitaires.",
+          "Les données des clients restent dans vos comptes."
+        ],
+        "needs": [
+          "Accès en lecture aux comptes publicitaires et analytiques",
+          "Vos rapports actuels pour trois clients",
+          "Un chargé de compte pour la relecture"
+        ]
+      },
+      "real-estate": {
+        "name": "Agences immobilières",
+        "h1": "Chaque demande venue des portails reçoit une réponse en moins d'une minute.",
+        "sub": "Pour les agences et promoteurs dont les demandes viennent des portails d'annonces, du site et de la publicité. Un agent répond aussitôt, demande le budget, le secteur et le calendrier, propose les biens qui correspondent et fixe la visite dans l'agenda du bon conseiller.",
+        "pain": [
+          "Les demandes arrivent de plusieurs portails, du site et de la publicité, chacune dans sa propre boîte.",
+          "Les conseillers sont en visite et répondent des heures plus tard.",
+          "La plupart des demandes ne sont pas prêtes à acheter, et les conseillers passent du temps à le découvrir.",
+          "Les relances s'arrêtent après le premier ou le deuxième essai."
+        ],
+        "cost": "Un acheteur écrit souvent à plusieurs agences à la fois. Dans l'étude de la Harvard Business Review sur les demandes en ligne, répondre en moins d'une heure rendait la qualification presque sept fois plus probable. L'audit mesure votre délai de réponse par source.",
+        "fix": "Un agent reçoit les demandes de toutes les sources, répond en moins d'une minute dans la langue de l'acheteur, pose les questions de qualification, propose les biens correspondants de votre base, fixe la visite dans l'agenda du bon conseiller et relance pendant des semaines selon un calendrier. Les conseillers reçoivent les demandes prêtes, avec un résumé.",
+        "parts": [
+          "Les demandes de tous les portails, du site et de la publicité dans un seul CRM",
+          "Une réponse en moins d'une minute, avec les questions de qualification",
+          "Les biens correspondants tirés de votre base",
+          "Visites dans les agendas des conseillers et relances pendant des semaines"
+        ],
+        "steps": [
+          {
+            "t": "Je cartographie les sources",
+            "d": "Chaque portail et formulaire : où arrivent ses demandes aujourd'hui et en combien de temps elles obtiennent une réponse."
+          },
+          {
+            "t": "J'écris la qualification",
+            "d": "Budget, secteur, calendrier, financement : les questions de votre meilleur conseiller et ce qui rend une demande chaude."
+          },
+          {
+            "t": "Je connecte biens et agendas",
+            "d": "L'agent lit vos biens et les disponibilités de chaque conseiller."
+          },
+          {
+            "t": "Je construis l'agent et les relances",
+            "d": "Réponses par e-mail, WhatsApp et SMS ; un calendrier de relances pour ceux qui ne sont pas encore prêts."
+          },
+          {
+            "t": "Pilote sur une source",
+            "d": "Un portail pendant une semaine, puis les autres."
+          },
+          {
+            "t": "Livraison",
+            "d": "Les règles d'attribution des demandes, le guide, la vidéo et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Délai avant la première réponse",
+          "Part des demandes qualifiées",
+          "Visites fixées",
+          "Demandes encore suivies après 30 jours"
+        ],
+        "guard": [
+          "L'agent ne confirme jamais un prix ou une disponibilité que vous n'avez pas publiés.",
+          "Un acheteur peut demander une personne à tout moment.",
+          "Les données des demandes restent dans votre CRM."
+        ],
+        "needs": [
+          "Accès au CRM, aux notifications des portails et aux agendas",
+          "Votre flux ou votre base de biens",
+          "Les règles de qualification de votre meilleur conseiller"
+        ]
+      },
+      "logistics": {
+        "name": "Logistique et commission de transport",
+        "h1": "Une demande de cotation chiffrée pendant que le client attend encore.",
+        "sub": "Pour les commissionnaires et transporteurs qui reçoivent les demandes de tarif par e-mail et les chiffrent à la main. L'IA lit la demande, réclame ce qui manque, calcule le tarif à partir de vos grilles et rédige la cotation ; les nouvelles de l'envoi partent seules vers les clients.",
+        "pain": [
+          "Les demandes de tarif arrivent en texte libre par e-mail, avec des informations manquantes.",
+          "Chiffrer veut dire vérifier à la main tarifs, prix des transporteurs et surcharges.",
+          "Les clients consultent souvent plusieurs commissionnaires à la fois.",
+          "Les clients appellent et écrivent pour savoir où est leur marchandise."
+        ],
+        "cost": "Des heures partent dans des cotations jamais acceptées et dans des points de suivi que personne ne paie. L'audit compte les demandes, les cotations et le temps entre les deux.",
+        "fix": "Un agent sur la boîte des cotations lit chaque demande, réclame au client ce qui manque, calcule le tarif à partir de vos grilles et des prix des transporteurs, et rédige la cotation qu'un exploitant valide d'un clic. Les événements de suivi deviennent de courts messages au client : moins de gens appellent pour demander.",
+        "parts": [
+          "Demandes de tarif lues depuis l'e-mail et les formulaires",
+          "Questions au client sur les informations manquantes",
+          "Le tarif calculé à partir de vos grilles, la cotation rédigée",
+          "Des points de suivi de l'envoi pour le client"
+        ],
+        "steps": [
+          {
+            "t": "Je rassemble les demandes",
+            "d": "Un mois de demandes et les cotations envoyées en réponse."
+          },
+          {
+            "t": "Je traduis les tarifs en règles",
+            "d": "Vos grilles, surcharges et marges, sous une forme avec laquelle le système peut calculer."
+          },
+          {
+            "t": "Je construis la réception",
+            "d": "Origine, destination, marchandise et dates sont extraites ; le client est interrogé sur les manques."
+          },
+          {
+            "t": "Je rédige les cotations",
+            "d": "Une cotation à votre format, que l'exploitant valide ou modifie."
+          },
+          {
+            "t": "Points de suivi",
+            "d": "Les événements de votre TMS ou des transporteurs deviennent des messages au client."
+          },
+          {
+            "t": "Test et livraison",
+            "d": "Deux semaines de brouillons comparés aux cotations manuelles, puis le guide, la vidéo et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Délai entre demande et cotation",
+          "Cotations envoyées par jour",
+          "Cotations acceptées",
+          "Appels et e-mails sur le suivi"
+        ],
+        "guard": [
+          "Un exploitant valide chaque cotation avant son envoi.",
+          "Les marchandises hors normes et les nouveaux clients vont toujours à une personne.",
+          "Les données restent dans votre boîte et votre TMS."
+        ],
+        "needs": [
+          "Accès à la boîte des cotations et au TMS ou aux tableurs",
+          "Grilles tarifaires et marges",
+          "Un mois de demandes avec les cotations envoyées"
+        ]
+      },
+      "construction": {
+        "name": "BTP et rénovation",
+        "h1": "Un devis en une journée, et des clients qui savent où en est le chantier.",
+        "sub": "Pour les entreprises du bâtiment et de la rénovation dont les devis prennent des jours et dont les clients appellent pour avoir des nouvelles. L'IA transforme notes de chantier, photos et métrés en brouillon de devis à partir de votre bordereau de prix, et envoie chaque semaine au client un court point d'avancement.",
+        "pain": [
+          "Les devis se montent à la main à partir de notes, de photos et de métrés, et prennent des jours.",
+          "Les prix d'un devis dépendent de qui l'a fait.",
+          "Les clients appellent pour savoir où en est le chantier.",
+          "Les modifications sont convenues par téléphone et oubliées au moment de la facture."
+        ],
+        "cost": "Un devis lent donne le chantier à une entreprise plus rapide, et une modification que personne n'a notée est du chiffre d'affaires perdu. L'audit mesure le temps par devis et le nombre de modifications qui arrivent sur la facture.",
+        "fix": "Un assistant de chiffrage lié à votre propre bordereau de prix : le métreur dicte ou tape ses notes de chantier et ajoute des photos, l'assistant construit un brouillon ligne par ligne avec quantités et vos prix et signale ce qui manque, puis le métreur relit. Pendant le chantier, les nouvelles du terrain deviennent un point hebdomadaire au client, et chaque modification est notée, chiffrée et validée.",
+        "parts": [
+          "Brouillons de devis à partir de notes, photos et métrés, à vos prix",
+          "Les mêmes postes et prix, quel que soit le rédacteur",
+          "Un point hebdomadaire au client à partir des nouvelles du chantier",
+          "Modifications notées, chiffrées et reportées sur la facture"
+        ],
+        "steps": [
+          {
+            "t": "Je rassemble d'anciens devis",
+            "d": "20 à 30 devis passés et votre bordereau de prix."
+          },
+          {
+            "t": "J'ordonne le bordereau",
+            "d": "Ouvrages, unités, matériaux et marges dans un seul tableau."
+          },
+          {
+            "t": "Je construis l'assistant",
+            "d": "Des notes et des photos en entrée, un brouillon de devis en sortie, avec les manques signalés."
+          },
+          {
+            "t": "Nouvelles du chantier",
+            "d": "Le chef de chantier envoie un message vocal ou des photos par messagerie ; le client reçoit un court point chaque semaine."
+          },
+          {
+            "t": "Modifications",
+            "d": "Une modification est notée, chiffrée et validée par le client en un seul message."
+          },
+          {
+            "t": "Test et livraison",
+            "d": "Des devis pour de vrais chantiers à côté des devis manuels, puis le guide, la vidéo et 30 jours de corrections."
+          }
+        ],
+        "measure": [
+          "Temps par devis",
+          "Devis envoyés sous 48 heures",
+          "Appels des clients sur l'avancement",
+          "Modifications arrivées sur la facture"
+        ],
+        "guard": [
+          "Votre métreur relit et signe chaque devis.",
+          "Les prix viennent uniquement de votre bordereau.",
+          "Photos et documents restent dans votre stockage."
+        ],
+        "needs": [
+          "Votre bordereau de prix et 20 à 30 devis passés",
+          "Accès au CRM ou à l'outil de gestion de projets",
+          "Un métreur pour les séances de relecture"
+        ]
+      },
+      "startups": {
+        "name": "Fondateurs et startups",
+        "h1": "De l'idée à un produit pour lequel on paie, en quelques semaines.",
+        "sub": "Pour les fondateurs qui ont besoin d'un produit qui marche, pas d'un pitch : une application web ou mobile, un bot Telegram ou un outil d'IA, avec les paiements, l'analytique et la routine autour automatisés dès le premier jour.",
+        "pain": [
+          "L'idée est claire, mais une agence annonce des mois et un gros budget.",
+          "Les freelances livrent des morceaux qui ne s'emboîtent pas.",
+          "Paiements, onboarding et support sont remis à plus tard et deviennent du travail manuel.",
+          "Personne ne mesure si les utilisateurs reviennent."
+        ],
+        "cost": "Chaque mois avant le lancement est un mois sans retour d'utilisateurs payants. Le périmètre de la première version décide du prix comme de la date.",
+        "fix": "Une première version étroite, centrée sur la seule tâche pour laquelle les utilisateurs paient, bâtie sur des briques éprouvées (connexion, paiements, analytique) plutôt que de zéro, livrée en versions hebdomadaires que vous pouvez essayer, avec les opérations autour (paiements, remboursements, synthèses, alertes) automatisées dès le départ, pour que le fondateur vende au lieu d'administrer.",
+        "parts": [
+          "Une première version centrée sur une tâche payante",
+          "Une application web, mobile ou Telegram avec paiements",
+          "Analytique d'activation et de retour",
+          "Des opérations qui tournent seules : paiements, remboursements, synthèses et alertes"
+        ],
+        "steps": [
+          {
+            "t": "Cadrer la première version",
+            "d": "Un atelier : l'utilisateur, la tâche payante, ce qui entre et ce qui attend. Un périmètre écrit et un prix fixe."
+          },
+          {
+            "t": "Un prototype cliquable",
+            "d": "Des écrans à parcourir et à montrer aux utilisateurs avant toute ligne de code."
+          },
+          {
+            "t": "Construire semaine après semaine",
+            "d": "Chaque semaine une version à essayer : vous voyez l'avancement, pas un rapport sur l'avancement."
+          },
+          {
+            "t": "Paiements et opérations",
+            "d": "Paiements, remboursements, e-mails, synthèses et alertes, automatisés."
+          },
+          {
+            "t": "Lancement",
+            "d": "Stores, domaines et analytique ; les premiers utilisateurs embarqués."
+          },
+          {
+            "t": "Transmettre ou grandir",
+            "d": "Code et comptes à votre nom, documentation ; ensuite un forfait mensuel si vous voulez continuer."
+          }
+        ],
+        "measure": [
+          "Semaines jusqu'au lancement",
+          "Nouveaux utilisateurs qui atteignent le premier résultat",
+          "Utilisateurs qui reviennent après un mois",
+          "Heures du fondateur sur les opérations"
+        ],
+        "guard": [
+          "Code, comptes et données à votre nom dès le premier jour.",
+          "Un prix fixe pour le périmètre convenu ; tout supplément est chiffré par écrit.",
+          "Le test de recette est écrit avant le début du travail."
+        ],
+        "needs": [
+          "Une heure pour l'atelier de cadrage",
+          "Votre marque et les comptes dans lesquels construire",
+          "Une revue de 30 minutes chaque semaine"
+        ]
+      }
     }
   },
   "packages": {

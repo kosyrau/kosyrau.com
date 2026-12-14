@@ -879,3 +879,41 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
   .ai-quiz-foot .btn { flex: 1; justify-content: center; }
   .ai-ideas :is(.ai-lead, .ai-ideas-call) .btn { justify-self: stretch; justify-content: center; }
 }
+
+/* use cases (/cases): filters in three rows, cards with an icon, the page of one case */
+.uc-filters { display: grid; gap: 4px; margin-bottom: 32px; }
+.uc-filters .filters { margin-bottom: 0; align-items: center; }
+.uc-filters .filters > .note { min-width: 9rem; font-size: 0.9375rem; }
+#uc-found { margin-top: 12px; }
+.uc h2, .uc h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
+.uc .note { margin-top: 4px; }
+.uc[hidden] { display: none; }
+.uc-empty { color: var(--muted); }
+button.link { border: 0; cursor: pointer; font: inherit; font-weight: 500; }
+.uc-honest { max-width: 44rem; margin-top: 24px; }
+.uc-two, .uc-three { display: grid; gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
+.uc-two h2, .uc-three h3, .uc-two h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+.uc-text { color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 36rem; }
+.uc-parts { grid-template-columns: 1fr; color: var(--text); }
+.uc-systems { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tag-pill { padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 0.9375rem; }
+.uc-steps p { grid-column: 2; }
+.uc-three .note { margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .uc-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.head .uc-honest { font-size: 0.9375rem; line-height: 1.5; max-width: 36rem; margin-top: 22px; padding-left: 16px; border-left: 1px solid var(--line-2); }
+.uc-honest:not(.head *) { color: var(--muted); font-size: 0.875rem; max-width: 44rem; margin-top: 40px; }
+.uc-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; width: min(100%, 460px); justify-self: end; }
+.uc-shelf .icon { display: block; }
+.page-hero .head .uc-hero-row { margin-top: 28px; }
+@media (min-width: 900px) { .uc-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); } }
+@media (max-width: 899px) { .uc-shelf { display: none; } }
+/* narrow: each filter group is one row that scrolls sideways, so the cards start on the first screen */
+@media (max-width: 699px) {
+  .uc-filters .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); }
+  .uc-filters .filters::-webkit-scrollbar { display: none; }
+  .uc-filters .filters > * { flex: none; }
+  .uc-filters .filters > .note { min-width: 0; margin-right: 4px; }
+}

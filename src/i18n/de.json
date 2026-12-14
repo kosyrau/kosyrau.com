@@ -11,7 +11,8 @@
       "blog": "Blog über KI-Automatisierung, KI-Agenten für kleine Unternehmen, Leitfäden zur Automatisierung, SaaS-Entwicklung, SEO für KI-Suche, Software für kleine Unternehmen",
       "lab": "ROI-Rechner für Automatisierung, Amortisationsrechner für Automatisierung, KI-Agent Demo, KI-Tools Demo",
       "about": "Vitali Kosyrau, KI-Systemarchitekt, Automatisierungsentwickler, SaaS-Gründer, Full-Stack-Entwickler, Unternehmer",
-      "contact": "Kontakt Vitali Kosyrau, Gespräch buchen, Beratung zur KI-Automatisierung, KI-Entwickler beauftragen, Angebot für Automatisierung"
+      "contact": "Kontakt Vitali Kosyrau, Gespräch buchen, Beratung zur KI-Automatisierung, KI-Entwickler beauftragen, Angebot für Automatisierung",
+      "cases": "KI-Automatisierung Anwendungsfälle, KI für KMU nach Branche, KI-Agenten Beispiele, Prozessautomatisierung Beispiele, KI für Praxen, KI für Immobilienmakler, KI für Kanzleien"
     }
   },
   "nav": {
@@ -29,7 +30,8 @@
     "language": "Sprache",
     "theme": "Zwischen Tag und Nacht wechseln",
     "day": "Tag",
-    "night": "Nacht"
+    "night": "Nacht",
+    "cases": "Anwendungsfälle"
   },
   "home": {
     "h1": "Ihr Team wurde nicht zum Abtippen eingestellt.",
@@ -1117,6 +1119,798 @@
       "ai": "KI-Modelle",
       "automation": "Automatisierungsplattformen",
       "hosting": "Hosting"
+    }
+  },
+  "cases": {
+    "nav": "Anwendungsfälle",
+    "h1": "Was ich für ein Unternehmen wie Ihres bauen würde",
+    "sub": "Zwölf Situationen, die ich immer wieder sehe, nach Branche: was schiefläuft, welche Lösung heute am besten funktioniert und was ich Schritt für Schritt tue.",
+    "honest": "Das sind typische Szenarien, keine früheren Kunden, daher zeigen sie keine Ergebnisse: gemessene Ergebnisse finden Sie unter Projekte. Ihre eigenen Stunden und Zahlen werden im Audit ermittelt.",
+    "homeTitle": "Finden Sie Ihr Unternehmen",
+    "homeSub": "Zwölf Anwendungsfälle nach Branche. Jeder nennt das Problem, die Lösung, die am besten funktioniert, und meine Schritte, mit dem Preis für den Start.",
+    "homeAll": "Alle Anwendungsfälle, mit Filtern",
+    "filterSector": "Branche",
+    "filterProblem": "Problem",
+    "filterStart": "Beginnt mit",
+    "all": "Alle",
+    "found": "{n} von {total}",
+    "empty": "Zu diesen Filtern passt nichts.",
+    "reset": "Alle zeigen",
+    "pain": "Was heute passiert",
+    "cost": "Was es kostet",
+    "fix": "Die Lösung, die am besten funktioniert",
+    "parts": "Was gebaut wird",
+    "systems": "Typische Systeme",
+    "systemsNote": "Andere Systeme? Wenn ein System eine API hat, kann ich es anbinden.",
+    "steps": "Was ich tue, Schritt für Schritt",
+    "stepsSub": "Die gleichen sechs Schritte wie in jedem Projekt, angewandt auf dieses Geschäft.",
+    "measure": "Was wir messen",
+    "measureSub": "Vor dem Start vereinbart und in den Abnahmetest geschrieben.",
+    "guard": "Schutzmechanismen",
+    "needs": "Was ich von Ihnen brauche",
+    "start": "Wo man anfängt",
+    "startSub": "Das ist der übliche Einstieg. Wenn Sie nicht sicher sind, welche Aufgabe zuerst automatisiert werden soll, findet das Audit sie, und sein Preis wird auf den Sprint angerechnet.",
+    "term": "Dauer",
+    "related": "Meine Arbeit, die dem am nächsten kommt",
+    "notSure": "Unsicher, wo Sie anfangen sollen?",
+    "other": "Weitere Anwendungsfälle",
+    "notListed": "Ihre Branche ist nicht dabei?",
+    "notListedSub": "Die Methode ist überall gleich, wo sich Arbeit wiederholt: die Stunden finden, das System bauen, messen. Erzählen Sie mir, was Ihr Team Zeit kostet.",
+    "starts": {
+      "ready": "Fertiger Sprint",
+      "automation": "Individueller Sprint",
+      "product": "Produktentwicklung"
+    },
+    "sectors": {
+      "local": "Lokale Dienstleister",
+      "trade": "Handel",
+      "professional": "Freie Berufe und Beratung",
+      "operations": "Logistik und Bau",
+      "startups": "Startups"
+    },
+    "problems": {
+      "leads": "Anfragen und Vertrieb",
+      "bookings": "Termine",
+      "support": "Kundenservice",
+      "quotes": "Angebote und Kalkulationen",
+      "documents": "Dokumente",
+      "data": "Dateneingabe",
+      "reports": "Berichte",
+      "product": "Ein neues Produkt"
+    },
+    "items": {
+      "home-services": {
+        "name": "Handwerk und Hausdienste",
+        "h1": "Jeder Anruf angenommen, auch wenn das Team auf der Baustelle ist.",
+        "sub": "Für Umzugs-, Reinigungs-, Heizungs-, Sanitär- und Reparaturbetriebe, die von eingehenden Anrufen leben. Ein Sprachagent nimmt ab, klärt den Auftrag, bucht den Besichtigungstermin und trägt alles ins CRM ein.",
+        "pain": [
+          "Anrufe kommen, während das Team vor Ort oder schon im Feierabend ist, und viele landen auf der Mailbox.",
+          "Wer niemanden erreicht, ruft den nächsten Betrieb auf der Liste an.",
+          "Was am Telefon gesagt wurde, steckt in jemandes Kopf; das CRM wird spät oder gar nicht gepflegt.",
+          "Niemand weiß, wie viele Anfragen letzten Monat verloren gingen."
+        ],
+        "cost": "Tempo entscheidet, wer den Auftrag bekommt. In der Studie der Harvard Business Review zu Online-Anfragen qualifizierten Unternehmen, die innerhalb einer Stunde antworteten, die Anfrage fast siebenmal häufiger als solche, die länger warteten. Ein verpasster Anruf ist meist ein Kunde für die Konkurrenz.",
+        "fix": "Ein Sprachagent auf Ihrer Nummer antwortet in Sekunden, stellt die Fragen Ihres besten Disponenten, bucht den Besichtigungstermin in den Kalender und gibt ungewöhnliche oder schwierige Anrufe sofort an einen Menschen weiter. Alles, was er hört, landet als Deal mit Zusammenfassung im CRM, und das Team startet mit Fakten statt mit einem Rückruf.",
+        "parts": [
+          "Ein Sprachagent auf Ihrer Nummer, mit Ihrem Gesprächsleitfaden",
+          "Fragen und Preisregeln von Ihrem Disponenten übernommen",
+          "Deals, Kontakte und Gesprächszusammenfassungen im CRM",
+          "Termin im Kalender, SMS-Bestätigung, Übergabe an einen Menschen"
+        ],
+        "steps": [
+          {
+            "t": "Ihre Anrufe anhören",
+            "d": "Ich höre 20–30 aufgezeichnete Anrufe und Ihren besten Disponenten an und schreibe den Leitfaden, die Fragen und die Momente, in denen ein Mensch übernehmen muss."
+          },
+          {
+            "t": "Das CRM ordnen",
+            "d": "Wir legen fest, welche Felder der Agent füllt, in welche Phase ein neuer Deal kommt und wer die Aufgabe bekommt."
+          },
+          {
+            "t": "Den Agenten bauen",
+            "d": "Die Stimme, der Leitfaden und was er sagen darf: Leistungen, Gebiete und die Preise, die er nennen darf. Dann die Telefonie."
+          },
+          {
+            "t": "Die Systeme verbinden",
+            "d": "Deals und Zusammenfassungen ins CRM, Termine in den Kalender, eine Bestätigung an den Kunden."
+          },
+          {
+            "t": "Mit echten Anrufen testen",
+            "d": "Erst Testanrufe, dann ein Teil der echten Anrufe. Ich passe die Antworten an das an, was Anrufer wirklich sagen."
+          },
+          {
+            "t": "Übergeben und beobachten",
+            "d": "Sie bekommen die Anleitung, das Video und Alarme bei Störungen. 30 Tage lang behebe ich alles, was auftaucht."
+          }
+        ],
+        "measure": [
+          "Anteil angenommener Anrufe",
+          "Zeit bis zur ersten Antwort",
+          "Besichtigungen aus Anrufen",
+          "An Menschen übergebene Anrufe und warum"
+        ],
+        "guard": [
+          "Der Agent sagt auf Nachfrage, dass er ein KI-Assistent ist, und verbindet auf Wunsch mit einem Menschen.",
+          "Er nennt nur die Preise und Termine, die Sie freigegeben haben.",
+          "Aufnahmen und Daten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Zugang zur Telefonie und zum CRM",
+          "20–30 aufgezeichnete Anrufe oder eine Stunde mit Ihrem Disponenten",
+          "Ihre Preisregeln und Einsatzgebiete"
+        ]
+      },
+      "clinics": {
+        "name": "Praxen und Zahnarztpraxen",
+        "h1": "Weniger leere Stühle, weniger Zeit am Telefon.",
+        "sub": "Für Praxen, Zahnarztpraxen und Kosmetikstudios, deren Empfang den ganzen Tag Termine vergibt, bestätigt und verschiebt. Patienten buchen per Messenger, Erinnerungen gehen von selbst raus, ein frei gewordener Termin geht an die Warteliste.",
+        "pain": [
+          "Der Empfang beantwortet den ganzen Tag dieselben Fragen zu Preisen, Zeiten und Vorbereitung.",
+          "Patienten vergessen Termine, und ein kurzfristig abgesagter Termin bleibt leer.",
+          "Buchen geht nur telefonisch und nur zu Öffnungszeiten.",
+          "Einen Termin zu verschieben kostet mehrere Anrufe und Nachrichten."
+        ],
+        "cost": "Jeder nicht wahrgenommene Termin ist eine bezahlte Stunde ohne Behandlung, und jede Stunde am Telefon fehlt dem Patienten, der vor dem Empfang steht. Wie viele Termine Sie verlieren, wird im Audit anhand Ihres eigenen Kalenders ermittelt.",
+        "fix": "Ein Buchungsassistent in den Kanälen, die Patienten schon nutzen (WhatsApp, Telegram, Website-Chat), arbeitet direkt mit Ihrem Kalender: Er zeigt echte freie Zeiten, bucht, erinnert einen Tag und zwei Stunden vorher, verschiebt einen Termin mit einer Nachricht und bietet einen frei gewordenen Termin der Warteliste an. Medizinische Fragen beantwortet er nie: Die gehen ans Personal.",
+        "parts": [
+          "Ein Buchungsassistent in WhatsApp, Telegram und im Website-Chat",
+          "Erinnerungen mit Bestätigen und Verschieben per Fingertipp",
+          "Eine Warteliste, die abgesagte Termine füllt",
+          "Antworten zu Preisen, Adressen und Vorbereitung aus von Ihnen freigegebenen Texten"
+        ],
+        "steps": [
+          {
+            "t": "Anliegen erfassen",
+            "d": "Ein Tag am Empfang oder eine Woche Nachrichten: Buchung, Verschiebung, Preise, Vorbereitung, alles andere."
+          },
+          {
+            "t": "Den Kalender anbinden",
+            "d": "Ihre Praxissoftware oder Ihr Kalender, damit der Assistent echte freie Zeiten sieht und Buchungen zurückschreibt."
+          },
+          {
+            "t": "Festlegen, was er sagen darf",
+            "d": "Preise, Leistungen, Adressen und Vorbereitungsregeln, von Ihnen freigegeben. Alles Medizinische ist als Übergabe markiert."
+          },
+          {
+            "t": "Erinnerungen und Warteliste",
+            "d": "Wann Erinnerungen rausgehen, wie verschoben wird und wer einen freien Termin zuerst bekommt."
+          },
+          {
+            "t": "Pilot mit einem Arzt",
+            "d": "Eine Woche mit dem Kalender einer Fachkraft, im Vergleich mit den anderen."
+          },
+          {
+            "t": "Ausrollen und übergeben",
+            "d": "Die übrigen Kalender, eine Schulung fürs Team, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Ausfallquote",
+          "Buchungen außerhalb der Öffnungszeiten",
+          "Anrufe am Empfang pro Tag",
+          "Wieder belegte abgesagte Termine"
+        ],
+        "guard": [
+          "Keine Diagnosen und keine medizinischen Ratschläge: Solche Fragen gehen ans Personal.",
+          "Patientendaten bleiben in Ihren Systemen; der Assistent sieht nur, was die Buchung braucht.",
+          "Vor jedem Zugriff auf Patientendaten wird ein Auftragsverarbeitungsvertrag geschlossen."
+        ],
+        "needs": [
+          "Zugang zur Buchungssoftware oder zum Kalender",
+          "Ihre Preise, Leistungen und Vorbereitungstexte",
+          "Eine Person am Empfang für Rückfragen"
+        ]
+      },
+      "hospitality": {
+        "name": "Hotels und Restaurants",
+        "h1": "Gäste bekommen um 3 Uhr nachts eine Antwort. Ihr Team schläft.",
+        "sub": "Für Hotels, Pensionen und Restaurants, die dieselben Fragen in fünf Kanälen und mehreren Sprachen beantworten. Ein Assistent antwortet in der Sprache des Gastes, nimmt Wünsche und Reservierungen auf und entwirft die Antworten auf Bewertungen.",
+        "pain": [
+          "Fragen zu Check-in, Parken, Speisekarte und Buchungen kommen per E-Mail, WhatsApp, Instagram und über Buchungsportale.",
+          "Gäste schreiben in verschiedenen Sprachen, oft nachts.",
+          "Bewertungen bleiben wochenlang unbeantwortet, oder jede Antwort klingt gleich.",
+          "Wünsche wie ein später Check-out oder ein Tisch für acht gehen zwischen den Schichten verloren."
+        ],
+        "cost": "Langsame Antworten treiben Direktbuchungen zu Portalen mit Provision, und unbeantwortete Bewertungen kosten das Vertrauen des nächsten Gastes. Das Audit zählt Ihre Nachrichten pro Kanal und wie lange jede wartet.",
+        "fix": "Ein Posteingang für alle Kanäle, mit einem Assistenten, der Routinefragen in der Sprache des Gastes aus Ihren freigegebenen Texten beantwortet, Reservierungen in Ihr Buchungssystem einträgt, Wünsche zu Aufgaben der richtigen Schicht macht und für jede Bewertung eine Antwort entwirft, die eine Führungskraft mit einem Tipp freigibt.",
+        "parts": [
+          "Ein Posteingang für E-Mail, WhatsApp, Instagram und den Website-Chat",
+          "Antworten in der Sprache des Gastes aus freigegebenen Texten",
+          "Reservierungen und Wünsche im Buchungssystem und in den Aufgaben der Schicht",
+          "Antwortentwürfe auf Bewertungen, von einer Führungskraft freigegeben"
+        ],
+        "steps": [
+          {
+            "t": "Die Fragen sammeln",
+            "d": "Ein Monat Nachrichten, nach Themen gruppiert, um zu sehen, welche die meiste Zeit kosten."
+          },
+          {
+            "t": "Das Wissen schreiben",
+            "d": "Hausregeln, Speisekarte, Preise, Anfahrt und Bedingungen, in Ihren Worten und von Ihnen freigegeben."
+          },
+          {
+            "t": "Die Kanäle verbinden",
+            "d": "E-Mail, WhatsApp, Instagram und Website-Chat in einen Posteingang, das Buchungssystem für die Verfügbarkeit."
+          },
+          {
+            "t": "Übergaben festlegen",
+            "d": "Beschwerden, Erstattungen, Stammgäste und alles Unklare gehen mit einer Zusammenfassung an einen Menschen."
+          },
+          {
+            "t": "Bewertungen",
+            "d": "Ein Entwurf für jede neue Bewertung bei Google und auf den Portalen, in Ihrem Ton; eine Führungskraft gibt ihn vor der Veröffentlichung frei."
+          },
+          {
+            "t": "Pilot und Übergabe",
+            "d": "Zwei Wochen mit echten Nachrichten und täglicher Kontrolle, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit bis zur ersten Antwort",
+          "Anteil ohne Personal beantwortet",
+          "Direktbuchungen aus Nachrichten",
+          "Beantwortete Bewertungen"
+        ],
+        "guard": [
+          "Der Assistent verspricht nie Erstattungen oder Rabatte: Das entscheidet eine Führungskraft.",
+          "Jede Antwort auf eine Bewertung wird vor der Veröffentlichung von einem Menschen freigegeben.",
+          "Gästedaten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Zugang zu den Kanälen und zum Buchungssystem",
+          "Ein Monat bisheriger Nachrichten",
+          "Ihre Hausregeln und Bedingungen"
+        ]
+      },
+      "online-stores": {
+        "name": "Onlineshops",
+        "h1": "„Wo ist meine Bestellung?“ beantwortet, bevor jemand den Posteingang öffnet.",
+        "sub": "Für Shopify- und WooCommerce-Shops, deren Support vor allem aus Bestellstatus, Retouren und Größen besteht. Ein Agent antwortet mit echten Bestelldaten, startet Retouren nach Ihren Regeln und gibt den Rest mit Kontext an einen Menschen.",
+        "pain": [
+          "Die meisten Tickets sind gleich: Wo ist meine Bestellung, wie sende ich zurück, welche Größe.",
+          "Für eine Antwort müssen Shop-Backend, Website des Versanddienstleisters und Postfach gleichzeitig offen sein.",
+          "Der Support wird im Sale langsamer, genau dann, wenn es am meisten zählt.",
+          "Produkttexte und Antworten werden von Hand geschrieben."
+        ],
+        "cost": "Jedes Routineticket kostet Minuten, und jede langsame Antwort riskiert eine Rückbuchung oder eine schlechte Bewertung. Das Audit zählt Ihre Tickets nach Art und die Zeit für jedes.",
+        "fix": "Ein Agent, der mit Shop und Versanddienstleistern verbunden ist, kein allgemeiner Chatbot: Er sucht die Bestellung, antwortet mit echtem Status und Sendungsverfolgung, startet eine Retoure oder einen Umtausch im Rahmen Ihrer Regeln und entwirft Antworten auf alles andere, sodass ein Mensch nur prüft und sendet. Außerdem schreibt er Produkttexte aus Ihren Daten, zur Prüfung.",
+        "parts": [
+          "Ein Support-Agent im Website-Chat und per E-Mail, der Bestellungen und Sendungen liest",
+          "Retouren und Umtausch nach Ihren Regeln gestartet",
+          "Entwürfe für die übrigen Tickets, mit der Bestellung daneben",
+          "Produkttexte aus Ihren Daten, zur Prüfung"
+        ],
+        "steps": [
+          {
+            "t": "Die Tickets sortieren",
+            "d": "Zwei bis drei Monate Tickets, nach Art und Zeitaufwand sortiert."
+          },
+          {
+            "t": "Den Shop anbinden",
+            "d": "Lesezugriff auf Bestellungen, Kunden und Sendungsverfolgung in Shopify oder WooCommerce und bei Ihren Versanddienstleistern."
+          },
+          {
+            "t": "Die Regeln schreiben",
+            "d": "Retouren, Umtausch, Lieferzeiten und Ausnahmen als Regeln, denen der Agent folgt. Sie geben sie frei."
+          },
+          {
+            "t": "Den Agenten bauen",
+            "d": "Antworten im Chat und per E-Mail, Aktionen innerhalb der Regeln, Entwürfe für den Rest."
+          },
+          {
+            "t": "Eine Woche im Schatten",
+            "d": "Der Agent entwirft, ein Mensch sendet. Wir vergleichen seine Entwürfe mit dem, was Menschen geschrieben haben."
+          },
+          {
+            "t": "Live gehen und übergeben",
+            "d": "Routineantworten gehen von selbst raus. Anleitung, Video, Alarme und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Ohne Menschen geschlossene Tickets",
+          "Zeit bis zur ersten Antwort",
+          "Bearbeitungszeit einer Retoure",
+          "Bewertung der Antworten durch Kunden"
+        ],
+        "guard": [
+          "Erstattungen über Ihrem Limit und verärgerte Kunden gehen an einen Menschen.",
+          "Der Agent liest Bestellungen und ändert nichts über die freigegebenen Regeln hinaus.",
+          "Kundendaten bleiben in Ihrem Shop und Helpdesk."
+        ],
+        "needs": [
+          "Zugang zum Shop-Backend und zum Support-Postfach",
+          "Zwei bis drei Monate Tickets",
+          "Ihre Retouren- und Versandregeln"
+        ]
+      },
+      "wholesale": {
+        "name": "Großhandel und Produktion",
+        "h1": "Bestellungen aus E-Mails und PDFs im System, ohne Abtippen.",
+        "sub": "Für Händler und Hersteller, die Bestellungen und Preisanfragen als E-Mails, PDFs und Tabellen erhalten. KI liest sie, ordnet jede Position Ihrem Katalog zu und legt einen Bestellentwurf an, den ein Sachbearbeiter bestätigt.",
+        "pain": [
+          "Bestellungen kommen in jedem Format: E-Mail-Text, PDF, Excel, Foto eines ausgedruckten Formulars.",
+          "Ein Sachbearbeiter tippt jede Position ins ERP oder die Buchhaltung ab.",
+          "Kunden verwenden eigene Produktnamen und Nummern.",
+          "Tippfehler kommen später als falsche Lieferungen zurück."
+        ],
+        "cost": "Abtippen kostet Stunden einer qualifizierten Kraft, und jeder Fehler ist eine zweite Lieferung oder eine Gutschrift. Das Audit zählt, wie viele Bestellungen eingehen und wie lange die Erfassung jeder dauert.",
+        "fix": "Dokumenten-KI mit Prüfschritt: Jede eingehende Bestellung wird gelesen, jede Position Ihrem Katalog zugeordnet (mit den eigenen Nummern jedes Kunden, die das System aus Ihren Bestätigungen lernt), Preise und Bestand werden geprüft, und ein Bestellentwurf erscheint in Ihrem System. Der Sachbearbeiter sieht das Original neben dem Entwurf und bestätigt; nur unsichere Positionen brauchen Aufmerksamkeit.",
+        "parts": [
+          "Bestellungen aus E-Mail, PDF, Excel und Fotos gelesen",
+          "Positionen Ihrem Katalog und den Nummern jedes Kunden zugeordnet",
+          "Bestell- oder Angebotsentwürfe im ERP oder in der Buchhaltung",
+          "Eine Prüfansicht: Original neben dem Entwurf"
+        ],
+        "steps": [
+          {
+            "t": "Beispiele sammeln",
+            "d": "50–100 echte Bestellungen verschiedener Kunden, mit der Art, wie jede erfasst wurde."
+          },
+          {
+            "t": "Den Katalog abbilden",
+            "d": "Ihre Produkte, Einheiten, Preislisten und die bereits bekannten Kundennummern."
+          },
+          {
+            "t": "Den Leser bauen",
+            "d": "Kunde, Positionen, Mengen und Termine werden ausgelesen, mit einer Sicherheitsmarke an jedem Feld."
+          },
+          {
+            "t": "Das System anbinden",
+            "d": "Entwürfe werden per API in 1C, QuickBooks, Xero oder Ihr ERP geschrieben."
+          },
+          {
+            "t": "Mit Altdaten testen",
+            "d": "Die Bestellungen des letzten Monats laufen durch und werden mit der manuellen Erfassung verglichen."
+          },
+          {
+            "t": "Live gehen und übergeben",
+            "d": "Sachbearbeiter bestätigen die Entwürfe; 30 Tage lang verfeinere ich die Zuordnung. Anleitung und Video."
+          }
+        ],
+        "measure": [
+          "Zeit pro Bestellung",
+          "Positionen mit Korrekturbedarf",
+          "Am selben Tag erfasste Bestellungen",
+          "Falsche Lieferungen"
+        ],
+        "guard": [
+          "Anfangs wird nichts ohne Bestätigung gebucht; automatisch nur für die Kunden und Positionen, die Sie freigeben.",
+          "Ein unsicheres Feld wird markiert, nie stillschweigend geraten.",
+          "Dokumente bleiben in Ihrem Postfach und Ihrem System."
+        ],
+        "needs": [
+          "Zugang zum Bestellpostfach und zum ERP oder zur Buchhaltung",
+          "50–100 Beispielbestellungen",
+          "Katalog und Preislisten"
+        ]
+      },
+      "law-firms": {
+        "name": "Kanzleien, Zertifizierung und Beratung",
+        "h1": "Verträge und Unterlagen in Minuten entworfen, von Ihrem Experten geprüft.",
+        "sub": "Für Büros, die Verträge, Anträge und Unterlagenpakete aus denselben Vorlagen erstellen. KI sammelt die Daten des Mandanten, füllt die Vorlagen und gibt jeder Anfrage eine erste Antwort; Ihr Experte prüft und unterschreibt.",
+        "pain": [
+          "Jeder neue Mandant bedeutet dieselben Fragen und dieselben Vorlagen, von Hand ausgefüllt.",
+          "Experten verbringen ihre Stunden mit Tippen statt mit Urteilen.",
+          "Eine Anfrage wartet, bis jemand Qualifiziertes Zeit für eine Antwort hat.",
+          "Kleine Abweichungen zwischen Dokumenten eines Pakets rutschen durch."
+        ],
+        "cost": "Expertenstunden fließen in Arbeit, die eine Vorlage erledigen könnte, und eine langsame erste Antwort schickt den Mandanten woandershin. Das Audit misst, wie lange ein typisches Unterlagenpaket heute dauert.",
+        "fix": "Dokumente aus Ihren Vorlagen mit Freigabe durch einen Menschen: Der Mandant füllt ein kluges Formular aus, oder die Daten kommen aus dem CRM und seinen eigenen Unterlagen; KI füllt jede Vorlage des Pakets einheitlich, prüft auf fehlende und widersprüchliche Angaben und entwirft das Anschreiben. Der Experte prüft ein fertiges Paket, statt es zu schreiben, und nichts geht ohne seine Freigabe raus.",
+        "parts": [
+          "Ein Mandantenformular oder ein CRM-Auslöser, der die Daten einmal erfasst",
+          "Jede Vorlage des Pakets einheitlich gefüllt",
+          "Prüfung auf fehlende und widersprüchliche Angaben",
+          "Eine erste Antwort auf jede Anfrage, als Entwurf für den Experten"
+        ],
+        "steps": [
+          {
+            "t": "Die Dokumente wählen",
+            "d": "Wir wählen die Pakete, die die meisten Stunden kosten; ich sammle die Vorlagen und ausgefüllte Beispiele."
+          },
+          {
+            "t": "Die Vorlagen auszeichnen",
+            "d": "Jedes variable Feld und jede Regel, etwa welche Klausel in welchen Fall gehört, schriftlich festgehalten."
+          },
+          {
+            "t": "Die Erfassung bauen",
+            "d": "Ein Formular oder ein CRM-Auslöser sammelt die Daten; die Unterlagen des Mandanten werden gelesen, wo möglich."
+          },
+          {
+            "t": "Füllen und prüfen",
+            "d": "Das Paket wird gefüllt und auf Lücken geprüft; der Experte sieht das Ergebnis mit markierten Zweifelsstellen."
+          },
+          {
+            "t": "Mit früheren Fällen testen",
+            "d": "Zehn frühere Pakete werden neu erstellt und mit dem Versendeten verglichen."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Eine Schulung fürs Team, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit pro Unterlagenpaket",
+          "Korrekturen des Experten",
+          "Zeit bis zur ersten Antwort",
+          "Am selben Tag versandte Pakete"
+        ],
+        "guard": [
+          "Ihr Experte prüft und unterschreibt jedes Dokument; KI versendet nie selbst einen Rechtstext.",
+          "Modelle werden über die API genutzt, ohne Training mit Ihren Daten.",
+          "Mandantendaten bleiben in Ihren Konten; NDA und AVV auf Anfrage."
+        ],
+        "needs": [
+          "Die Vorlagen und 10 ausgefüllte Beispiele",
+          "Zugang zum CRM und zur Dokumentenablage",
+          "Einen Experten für zwei Prüftermine"
+        ]
+      },
+      "accounting": {
+        "name": "Buchhaltungs- und Steuerbüros",
+        "h1": "Belege und Rechnungen sortiert, bevor der Monat schließt.",
+        "sub": "Für Buchhalter und Büros, deren Mandanten Belege in jeder Form schicken. KI liest Rechnungen und Belege, schlägt das Konto vor und bucht Entwürfe in QuickBooks, Xero oder 1C; der Buchhalter prüft nur die Ausnahmen.",
+        "pain": [
+          "Mandanten schicken Fotos, PDFs und weitergeleitete E-Mails, oft spät und unvollständig.",
+          "Jeder Beleg wird von Hand in die Buchhaltung getippt.",
+          "Fehlenden Belegen hinterherzulaufen dauert an jedem Monatsende Tage.",
+          "Das Konto hängt davon ab, wer bucht."
+        ],
+        "cost": "Dateneingabe ist der Teil der Arbeit, den Mandanten am wenigsten schätzen und am wenigsten bezahlen. Das Audit zählt die Belege pro Mandant und die Minuten für jeden.",
+        "fix": "Ein Belegkanal pro Mandant (eine E-Mail-Adresse oder ein Messenger-Bot), Dokumenten-KI, die jede Rechnung und jeden Beleg liest und das Konto aus Ihren bisherigen Buchungen vorschlägt, Buchungsentwürfe im Hauptbuch und Erinnerungen an alles, was fehlt. Der Buchhalter prüft eine Liste von Ausnahmen statt jedes Belegs.",
+        "parts": [
+          "Eine Beleg-Adresse oder ein Bot für jeden Mandanten",
+          "Rechnungen und Belege gelesen, mit vorgeschlagenem Konto",
+          "Buchungsentwürfe in QuickBooks, Xero oder 1C",
+          "Erinnerungen an fehlende Belege"
+        ],
+        "steps": [
+          {
+            "t": "Pilotmandanten wählen",
+            "d": "Zwei oder drei Mandanten mit typischem Belegfluss; ich sammle einen Monat ihrer Belege."
+          },
+          {
+            "t": "Ihre Konten lernen",
+            "d": "Aus Ihren bisherigen Buchungen schreibe ich die Regeln für Konten und Geschäftspartner."
+          },
+          {
+            "t": "Die Sammlung bauen",
+            "d": "Eine Adresse oder ein Bot pro Mandant; Belege werden abgelegt und gelesen, sobald sie eintreffen."
+          },
+          {
+            "t": "Entwürfe buchen",
+            "d": "Entwürfe gehen per API ins Hauptbuch; nichts ist endgültig, bis Sie es bestätigen."
+          },
+          {
+            "t": "Erinnerungen",
+            "d": "Vor dem Abschluss bekommt jeder Mandant eine Liste des Fehlenden, mit einem Link zum Einsenden."
+          },
+          {
+            "t": "Ausrollen und übergeben",
+            "d": "Die übrigen Mandanten, Anleitung und Video, 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Minuten pro Beleg",
+          "Belege mit Korrekturbedarf",
+          "Tage bis zum Monatsabschluss",
+          "Fehlende Belege zum Abschluss"
+        ],
+        "guard": [
+          "Nur Entwürfe: Anfangs bestätigt der Buchhalter jede Buchung.",
+          "Der Zugriff beschränkt sich auf die Mandanten, die Sie wählen.",
+          "Belege bleiben in Ihrer Ablage; Modelle werden nicht damit trainiert."
+        ],
+        "needs": [
+          "Zugang zur Buchhaltungssoftware",
+          "Einen Monat Belege von zwei oder drei Mandanten",
+          "Ihren Kontenrahmen und Ihre Kontierungsregeln"
+        ]
+      },
+      "agencies": {
+        "name": "Marketingagenturen",
+        "h1": "Kundenberichte, die sich bis Montagmorgen selbst schreiben.",
+        "sub": "Für Agenturen, die jede Woche Stunden damit verbringen, Zahlen aus Werbekonten in Folien zu übertragen. Die Daten werden automatisch gesammelt, KI schreibt, was sich geändert hat und warum, der Kundenbetreuer prüft und versendet.",
+        "pain": [
+          "Jeder Kunde braucht einen Wochen- oder Monatsbericht aus Google Ads, Meta, GA4 und dem CRM.",
+          "Kundenbetreuer kopieren die Zahlen von Hand in Folien.",
+          "Die Kommentare entstehen in letzter Minute und sagen wenig.",
+          "Ein Problem einer Kampagne fällt erst beim Bauen des Berichts auf."
+        ],
+        "cost": "Berichtsstunden sind selten abrechenbar, und sie fehlen bei der eigentlichen Optimierung. Das Audit zählt die Stunden pro Bericht und pro Kunde.",
+        "fix": "Ein Datenfluss aus jedem Werbe- und Analysekonto an einen Ort, eine Berichtsvorlage pro Kunde und KI, die den Kommentar schreibt: was sich geändert hat, der wahrscheinliche Grund und der nächste Schritt, in einfachen Worten. Alarme melden eine einbrechende Kampagne, bevor der Kunde es sieht.",
+        "parts": [
+          "Daten aus den Werbekonten, GA4 und dem CRM gesammelt",
+          "Eine Berichtsvorlage pro Kunde, die sich selbst füllt",
+          "Ein Kommentar, was sich geändert hat und was zu tun ist",
+          "Alarme bei plötzlichen Einbrüchen bei Budget oder Ergebnissen"
+        ],
+        "steps": [
+          {
+            "t": "Die Berichte wählen",
+            "d": "Ihre drei aufwendigsten Berichte und die Quellen dahinter."
+          },
+          {
+            "t": "Die Quellen anbinden",
+            "d": "Google Ads, Meta Ads, GA4 und das CRM, nur lesend."
+          },
+          {
+            "t": "Die Vorlage bauen",
+            "d": "Das Layout, das Ihre Kunden schon kennen, füllt sich selbst."
+          },
+          {
+            "t": "Regeln für den Kommentar",
+            "d": "Welche Änderung ein Wort wert ist, Ihr Ton und was einem Kunden nie gesagt wird."
+          },
+          {
+            "t": "Parallel laufen lassen",
+            "d": "Zwei Zyklen neben dem manuellen Bericht; jede Abweichung wird behoben."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Alle Kunden auf der Vorlage, Alarme aktiv, Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Stunden pro Bericht",
+          "Pünktlich versandte Berichte",
+          "Durch Alarme erkannte Probleme",
+          "Korrekturen des Betreuers pro Bericht"
+        ],
+        "guard": [
+          "Ein Kundenbetreuer prüft jeden Bericht, bevor er den Kunden erreicht.",
+          "Nur Lesezugriff auf die Werbekonten.",
+          "Kundendaten bleiben in Ihren Konten."
+        ],
+        "needs": [
+          "Lesezugriff auf die Werbe- und Analysekonten",
+          "Ihre aktuellen Berichte für drei Kunden",
+          "Einen Kundenbetreuer für die Prüfung"
+        ]
+      },
+      "real-estate": {
+        "name": "Immobilienmakler",
+        "h1": "Jede Anfrage aus den Portalen in unter einer Minute beantwortet.",
+        "sub": "Für Makler und Bauträger, deren Anfragen aus Immobilienportalen, von der Website und aus Anzeigen kommen. Ein Agent antwortet sofort, fragt nach Budget, Lage und Zeitrahmen, bietet passende Objekte an und bucht die Besichtigung im Kalender des richtigen Maklers.",
+        "pain": [
+          "Anfragen kommen aus mehreren Portalen, von der Website und aus Anzeigen, jede in ein eigenes Postfach.",
+          "Makler sind bei Besichtigungen und antworten Stunden später.",
+          "Die meisten Anfragen sind noch nicht kaufbereit, und Makler verbringen Zeit damit, das herauszufinden.",
+          "Nachfassen hört nach dem ersten oder zweiten Versuch auf."
+        ],
+        "cost": "Interessenten schreiben oft mehrere Makler gleichzeitig an. In der Studie der Harvard Business Review zu Online-Anfragen machte eine Antwort innerhalb einer Stunde die Qualifizierung fast siebenmal wahrscheinlicher. Das Audit misst Ihre Antwortzeit pro Quelle.",
+        "fix": "Ein Agent empfängt die Anfragen aus allen Quellen, antwortet in unter einer Minute in der Sprache des Interessenten, stellt die Qualifizierungsfragen, bietet passende Objekte aus Ihrer Datenbank an, bucht die Besichtigung im Kalender des richtigen Maklers und fasst über Wochen nach Plan nach. Makler bekommen die Anfragen, die so weit sind, mit einer Zusammenfassung.",
+        "parts": [
+          "Anfragen aus allen Portalen, der Website und Anzeigen in einem CRM",
+          "Eine Antwort in unter einer Minute, mit den Qualifizierungsfragen",
+          "Passende Objekte aus Ihrer Datenbank",
+          "Besichtigungen in den Kalendern der Makler und Nachfassen über Wochen"
+        ],
+        "steps": [
+          {
+            "t": "Die Quellen erfassen",
+            "d": "Jedes Portal und Formular: wo seine Anfragen heute landen und wie schnell sie beantwortet werden."
+          },
+          {
+            "t": "Die Qualifizierung schreiben",
+            "d": "Budget, Lage, Zeitrahmen, Finanzierung: die Fragen Ihres besten Maklers und was eine Anfrage heiß macht."
+          },
+          {
+            "t": "Objekte und Kalender anbinden",
+            "d": "Der Agent liest Ihre Objekte und die freien Zeiten jedes Maklers."
+          },
+          {
+            "t": "Agent und Nachfassen bauen",
+            "d": "Antworten per E-Mail, WhatsApp und SMS; ein Nachfassplan für Anfragen, die noch nicht so weit sind."
+          },
+          {
+            "t": "Pilot mit einer Quelle",
+            "d": "Ein Portal für eine Woche, dann der Rest."
+          },
+          {
+            "t": "Übergabe",
+            "d": "Die Regeln, wer welche Anfrage bekommt, Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit bis zur ersten Antwort",
+          "Anteil qualifizierter Anfragen",
+          "Gebuchte Besichtigungen",
+          "Anfragen, die nach 30 Tagen noch betreut werden"
+        ],
+        "guard": [
+          "Der Agent bestätigt nie einen Preis oder eine Verfügbarkeit, die Sie nicht veröffentlicht haben.",
+          "Ein Interessent kann jederzeit einen Menschen verlangen.",
+          "Anfragedaten bleiben in Ihrem CRM."
+        ],
+        "needs": [
+          "Zugang zum CRM, zu den Portalbenachrichtigungen und Kalendern",
+          "Ihr Objekt-Feed oder Ihre Datenbank",
+          "Die Qualifizierungsregeln Ihres besten Maklers"
+        ]
+      },
+      "logistics": {
+        "name": "Logistik und Spedition",
+        "h1": "Eine Frachtanfrage kalkuliert, während der Kunde noch wartet.",
+        "sub": "Für Speditionen und Frachtführer, die Preisanfragen per E-Mail erhalten und von Hand kalkulieren. KI liest die Anfrage, fragt Fehlendes nach, berechnet den Preis aus Ihren Tarifen und entwirft das Angebot; Statusmeldungen gehen von selbst an die Kunden.",
+        "pain": [
+          "Preisanfragen kommen als Freitext-E-Mails, in denen Angaben fehlen.",
+          "Kalkulieren heißt, Tarife, Frachtführerpreise und Zuschläge von Hand zu prüfen.",
+          "Kunden fragen oft mehrere Speditionen gleichzeitig an.",
+          "Kunden rufen an und schreiben, um zu erfahren, wo ihre Ware ist."
+        ],
+        "cost": "Stunden fließen in Angebote, die nie angenommen werden, und in Statusmeldungen, die niemand bezahlt. Das Audit zählt Anfragen, Angebote und die Zeit dazwischen.",
+        "fix": "Ein Agent am Angebotspostfach liest jede Anfrage, fragt beim Kunden Fehlendes nach, berechnet den Preis aus Ihren Tariftabellen und Frachtführerpreisen und entwirft das Angebot, das ein Disponent mit einem Klick freigibt. Tracking-Ereignisse werden zu kurzen Meldungen an den Kunden, sodass weniger Leute anrufen.",
+        "parts": [
+          "Preisanfragen aus E-Mail und Formularen gelesen",
+          "Rückfragen an den Kunden zu fehlenden Angaben",
+          "Der Preis aus Ihren Tarifen berechnet, das Angebot entworfen",
+          "Statusmeldungen zur Sendung an den Kunden"
+        ],
+        "steps": [
+          {
+            "t": "Die Anfragen sammeln",
+            "d": "Ein Monat Anfragen und die dazu versandten Angebote."
+          },
+          {
+            "t": "Tarife in Regeln übersetzen",
+            "d": "Ihre Tariftabellen, Zuschläge und Margen in einer Form, mit der das System rechnen kann."
+          },
+          {
+            "t": "Die Erfassung bauen",
+            "d": "Abgangsort, Ziel, Ware und Termine werden ausgelesen; der Kunde wird zu Lücken befragt."
+          },
+          {
+            "t": "Angebote entwerfen",
+            "d": "Ein Angebot in Ihrem Format, das der Disponent freigibt oder anpasst."
+          },
+          {
+            "t": "Statusmeldungen",
+            "d": "Ereignisse aus Ihrem TMS oder von Frachtführern werden zu Nachrichten an den Kunden."
+          },
+          {
+            "t": "Testen und übergeben",
+            "d": "Zwei Wochen Entwürfe im Vergleich mit manuellen Angeboten, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit von der Anfrage zum Angebot",
+          "Versandte Angebote pro Tag",
+          "Angenommene Angebote",
+          "Anrufe und E-Mails zum Status"
+        ],
+        "guard": [
+          "Ein Disponent gibt jedes Angebot vor dem Versand frei.",
+          "Sonderfracht und neue Kunden gehen immer an einen Menschen.",
+          "Daten bleiben in Ihrem Postfach und Ihrem TMS."
+        ],
+        "needs": [
+          "Zugang zum Angebotspostfach und zum TMS oder zu den Tabellen",
+          "Tariftabellen und Margen",
+          "Ein Monat Anfragen mit den versandten Angeboten"
+        ]
+      },
+      "construction": {
+        "name": "Bau und Renovierung",
+        "h1": "Ein Kostenvoranschlag an einem Tag, und Kunden, die wissen, wie es auf der Baustelle läuft.",
+        "sub": "Für Bau- und Renovierungsbetriebe, deren Kalkulationen Tage dauern und deren Kunden nach Neuigkeiten anrufen. KI macht aus Baustellennotizen, Fotos und Aufmaßen einen Angebotsentwurf aus Ihrer Preisliste und schickt dem Kunden jede Woche eine kurze Notiz zum Fortschritt.",
+        "pain": [
+          "Kostenvoranschläge werden von Hand aus Notizen, Fotos und Aufmaßen zusammengestellt und dauern Tage.",
+          "Die Preise hängen davon ab, wer kalkuliert hat.",
+          "Kunden rufen an und fragen, wie es läuft.",
+          "Änderungen werden am Telefon vereinbart und sind bei der Rechnung vergessen."
+        ],
+        "cost": "Ein langsamer Kostenvoranschlag gibt den Auftrag einem schnelleren Betrieb, und eine Änderung, die niemand notiert hat, ist verlorener Umsatz. Das Audit misst die Zeit pro Kalkulation und wie viele Änderungen auf der Rechnung landen.",
+        "fix": "Ein Kalkulationsassistent, der an Ihre eigene Preisliste gebunden ist: Der Kalkulator diktiert oder tippt die Baustellennotizen und fügt Fotos hinzu, der Assistent baut Position für Position einen Entwurf mit Mengen und Ihren Preisen und markiert, was fehlt, und der Kalkulator prüft. Während der Arbeiten werden Meldungen von der Baustelle zu einer wöchentlichen Notiz an den Kunden, und jede Änderung wird notiert, bepreist und freigegeben.",
+        "parts": [
+          "Angebotsentwürfe aus Notizen, Fotos und Aufmaßen, zu Ihren Preisen",
+          "Gleiche Positionen und Preise, egal wer kalkuliert",
+          "Eine wöchentliche Notiz an den Kunden aus den Baustellenmeldungen",
+          "Änderungen notiert, bepreist und auf die Rechnung übernommen"
+        ],
+        "steps": [
+          {
+            "t": "Frühere Kalkulationen sammeln",
+            "d": "20–30 frühere Kostenvoranschläge und Ihre Preisliste."
+          },
+          {
+            "t": "Die Preisliste ordnen",
+            "d": "Leistungen, Einheiten, Material und Aufschläge in einer Tabelle."
+          },
+          {
+            "t": "Den Assistenten bauen",
+            "d": "Notizen und Fotos rein, ein Angebotsentwurf mit markierten Lücken raus."
+          },
+          {
+            "t": "Meldungen von der Baustelle",
+            "d": "Der Polier schickt eine Sprachnachricht oder Fotos per Messenger; der Kunde bekommt jede Woche eine kurze Notiz."
+          },
+          {
+            "t": "Änderungen",
+            "d": "Eine Änderung wird notiert, bepreist und vom Kunden in einer Nachricht freigegeben."
+          },
+          {
+            "t": "Testen und übergeben",
+            "d": "Kalkulationen für echte Aufträge neben den manuellen, dann Anleitung, Video und 30 Tage Korrekturen."
+          }
+        ],
+        "measure": [
+          "Zeit pro Kalkulation",
+          "Innerhalb von 48 Stunden versandte Angebote",
+          "Kundenanrufe zum Fortschritt",
+          "Änderungen, die auf der Rechnung landen"
+        ],
+        "guard": [
+          "Ihr Kalkulator prüft und unterschreibt jeden Kostenvoranschlag.",
+          "Preise kommen nur aus Ihrer Preisliste.",
+          "Fotos und Dokumente bleiben in Ihrer Ablage."
+        ],
+        "needs": [
+          "Ihre Preisliste und 20–30 frühere Kostenvoranschläge",
+          "Zugang zum CRM oder Projekttool",
+          "Einen Kalkulator für Prüftermine"
+        ]
+      },
+      "startups": {
+        "name": "Gründer und Startups",
+        "h1": "Von der Idee zu einem Produkt, für das Menschen zahlen, in Wochen.",
+        "sub": "Für Gründer, die ein funktionierendes Produkt brauchen, kein Pitch-Deck: eine Web- oder Mobile-App, einen Telegram-Bot oder ein KI-Werkzeug, mit Zahlungen, Analytics und der Routine drumherum vom ersten Tag an automatisiert.",
+        "pain": [
+          "Die Idee ist klar, aber eine Agentur nennt Monate und ein großes Budget.",
+          "Freelancer liefern Teile, die nicht zusammenpassen.",
+          "Zahlungen, Onboarding und Support werden aufgeschoben und werden zu Handarbeit.",
+          "Niemand misst, ob Nutzer wiederkommen."
+        ],
+        "cost": "Jeder Monat vor dem Start ist ein Monat ohne Rückmeldung zahlender Nutzer. Der Umfang der ersten Version bestimmt Preis und Termin.",
+        "fix": "Eine schmale erste Version rund um die eine Aufgabe, für die Nutzer zahlen, gebaut aus bewährten Teilen (Anmeldung, Zahlungen, Analytics) statt von null, in wöchentlichen Versionen geliefert, die Sie ausprobieren können, mit dem Betrieb drumherum (Zahlungen, Erstattungen, Zusammenfassungen, Alarme) von Anfang an automatisiert, damit der Gründer verkauft statt zu verwalten.",
+        "parts": [
+          "Eine erste Version rund um eine bezahlte Aufgabe",
+          "Eine Web-, Mobile- oder Telegram-App mit Zahlungen",
+          "Analytics zu Aktivierung und Wiederkehr",
+          "Betrieb, der von selbst läuft: Zahlungen, Erstattungen, Zusammenfassungen und Alarme"
+        ],
+        "steps": [
+          {
+            "t": "Die erste Version festlegen",
+            "d": "Ein Workshop: der Nutzer, die bezahlte Aufgabe, was hineinkommt und was wartet. Ein schriftlicher Umfang und ein Festpreis."
+          },
+          {
+            "t": "Ein klickbarer Prototyp",
+            "d": "Bildschirme zum Durchklicken und Zeigen, bevor Code entsteht."
+          },
+          {
+            "t": "Woche für Woche bauen",
+            "d": "Jede Woche eine Version zum Ausprobieren: Sie sehen den Fortschritt, nicht einen Bericht darüber."
+          },
+          {
+            "t": "Zahlungen und Betrieb",
+            "d": "Zahlungen, Erstattungen, E-Mails, Zusammenfassungen und Alarme, automatisiert."
+          },
+          {
+            "t": "Start",
+            "d": "App Stores, Domains und Analytics; die ersten Nutzer an Bord."
+          },
+          {
+            "t": "Übergeben oder wachsen",
+            "d": "Code und Konten auf Ihren Namen, Dokumentation; danach ein Monatsplan, wenn Sie weitermachen wollen."
+          }
+        ],
+        "measure": [
+          "Wochen bis zum Start",
+          "Neue Nutzer, die das erste Ergebnis erreichen",
+          "Nutzer, die nach einem Monat wiederkommen",
+          "Stunden des Gründers für den Betrieb"
+        ],
+        "guard": [
+          "Code, Konten und Daten laufen ab dem ersten Tag auf Ihren Namen.",
+          "Ein Festpreis für den vereinbarten Umfang; alles Zusätzliche wird schriftlich bepreist.",
+          "Der Abnahmetest wird vor Beginn der Arbeit geschrieben."
+        ],
+        "needs": [
+          "Eine Stunde für den Umfangs-Workshop",
+          "Ihre Marke und die Konten, in denen gebaut wird",
+          "Jede Woche eine 30-minütige Durchsicht"
+        ]
+      }
     }
   },
   "packages": {

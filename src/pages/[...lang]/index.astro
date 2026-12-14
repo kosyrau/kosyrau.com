@@ -10,6 +10,8 @@ import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
 import { site, bookingUrl } from '../../data/site';
 import { audiences } from '../../data/audiences';
+import { cases } from '../../data/cases';
+import UseCaseCard from '../../components/UseCaseCard.astro';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
@@ -30,6 +32,8 @@ const pillars = ([['automate', 'engine', 'automation'], ['build', 'loom', 'produ
 // the cases with measured results, client work first: the first number of each stands under the hero
 const texts = t.projects as Record<string, { results?: { v: string; l: string }[] }>;
 // (the selected work below also starts with these cases)
+// six use cases from different industries; the rest are a filter away on /cases
+const useCases = ['home-services', 'clinics', 'online-stores', 'law-firms', 'real-estate', 'startups'].map((s) => cases.find((c) => c.slug === s)!);
 const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.kind === 'client') - +(a.kind === 'client'));
 ---
 
@@ -86,6 +90,17 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
         ))}
       </div>
       <p style="margin-top:40px"><a class="link" href={href(lang, '/for/technical-teams')}>{t.tech.home}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.cases.homeTitle}</h2>
+        <p>{t.cases.homeSub}</p>
+      </div>
+      <div class="grid cols-3 work">{useCases.map((c) => <UseCaseCard c={c} lang={lang} />)}</div>
+      <p style="margin-top:40px"><a class="link" href={href(lang, '/cases')}>{t.cases.homeAll} · {cases.length}</a></p>
     </div>
   </section>
 
