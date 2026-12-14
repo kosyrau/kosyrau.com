@@ -496,6 +496,15 @@ const assistants = [
         if (field.readOnly && !(e.target as Element).closest('button')) open(bar, !matchMedia('(pointer: coarse)').matches);
       });
       document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+      // "Answer 6 questions" on a page: the quiz in the chat (the link is the contact page when the chat is off)
+      document.querySelectorAll<HTMLElement>('[data-chat-quiz]').forEach((b) =>
+        b.addEventListener('click', (e) => {
+          if (off) return;
+          e.preventDefault();
+          open(b, false);
+          box.dispatchEvent(new Event('quiz'));
+        }),
+      );
       // "Book a call": the calendar in the chat, so the booking joins the dialog in the CRM (the link is the Cal.com page without scripts,
       // and when the chat or its calendar is switched off in the CRM)
       document.querySelectorAll<HTMLElement>('[data-chat-book]').forEach((b) =>

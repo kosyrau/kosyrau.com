@@ -1221,5 +1221,105 @@
     "readTitle": "Seguir leyendo",
     "demo": "Demo del agente de ventas en el Lab: cada llamada a una herramienta se ve en pantalla",
     "home": "Para equipos técnicos: cómo están construidos los sistemas"
+  },
+  "offer": {
+    "ctaMain": "Llamada gratuita de 15 minutos",
+    "heroNote": [
+      "Respuesta en un día hábil",
+      "Cada precio fijado antes del trabajo",
+      "Auditoría con garantía de devolución"
+    ],
+    "startTitle": "Tres formas de empezar",
+    "startSub": "Desde un minuto de su tiempo hasta un plan completo con un prototipo que funciona. Cada paso vale por sí mismo: no hay obligación de dar el siguiente.",
+    "steps": [
+      {
+        "tag": "Gratis · 1 minuto",
+        "t": "5 ideas para su negocio",
+        "d": "Responda seis preguntas en el chat. Reviso yo mismo su negocio y su web y le envío, en dos días hábiles, cinco automatizaciones fáciles de empezar.",
+        "cta": "Responder 6 preguntas"
+      },
+      {
+        "tag": "Gratis · 15 minutos",
+        "t": "Una llamada corta",
+        "d": "Nos conocemos y comprobamos que puedo ayudar con su tarea. Sin venta y sin análisis en la llamada: si la tarea encaja, le digo cuánto cuesta el siguiente paso.",
+        "cta": "Elegir hora"
+      },
+      {
+        "tag": "950 $ · 7 días hábiles",
+        "t": "Auditoría Hours-Back",
+        "d": "Cinco automatizaciones ordenadas por retorno, cada una con sus horas, un precio fijo y un plazo de recuperación, y una de ellas ya funciona como prototipo con sus datos. Si el informe no le resulta útil, le devuelvo los 950 $.",
+        "cta": "Ver un informe de ejemplo"
+      }
+    ],
+    "close": {
+      "title": "Habla con quien construye",
+      "sub": "Sin gestores de cuenta ni equipo de ventas. Escríbame como le resulte cómodo o reserve quince minutos en el calendario."
+    },
+    "audit": {
+      "title": "Auditoría Hours-Back: las horas que la IA puede quitarle a su equipo",
+      "h1": "Encuentre las horas antes de pagar por automatizar",
+      "sub": "En 7 días hábiles recibe cinco automatizaciones ordenadas por retorno, cada una con sus horas, un precio fijo y un plazo de recuperación, y una de ellas ya funciona con sus datos. 950 $, con garantía de devolución.",
+      "buy": "Pedir la auditoría",
+      "ask": "Preguntar primero",
+      "getTitle": "Qué recibe",
+      "daysTitle": "Siete días hábiles, unas dos horas de su tiempo",
+      "days": [
+        {
+          "d": "Día 1",
+          "t": "Una llamada de arranque de 30 minutos. Usted da acceso de lectura a las herramientas donde ocurre el trabajo."
+        },
+        {
+          "d": "Días 1–3",
+          "t": "Su equipo lleva un registro de tiempo breve: unos minutos al día, con una plantilla lista."
+        },
+        {
+          "d": "Día 4",
+          "t": "Dos entrevistas cortas con las personas que hacen el trabajo a mano."
+        },
+        {
+          "d": "Días 4–6",
+          "t": "Dibujo el proceso, ordeno las tareas por retorno, pongo precio a cada una y construyo el prototipo."
+        },
+        {
+          "d": "Día 7",
+          "t": "Una llamada de revisión de 60 minutos, grabada. Recibe el informe y el prototipo se muestra en directo."
+        }
+      ],
+      "sampleTitle": "Cómo es el informe",
+      "sampleSub": "Un ejemplo para una empresa inventada: una empresa de mudanzas de 12 personas. Su informe tiene las mismas partes, con sus cifras.",
+      "sampleFlag": "Ejemplo · empresa inventada · no es un cliente",
+      "cols": {
+        "task": "Tarea",
+        "hours": "Horas por semana",
+        "label": "Fuente",
+        "price": "Precio fijo",
+        "payback": "Recuperación"
+      },
+      "rows": [
+        "Responder a solicitudes nuevas y agendar la visita de presupuesto",
+        "Teclear el inventario y el presupuesto tras la visita",
+        "Seguimiento de presupuestos que no se reservaron",
+        "El informe semanal para el dueño desde el CRM y los anuncios",
+        "Pedir una reseña después de la mudanza"
+      ],
+      "labels": {
+        "measured": "medido",
+        "counted": "contado",
+        "estimate": "estimación"
+      },
+      "labelsNote": "Medido: del registro de tiempo. Contado: de los registros, como el número de solicitudes en el CRM por los minutos que lleva cada una. Estimación: de las entrevistas, por comprobar.",
+      "diy": "Hágalo usted: un ajuste en su CRM, unos 30 minutos",
+      "months": "{n} meses",
+      "total": "{h} horas por semana encontradas",
+      "rate": "La recuperación cuenta la hora a {r}, el coste del tiempo del equipo en este ejemplo. Su informe usa su propia cifra.",
+      "proto": "Prototipo en la llamada: el agente responde 20 solicitudes pasadas de la empresa, hace las preguntas de un tasador y propone una hora para la visita.",
+      "needTitle": "Qué necesito de usted",
+      "need": [
+        "Acceso de lectura al CRM, al buzón o a los formularios donde llegan las solicitudes",
+        "Un registro de tiempo de tres días de quienes hacen el trabajo",
+        "Dos entrevistas cortas y la llamada de revisión",
+        "Una muestra de datos reales para el prototipo; puede ser anónima"
+      ]
+    }
   }
 }

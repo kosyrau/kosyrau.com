@@ -1,0 +1,136 @@
+---
+// The entry offer on a page of its own: what the audit gives, its seven days, a sample report and the guarantee,
+// so a visitor can judge the $950 before paying it.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PaySheet from '../../components/PaySheet.astro';
+import Talk from '../../components/Talk.astro';
+import { langPaths, langFrom, useT, href, money } from '../../i18n';
+import { services } from '../../data/services';
+
+export const getStaticPaths = langPaths;
+const lang = langFrom(Astro.params.lang);
+const t = useT(lang);
+const a = t.offer.audit;
+const it = t.services.items.audit;
+const svc = services.find((s) => s.id === 'audit')!;
+// the sample report: an invented 12-person moving company; payback = price / (hours a week × rate × 52 / 12)
+const RATE = 25;
+const sample = [
+  { h: 12, src: 'measured', price: 4500 },
+  { h: 6, src: 'counted', price: 4000 },
+  { h: 4, src: 'estimate', price: 3500 },
+  { h: 3, src: 'measured', price: 3500 },
+  { h: 1.5, src: 'counted', price: 0 },
+] as const;
+const num = (n: number, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d });
+const months = (p: number, h: number) => a.months.replace('{n}', num(p / ((h * RATE * 52) / 12), 1));
+const total = sample.reduce((s, r) => s + r.h, 0);
+const url = new URL(href(lang, '/audit'), Astro.site).href;
+const ld = [{ '@type': 'Service', '@id': `${url}#audit`, name: it.name, description: it.d, provider: { '@id': `${Astro.site}#person` }, offers: { '@type': 'Offer', price: svc.price, priceCurrency: 'USD', url } }];
+---
+
+<Base lang={lang} path="/audit" title={a.title} description={a.sub} ld={ld}>
+  <PageHero title={a.h1} sub={a.sub} art="desk">
+    <p slot="before" class="eyebrow">{it.name} · {money(lang, svc.price)}</p>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href={href(lang, '/checkout/audit')} data-astro-prefetch="false" data-pay="audit" data-name={it.name} data-price={money(lang, svc.price)}>{a.buy}</a>
+      <a class="btn btn-ghost" href={href(lang, '/contact') + '?service=audit'}>{a.ask}</a>
+    </div>
+    <p class="note" style="margin-top:12px">{t.services.refund}</p>
+  </PageHero>
+
+  <section>
+    <div class="wrap audit-two">
+      <div>
+        <h2>{a.getTitle}</h2>
+        <ul class="ticks">{it.includes.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{a.daysTitle}</h2>
+        <ol class="facts audit-days">{a.days.map((d) => <li><b>{d.d}</b>{d.t}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <div class="head">
+        <h2>{a.sampleTitle}</h2>
+        <p>{a.sampleSub}</p>
+      </div>
+      <figure class="card report">
+        <p class="pill">{a.sampleFlag}</p>
+        <div class="report-table">
+          <table>
+            <thead><tr><th>#</th><th>{a.cols.task}</th><th>{a.cols.hours}</th><th>{a.cols.label}</th><th>{a.cols.price}</th><th>{a.cols.payback}</th></tr></thead>
+            <tbody>
+              {sample.map((r, i) => (
+                <tr>
+                  <td class="num">{i + 1}</td>
+                  <td>{a.rows[i]}</td>
+                  <td data-l={a.cols.hours}>{num(r.h, 1)}</td>
+                  <td data-l={a.cols.label}><span class={`src src-${r.src}`}>{a.labels[r.src]}</span></td>
+                  {r.price ? <><td data-l={a.cols.price}>{money(lang, r.price)}</td><td data-l={a.cols.payback}>{months(r.price, r.h)}</td></> : <td colspan="2">{a.diy}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="report-total">{a.total.replace('{h}', num(total, 1))}</p>
+        <figcaption>
+          <p>{a.proto}</p>
+          <p class="note">{a.labelsNote}</p>
+          <p class="note">{a.rate.replace('{r}', money(lang, RATE))}</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap audit-two">
+      <div>
+        <h2>{a.needTitle}</h2>
+        <ul class="ticks">{a.need.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="card">
+        <p class="price">{money(lang, svc.price)}</p>
+        <p>{it.note}</p>
+        <a class="btn" href={href(lang, '/checkout/audit')} data-astro-prefetch="false" data-pay="audit" data-name={it.name} data-price={money(lang, svc.price)}>{a.buy}</a>
+      </div>
+    </div>
+  </section>
+
+  <Talk lang={lang} />
+  <PaySheet lang={lang} />
+</Base>
+
+<style>
+  .audit-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .audit-two h2 { margin-bottom: 16px; }
+  .audit-two .card p { margin-top: 12px; }
+  .audit-two .card .btn { margin-top: 16px; }
+  .audit-days { grid-template-columns: 1fr; }
+  .audit-days b { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+  .report { display: grid; gap: 20px; margin: 0; }
+  .report .pill { justify-self: start; }
+  .report-table table { border-collapse: collapse; width: 100%; }
+  .report-table th, .report-table td { text-align: left; padding: 12px 16px 12px 0; border-top: 1px solid var(--line-2); vertical-align: baseline; }
+  .report-table th { color: var(--muted); font-weight: 400; font-size: 0.875rem; }
+  .report-table td:nth-child(n + 3), .report-table th:nth-child(n + 3) { white-space: nowrap; }
+  /* on a phone each task becomes a short block: its name, then the figures under their column names */
+  @media (max-width: 700px) {
+    .report-table :is(table, tbody, tr, td) { display: block; }
+    .report-table thead { display: none; }
+    .report-table tr { border-top: 1px solid var(--line-2); padding: 14px 0; }
+    .report-table td { border: 0; padding: 2px 0; white-space: normal !important; }
+    .report-table td.num { float: left; width: 1.6em; }
+    .report-table td:nth-child(2) { color: var(--text); margin-bottom: 6px; }
+    .report-table td[data-l]::before { content: attr(data-l) ': '; color: var(--muted); }
+  }
+  .report-total { font-size: 1.25rem; font-weight: 500; color: var(--text); }
+  .report figcaption { display: grid; gap: 8px; }
+  .src { font-size: 0.875rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); }
+  .src-measured { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .src-estimate { border-style: dashed; color: var(--muted); }
+</style>

@@ -1221,5 +1221,105 @@
     "readTitle": "Pour aller plus loin",
     "demo": "Démo de l'agent commercial dans le Lab : chaque appel d'outil est visible à l'écran",
     "home": "Pour les équipes techniques : comment les systèmes sont construits"
+  },
+  "offer": {
+    "ctaMain": "Appel gratuit de 15 minutes",
+    "heroNote": [
+      "Réponse sous un jour ouvré",
+      "Chaque prix fixé avant le travail",
+      "Audit avec garantie de remboursement"
+    ],
+    "startTitle": "Trois façons de commencer",
+    "startSub": "D'une minute de votre temps à un plan complet avec un prototype qui fonctionne. Chaque étape se suffit à elle-même : rien n'oblige à passer à la suivante.",
+    "steps": [
+      {
+        "tag": "Gratuit · 1 minute",
+        "t": "5 idées pour votre entreprise",
+        "d": "Répondez à six questions dans le chat. J'examine moi-même votre activité et votre site, et je vous envoie sous deux jours ouvrés cinq automatisations faciles à lancer.",
+        "cta": "Répondre à 6 questions"
+      },
+      {
+        "tag": "Gratuit · 15 minutes",
+        "t": "Un court appel",
+        "d": "Nous faisons connaissance et vérifions que je peux aider sur votre tâche. Pas de vente ni d'analyse pendant l'appel : si la tâche convient, je dis ce que coûte l'étape suivante.",
+        "cta": "Choisir un créneau"
+      },
+      {
+        "tag": "950 $ · 7 jours ouvrés",
+        "t": "Audit Hours-Back",
+        "d": "Cinq automatisations classées par rendement, chacune avec ses heures, un prix fixe et un délai de retour sur investissement, et l'une d'elles tourne déjà en prototype sur vos données. Si le rapport ne vous est pas utile, les 950 $ vous sont rendus.",
+        "cta": "Voir un exemple de rapport"
+      }
+    ],
+    "close": {
+      "title": "Vous parlez à celui qui construit",
+      "sub": "Pas de chargé de compte ni d'équipe commerciale. Écrivez-moi comme il vous convient, ou réservez quinze minutes dans l'agenda."
+    },
+    "audit": {
+      "title": "Audit Hours-Back : les heures que l'IA peut retirer à votre équipe",
+      "h1": "Trouvez les heures avant de payer l'automatisation",
+      "sub": "En 7 jours ouvrés, vous recevez cinq automatisations classées par rendement, chacune avec ses heures, un prix fixe et un délai de retour, et l'une d'elles fonctionne déjà sur vos données. 950 $, avec garantie de remboursement.",
+      "buy": "Commander l'audit",
+      "ask": "Poser d'abord une question",
+      "getTitle": "Ce que vous recevez",
+      "daysTitle": "Sept jours ouvrés, environ deux heures de votre temps",
+      "days": [
+        {
+          "d": "Jour 1",
+          "t": "Un appel de lancement de 30 minutes. Vous donnez un accès en lecture aux outils où le travail se fait."
+        },
+        {
+          "d": "Jours 1–3",
+          "t": "Votre équipe tient un court journal de temps : quelques minutes par jour, dans un modèle prêt."
+        },
+        {
+          "d": "Jour 4",
+          "t": "Deux courts entretiens avec les personnes qui font le travail à la main."
+        },
+        {
+          "d": "Jours 4–6",
+          "t": "Je cartographie le processus, classe les tâches par rendement, chiffre chacune et construis le prototype."
+        },
+        {
+          "d": "Jour 7",
+          "t": "Un appel de restitution de 60 minutes, enregistré. Vous recevez le rapport et le prototype est montré en direct."
+        }
+      ],
+      "sampleTitle": "À quoi ressemble le rapport",
+      "sampleSub": "Un exemple pour une entreprise inventée : une entreprise de déménagement de 12 personnes. Votre rapport a les mêmes parties, avec vos chiffres.",
+      "sampleFlag": "Exemple · entreprise inventée · pas un client",
+      "cols": {
+        "task": "Tâche",
+        "hours": "Heures par semaine",
+        "label": "Source",
+        "price": "Prix fixe",
+        "payback": "Retour"
+      },
+      "rows": [
+        "Répondre aux nouvelles demandes et fixer la visite d'estimation",
+        "Saisir l'inventaire et le devis après la visite",
+        "Relancer les devis non réservés",
+        "Le rapport hebdomadaire du dirigeant à partir du CRM et des annonces",
+        "Demander un avis après le déménagement"
+      ],
+      "labels": {
+        "measured": "mesuré",
+        "counted": "compté",
+        "estimate": "estimation"
+      },
+      "labelsNote": "Mesuré : d'après le journal de temps. Compté : d'après les enregistrements, par exemple le nombre de demandes dans le CRM multiplié par les minutes de chacune. Estimation : d'après les entretiens, à vérifier.",
+      "diy": "À faire vous-même : un réglage dans votre CRM, environ 30 minutes",
+      "months": "{n} mois",
+      "total": "{h} heures par semaine trouvées",
+      "rate": "Le retour compte l'heure à {r}, le coût du temps de l'équipe dans cet exemple. Votre rapport utilise votre propre chiffre.",
+      "proto": "Prototype montré pendant l'appel : l'agent répond à 20 demandes passées de l'entreprise, pose les questions d'un estimateur et propose un créneau de visite.",
+      "needTitle": "Ce dont j'ai besoin",
+      "need": [
+        "Un accès en lecture au CRM, à la boîte mail ou aux formulaires où arrivent les demandes",
+        "Un journal de temps de trois jours des personnes qui font le travail",
+        "Deux courts entretiens et l'appel de restitution",
+        "Un échantillon de données réelles pour le prototype ; il peut être anonymisé"
+      ]
+    }
   }
 }

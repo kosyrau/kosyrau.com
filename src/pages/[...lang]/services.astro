@@ -51,6 +51,7 @@ const ld = [
                 <a class="btn btn-ghost" href={href(lang, '/contact') + `?service=${svc.id}`}>{s.quote}</a>
               )}
               {'note' in it && <p class="note">{it.note}</p>}
+              {svc.id === 'audit' && <a class="link" href={href(lang, '/audit') + '#sample'}>{t.offer.steps[2].cta}</a>}
             </div>
           </article>
         );
