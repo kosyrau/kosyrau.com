@@ -107,6 +107,133 @@
           "d": "Die richtige Wahl, wenn ein Prozess von Anfang bis Ende in Ihren eigenen Tools laufen soll. Ich finde, wohin die Stunden gehen, baue das System in Ihren Konten zum Festpreis und übergebe es nach einem Test, den wir vor dem Start vereinbaren."
         }
       ]
+    },
+    "h1b": "Diesen Teil übernimmt die KI.",
+    "trust": "Gemessen an echten Projekten.",
+    "trustDim": "Jede Zahl führt zu ihrem Fall.",
+    "card": {
+      "label": "Eine Anfrage bei Belcert BY",
+      "pill": "Wiederholung",
+      "was": "vorher 30–40 Min.",
+      "steps": [
+        "KI qualifiziert die Anfrage",
+        "In Kommo CRM, mit ihrer Quelle",
+        "Vertrag und Unterlagen ausgefüllt",
+        "Vorläufige Antwort an den Kunden",
+        "Ein Experte prüft und sendet"
+      ],
+      "case": "Zum Fall"
+    },
+    "bento": {
+      "eyebrow": "Leistungen",
+      "dim": "Vom selben Schreibtisch.",
+      "audit": {
+        "k": "Audit",
+        "t": "Wissen, welche Stunden die KI übernimmt.",
+        "pills": [
+          "Drei Tage Zeiterfassung",
+          "Prototyp mit Ihren Daten"
+        ]
+      },
+      "automate": {
+        "k": "Automatisieren",
+        "t": "Dieselbe E-Mail, einmal beantwortet.",
+        "l": "pro Anfrage bei Belcert BY, vorher 30–40 Minuten"
+      },
+      "build": {
+        "k": "Entwickeln",
+        "t": "Von der Präsentation bis zum Launch."
+      },
+      "grow": {
+        "k": "Wachsen",
+        "t": "Wissen, welche Anzeige sich lohnte.",
+        "flow": [
+          "Anzeige",
+          "Website",
+          "CRM",
+          "Verkauf"
+        ],
+        "chip": "Jeder Lead behält seine Quelle"
+      },
+      "pay": {
+        "k": "Amortisation",
+        "t": "Vor dem Gespräch rechnen.",
+        "label": "Stunden Handarbeit pro Woche",
+        "per": "pro Jahr zurück",
+        "note": "bei 25 $ pro Stunde und 70 % automatisierter Arbeit",
+        "cta": "Rechner öffnen"
+      }
+    },
+    "open": {
+      "eyebrow": "Offen gelegt",
+      "title": "Wissen, wofür Sie zahlen.",
+      "dim": "Bei jedem Schritt.",
+      "sub": "Drei Dinge, die Sie jederzeit prüfen können: das Geld, die Arbeit des Systems und die Tests, die es bestanden hat.",
+      "rows": [
+        {
+          "n": "01 / Zahlungen",
+          "t": "Jede Zahlung hat ihren Moment.",
+          "d": "Vor der Arbeit unterschreiben wir einen einseitigen Leistungsumfang mit Ergebnis, Preis, Terminen und Abnahmetest. Jede weitere Zahlung hängt an einem Ergebnis, das Sie sehen.",
+          "panel": "AI Product Build · Zahlungen",
+          "bars": [
+            "Zum Start",
+            "Wenn die Beta ihren Test besteht",
+            "Nach dem Launch"
+          ],
+          "cta": "Leistungen und Preise"
+        },
+        {
+          "n": "02 / Aktivität",
+          "t": "Jeder Schritt, wenn er geschieht.",
+          "d": "Das System läuft in Konten auf Ihren Namen, mit Ihren eigenen Schlüsseln. Sein Protokoll, sein Code und seine Kosten stehen Ihnen jederzeit offen.",
+          "panel": "Beispiel: Protokoll eines Lead-Agenten",
+          "cta": "Wie die Systeme gebaut sind"
+        },
+        {
+          "n": "03 / Prüfungen",
+          "t": "Geprüft, bevor es Ihnen gehört.",
+          "d": "Ein System wird erst abgenommen, wenn es den Test aus dem Leistungsumfang besteht. Besteht es ihn nicht und behebe ich das nicht binnen 30 Tagen, erhalten Sie diese Hälfte der Zahlung zurück.",
+          "panel": "Abnahme",
+          "checks": [
+            "Besteht den Abnahmetest aus dem Umfang",
+            "Konten und Schlüssel auf Ihren Namen",
+            "Modelle mit Bezahltarif, kein Training mit Ihren Daten",
+            "Übergabedokument und Anleitungen",
+            "Die Rechte am Code gehen an Sie"
+          ],
+          "passed": "Bestanden",
+          "cta": "Wie die Arbeit abgenommen wird"
+        }
+      ]
+    },
+    "code": {
+      "eyebrow": "Für technische Teams",
+      "title": "Lesen Sie den Code.",
+      "dim": "Die Grenzen stehen darin.",
+      "sub": "Der KI-Berater dieser Website ist auf einer eigenen Seite zerlegt: woher seine Antworten kommen, was das Modell darf und welche Grenzen kein Prompt umgehen kann.",
+      "file": "src/pages/api/chat.ts",
+      "stats": [
+        {
+          "v": "40",
+          "l": "Anfragen pro Stunde von einer Adresse"
+        },
+        {
+          "v": "16",
+          "l": "Nachrichten Kontext, nicht mehr"
+        },
+        {
+          "v": "4",
+          "l": "Runden Tool-Aufrufe höchstens"
+        }
+      ],
+      "cta": "Zerlegen",
+      "cta2": "Erst die Tools testen"
+    },
+    "faq": {
+      "eyebrow": "Fragen",
+      "title": "Klare Antworten.",
+      "dim": "Kein Kleingedrucktes.",
+      "all": "Alle Fragen"
     }
   },
   "pillars": {

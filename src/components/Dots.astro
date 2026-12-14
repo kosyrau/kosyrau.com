@@ -1,0 +1,34 @@
+---
+// A print set as a dot matrix: the engraving from src/assets/art read cell by cell and laid down again as square
+// dots in the theme's ink, on a <canvas> drawn by src/scripts/dots.ts. The dots gather into the picture as it
+// comes on screen, sway as if the camera drifted round the object, shed a little dust and step aside for the pointer.
+import { getImage } from 'astro:assets';
+
+interface Props {
+  /** file name in src/assets/art, without .webp */
+  name: string;
+  /** the part of the print to use, "x,y,w,h" in % of the picture */
+  crop?: string;
+  /** dots across */
+  cols?: number;
+  /** from this % of the height down, the dots thin out into the page */
+  fade?: number;
+  class?: string;
+}
+const prints = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', { eager: true });
+const { name, crop = '0,0,100,100', cols = 120, fade = 70, class: cls } = Astro.props;
+const print = prints[`../assets/art/${name}.webp`];
+if (!print) throw new Error(`Dots: no src/assets/art/${name}.webp`);
+// a small copy is enough: it is read at one pixel per dot, never shown
+const img = await getImage({ src: print.default, width: 768, format: 'webp' });
+const [, , w, h] = crop.split(',').map(Number);
+---
+
+<div class:list={['dots', cls]} style={`--ar:${((print.default.width * w) / (print.default.height * h)).toFixed(4)};--fade:${fade}%`} aria-hidden="true">
+  <canvas data-src={img.src} data-crop={crop} data-cols={cols}></canvas>
+</div>
+
+<script>
+  import { mount } from '../scripts/dots';
+  document.querySelectorAll<HTMLCanvasElement>('.dots canvas').forEach(mount);
+</script>

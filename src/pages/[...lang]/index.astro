@@ -6,13 +6,15 @@ import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
 import Icon from '../../components/Icon.astro';
 import Talk from '../../components/Talk.astro';
-import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
+import { langPaths, langFrom, useT, href, priceOf, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
 import { site, bookingUrl } from '../../data/site';
 import { audiences } from '../../data/audiences';
 import { cases } from '../../data/cases';
 import UseCaseCard from '../../components/UseCaseCard.astro';
+import Dots from '../../components/Dots.astro';
+import { roi } from '../../lib/roi';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
@@ -22,39 +24,63 @@ const cta = bookingUrl || href(lang, '/contact');
 const why = ['retort', 'penknife', 'scroll', 'lantern'];
 // a tool off the shelf, a craftsman's plane, an office block, the key handed over
 const versus = ['wrench', 'plane', 'office', 'key'];
-// each kind of work has its machine: the loom that read punched cards, the calculating engine, the telegraph;
-// its service on the price list, and three projects of that kind that have a case page
-const pillars = ([['automate', 'engine', 'automation'], ['build', 'loom', 'product'], ['grow', 'telegraph', 'growth']] as const).map(([k, art, svc]) => ({
-  k,
-  art,
-  svc: services.find((s) => s.id === svc)!,
-  cases: projects.filter((p) => p.pillar === k && p.detailed).sort((a, b) => +!!b.featured - +!!a.featured).slice(0, 3),
-}));
 // the cases with measured results, client work first: the first number of each stands under the hero
 const texts = t.projects as Record<string, { results?: { v: string; l: string }[] }>;
 // (the selected work below also starts with these cases)
 // six use cases from different industries; the rest are a filter away on /cases
 const useCases = ['home-services', 'clinics', 'online-stores', 'law-firms', 'real-estate', 'startups'].map((s) => cases.find((c) => c.slug === s)!);
 const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.kind === 'client') - +(a.kind === 'client'));
+const belcert = texts.belcert.results!, wang = texts['master-wang'].results![0];
+// the strip under the hero: the first number of each measured case, then the second ones, four in all
+const stats = [0, 1].flatMap((k) => proof.map((p) => ({ slug: p.slug, ...texts[p.slug].results![k] })).filter((x) => x.v)).slice(0, 4);
+const audit = services.find((s) => s.id === 'audit')!;
+const pillar = (id: string) => services.find((s) => s.id === id)!;
+// the questions a buyer asks before the first call; the rest are on the services page
+const faqs = [0, 2, 3, 4, 9, 10].map((i) => t.services.faq[i]).filter(Boolean);
+// what a lead agent writes in its log as a request goes through; the times run on in the script below
+const log = [
+  ['LEAD', 'Telegram', '→ CRM'],
+  ['QUALIFY', 'score 82', 'hot'],
+  ['CRM', 'deal created', 'source: Google Ads'],
+  ['REPLY', 'sent in 41 s', 'draft checked'],
+  ['TASK', 'call back', 'tomorrow 10:00'],
+  ['EMAIL', 'Brevo', 'offer sent'],
+  ['LEAD', 'site form', '→ CRM'],
+  ['QUALIFY', 'score 37', 'nurture'],
+  ['CHECK', 'all sources', 'ok'],
+];
 ---
 
 <Base lang={lang} path="/">
-  <section class="hero">
+  {/* the hero in dot matrix: the surveyor's valley laid down in square dots that gather, sway and shed dust
+     (Dots.astro), with one real request at Belcert played back on a card in front of it */}
+  <section class="hero dm-hero">
     <div class="wrap hero-text">
       <p class="eyebrow">{t.home.eyebrow}</p>
-      {/* --n: the headline's length, so a longer language gets smaller type and the same two lines */}
-      <h1 class="display" style={`--n:${t.home.h1.length}`}>{t.home.h1}</h1>
-      <div class="hero-foot">
-        <p class="lead">{t.home.sub}</p>
-        <div class="row">
-          <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
-          <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.cta2}</a>
+      {/* --n: the headline's length, so a longer language gets smaller type */}
+      <h1 class="display two" style={`--n:${t.home.h1.length + t.home.h1b.length}`}><span class="lit">{t.home.h1}</span> <span class="dim">{t.home.h1b}</span></h1>
+      <p class="lead">{t.home.sub}</p>
+      <div class="row">
+        <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
+        <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.cta2}</a>
+      </div>
+      <p class="hero-note">{t.offer.heroNote.map((x) => <span>{x}</span>)}</p>
+    </div>
+    <div class="dm-stage">
+      <Dots name="surveyor" crop="0,26,100,74" cols={170} fade={78} class="hero-dots" />
+      <div class="dm-card hero-card" data-replay>
+        <div class="dm-card-top"><span class="dm-k">{t.home.card.label}</span><span class="pill">{t.home.card.pill}</span></div>
+        <p class="dm-big"><b>{belcert[0].v}</b> <span>{t.home.card.was}</span></p>
+        <ol class="dm-steps">{t.home.card.steps.map((x) => <li>{x}</li>)}</ol>
+        <div class="dm-bar" aria-hidden="true"><i></i></div>
+        <div class="dm-btns">
+          <a class="btn" href={href(lang, '/work/belcert')}>{t.home.card.case}</a>
+          <a class="btn btn-ghost" href={href(lang, '/audit')}>{t.services.items.audit.name}</a>
         </div>
-        <p class="hero-note">{t.offer.heroNote.map((x) => <span>{x}</span>)}</p>
       </div>
     </div>
-    <Art name="surveyor" eager sizes="100vw" class="hero-art" />
-    <ul class="wrap facts proof">{proof.map((p) => <li><a href={href(lang, `/work/${p.slug}`)}><b>{texts[p.slug].results![0].v}</b> {texts[p.slug].results![0].l}<span>{p.name} →</span></a></li>)}</ul>
+    <p class="wrap dm-trust">{t.home.trust} <span class="dim">{t.home.trustDim}</span></p>
+    <ul class="wrap dm-stats">{stats.map((x) => <li><a href={href(lang, `/work/${x.slug}`)}><b>{x.v}</b><span>{x.l}</span></a></li>)}</ul>
   </section>
 
   <section class="era">
@@ -128,36 +154,113 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
     </div>
   </section>
 
-  <section class="chapters">
+  {/* the services as a bento of plates: each shows its work with a live piece instead of a list */}
+  <section class="dm-bento">
     <div class="wrap">
-      <div class="head">
-        <h2>{t.home.pillarsTitle}</h2>
+      <div class="dm-head">
+        <div>
+          <p class="eyebrow">{t.home.bento.eyebrow}</p>
+          <h2 class="two"><span class="lit">{t.home.pillarsTitle}</span> <span class="dim">{t.home.bento.dim}</span></h2>
+        </div>
         <p>{t.home.pillarsSub}</p>
       </div>
-      {pillars.map(({ k, art, svc, cases }, i) => (
-        <article class="chapter">
-          <div class="chapter-text">
-            <span class="num">0{i + 1}</span>
-            <h3 class="chapter-name">{t.pillars[k].name}</h3>
-            <p class="chapter-hook">{t.pillars[k].hook}</p>
-            <p class="chapter-d">{t.pillars[k].d}</p>
-            <ul class="ticks">{t.pillars[k].items.map((it) => <li>{it}</li>)}</ul>
-            <dl class="plate">
-              <div>
-                <dt><a href={href(lang, '/services') + `#${svc.id}`}>{t.services.items[svc.id].name}</a></dt>
-                <dd>{priceOf(lang, svc)} · {t.services.items[svc.id].duration}</dd>
-              </div>
-              {cases.length > 0 && (
-                <div>
-                  <dt>{t.home.workTitle}</dt>
-                  <dd>{cases.map((p) => <a href={href(lang, `/work/${p.slug}`)}>{p.name}</a>)}</dd>
-                </div>
-              )}
-            </dl>
-            <a class="link" href={href(lang, '/services') + `#${svc.id}`}>{t.home.pillarCta}</a>
+      <div class="bento">
+        <a class="plate-card big" href={href(lang, '/audit')}>
+          <div class="pc-art">
+            <Dots name="desk" crop="6,40,56,58" cols={80} fade={86} class="pc-dots" />
+            <ul class="pc-pins" aria-hidden="true">{t.home.bento.audit.pills.map((x) => <li><span class="pill">{x}</span></li>)}</ul>
           </div>
-          <Art name={art} sizes="(min-width: 900px) 60vw, 100vw" class="chapter-art" />
-        </article>
+          <p class="dm-big pc-num"><b>{priceOf(lang, audit)}</b> <span>{t.services.items.audit.duration}</span></p>
+          <span class="dm-k">{t.home.bento.audit.k}</span>
+          <h3>{t.home.bento.audit.t}</h3>
+          <p>{t.services.items.audit.for}</p>
+        </a>
+        <a class="plate-card big" href={href(lang, '/services') + '#automation'}>
+          <div class="pc-art">
+            <Dots name="engine" crop="38,8,62,80" cols={84} fade={86} class="pc-dots" />
+            <ul class="pc-chips" aria-hidden="true">{t.pillars.automate.items.slice(0, 2).map((x) => <li class="pill">{x}</li>)}</ul>
+          </div>
+          <p class="dm-big pc-num"><b>{belcert[0].v}</b> <span>{t.home.bento.automate.l}</span></p>
+          <span class="dm-k">{t.home.bento.automate.k} · {priceOf(lang, pillar('automation'))}</span>
+          <h3>{t.home.bento.automate.t}</h3>
+          <p>{t.pillars.automate.d}</p>
+        </a>
+        <a class="plate-card" href={href(lang, '/services') + '#product'}>
+          <Dots name="loom" crop="14,22,76,72" cols={64} fade={84} class="pc-dots" />
+          <span class="pill pc-chip">{wang.v} · {wang.l}</span>
+          <span class="dm-k">{t.home.bento.build.k} · {priceOf(lang, pillar('product'))}</span>
+          <h3>{t.home.bento.build.t}</h3>
+          <p>{t.pillars.build.items.slice(0, 3).join(' · ')}</p>
+        </a>
+        <a class="plate-card" href={href(lang, '/services') + '#growth'}>
+          <div class="pc-flow" aria-hidden="true">
+            <Dots name="telegraph" crop="8,26,56,60" cols={64} fade={84} class="pc-dots" />
+            <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M20 100 C 90 10, 210 10, 280 100" /></svg>
+            <ol>{t.home.bento.grow.flow.map((x) => <li><span class="pill">{x}</span></li>)}</ol>
+          </div>
+          <span class="pill pc-chip">{t.home.bento.grow.chip}</span>
+          <span class="dm-k">{t.home.bento.grow.k} · {priceOf(lang, pillar('growth'))}</span>
+          <h3>{t.home.bento.grow.t}</h3>
+          <p>{t.pillars.grow.items.slice(0, 3).join(' · ')}</p>
+        </a>
+        {/* the calculator's own formula (src/lib/roi.ts) for one person, at its starting rate and share */}
+        <div class="plate-card pc-pay" data-pay data-lang={lang}>
+          <div class="dm-card pc-slider">
+            <label for="pay-h"><span>{t.home.bento.pay.label}</span> <output for="pay-h">10</output></label>
+            <input id="pay-h" type="range" min="1" max="40" step="1" value="10" />
+            <p class="dm-big"><b data-pay-out>{money(lang, roi({ people: 1, hours: 10, rate: 25, share: 70, cost: 0 }).monthly * 12)}</b> <span>{t.home.bento.pay.per}</span></p>
+            <small>{t.home.bento.pay.note}</small>
+          </div>
+          <span class="dm-k">{t.home.bento.pay.k}</span>
+          <h3>{t.home.bento.pay.t}</h3>
+          <a class="link" href={href(lang, '/lab') + '#roi'}>{t.home.bento.pay.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* in the open: three rows, the words on one side and a live panel on a field of dots on the other */}
+  <section class="dm-open">
+    <div class="wrap">
+      <div class="dm-head">
+        <div>
+          <p class="eyebrow">{t.home.open.eyebrow}</p>
+          <h2 class="two"><span class="lit">{t.home.open.title}</span> <span class="dim">{t.home.open.dim}</span></h2>
+        </div>
+        <p>{t.home.open.sub}</p>
+      </div>
+    </div>
+    <div class="wrap open-rows">
+      {t.home.open.rows.map((r, i) => (
+        <div class="open-row">
+          <div class="open-text">
+            <span class="dm-k">{r.n}</span>
+            <h3>{r.t}</h3>
+            <p>{r.d}</p>
+            <a class="link" href={href(lang, ['/services#product', '/for/technical-teams', '/services#faq'][i])}>{r.cta}</a>
+          </div>
+          <div class="open-field">
+            {i === 0 && (
+              <div class="dm-card">
+                <div class="dm-card-top"><span class="dm-k">{r.panel}</span><b>{priceOf(lang, pillar('product'))}</b></div>
+                <div class="split" aria-hidden="true">{[40, 30, 30].map((n) => <i style={`--w:${n}`}></i>)}</div>
+                <ul class="dm-list">{r.bars!.map((x, k) => <li><span>{x}</span><b>{[40, 30, 30][k]}%</b></li>)}</ul>
+              </div>
+            )}
+            {i === 1 && (
+              <div class="dm-card dm-log" data-log aria-hidden="true">
+                <div class="dm-card-top"><span class="dm-k">{r.panel}</span><span class="dm-k">LIVE</span></div>
+                <ol>{log.map((x) => <li><span>{x[0]}</span><span>{x[1]}</span><span>{x[2]}</span></li>)}</ol>
+              </div>
+            )}
+            {i === 2 && (
+              <div class="dm-card">
+                <div class="dm-card-top"><span class="dm-k">{r.panel}</span></div>
+                <ul class="dm-list dm-checks">{r.checks!.map((x) => <li><span>{x}</span><b>{r.passed}</b></li>)}</ul>
+              </div>
+            )}
+          </div>
+        </div>
       ))}
     </div>
   </section>
@@ -268,6 +371,48 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
     </section>
   )}
 
+  {/* for the person who will read the code: the workshop in dots, the consultant's real limits on a code card */}
+  <section class="dm-code">
+    <div class="wrap dm-code-text">
+      <p class="eyebrow">{t.home.code.eyebrow}</p>
+      <h2 class="two"><span class="lit">{t.home.code.title}</span> <span class="dim">{t.home.code.dim}</span></h2>
+      <p class="lead">{t.home.code.sub}</p>
+      <div class="row">
+        <a class="btn" href={href(lang, '/for/technical-teams')}>{t.home.code.cta}</a>
+        <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.code.cta2}</a>
+      </div>
+    </div>
+    <div class="dm-stage">
+      <Dots name="workshop" crop="0,30,100,70" cols={190} fade={80} class="code-dots" />
+      <div class="dm-card code-card">
+        <div class="code-top" aria-hidden="true"><i></i><i></i><i></i><span>{t.home.code.file}</span><span class="dm-k">TypeScript</span></div>
+        <pre><code><span class="k">const</span> MAX_MESSAGES = <b>16</b>;
+<span class="k">const</span> MAX_CHARS = <b>4000</b>;
+<span class="k">const</span> MAX_TOOL_ROUNDS = <b>4</b>;
+<span class="k">if</span> (!allow(<s>`chat:${'{'}clientAddress{'}'}`</s>, <b>40</b>)) <span class="k">return</span> json(<b>429</b>, {'{'} error: <s>'rate_limited'</s> {'}'});</code></pre>
+        <ul class="code-stats">{t.home.code.stats.map((x) => <li><b>{x.v}</b><span>{x.l}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-faq">
+    <div class="wrap dm-faq-in">
+      <div>
+        <p class="eyebrow">{t.home.faq.eyebrow}</p>
+        <h2 class="two"><span class="lit">{t.home.faq.title}</span> <span class="dim">{t.home.faq.dim}</span></h2>
+        <p style="margin-top:28px"><a class="link" href={href(lang, '/services') + '#faq'}>{t.home.faq.all}</a></p>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <Talk lang={lang} />
 </Base>
 
@@ -366,33 +511,244 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
   }
 </script>
 
+<script>
+  import { roi } from '../../lib/roi';
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+  // runs fn every `ms` while el is on screen; under reduced motion, never
+  const tick = (el: Element, ms: number, fn: () => void) => {
+    let id = 0;
+    new IntersectionObserver(([e]) => {
+      clearInterval(id);
+      if (e.isIntersecting && !calm()) id = window.setInterval(fn, ms);
+    }).observe(el);
+  };
+
+  // the hero card replays one request: its steps light one after another, the bar fills, then it starts over
+  const card = document.querySelector<HTMLElement>('[data-replay]');
+  if (card) {
+    const steps = [...card.querySelectorAll('li')], bar = card.querySelector<HTMLElement>('.dm-bar')!;
+    let k = steps.length + 1;
+    const show = () => {
+      k = (k + 1) % (steps.length + 2);
+      steps.forEach((s, i) => s.toggleAttribute('data-on', i < k));
+      bar.style.setProperty('--p', String(Math.min(1, k / steps.length)));
+    };
+    steps.forEach((s) => s.setAttribute('data-on', ''));
+    tick(card, 1100, show);
+  }
+
+  // the payback plate: one person's hours a week, at the calculator's starting rate and share
+  const pay = document.querySelector<HTMLElement>('[data-pay]');
+  if (pay) {
+    const input = pay.querySelector('input')!, out = pay.querySelector('output')!, sum = pay.querySelector<HTMLElement>('[data-pay-out]')!;
+    const fmt = new Intl.NumberFormat(pay.dataset.lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    input.addEventListener('input', () => {
+      out.value = input.value;
+      sum.textContent = fmt.format(roi({ people: 1, hours: +input.value, rate: 25, share: 70, cost: 0 }).monthly * 12);
+    });
+  }
+
+  // the log runs on: the oldest line leaves at the top, the next one comes in at the bottom with the time it happened
+  const log = document.querySelector<HTMLElement>('[data-log] ol');
+  if (log) {
+    const lines = [...log.children] as HTMLElement[], all = lines.map((l) => l.innerHTML);
+    let at = new Date(), next = 0;
+    const stamp = (li: HTMLElement) => {
+      const t = document.createElement('span');
+      t.textContent = at.toTimeString().slice(0, 8);
+      li.prepend(t);
+      at = new Date(at.getTime() + 3000 + Math.random() * 9000);
+    };
+    at = new Date(at.getTime() - lines.length * 8000);
+    lines.forEach(stamp);
+    tick(log, 1900, () => {
+      const li = document.createElement('li');
+      li.innerHTML = all[next++ % all.length];
+      at = new Date(Math.max(at.getTime(), Date.now()));
+      stamp(li);
+      log.append(li);
+      log.firstElementChild?.remove();
+    });
+  }
+</script>
+
 <style is:global>
-  /* hero: the headline and its lead stand in the sky of the surveyor's valley (the top 36% of that print is
-     empty paper), where the gulls cross behind the words */
-  .hero { padding-block: clamp(20px, 2.6vw, 44px) 0; overflow: clip; }
-  .hero-text { position: relative; z-index: 1; }
-  .display { font-size: clamp(2.6rem, min(7.4vw, 340vw / var(--n)), 7.25rem); line-height: 0.95; letter-spacing: -0.05em; }
-  .hero-foot { display: grid; gap: 24px; margin-top: clamp(24px, 3vw, 44px); }
-  .hero-foot .lead { margin: 0; }
-  .hero-note { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--muted); font-size: 0.9375rem; }
+  /* dot matrix: the prints as square dots (Dots.astro), headlines in two inks, plates with live pieces on them */
+  .dots { position: relative; aspect-ratio: var(--ar); mask-image: linear-gradient(#000 var(--fade), transparent); pointer-events: none; }
+  .dots canvas { display: block; width: 100%; height: 100%; color: var(--ink); }
+  .two > .lit, .two > .dim { display: block; }
+  .dim { color: color-mix(in srgb, var(--ink) 46%, var(--bg)); }
+  .dm-k { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .dm-card { position: relative; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; text-align: left;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--bg) 94%, transparent));
+    backdrop-filter: blur(8px); box-shadow: 0 40px 80px -40px color-mix(in srgb, #000 45%, transparent); }
+  .dm-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .dm-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; }
+  .dm-big b { font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .dm-big span { color: var(--muted); font-size: 0.9375rem; }
+  .dm-head { display: grid; gap: 20px 48px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+  .dm-head h2 { font-size: clamp(2.4rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.05em; }
+  .dm-head > p { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 28rem; margin: 0; }
+  @media (min-width: 900px) { .dm-head { grid-template-columns: minmax(0, 1fr) auto; } }
+
+  /* hero: the words in the middle, the valley in dots below them, the replay card standing in front of it */
+  .dm-hero { padding-block: clamp(36px, 6vw, 96px) 0; overflow: clip; }
+  .dm-hero .hero-text { display: grid; justify-items: center; text-align: center; }
+  .dm-hero .display { font-size: clamp(2.4rem, min(5.4vw, 520vw / var(--n)), 5.25rem); line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+  .dm-hero .lead { margin: clamp(20px, 2.4vw, 32px) auto 0; text-align: center; }
+  .dm-hero .row { justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
+  .hero-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 18px 0 0; color: var(--muted); font-size: 0.9375rem; }
   .hero-note span::before { content: '✓ '; color: var(--text); }
+  .dm-stage { position: relative; margin-top: clamp(-120px, -6vw, -16px); }
+  .hero-dots { width: min(100%, 1600px); margin-inline: auto; }
+  .hero-card { position: absolute; left: 50%; bottom: 12%; translate: -50% 0; width: min(440px, 100% - 2 * var(--gutter)); }
+  .dm-steps { display: grid; gap: 7px; margin: 18px 0 14px; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .dm-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: 0.45; transition: opacity 0.4s, color 0.4s; }
+  .dm-steps li::before { content: ''; flex: none; width: 9px; height: 9px; border: 1px solid currentColor; transition: background-color 0.3s; }
+  .dm-steps li[data-on] { opacity: 1; color: var(--text); }
+  .dm-steps li[data-on]::before { background: currentColor; }
+  .dm-bar { height: 2px; background: var(--line); margin-bottom: 18px; overflow: hidden; }
+  .dm-bar i { display: block; height: 100%; width: calc(var(--p, 1) * 100%); background: var(--ink); }
+  .dm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dm-btns .btn { padding-inline: 10px; }
+  .dm-trust { margin-top: clamp(40px, 6vw, 88px); text-align: center; font-size: 1.0625rem; }
+  .dm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(24px, 3vw, 40px); border-block: 1px solid var(--line-2); }
+  .dm-stats li { border-left: 1px solid var(--line); }
+  .dm-stats li:first-child { border-left: 0; }
+  .dm-stats a { display: grid; gap: 10px; height: 100%; padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); text-decoration: none; transition: background-color 0.3s; }
+  .dm-stats a:hover { background: var(--surface); }
+  .dm-stats b { font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .dm-stats span { color: var(--muted); font-size: 0.9375rem; }
+  @media (max-width: 699px) {
+    .hero-dots { width: 190%; margin-left: -4%; }
+    .hero-card { position: relative; left: auto; bottom: auto; translate: none; margin: -30% auto 0; }
+    .dm-stats { grid-template-columns: 1fr 1fr; }
+    .dm-stats li:nth-child(3) { border-left: 0; }
+    .dm-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+
+  /* services: two large plates over three small ones */
+  .bento { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .plate-card { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; min-height: 520px; padding: clamp(22px, 2.4vw, 36px);
+    border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; overflow: hidden; transition: border-color 0.3s; }
+  .plate-card.big { grid-column: span 3; min-height: 640px; }
+  a.plate-card:hover { border-color: var(--line-2); }
+  .plate-card h3 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.15; }
+  .plate-card.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+  .plate-card > p { color: var(--muted); max-width: 32rem; }
+  .plate-card > .dm-k { margin-top: auto; padding-top: 18px; }
+  .pc-num { margin-top: auto; }
+  .pc-num + .dm-k { margin-top: 0; }
+  /* a large plate: the print in dots at the top right, its pins and chips on the left over it */
+  .pc-art { position: relative; height: clamp(300px, 30vw, 400px); margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 12px; }
+  .pc-art .pc-dots { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: var(--ar); max-width: 78%; }
+  .plate-card:not(.big) > .pc-dots { margin: -8px -12px 6px; }
+  .pc-pins { position: absolute; left: clamp(22px, 2.4vw, 36px); top: 28%; display: grid; gap: 56px; margin: 0; padding: 0; list-style: none; }
+  .pc-pins li { display: flex; align-items: center; gap: 10px; }
+  .pc-pins li::after { content: ''; width: 64px; height: 1px; background: var(--line-2); }
+  .pc-pins li:nth-child(2) { margin-left: 28px; }
+  .pill { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .pc-chips { position: absolute; left: clamp(22px, 2.4vw, 36px); top: clamp(22px, 2.4vw, 36px); display: grid; justify-items: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pc-chip { align-self: flex-start; white-space: normal; border-radius: 12px; line-height: 1.3; }
+  .pc-flow { position: relative; margin: -8px -12px 6px; }
+  .pc-flow .pc-dots { margin: 0; opacity: 0.55; }
+  .pc-flow svg { position: absolute; inset: 8% 6% 22%; width: 88%; height: 70%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; animation: dm-march 1.6s linear infinite; }
+  @keyframes dm-march { to { stroke-dashoffset: -16; } }
+  .pc-flow ol { position: absolute; inset: auto 2% 14%; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+  .pc-flow li:nth-child(2), .pc-flow li:nth-child(3) { translate: 0 -150%; }
+  .pc-flow + .pc-chip { position: static; align-self: flex-start; }
+  .pc-pay .dm-big { margin-top: 18px; }
+  .pc-pay small { display: block; margin-top: 8px; color: var(--muted); font-size: 0.8125rem; }
+  .pc-pay label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; color: var(--muted); }
+  .pc-pay output { color: var(--text); font-variant-numeric: tabular-nums; }
+  .pc-pay input { width: 100%; margin: 16px 0 0; accent-color: var(--ink); }
+  .pc-pay .link { margin-top: 6px; align-self: flex-start; }
+  @media (max-width: 999px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .plate-card, .plate-card.big { grid-column: span 1; min-height: 0; }
+    .plate-card.big { grid-column: span 2; min-height: 560px; }
+    .pc-pay { grid-column: span 2; }
+  }
+  @media (max-width: 639px) {
+    .bento { grid-template-columns: 1fr; }
+    .plate-card, .plate-card.big, .pc-pay { grid-column: auto; }
+    .plate-card.big { min-height: 0; }
+    .pc-art { height: 260px; }
+    .pc-pins { gap: 40px; }
+  }
+
+  /* in the open: the words beside a live panel on a field of dots, the field changing sides from row to row */
+  .dm-open .dm-head { margin-bottom: 0; }
+  .open-rows { margin-top: clamp(36px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+  .open-row { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .open-text { display: grid; gap: 14px; align-content: center; justify-items: start; padding: clamp(32px, 5vw, 72px) clamp(0px, 4vw, 56px) clamp(32px, 5vw, 72px) 0; }
+  .open-text h3 { font-size: clamp(1.8rem, 3vw, 2.75rem); letter-spacing: -0.04em; line-height: 1.05; }
+  .open-text p { color: var(--muted); max-width: 30rem; }
+  .open-field { display: grid; place-items: center; padding: clamp(28px, 5vw, 72px) clamp(0px, 4vw, 56px);
+    background: radial-gradient(circle, var(--line-2) 1.2px, transparent 1.6px) 0 0 / 16px 16px;
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, #0008 70%, #0002); }
+  .open-field .dm-card { width: min(100%, 520px); min-width: 0; mask-image: none; }
+  .split { display: flex; gap: 4px; margin-bottom: 14px; }
+  .split i { flex: var(--w); height: 8px; border-radius: 4px; background: var(--ink); }
+  .split i:nth-child(2) { opacity: 0.55; }
+  .split i:nth-child(3) { opacity: 0.28; }
+  .dm-list { margin: 0; padding: 0; list-style: none; }
+  .dm-list li { display: flex; justify-content: space-between; gap: 16px; padding-block: 13px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+  .dm-list li:first-child { border-top: 0; }
+  .dm-list b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dm-checks b { color: var(--muted); }
+  .dm-checks b::before { content: '■ '; color: var(--ink); font-size: 0.6em; vertical-align: 0.2em; }
+  .dm-log ol { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; height: 15.6em; overflow: hidden; align-content: end; font: 0.8125rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    mask-image: linear-gradient(transparent, #000 45%); }
+  .dm-log li { display: grid; grid-template-columns: 8ch 8ch minmax(0, 1fr) auto; gap: 12px; white-space: nowrap; }
+  .dm-log li > :nth-child(3) { overflow: hidden; text-overflow: ellipsis; }
+  .dm-log li > :first-child, .dm-log li > :last-child { color: var(--muted); }
+  .dm-log li:last-child > :last-child::after { content: ''; display: inline-block; width: 0.6em; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: var(--ink); animation: dm-caret 1s steps(1) infinite; }
+  @keyframes dm-caret { 50% { opacity: 0; } }
+  @media (min-width: 900px) {
+    .open-row { grid-template-columns: 1fr 1fr; }
+    .open-row:nth-child(even) .open-text { order: 2; padding-left: clamp(24px, 4vw, 56px); padding-right: 0; }
+    .open-row .open-field { border-left: 1px solid var(--line); }
+    .open-row:nth-child(even) .open-field { border-left: 0; border-right: 1px solid var(--line); }
+  }
+
+  /* for technical teams: the workshop in dots behind a code card with the consultant's real limits */
+  .dm-code { padding-bottom: 0; overflow: clip; }
+  .dm-code-text { display: grid; justify-items: center; text-align: center; position: relative; z-index: 1; }
+  .dm-code-text h2 { font-size: clamp(2.4rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.05em; }
+  .dm-code-text .lead { margin-inline: auto; text-align: center; }
+  .dm-code-text .row { justify-content: center; margin-top: 28px; }
+  .code-dots { opacity: 0.8; width: min(100%, 1600px); margin: clamp(-80px, -4vw, -20px) auto 0; }
+  .code-card { width: min(880px, 100% - 2 * var(--gutter)); margin: -16% auto 0; padding: 0; overflow: hidden; }
+  .code-top { display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
+  .code-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+  .code-top span:first-of-type { margin-left: 10px; }
+  .code-top .dm-k { margin-left: auto; }
+  .code-card pre { margin: 0; padding: 24px 22px; overflow-x: auto; font: 0.9rem/2 var(--mono); color: var(--muted); }
+  .code-card .k { color: var(--text); font-weight: 600; }
+  .code-card pre b { color: var(--text); font-weight: 600; }
+  .code-card pre s { text-decoration: none; color: var(--text); }
+  .code-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .code-stats li { display: grid; gap: 6px; padding: 20px 22px; border-left: 1px solid var(--line); }
+  .code-stats li:first-child { border-left: 0; }
+  .code-stats b { font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+  .code-stats span { color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 639px) {
+    .code-card { margin-top: -10%; }
+    .code-stats { grid-template-columns: 1fr; }
+    .code-stats li { border-left: 0; border-top: 1px solid var(--line); }
+    .code-stats li:first-child { border-top: 0; }
+  }
+
+  /* plain answers: the title on the left, the questions on the right */
+  .dm-faq-in { display: grid; gap: 32px clamp(32px, 6vw, 96px); }
+  .dm-faq-in h2 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: -0.05em; }
+  @media (min-width: 900px) { .dm-faq-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .dm-faq-in > div:first-child { position: sticky; top: 110px; align-self: start; } }
+
   .start .card { display: flex; flex-direction: column; gap: 12px; }
   .start .card .btn { margin-top: auto; align-self: flex-start; }
   .start .card p { flex: 0 1 auto; margin-bottom: 8px; }
   .start-main { border-color: var(--ink); }
-  .hero-art { margin-top: -24vw; }
-  .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
-  /* under the hero: the first number of each measured case, linked to the case */
-  .proof a { display: grid; gap: 6px; text-decoration: none; }
-  .proof b { color: var(--text); font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .proof span { color: var(--text); }
-  @media (min-width: 900px) {
-    .hero-foot { width: 46%; margin-left: auto; }
-  }
-  /* narrow: the text fills the width, so the sky with its gulls goes below the buttons instead of under them */
-  @media (max-width: 899px) {
-    .hero-art { margin-top: 8px; }
-  }
 
   /* three lines that take ink as they come up the page */
   .era { padding-block: clamp(72px, 11vw, 184px); }
@@ -404,25 +760,6 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
       .era-lines > span { animation: ink-in linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
       @keyframes ink-in { from { opacity: 0.14; } }
     }
-  }
-
-  /* chapters: a kind of work and its machine, the whole print beside it */
-  .chapters { padding-top: 0; }
-  .chapter { display: grid; gap: 28px clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(36px, 5vw, 80px); border-top: 1px solid var(--line-2); }
-  .chapter-name { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 0.9; letter-spacing: -0.06em; margin-block: 10px clamp(18px, 2vw, 28px); }
-  .chapter-hook { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 30rem; text-wrap: pretty; }
-  .chapter-d { color: var(--muted); margin-top: 14px; max-width: 30rem; }
-  .chapter .ticks { margin-block: 14px 22px; }
-  /* the service and the work behind it, set like the caption under a plate */
-  .plate { max-width: 30rem; margin-bottom: 26px; border-top: 1px solid var(--line-2); font-size: 0.9375rem; }
-  .plate > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 16px; padding-block: 10px; border-bottom: 1px solid var(--line-2); }
-  .plate dt { color: var(--muted); }
-  .plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 420px) { .plate > div { grid-template-columns: 1fr; } }
-  @media (min-width: 900px) {
-    .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-    .chapter:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .chapter:nth-of-type(even) .chapter-text { order: 2; }
   }
 
   /* how it works: the steps as cards on the paper, a hairline track between them and the ink that follows it */
