@@ -5,6 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Framework from '../../components/Framework.astro';
 import Plans from '../../components/Plans.astro';
 import Icon from '../../components/Icon.astro';
+import Talk from '../../components/Talk.astro';
 import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -46,9 +47,10 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
       <div class="hero-foot">
         <p class="lead">{t.home.sub}</p>
         <div class="row">
-          <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+          <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
           <a class="btn btn-ghost" href={href(lang, '/lab')}>{t.home.cta2}</a>
         </div>
+        <p class="hero-note">{t.offer.heroNote.map((x) => <span>{x}</span>)}</p>
       </div>
     </div>
     <Art name="surveyor" eager sizes="100vw" class="hero-art" />
@@ -70,6 +72,28 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
       </div>
       <ul class="facts">{t.lab.leaks.tasks.map((x) => <li>{x}</li>)}</ul>
       <p style="margin-top:40px"><a class="link" href={href(lang, '/lab') + '#leaks'}>{t.home.leaksCta}</a></p>
+    </div>
+  </section>
+
+  {/* the ways in, from a minute of the visitor's time to the paid audit: each one stands on its own */}
+  <section id="start">
+    <div class="wrap">
+      <div class="head">
+        <h2>{t.offer.startTitle}</h2>
+        <p>{t.offer.startSub}</p>
+      </div>
+      <div class="grid cols-3 start">
+        {t.offer.steps.map((st, i) => (
+          <div class={`card${i === 2 ? ' start-main' : ''}`}>
+            <span class="num">0{i + 1} · {st.tag}</span>
+            <h3>{st.t}</h3>
+            <p>{st.d}</p>
+            {i === 0 && <a class="btn btn-ghost" href={href(lang, '/contact')} data-chat-quiz>{st.cta}</a>}
+            {i === 1 && <a class="btn btn-ghost" href={cta} data-chat-book={site.calLink ? '' : undefined}>{st.cta}</a>}
+            {i === 2 && <a class="btn" href={href(lang, '/audit')}>{st.cta}</a>}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -244,6 +268,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
     </section>
   )}
 
+  <Talk lang={lang} />
 </Base>
 
 <script>
@@ -349,6 +374,12 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
   .display { font-size: clamp(2.6rem, min(7.4vw, 340vw / var(--n)), 7.25rem); line-height: 0.95; letter-spacing: -0.05em; }
   .hero-foot { display: grid; gap: 24px; margin-top: clamp(24px, 3vw, 44px); }
   .hero-foot .lead { margin: 0; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; color: var(--muted); font-size: 0.9375rem; }
+  .hero-note span::before { content: '✓ '; color: var(--text); }
+  .start .card { display: flex; flex-direction: column; gap: 12px; }
+  .start .card .btn { margin-top: auto; align-self: flex-start; }
+  .start .card p { flex: 0 1 auto; margin-bottom: 8px; }
+  .start-main { border-color: var(--ink); }
   .hero-art { margin-top: -24vw; }
   .hero .facts { margin-top: clamp(20px, 3vw, 40px); }
   /* under the hero: the first number of each measured case, linked to the case */

@@ -2174,5 +2174,105 @@
     "readTitle": "Weiterlesen",
     "demo": "Demo des Vertriebsagenten im Lab: Jeder Werkzeugaufruf ist auf dem Bildschirm zu sehen",
     "home": "Für technische Teams: wie die Systeme gebaut sind"
+  },
+  "offer": {
+    "ctaMain": "Kostenloses 15-Minuten-Gespräch",
+    "heroNote": [
+      "Antwort innerhalb eines Werktags",
+      "Jeder Preis steht vor der Arbeit fest",
+      "Audit mit Geld-zurück-Garantie"
+    ],
+    "startTitle": "Drei Wege zum Start",
+    "startSub": "Von einer Minute Ihrer Zeit bis zum fertigen Plan mit funktionierendem Prototyp. Jeder Schritt steht für sich: Der nächste ist keine Pflicht.",
+    "steps": [
+      {
+        "tag": "Kostenlos · 1 Minute",
+        "t": "5 Ideen für Ihr Unternehmen",
+        "d": "Beantworten Sie sechs Fragen im Chat. Ich sehe mir Ihr Unternehmen und Ihre Website selbst an und schicke innerhalb von zwei Werktagen fünf Automatisierungen, die sich leicht starten lassen.",
+        "cta": "6 Fragen beantworten"
+      },
+      {
+        "tag": "Kostenlos · 15 Minuten",
+        "t": "Ein kurzes Gespräch",
+        "d": "Wir lernen uns kennen und prüfen, ob ich bei Ihrer Aufgabe helfen kann. Kein Verkaufsgespräch und keine Analyse: Passt die Aufgabe, sage ich, was der nächste Schritt kostet.",
+        "cta": "Termin wählen"
+      },
+      {
+        "tag": "950 $ · 7 Werktage",
+        "t": "Hours-Back Audit",
+        "d": "Fünf Automatisierungen nach Ertrag sortiert, jede mit Stunden, Festpreis und Amortisationszeit, und eine davon läuft schon als Prototyp mit Ihren Daten. Ist der Bericht für Sie nicht nützlich, gibt es die 950 $ zurück.",
+        "cta": "Beispielbericht ansehen"
+      }
+    ],
+    "close": {
+      "title": "Sie sprechen mit dem, der baut",
+      "sub": "Keine Account Manager und kein Vertriebsteam. Schreiben Sie mir, wie es Ihnen passt, oder buchen Sie 15 Minuten im Kalender."
+    },
+    "audit": {
+      "title": "Hours-Back Audit: die Stunden, die KI Ihrem Team abnehmen kann",
+      "h1": "Finden Sie die Stunden, bevor Sie für Automatisierung zahlen",
+      "sub": "In 7 Werktagen erhalten Sie fünf Automatisierungen nach Ertrag sortiert, jede mit Stunden, Festpreis und Amortisationszeit, und eine davon läuft schon mit Ihren Daten. 950 $, mit Geld-zurück-Garantie.",
+      "buy": "Audit bestellen",
+      "ask": "Erst eine Frage stellen",
+      "getTitle": "Was Sie bekommen",
+      "daysTitle": "Sieben Werktage, etwa zwei Stunden Ihrer Zeit",
+      "days": [
+        {
+          "d": "Tag 1",
+          "t": "Ein 30-minütiges Kick-off-Gespräch. Sie geben Lesezugriff auf die Tools, in denen die Arbeit passiert."
+        },
+        {
+          "d": "Tage 1–3",
+          "t": "Ihr Team führt ein kurzes Zeitprotokoll: ein paar Minuten am Tag, in einer fertigen Vorlage."
+        },
+        {
+          "d": "Tag 4",
+          "t": "Zwei kurze Interviews mit den Personen, die die Arbeit von Hand erledigen."
+        },
+        {
+          "d": "Tage 4–6",
+          "t": "Ich bilde den Prozess ab, sortiere die Aufgaben nach Ertrag, bepreise jede und baue den Prototyp."
+        },
+        {
+          "d": "Tag 7",
+          "t": "Ein 60-minütiges Auswertungsgespräch mit Aufzeichnung. Sie erhalten den Bericht, der Prototyp wird live gezeigt."
+        }
+      ],
+      "sampleTitle": "So sieht der Bericht aus",
+      "sampleSub": "Ein Beispiel für ein erfundenes Unternehmen: ein Umzugsunternehmen mit 12 Personen. Ihr Bericht hat dieselben Teile, mit Ihren Zahlen.",
+      "sampleFlag": "Beispiel · erfundenes Unternehmen · kein Kunde",
+      "cols": {
+        "task": "Aufgabe",
+        "hours": "Stunden pro Woche",
+        "label": "Quelle",
+        "price": "Festpreis",
+        "payback": "Amortisation"
+      },
+      "rows": [
+        "Neue Anfragen beantworten und den Besichtigungstermin buchen",
+        "Inventarliste und Angebot nach der Besichtigung abtippen",
+        "Nachfassen bei Angeboten, die nicht gebucht wurden",
+        "Der Wochenbericht für den Inhaber aus CRM und Werbung",
+        "Nach dem Umzug um eine Bewertung bitten"
+      ],
+      "labels": {
+        "measured": "gemessen",
+        "counted": "gezählt",
+        "estimate": "Schätzung"
+      },
+      "labelsNote": "Gemessen: aus dem Zeitprotokoll. Gezählt: aus Aufzeichnungen, etwa die Zahl der Anfragen im CRM mal die Minuten pro Anfrage. Schätzung: aus den Interviews, noch zu prüfen.",
+      "diy": "Selbst erledigen: eine Einstellung in Ihrem CRM, etwa 30 Minuten",
+      "months": "{n} Monate",
+      "total": "{h} Stunden pro Woche gefunden",
+      "rate": "Die Amortisation rechnet die Stunde mit {r}, den Kosten der Teamzeit in diesem Beispiel. Ihr Bericht nutzt Ihre eigene Zahl.",
+      "proto": "Prototyp im Gespräch: Der Agent beantwortet 20 frühere Anfragen des Unternehmens, stellt die Fragen eines Schätzers und bietet einen Besichtigungstermin an.",
+      "needTitle": "Was ich von Ihnen brauche",
+      "need": [
+        "Lesezugriff auf das CRM, das Postfach oder die Formulare, in denen Anfragen eingehen",
+        "Ein dreitägiges Zeitprotokoll der Personen, die die Arbeit machen",
+        "Zwei kurze Interviews und das Auswertungsgespräch",
+        "Eine Probe echter Daten für den Prototyp; sie kann anonymisiert sein"
+      ]
+    }
   }
 }

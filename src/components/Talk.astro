@@ -1,0 +1,36 @@
+---
+// The last word of a page: the person who answers, and every way to reach him.
+import Art from './Art.astro';
+import { useT, href, type Lang } from '../i18n';
+import { site, bookingUrl } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="talk">
+  <div class="wrap talk-in">
+    <Art name="vitali" alt={site.name} sizes="(min-width: 900px) 30vw, 60vw" class="talk-art" />
+    <div>
+      <div class="head">
+        <h2>{t.offer.close.title}</h2>
+        <p>{t.offer.close.sub}</p>
+      </div>
+      <div class="row">
+        <a class="btn" href={bookingUrl || href(lang, '/contact')} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
+        {site.telegram.chat && <a class="btn btn-ghost" href={`https://t.me/${site.telegram.chat}`} rel="noopener">{t.nav.telegram}</a>}
+        {site.email && <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>}
+      </div>
+      <ul class="facts" style="margin-top:32px">{t.contact.facts.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .talk-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .talk-in :global(.talk-art) { max-width: 360px; }
+  @media (max-width: 800px) { .talk-in { grid-template-columns: 1fr; } .talk-in :global(.talk-art) { max-width: 240px; } }
+</style>

@@ -60,7 +60,7 @@ export const knowledgeOf = (hidden: Set<string>) => {
   '- Harvard Business Review, "The Short Life of Online Sales Leads" (Oldroyd, McElheran, Elkington, 2011): companies that tried to contact a lead within an hour were nearly seven times as likely to qualify it as those that tried even an hour later, and more than 60 times as likely as those that waited 24 hours or more; the average first response of the companies audited was 42 hours.',
   '- McKinsey Global Institute, "The economic potential of generative AI" (June 2023): current generative AI and other technologies have the potential to automate work activities that absorb 60 to 70 percent of employees\' time today.',
   `Contact: ${en.contact.facts.join('. ')}. Email ${site.email}. Telegram @${site.telegram.chat}, Telegram bot @${site.telegram.bot}. Request form and call booking on /contact.`,
-  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy, /data (how client data is handled in an audit and a project).',
+  'Site pages: /services, /work, /products, /blog, /lab (payback calculator and AI demos), /about, /contact (request form), /terms, /privacy, /data (how client data is handled in an audit and a project), /audit (the Hours-Back Audit: its seven days, a sample report for an invented company, the guarantee).',
   // the page's own text, less its front matter and link targets, so the consultant and the Terms never disagree
   'Terms of service (the /terms page), in full:',
   terms.replace(/^---[\s\S]*?---\s*/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim(),

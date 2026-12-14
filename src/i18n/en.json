@@ -2174,5 +2174,105 @@
     "readTitle": "Read further",
     "demo": "Sales agent demo in the Lab: every tool call is shown on screen",
     "home": "For technical teams: how the systems are built"
+  },
+  "offer": {
+    "ctaMain": "Book a free 15-minute call",
+    "heroNote": [
+      "Reply within one business day",
+      "Every price fixed before the work",
+      "Audit with a money-back guarantee"
+    ],
+    "startTitle": "Three ways to start",
+    "startSub": "From a minute of your time to a full plan with a working prototype. Each step stands on its own: there is no obligation to take the next one.",
+    "steps": [
+      {
+        "tag": "Free · 1 minute",
+        "t": "5 ideas for your business",
+        "d": "Answer six questions in the chat. I look at your business and your website myself and send five automations that are easy to start, within two working days.",
+        "cta": "Answer 6 questions"
+      },
+      {
+        "tag": "Free · 15 minutes",
+        "t": "A short call",
+        "d": "We get acquainted and check that your task is one I can help with. No pitch and no analysis on the call: if the task fits, I say what the next step costs.",
+        "cta": "Pick a time"
+      },
+      {
+        "tag": "$950 · 7 business days",
+        "t": "Hours-Back Audit",
+        "d": "Five automations ranked by return, each with its hours, a fixed price and a payback period, and one of them already working as a prototype on your data. If the report is not useful to you, the $950 comes back.",
+        "cta": "See a sample report"
+      }
+    ],
+    "close": {
+      "title": "You talk to the person who builds",
+      "sub": "No account managers and no sales team. Write to me the way that suits you, or book fifteen minutes in the calendar."
+    },
+    "audit": {
+      "title": "Hours-Back Audit: find the hours AI can take off your team",
+      "h1": "Find the hours before you pay for automation",
+      "sub": "In 7 business days you get five automations ranked by return, each with its hours, a fixed price and a payback period, and one of them already working on your data. $950, with a money-back guarantee.",
+      "buy": "Order the audit",
+      "ask": "Ask a question first",
+      "getTitle": "What you get",
+      "daysTitle": "Seven business days, about two hours of your time",
+      "days": [
+        {
+          "d": "Day 1",
+          "t": "A 30-minute kickoff call. You give read access to the tools where the work happens."
+        },
+        {
+          "d": "Days 1–3",
+          "t": "Your team keeps a short time log: a few minutes a day, in a ready template."
+        },
+        {
+          "d": "Day 4",
+          "t": "Two short interviews with the people who do the work by hand."
+        },
+        {
+          "d": "Days 4–6",
+          "t": "I map the process, rank the tasks by return, price each one and build the prototype."
+        },
+        {
+          "d": "Day 7",
+          "t": "A 60-minute walkthrough call, recorded. You get the report and the prototype is shown live."
+        }
+      ],
+      "sampleTitle": "What the report looks like",
+      "sampleSub": "A sample for an invented company: a moving company with 12 people. Your report has the same parts, with your numbers.",
+      "sampleFlag": "Sample · an invented company · not a client",
+      "cols": {
+        "task": "Task",
+        "hours": "Hours a week",
+        "label": "Source",
+        "price": "Fixed price",
+        "payback": "Payback"
+      },
+      "rows": [
+        "Answering new requests and booking the estimate visit",
+        "Typing the inventory list and the quote after the estimate visit",
+        "Follow-ups on quotes that were not booked",
+        "The weekly report for the owner from the CRM and the ads",
+        "Asking for a review after the move"
+      ],
+      "labels": {
+        "measured": "measured",
+        "counted": "counted",
+        "estimate": "estimate"
+      },
+      "labelsNote": "Measured: from the time log. Counted: from records, such as the number of requests in the CRM times the minutes each takes. Estimate: from the interviews, to be checked.",
+      "diy": "Do it yourself: a setting in your CRM, about 30 minutes",
+      "months": "{n} months",
+      "total": "{h} hours a week found",
+      "rate": "Payback counts the hours at {r} an hour, the cost of the team's time in this sample. Your report uses your own figure.",
+      "proto": "Prototype shown on the call: the agent answers 20 of the company's past requests, asks the questions an estimator asks and offers a time for the visit.",
+      "needTitle": "What I need from you",
+      "need": [
+        "Read access to the CRM, the mailbox or the forms where requests arrive",
+        "A three-day time log from the people who do the work",
+        "Two short interviews and the walkthrough call",
+        "A sample of real data for the prototype; it can be anonymised"
+      ]
+    }
   }
 }
