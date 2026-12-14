@@ -37,18 +37,6 @@ const audit = services.find((s) => s.id === 'audit')!;
 const pillar = (id: string) => services.find((s) => s.id === id)!;
 // the questions a buyer asks before the first call; the rest are on the services page
 const faqs = [0, 2, 3, 4, 9, 10].map((i) => t.services.faq[i]).filter(Boolean);
-// what a lead agent writes in its log as a request goes through; the times run on in the script below
-const log = [
-  ['LEAD', 'Telegram', '→ CRM'],
-  ['QUALIFY', 'score 82', 'hot'],
-  ['CRM', 'deal created', 'source: Google Ads'],
-  ['REPLY', 'sent in 41 s', 'draft checked'],
-  ['TASK', 'call back', 'tomorrow 10:00'],
-  ['EMAIL', 'Brevo', 'offer sent'],
-  ['LEAD', 'site form', '→ CRM'],
-  ['QUALIFY', 'score 37', 'nurture'],
-  ['CHECK', 'all sources', 'ok'],
-];
 ---
 
 <Base lang={lang} path="/">
@@ -250,7 +238,7 @@ const log = [
             {i === 1 && (
               <div class="dm-card dm-log" data-log aria-hidden="true">
                 <div class="dm-card-top"><span class="dm-k">{r.panel}</span><span class="dm-k">LIVE</span></div>
-                <ol>{log.map((x) => <li><span>{x[0]}</span><span>{x[1]}</span><span>{x[2]}</span></li>)}</ol>
+                <ol>{t.home.open.log.map((x) => <li><span>{x[0]}</span><span>{x[1]}</span><span>{x[2]}</span></li>)}</ol>
               </div>
             )}
             {i === 2 && (
@@ -700,7 +688,7 @@ const log = [
   .dm-checks b::before { content: '■ '; color: var(--ink); font-size: 0.6em; vertical-align: 0.2em; }
   .dm-log ol { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; height: 15.6em; overflow: hidden; align-content: end; font: 0.8125rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
     mask-image: linear-gradient(transparent, #000 45%); }
-  .dm-log li { display: grid; grid-template-columns: 8ch 8ch minmax(0, 1fr) auto; gap: 12px; white-space: nowrap; }
+  .dm-log li { display: grid; grid-template-columns: 8ch 10ch minmax(0, 1fr) auto; gap: 12px; white-space: nowrap; }
   .dm-log li > :nth-child(3) { overflow: hidden; text-overflow: ellipsis; }
   .dm-log li > :first-child, .dm-log li > :last-child { color: var(--muted); }
   .dm-log li:last-child > :last-child::after { content: ''; display: inline-block; width: 0.6em; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: var(--ink); animation: dm-caret 1s steps(1) infinite; }

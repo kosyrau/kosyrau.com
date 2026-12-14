@@ -192,7 +192,7 @@
         {
           "n": "03 / Checks",
           "t": "Checked before it's yours.",
-          "d": "A system is accepted only when it passes the test written in the scope. If it doesn't and I haven't fixed it within 30 days, you get that half of the payment back.",
+          "d": "A system is accepted only when it passes the test written in the scope. In a sprint, if it doesn't and I haven't fixed it within 30 days, I return the first payment; in a product build you can end the project without further payments and keep the work done.",
           "panel": "Acceptance",
           "checks": [
             "Passes the acceptance test from the scope",
@@ -204,6 +204,53 @@
           "passed": "Passed",
           "cta": "How work is accepted"
         }
+      ],
+      "log": [
+        [
+          "LEAD",
+          "Telegram",
+          "→ CRM"
+        ],
+        [
+          "QUALIFY",
+          "score 82",
+          "hot"
+        ],
+        [
+          "CRM",
+          "deal created",
+          "source: Google Ads"
+        ],
+        [
+          "REPLY",
+          "sent in 41 s",
+          "draft checked"
+        ],
+        [
+          "TASK",
+          "call back",
+          "tomorrow 10:00"
+        ],
+        [
+          "EMAIL",
+          "Brevo",
+          "offer sent"
+        ],
+        [
+          "LEAD",
+          "site form",
+          "→ CRM"
+        ],
+        [
+          "QUALIFY",
+          "score 37",
+          "nurture"
+        ],
+        [
+          "CHECK",
+          "all sources",
+          "ok"
+        ]
       ]
     },
     "code": {

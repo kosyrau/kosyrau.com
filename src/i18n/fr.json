@@ -192,7 +192,7 @@
         {
           "n": "03 / Contrôles",
           "t": "Vérifié avant d’être à vous.",
-          "d": "Un système n’est accepté que lorsqu’il passe le test écrit dans le périmètre. S’il échoue et que je ne l’ai pas corrigé sous 30 jours, cette moitié du paiement vous est rendue.",
+          "d": "Un système n’est accepté que lorsqu’il passe le test écrit dans le périmètre. Dans un sprint, s’il échoue et que je ne l’ai pas corrigé sous 30 jours, je rends le premier paiement ; dans un développement de produit, vous pouvez arrêter le projet sans autre paiement et garder le travail fait.",
           "panel": "Recette",
           "checks": [
             "Passe le test de recette du périmètre",
@@ -204,6 +204,53 @@
           "passed": "Réussi",
           "cta": "Comment le travail est accepté"
         }
+      ],
+      "log": [
+        [
+          "LEAD",
+          "Telegram",
+          "→ CRM"
+        ],
+        [
+          "SCORE",
+          "82",
+          "chaud"
+        ],
+        [
+          "CRM",
+          "affaire créée",
+          "source : Google Ads"
+        ],
+        [
+          "RÉPONSE",
+          "en 41 s",
+          "brouillon vérifié"
+        ],
+        [
+          "TÂCHE",
+          "rappeler",
+          "demain 10:00"
+        ],
+        [
+          "E-MAIL",
+          "Brevo",
+          "offre envoyée"
+        ],
+        [
+          "LEAD",
+          "formulaire du site",
+          "→ CRM"
+        ],
+        [
+          "SCORE",
+          "37",
+          "à nourrir"
+        ],
+        [
+          "CONTRÔLE",
+          "toutes les sources",
+          "ok"
+        ]
       ]
     },
     "code": {

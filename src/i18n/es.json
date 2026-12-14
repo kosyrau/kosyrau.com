@@ -192,7 +192,7 @@
         {
           "n": "03 / Controles",
           "t": "Comprobado antes de ser suyo.",
-          "d": "Un sistema se acepta solo cuando supera la prueba escrita en el alcance. Si no la supera y no lo corrijo en 30 días, le devuelvo esa mitad del pago.",
+          "d": "Un sistema se acepta solo cuando supera la prueba escrita en el alcance. En un sprint, si no la supera y no lo corrijo en 30 días, le devuelvo el primer pago; en un desarrollo de producto puede cerrar el proyecto sin más pagos y conservar el trabajo hecho.",
           "panel": "Aceptación",
           "checks": [
             "Supera la prueba de aceptación del alcance",
@@ -204,6 +204,53 @@
           "passed": "Superado",
           "cta": "Cómo se acepta el trabajo"
         }
+      ],
+      "log": [
+        [
+          "LEAD",
+          "Telegram",
+          "→ CRM"
+        ],
+        [
+          "PUNTUACIÓN",
+          "82",
+          "caliente"
+        ],
+        [
+          "CRM",
+          "trato creado",
+          "origen: Google Ads"
+        ],
+        [
+          "RESPUESTA",
+          "en 41 s",
+          "borrador revisado"
+        ],
+        [
+          "TAREA",
+          "devolver llamada",
+          "mañana 10:00"
+        ],
+        [
+          "CORREO",
+          "Brevo",
+          "oferta enviada"
+        ],
+        [
+          "LEAD",
+          "formulario web",
+          "→ CRM"
+        ],
+        [
+          "PUNTUACIÓN",
+          "37",
+          "nutrir"
+        ],
+        [
+          "CONTROL",
+          "todas las fuentes",
+          "ok"
+        ]
       ]
     },
     "code": {
