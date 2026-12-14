@@ -36,13 +36,13 @@ Pour toute l'automatisation décrite dans cet article, il vous faut la plateform
 
 Trois règles de Meta décident de ce que le système peut faire et de ce qu'il paie.
 
-**La fenêtre de 24 heures.** Quand un client vous écrit, une fenêtre de service client s'ouvre et reste ouverte 24 heures après son dernier message. Pendant ce temps, vous pouvez répondre avec n'importe quel texte, gratuitement. En dehors, vous ne pouvez envoyer qu'un modèle approuvé. Les détails sont sur la [page des tarifs](https://developers.facebook.com/docs/whatsapp/pricing) de Meta.
+**La fenêtre de 24 heures.** Quand un client vous écrit, une fenêtre de service client s'ouvre et reste ouverte 24 heures après son dernier message. Pendant ce temps, vous pouvez répondre avec n'importe quel texte. En dehors, vous ne pouvez envoyer qu'un modèle approuvé. Depuis le 1er octobre 2026, ces réponses ne sont plus gratuites sans limite : chaque numéro d'entreprise dispose de 1 000 messages de service gratuits par mois, et chaque réponse au-delà est facturée à un tarif qui dépend du pays du destinataire. Les détails sont sur la [page des tarifs](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) de Meta.
 
 ![Gravure d'un sablier dont le sable s'écoule](./2.webp)
 
-**Les modèles et leurs prix.** Un modèle est un message rédigé à l'avance et approuvé par Meta, avec des blancs pour les noms et les dates. Les modèles relèvent de trois catégories : marketing, utilitaire (confirmations, rappels, suivi de commande) et authentification (codes à usage unique). Depuis le 1er juillet 2025, Meta facture chaque message modèle, et le tarif dépend de la catégorie et du pays du numéro du destinataire. Les modèles utilitaires envoyés pendant une fenêtre de service client ouverte sont gratuits.
+**Les modèles et leurs prix.** Un modèle est un message rédigé à l'avance et approuvé par Meta, avec des blancs pour les noms et les dates. Les modèles relèvent de trois catégories : marketing, utilitaire (confirmations, rappels, suivi de commande) et authentification (codes à usage unique). Depuis le 1er juillet 2025, Meta facture chaque message modèle, et le tarif dépend de la catégorie et du pays du numéro du destinataire. Depuis le 1er octobre 2026, cela vaut aussi pour les modèles utilitaires envoyés pendant une fenêtre de service client ouverte, qui étaient gratuits auparavant.
 
-Il existe une autre porte gratuite. Quand un client démarre la conversation depuis une publicité Click to WhatsApp ou un bouton de votre page Facebook et que vous répondez dans les 24 heures, une fenêtre de point d'entrée gratuit s'ouvre, et vos messages y sont gratuits pendant 72 heures.
+Il existe une autre porte gratuite. Quand un client démarre la conversation depuis une publicité Click to WhatsApp, Meta ouvre une fenêtre de point d'entrée gratuit. Tant qu'elle est ouverte, Meta ne facture aucun de vos messages, modèles compris, et elle peut rester ouverte jusqu'à 7 jours.
 
 **Le consentement et les limites.** Avant d'écrire le premier à quelqu'un, il vous faut son numéro et son [accord pour recevoir des messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in) de votre entreprise, avec le nom de l'entreprise indiqué. Une nouvelle entreprise peut envoyer des modèles à 250 personnes en dehors des fenêtres de service client sur 24 heures glissantes. La [limite](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits) augmente avec la vérification de l'entreprise et un historique de messages de bonne qualité, et Meta ralentit une entreprise dont la qualité reste basse.
 
@@ -65,8 +65,8 @@ Telegram convient donc à trois usages : un bot que les clients lancent depuis 
 | | WhatsApp Business Platform | Bot Telegram |
 | --- | --- | --- |
 | Qui écrit en premier | Vous pouvez, avec consentement et un modèle approuvé | Seulement le client |
-| Messages gratuits | Les réponses dans les 24 heures suivant le dernier message du client | Tous les messages ordinaires |
-| Messages payants | Les modèles hors fenêtre, au tarif de la catégorie et du pays | Seulement les diffusions au-delà d'environ 30 par seconde |
+| Messages gratuits | 1 000 réponses par mois et par numéro, et tout ce qui part dans une fenêtre de point d'entrée gratuit ouverte par une publicité | Tous les messages ordinaires |
+| Messages payants | Tous les modèles, et les réponses au-delà des 1 000 gratuites par mois, au tarif de la catégorie et du pays | Seulement les diffusions au-delà d'environ 30 par seconde |
 | Approbation | Meta approuve chaque modèle | Aucune pour les messages |
 | IA | Votre propre assistant d'entreprise : oui. Les assistants généralistes : interdits depuis le 15 janvier 2026 | Votre propre assistant, dans le respect des conditions de Telegram |
 | Mise en place | Un numéro connecté via la Cloud API ou un prestataire, vérification de l'entreprise pour des limites plus hautes | Un jeton de @BotFather en quelques minutes |
@@ -77,7 +77,7 @@ Telegram convient donc à trois usages : un bot que les clients lancent depuis 
 1. **Une seule boîte de réception.** Chaque conversation venue de WhatsApp, de Telegram et du formulaire du site arrive dans le CRM comme un lead avec sa source. Cette étape suffit à mettre fin au « le client a écrit sur le téléphone de mon collègue ». Le trajet complet est dans [le parcours d'un lead](/fr/blog/lead-path-click-to-crm).
 2. **La première réponse.** En moins d'une minute, de jour comme de nuit : un remerciement, les horaires, la question qui fait avancer l'affaire (l'adresse, la date, une photo de l'objet) et le moment où une personne répondra. Pourquoi la minute compte, c'est dans [speed to lead](/fr/blog/speed-to-lead).
 3. **Des réponses tirées de vos propres connaissances.** Les prix, les zones desservies, ce qui est inclus. Un assistant répond à partir de vos documents et passe la main pour tout le reste. Les règles de lancement d'[un assistant IA sur votre site](/fr/blog/ai-assistant-on-website) valent aussi pour les messageries.
-4. **Les réservations et les rappels.** Une confirmation envoyée juste après la réservation part pendant que la conversation est ouverte, donc elle est gratuite. Un rappel la veille tombe en général hors de la fenêtre, donc c'est un modèle utilitaire payant.
+4. **Les réservations et les rappels.** Une confirmation envoyée juste après la réservation peut partir comme une réponse ordinaire pendant que la conversation est ouverte, et compte alors parmi les 1 000 messages de service gratuits. Un rappel la veille tombe en général hors de la fenêtre, donc c'est un modèle utilitaire payant.
 5. **Le suivi.** « Votre commande est partie », « le technicien arrive dans 30 minutes ».
 6. **Les relances et les avis.** Une relance sur un devis non accepté et une demande d'avis après l'intervention. Sur WhatsApp, ce sont souvent des modèles marketing, la catégorie la plus chère et le moyen le plus rapide de se faire bloquer. Envoyez-en peu. Plus sur les avis dans [plus d'avis Google sans enfreindre les règles](/fr/blog/more-google-reviews).
 
@@ -89,9 +89,9 @@ Une entreprise de nettoyage reçoit 300 demandes par mois sur WhatsApp. Une admi
 
 Le temps : 300 × 8 = 2 400 minutes, soit 40 heures par mois. Un système prend en charge la première réponse, les questions et la recopie. L'administratrice vérifie encore les devis et traite les cas inhabituels, environ 3 minutes par demande. Gain : 300 × 5 = 1 500 minutes, soit 25 heures par mois. À 25 $ de l'heure, cela fait 625 $ par mois.
 
-Les messages : les réponses dans la fenêtre sont gratuites, tout comme les confirmations de réservation envoyées pendant que la conversation est ouverte. Les 120 rappels partent un jour plus tard, hors de la fenêtre, en modèles utilitaires. Les relances sur les 180 devis non réservés partent en modèles marketing. Les tarifs varient selon le pays, donc cet exemple utilise des valeurs rondes : 0,02 $ par modèle utilitaire et 0,06 $ par modèle marketing. 120 × 0,02 $ + 180 × 0,06 $ = 2,40 $ + 10,80 $ = 13,20 $ par mois.
+Les messages : disons que le système envoie 6 messages par demande dans la fenêtre, confirmation de réservation comprise. Cela fait 300 × 6 = 1 800 messages de service. Les 1 000 premiers du mois sont gratuits, les 800 autres sont facturés. Les 120 rappels partent un jour plus tard, hors de la fenêtre, en modèles utilitaires. Les relances sur les 180 devis non réservés partent en modèles marketing. Les tarifs varient selon le pays, donc cet exemple utilise des valeurs rondes : 0,02 $ par message de service ou modèle utilitaire et 0,06 $ par modèle marketing. 800 × 0,02 $ + 120 × 0,02 $ + 180 × 0,06 $ = 16,00 $ + 2,40 $ + 10,80 $ = 29,20 $ par mois.
 
-Ajoutez 50 $ par mois pour le modèle d'IA et l'hébergement. Le gain net est de 625 $ − 13,20 $ − 50 $ = 561,80 $ par mois. Si la construction coûte 4 500 $, l'investissement est remboursé en 4 500 ÷ 561,80 = 8,0 mois.
+Ajoutez 50 $ par mois pour le modèle d'IA et l'hébergement. Le gain net est de 625 $ − 29,20 $ − 50 $ = 545,80 $ par mois. Si la construction coûte 4 500 $, l'investissement est remboursé en 4 500 ÷ 545,80 = 8,2 mois.
 
 La facture de messages est la plus petite ligne de ce calcul. Le chiffre le plus important n'y figure pas : combien des 300 demandes sont perdues aujourd'hui parce que la réponse arrive après que le client a déjà réservé quelqu'un d'autre.
 
@@ -117,7 +117,7 @@ Attendez quand les messages sont rares, quand ce sont surtout des réclamations,
 
 ### L'API WhatsApp Business est-elle gratuite ?
 
-Les réponses dans la fenêtre de service client de 24 heures sont gratuites, tout comme les modèles utilitaires envoyés pendant que cette fenêtre est ouverte. Les modèles envoyés en dehors sont facturés au message, selon la catégorie et le pays du numéro du destinataire. Les prestataires qui vous connectent à la plateforme ajoutent souvent leur propre abonnement mensuel.
+En partie. Depuis le 1er octobre 2026, chaque numéro d'entreprise dispose de 1 000 messages de service gratuits par mois, c'est-à-dire de réponses dans la fenêtre de service client de 24 heures, et chaque réponse au-delà est facturée. Les modèles sont facturés au message, selon la catégorie et le pays du numéro du destinataire, y compris dans la fenêtre. Les messages envoyés dans une fenêtre de point d'entrée gratuit ouverte par une publicité Click to WhatsApp sont gratuits. Les prestataires qui vous connectent à la plateforme ajoutent souvent leur propre abonnement mensuel.
 
 ### Un bot Telegram peut-il écrire le premier à un client ?
 

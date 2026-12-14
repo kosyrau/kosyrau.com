@@ -36,13 +36,13 @@ If you want any of the automation in this article, you need the platform.
 
 Three rules from Meta decide what the system may do and what it pays.
 
-**The 24-hour window.** When a customer writes to you, a customer service window opens and stays open for 24 hours after their last message. Inside it you can reply with any text, free of charge. Outside it you can only send an approved template. The details are on Meta's [pricing page](https://developers.facebook.com/docs/whatsapp/pricing).
+**The 24-hour window.** When a customer writes to you, a customer service window opens and stays open for 24 hours after their last message. Inside it you can reply with any text. Outside it you can only send an approved template. Since 1 October 2026 these replies are no longer free without limit: each business number gets 1,000 free service messages a month, and every reply after that is charged at a rate that depends on the recipient's country. The details are on Meta's [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
 
 ![Engraving of an hourglass with the sand running](./2.webp)
 
-**Templates and prices.** A template is a message written in advance and approved by Meta, with blanks for names and dates. Templates come in three categories: marketing, utility (confirmations, reminders, order updates) and authentication (one-time codes). Since 1 July 2025 Meta charges per template message, and the rate depends on the category and on the country of the recipient's number. Utility templates sent inside an open customer service window are free.
+**Templates and prices.** A template is a message written in advance and approved by Meta, with blanks for names and dates. Templates come in three categories: marketing, utility (confirmations, reminders, order updates) and authentication (one-time codes). Since 1 July 2025 Meta charges per template message, and the rate depends on the category and on the country of the recipient's number. Since 1 October 2026 this also applies to utility templates sent inside an open customer service window, which used to be free.
 
-There is one more free door. When a customer starts the chat from a Click to WhatsApp ad or a button on your Facebook Page and you answer within 24 hours, a free entry point window opens, and your messages in it are free for 72 hours.
+There is one more free door. When a customer starts the chat from a Click to WhatsApp ad, Meta opens a free entry point window. While it is open, Meta charges for none of your messages, templates included, and it can stay open for up to 7 days.
 
 **Opt-in and limits.** Before you message someone first, you need their number and their [permission to receive messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in) from your business, with your business name stated. A new business can send templates to 250 people outside customer service windows in a moving 24 hours. The [limit](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits) rises with business verification and a record of high-quality messages, and Meta rate-limits a business whose quality stays low.
 
@@ -65,8 +65,8 @@ That makes Telegram good for three jobs: a bot that customers start from your we
 | | WhatsApp Business Platform | Telegram bot |
 | --- | --- | --- |
 | Who writes first | You can, with opt-in and an approved template | Only the customer |
-| Free messages | Replies within 24 hours of the customer's last message | All ordinary messages |
-| Paid messages | Templates outside the window, priced by category and country | Only broadcasts above about 30 a second |
+| Free messages | 1,000 replies a month per number, and everything inside a free entry point window opened by an ad | All ordinary messages |
+| Paid messages | Every template, and replies beyond the free 1,000 a month, priced by category and country | Only broadcasts above about 30 a second |
 | Approval | Meta approves every template | None for messages |
 | AI | Your own business assistant: yes. General-purpose assistants: barred since 15 January 2026 | Your own assistant, within Telegram's terms |
 | Setup | A number connected through the Cloud API or a provider, business verification for higher limits | A token from @BotFather in a few minutes |
@@ -77,7 +77,7 @@ That makes Telegram good for three jobs: a bot that customers start from your we
 1. **One inbox.** Every chat from WhatsApp, Telegram and the site form lands in the CRM as a lead with its source. This step alone ends "the customer wrote to my colleague's phone". The whole route is in [the path of a lead](/blog/lead-path-click-to-crm).
 2. **The first reply.** Within a minute, day or night: thanks, the opening hours, the one question that moves the deal forward (address, date, a photo of the item) and when a person will answer. Why the minute matters is in [speed to lead](/blog/speed-to-lead).
 3. **Answers from your own knowledge.** Prices, areas served, what is included. An assistant answers from your documents and hands over anything outside them. The launch rules in [an AI assistant on your website](/blog/ai-assistant-on-website) carry over to messengers.
-4. **Booking and reminders.** A confirmation right after booking goes out while the chat is open, so it is free. A reminder the day before is usually outside the window, so it is a paid utility template.
+4. **Booking and reminders.** A confirmation right after booking can go out as an ordinary reply while the chat is open, so it uses one of the 1,000 free service messages. A reminder the day before is usually outside the window, so it is a paid utility template.
 5. **Status updates.** "Your order has shipped", "the technician is 30 minutes away".
 6. **Follow-ups and reviews.** A follow-up on a quote that was not accepted, and a review request after the job. On WhatsApp these are often marketing templates, the most expensive category and the quickest way to get blocked. Send few. More on reviews in [more Google reviews without breaking the rules](/blog/more-google-reviews).
 
@@ -89,9 +89,9 @@ A cleaning company receives 300 enquiries a month in WhatsApp. An administrator 
 
 The time: 300 × 8 = 2,400 minutes, or 40 hours a month. A system takes over the first reply, the questions and the copying. The administrator still checks quotes and handles unusual cases, about 3 minutes per enquiry. Saved: 300 × 5 = 1,500 minutes, or 25 hours a month. At $25 an hour that is $625 a month.
 
-The messages: replies inside the window are free, and so are booking confirmations sent while the chat is open. The 120 reminders go out a day later, outside the window, as utility templates. The follow-ups on the 180 quotes that were not booked go out as marketing templates. Rates differ by country, so this example uses round placeholders: $0.02 per utility template and $0.06 per marketing one. 120 × $0.02 + 180 × $0.06 = $2.40 + $10.80 = $13.20 a month.
+The messages: say the system sends 6 messages per enquiry inside the window, the booking confirmation included. That is 300 × 6 = 1,800 service messages. The first 1,000 a month are free, and the other 800 are charged. The 120 reminders go out a day later, outside the window, as utility templates. The follow-ups on the 180 quotes that were not booked go out as marketing templates. Rates differ by country, so this example uses round placeholders: $0.02 per service message or utility template and $0.06 per marketing template. 800 × $0.02 + 120 × $0.02 + 180 × $0.06 = $16.00 + $2.40 + $10.80 = $29.20 a month.
 
-Add $50 a month for the AI model and hosting. The net saving is $625 − $13.20 − $50 = $561.80 a month. If the build costs $4,500, the payback is 4,500 ÷ 561.80 = 8.0 months.
+Add $50 a month for the AI model and hosting. The net saving is $625 − $29.20 − $50 = $545.80 a month. If the build costs $4,500, the payback is 4,500 ÷ 545.80 = 8.2 months.
 
 The messaging bill is the smallest line in this sum. The biggest number is missing from it: how many of the 300 enquiries are lost today because the answer arrives after the customer has already booked someone else.
 
@@ -117,7 +117,7 @@ Wait when messages are rare, when they are mostly complaints, or when every conv
 
 ### Is the WhatsApp Business API free?
 
-Replies inside the 24-hour customer service window are free, and so are utility templates sent while that window is open. Templates outside it are charged per message, by category and by the country of the recipient's number. Providers that connect you to the platform often add a monthly fee of their own.
+Partly. Since 1 October 2026 each business number gets 1,000 free service messages a month, the replies inside the 24-hour customer service window, and every reply after that is charged. Templates are charged per message, by category and by the country of the recipient's number, inside the window too. Messages inside a free entry point window opened by a Click to WhatsApp ad are free. Providers that connect you to the platform often add a monthly fee of their own.
 
 ### Can a Telegram bot message a customer first?
 
