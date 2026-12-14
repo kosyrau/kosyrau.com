@@ -13,7 +13,6 @@ import { site, bookingUrl } from '../../data/site';
 import { audiences } from '../../data/audiences';
 import { cases } from '../../data/cases';
 import UseCaseCard from '../../components/UseCaseCard.astro';
-import Dots from '../../components/Dots.astro';
 import { roi } from '../../lib/roi';
 
 export const getStaticPaths = langPaths;
@@ -37,23 +36,11 @@ const audit = services.find((s) => s.id === 'audit')!;
 const pillar = (id: string) => services.find((s) => s.id === id)!;
 // the questions a buyer asks before the first call; the rest are on the services page
 const faqs = [0, 2, 3, 4, 9, 10].map((i) => t.services.faq[i]).filter(Boolean);
-// what a lead agent writes in its log as a request goes through; the times run on in the script below
-const log = [
-  ['LEAD', 'Telegram', '→ CRM'],
-  ['QUALIFY', 'score 82', 'hot'],
-  ['CRM', 'deal created', 'source: Google Ads'],
-  ['REPLY', 'sent in 41 s', 'draft checked'],
-  ['TASK', 'call back', 'tomorrow 10:00'],
-  ['EMAIL', 'Brevo', 'offer sent'],
-  ['LEAD', 'site form', '→ CRM'],
-  ['QUALIFY', 'score 37', 'nurture'],
-  ['CHECK', 'all sources', 'ok'],
-];
 ---
 
 <Base lang={lang} path="/">
-  {/* the hero in dot matrix: the surveyor's valley laid down in square dots that gather, sway and shed dust
-     (Dots.astro), with one real request at Belcert played back on a card in front of it */}
+  {/* the hero: the words in the middle, the surveyor's valley below them (its empty sky rises behind the words),
+     with one real request at Belcert played back on a card in front of it */}
   <section class="hero dm-hero">
     <div class="wrap hero-text">
       <p class="eyebrow">{t.home.eyebrow}</p>
@@ -67,7 +54,7 @@ const log = [
       <p class="hero-note">{t.offer.heroNote.map((x) => <span>{x}</span>)}</p>
     </div>
     <div class="dm-stage">
-      <Dots name="surveyor" crop="0,26,100,74" cols={170} fade={78} class="hero-dots" />
+      <Art name="surveyor" eager sizes="100vw" class="hero-art" />
       <div class="dm-card hero-card" data-replay>
         <div class="dm-card-top"><span class="dm-k">{t.home.card.label}</span><span class="pill">{t.home.card.pill}</span></div>
         <p class="dm-big"><b>{belcert[0].v}</b> <span>{t.home.card.was}</span></p>
@@ -167,7 +154,7 @@ const log = [
       <div class="bento">
         <a class="plate-card big" href={href(lang, '/audit')}>
           <div class="pc-art">
-            <Dots name="desk" crop="6,40,56,58" cols={80} fade={86} class="pc-dots" />
+            <Art name="desk" sizes="(min-width: 1000px) 34vw, 90vw" class="pc-print" />
             <ul class="pc-pins" aria-hidden="true">{t.home.bento.audit.pills.map((x) => <li><span class="pill">{x}</span></li>)}</ul>
           </div>
           <p class="dm-big pc-num"><b>{priceOf(lang, audit)}</b> <span>{t.services.items.audit.duration}</span></p>
@@ -177,7 +164,7 @@ const log = [
         </a>
         <a class="plate-card big" href={href(lang, '/services') + '#automation'}>
           <div class="pc-art">
-            <Dots name="engine" crop="38,8,62,80" cols={84} fade={86} class="pc-dots" />
+            <Art name="engine" sizes="(min-width: 1000px) 34vw, 90vw" class="pc-print" />
             <ul class="pc-chips" aria-hidden="true">{t.pillars.automate.items.slice(0, 2).map((x) => <li class="pill">{x}</li>)}</ul>
           </div>
           <p class="dm-big pc-num"><b>{belcert[0].v}</b> <span>{t.home.bento.automate.l}</span></p>
@@ -186,7 +173,7 @@ const log = [
           <p>{t.pillars.automate.d}</p>
         </a>
         <a class="plate-card" href={href(lang, '/services') + '#product'}>
-          <Dots name="loom" crop="14,22,76,72" cols={64} fade={84} class="pc-dots" />
+          <Art name="loom" sizes="(min-width: 1000px) 30vw, 90vw" class="pc-print" />
           <span class="pill pc-chip">{wang.v} · {wang.l}</span>
           <span class="dm-k">{t.home.bento.build.k} · {priceOf(lang, pillar('product'))}</span>
           <h3>{t.home.bento.build.t}</h3>
@@ -194,7 +181,7 @@ const log = [
         </a>
         <a class="plate-card" href={href(lang, '/services') + '#growth'}>
           <div class="pc-flow" aria-hidden="true">
-            <Dots name="telegraph" crop="8,26,56,60" cols={64} fade={84} class="pc-dots" />
+            <Art name="telegraph" sizes="(min-width: 1000px) 30vw, 90vw" class="pc-print" />
             <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M20 100 C 90 10, 210 10, 280 100" /></svg>
             <ol>{t.home.bento.grow.flow.map((x) => <li><span class="pill">{x}</span></li>)}</ol>
           </div>
@@ -250,7 +237,7 @@ const log = [
             {i === 1 && (
               <div class="dm-card dm-log" data-log aria-hidden="true">
                 <div class="dm-card-top"><span class="dm-k">{r.panel}</span><span class="dm-k">LIVE</span></div>
-                <ol>{log.map((x) => <li><span>{x[0]}</span><span>{x[1]}</span><span>{x[2]}</span></li>)}</ol>
+                <ol>{t.home.open.log.map((x) => <li><span>{x[0]}</span><span>{x[1]}</span><span>{x[2]}</span></li>)}</ol>
               </div>
             )}
             {i === 2 && (
@@ -371,7 +358,7 @@ const log = [
     </section>
   )}
 
-  {/* for the person who will read the code: the workshop in dots, the consultant's real limits on a code card */}
+  {/* for the person who will read the code: the workshop print, the consultant's real limits on a code card */}
   <section class="dm-code">
     <div class="wrap dm-code-text">
       <p class="eyebrow">{t.home.code.eyebrow}</p>
@@ -383,7 +370,7 @@ const log = [
       </div>
     </div>
     <div class="dm-stage">
-      <Dots name="workshop" crop="0,30,100,70" cols={190} fade={80} class="code-dots" />
+      <Art name="workshop" sizes="100vw" class="code-art" />
       <div class="dm-card code-card">
         <div class="code-top" aria-hidden="true"><i></i><i></i><i></i><span>{t.home.code.file}</span><span class="dm-k">TypeScript</span></div>
         <pre><code><span class="k">const</span> MAX_MESSAGES = <b>16</b>;
@@ -573,9 +560,7 @@ const log = [
 </script>
 
 <style is:global>
-  /* dot matrix: the prints as square dots (Dots.astro), headlines in two inks, plates with live pieces on them */
-  .dots { position: relative; aspect-ratio: var(--ar); mask-image: linear-gradient(#000 var(--fade), transparent); pointer-events: none; }
-  .dots canvas { display: block; width: 100%; height: 100%; color: var(--ink); }
+  /* headlines in two inks, plates with live pieces on them, the engravings whole beside them */
   .two > .lit, .two > .dim { display: block; }
   .dim { color: color-mix(in srgb, var(--ink) 46%, var(--bg)); }
   .dm-k { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -591,7 +576,7 @@ const log = [
   .dm-head > p { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 28rem; margin: 0; }
   @media (min-width: 900px) { .dm-head { grid-template-columns: minmax(0, 1fr) auto; } }
 
-  /* hero: the words in the middle, the valley in dots below them, the replay card standing in front of it */
+  /* hero: the words in the middle, the valley below them, the replay card standing in front of it */
   .dm-hero { padding-block: clamp(36px, 6vw, 96px) 0; overflow: clip; }
   .dm-hero .hero-text { display: grid; justify-items: center; text-align: center; }
   .dm-hero .display { font-size: clamp(2.4rem, min(5.4vw, 520vw / var(--n)), 5.25rem); line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
@@ -599,9 +584,11 @@ const log = [
   .dm-hero .row { justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
   .hero-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 18px 0 0; color: var(--muted); font-size: 0.9375rem; }
   .hero-note span::before { content: '✓ '; color: var(--text); }
-  .dm-stage { position: relative; margin-top: clamp(-120px, -6vw, -16px); }
-  .hero-dots { width: min(100%, 1600px); margin-inline: auto; }
-  .hero-card { position: absolute; left: 50%; bottom: 12%; translate: -50% 0; width: min(440px, 100% - 2 * var(--gutter)); }
+  .dm-stage { position: relative; margin-top: -11vw; }
+  /* the card stands on the lower edge of the print, so the valley stays in view */
+  .dm-hero .dm-stage { padding-bottom: 220px; }
+  .dm-hero .hero-art { width: min(100%, 1600px); margin-inline: auto; }
+  .hero-card { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(440px, 100% - 2 * var(--gutter)); }
   .dm-steps { display: grid; gap: 7px; margin: 18px 0 14px; padding: 0; list-style: none; font-size: 0.9375rem; }
   .dm-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: 0.45; transition: opacity 0.4s, color 0.4s; }
   .dm-steps li::before { content: ''; flex: none; width: 9px; height: 9px; border: 1px solid currentColor; transition: background-color 0.3s; }
@@ -611,7 +598,7 @@ const log = [
   .dm-bar i { display: block; height: 100%; width: calc(var(--p, 1) * 100%); background: var(--ink); }
   .dm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dm-btns .btn { padding-inline: 10px; }
-  .dm-trust { margin-top: clamp(40px, 6vw, 88px); text-align: center; font-size: 1.0625rem; }
+  .dm-trust { margin-top: clamp(40px, 5vw, 72px); text-align: center; font-size: 1.0625rem; }
   .dm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(24px, 3vw, 40px); border-block: 1px solid var(--line-2); }
   .dm-stats li { border-left: 1px solid var(--line); }
   .dm-stats li:first-child { border-left: 0; }
@@ -620,8 +607,8 @@ const log = [
   .dm-stats b { font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
   .dm-stats span { color: var(--muted); font-size: 0.9375rem; }
   @media (max-width: 699px) {
-    .hero-dots { width: 190%; margin-left: -4%; }
-    .hero-card { position: relative; left: auto; bottom: auto; translate: none; margin: -30% auto 0; }
+    .dm-hero .dm-stage { padding-bottom: 0; }
+    .hero-card { position: relative; left: auto; bottom: auto; translate: none; margin: -6% auto 0; }
     .dm-stats { grid-template-columns: 1fr 1fr; }
     .dm-stats li:nth-child(3) { border-left: 0; }
     .dm-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -631,7 +618,7 @@ const log = [
   .bento { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .plate-card { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; min-height: 520px; padding: clamp(22px, 2.4vw, 36px);
     border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; overflow: hidden; transition: border-color 0.3s; }
-  .plate-card.big { grid-column: span 3; min-height: 640px; }
+  .plate-card.big { grid-column: span 3; min-height: 580px; }
   a.plate-card:hover { border-color: var(--line-2); }
   .plate-card h3 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.15; }
   .plate-card.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
@@ -639,10 +626,10 @@ const log = [
   .plate-card > .dm-k { margin-top: auto; padding-top: 18px; }
   .pc-num { margin-top: auto; }
   .pc-num + .dm-k { margin-top: 0; }
-  /* a large plate: the print in dots at the top right, its pins and chips on the left over it */
-  .pc-art { position: relative; height: clamp(300px, 30vw, 400px); margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 12px; }
-  .pc-art .pc-dots { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: var(--ar); max-width: 78%; }
-  .plate-card:not(.big) > .pc-dots { margin: -8px -12px 6px; }
+  /* a large plate: the whole print at the top right, its pins and chips on the left beside it */
+  .pc-art { --h: clamp(300px, 30vw, 400px); --pad: clamp(16px, 2vw, 28px); position: relative; height: var(--h); margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 12px; }
+  .pc-art .pc-print { position: absolute; top: var(--pad); right: var(--pad); width: min(64%, (var(--h) - 2 * var(--pad)) * 1.5); }
+  .plate-card:not(.big) > .pc-print { margin-bottom: 8px; }
   .pc-pins { position: absolute; left: clamp(22px, 2.4vw, 36px); top: 28%; display: grid; gap: 56px; margin: 0; padding: 0; list-style: none; }
   .pc-pins li { display: flex; align-items: center; gap: 10px; }
   .pc-pins li::after { content: ''; width: 64px; height: 1px; background: var(--line-2); }
@@ -651,7 +638,7 @@ const log = [
   .pc-chips { position: absolute; left: clamp(22px, 2.4vw, 36px); top: clamp(22px, 2.4vw, 36px); display: grid; justify-items: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .pc-chip { align-self: flex-start; white-space: normal; border-radius: 12px; line-height: 1.3; }
   .pc-flow { position: relative; margin: -8px -12px 6px; }
-  .pc-flow .pc-dots { margin: 0; opacity: 0.55; }
+  .pc-flow .pc-print { margin: 0; }
   .pc-flow svg { position: absolute; inset: 8% 6% 22%; width: 88%; height: 70%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; animation: dm-march 1.6s linear infinite; }
   @keyframes dm-march { to { stroke-dashoffset: -16; } }
   .pc-flow ol { position: absolute; inset: auto 2% 14%; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
@@ -673,8 +660,13 @@ const log = [
     .bento { grid-template-columns: 1fr; }
     .plate-card, .plate-card.big, .pc-pay { grid-column: auto; }
     .plate-card.big { min-height: 0; }
-    .pc-art { height: 260px; }
-    .pc-pins { gap: 40px; }
+    .pc-art { --h: auto; height: auto; padding: var(--pad) var(--pad) 0; display: grid; gap: 12px; }
+    .pc-art .pc-print { position: static; width: 100%; }
+    .pc-pins, .pc-chips { position: static; }
+    .pc-pins { gap: 10px; }
+    .pc-pins li::after { display: none; }
+    .pc-pins li:nth-child(2) { margin-left: 0; }
+    .pc-chips { display: flex; flex-wrap: wrap; }
   }
 
   /* in the open: the words beside a live panel on a field of dots, the field changing sides from row to row */
@@ -700,8 +692,8 @@ const log = [
   .dm-checks b::before { content: '■ '; color: var(--ink); font-size: 0.6em; vertical-align: 0.2em; }
   .dm-log ol { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; height: 15.6em; overflow: hidden; align-content: end; font: 0.8125rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
     mask-image: linear-gradient(transparent, #000 45%); }
-  .dm-log li { display: grid; grid-template-columns: 8ch 8ch minmax(0, 1fr) auto; gap: 12px; white-space: nowrap; }
-  .dm-log li > :nth-child(3) { overflow: hidden; text-overflow: ellipsis; }
+  .dm-log li { display: grid; grid-template-columns: 8ch 10ch minmax(0, 1fr) minmax(0, auto); gap: 12px; white-space: nowrap; }
+  .dm-log li > :nth-child(n + 3) { overflow: hidden; text-overflow: ellipsis; }
   .dm-log li > :first-child, .dm-log li > :last-child { color: var(--muted); }
   .dm-log li:last-child > :last-child::after { content: ''; display: inline-block; width: 0.6em; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: var(--ink); animation: dm-caret 1s steps(1) infinite; }
   @keyframes dm-caret { 50% { opacity: 0; } }
@@ -712,13 +704,13 @@ const log = [
     .open-row:nth-child(even) .open-field { border-left: 0; border-right: 1px solid var(--line); }
   }
 
-  /* for technical teams: the workshop in dots behind a code card with the consultant's real limits */
+  /* for technical teams: the workshop print behind a code card with the consultant's real limits */
   .dm-code { padding-bottom: 0; overflow: clip; }
   .dm-code-text { display: grid; justify-items: center; text-align: center; position: relative; z-index: 1; }
   .dm-code-text h2 { font-size: clamp(2.4rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.05em; }
   .dm-code-text .lead { margin-inline: auto; text-align: center; }
   .dm-code-text .row { justify-content: center; margin-top: 28px; }
-  .code-dots { opacity: 0.8; width: min(100%, 1600px); margin: clamp(-80px, -4vw, -20px) auto 0; }
+  .code-art { width: min(100%, 1600px); margin: clamp(24px, 3vw, 48px) auto 0; }
   .code-card { width: min(880px, 100% - 2 * var(--gutter)); margin: -16% auto 0; padding: 0; overflow: hidden; }
   .code-top { display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
   .code-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }

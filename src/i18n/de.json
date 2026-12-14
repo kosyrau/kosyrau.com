@@ -192,7 +192,7 @@
         {
           "n": "03 / Prüfungen",
           "t": "Geprüft, bevor es Ihnen gehört.",
-          "d": "Ein System wird erst abgenommen, wenn es den Test aus dem Leistungsumfang besteht. Besteht es ihn nicht und behebe ich das nicht binnen 30 Tagen, erhalten Sie diese Hälfte der Zahlung zurück.",
+          "d": "Ein System wird erst abgenommen, wenn es den Test aus dem Leistungsumfang besteht. Im Sprint gilt: Besteht es ihn nicht und behebe ich das nicht binnen 30 Tagen, erstatte ich die erste Zahlung; bei einer Produktentwicklung können Sie das Projekt ohne weitere Zahlungen beenden und behalten die geleistete Arbeit.",
           "panel": "Abnahme",
           "checks": [
             "Besteht den Abnahmetest aus dem Umfang",
@@ -204,6 +204,53 @@
           "passed": "Bestanden",
           "cta": "Wie die Arbeit abgenommen wird"
         }
+      ],
+      "log": [
+        [
+          "LEAD",
+          "Telegram",
+          "→ CRM"
+        ],
+        [
+          "BEWERTUNG",
+          "82 Punkte",
+          "heiß"
+        ],
+        [
+          "CRM",
+          "Deal angelegt",
+          "Quelle: Google Ads"
+        ],
+        [
+          "ANTWORT",
+          "in 41 s",
+          "Entwurf geprüft"
+        ],
+        [
+          "AUFGABE",
+          "Rückruf",
+          "morgen 10:00"
+        ],
+        [
+          "E-MAIL",
+          "Brevo",
+          "Angebot gesendet"
+        ],
+        [
+          "LEAD",
+          "Website-Formular",
+          "→ CRM"
+        ],
+        [
+          "BEWERTUNG",
+          "37 Punkte",
+          "pflegen"
+        ],
+        [
+          "PRÜFUNG",
+          "alle Quellen",
+          "ok"
+        ]
       ]
     },
     "code": {
