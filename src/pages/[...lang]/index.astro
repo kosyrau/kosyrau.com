@@ -121,7 +121,7 @@ const proof = projects.filter((p) => texts[p.slug]?.results).sort((a, b) => +(b.
     <div class="wrap">
       <div class="head">
         <h2>{t.cases.homeTitle}</h2>
-        <p>{t.cases.homeSub}</p>
+        <p>{t.cases.homeSub.replace('{n}', String(cases.length))}</p>
       </div>
       <div class="grid cols-3 work">{useCases.map((c) => <UseCaseCard c={c} lang={lang} />)}</div>
       <p style="margin-top:40px"><a class="link" href={href(lang, '/cases')}>{t.cases.homeAll} · {cases.length}</a></p>

@@ -882,8 +882,9 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 
 /* use cases (/cases): filters in three rows, cards with an icon, the page of one case */
 .uc-filters { display: grid; gap: 4px; margin-bottom: 32px; }
-.uc-filters .filters { margin-bottom: 0; align-items: center; }
-.uc-filters .filters > .note { min-width: 9rem; font-size: 0.9375rem; }
+.uc-filters .filters { margin-bottom: 0; align-items: start; }
+.uc-filters .filters > .note { min-width: 9rem; font-size: 0.9375rem; padding-top: 6px; }
+.uc-filters .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 20rem; min-width: 0; }
 #uc-found { margin-top: 12px; }
 .uc h2, .uc h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
 .uc .note { margin-top: 4px; }
@@ -916,6 +917,7 @@ button.link { border: 0; cursor: pointer; font: inherit; font-weight: 500; }
   .uc-filters .filters::-webkit-scrollbar { display: none; }
   .uc-filters .filters > * { flex: none; }
   .uc-filters .filters > .note { min-width: 0; margin-right: 4px; }
+  .uc-filters .chips { flex-wrap: nowrap; }
 }
 /* others' published results: the figure, what it measures and the link to check it, then what I take from them */
 .uc-proof .facts li { display: grid; gap: 10px; align-content: start; }
@@ -924,3 +926,5 @@ button.link { border: 0; cursor: pointer; font: inherit; font-weight: 500; }
 .uc-same { max-width: 44rem; margin-top: clamp(32px, 4vw, 56px); padding-left: 16px; border-left: 1px solid var(--line-2); }
 .uc-same h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 8px; }
 .uc-same p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.45; }
+.uc-proof .facts .link { justify-self: start; text-decoration: none; }
+.uc-top .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }

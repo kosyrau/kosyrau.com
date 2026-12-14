@@ -19,3 +19,7 @@ test('every use case proof has a source link', async () => {
     for (const p of c.proof) assert.match(p.url, /^https:\/\//, c.slug);
   }
 });
+
+test('the use cases intro counts the cases instead of naming a number', () => {
+  for (const l of ['en', 'ru', 'es', 'de', 'fr']) for (const k of ['sub', 'homeSub'] as const) assert.match(load(l).cases[k], /^\{n\} /, `${l} ${k}`);
+});

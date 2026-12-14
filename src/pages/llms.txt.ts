@@ -43,7 +43,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     '',
     `## ${t.cases.nav}`,
     '',
-    `${t.cases.sub} ${t.cases.honest}`,
+    `${t.cases.sub.replace('{n}', String(cases.length))} ${t.cases.honest}`,
     '',
     ...cases.flatMap((c) => {
       const x = t.cases.items[c.slug as keyof typeof t.cases.items];

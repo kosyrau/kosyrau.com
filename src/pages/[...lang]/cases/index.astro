@@ -20,11 +20,14 @@ const groups = [
   { key: 'problem', label: c.filterProblem, values: used(problems, (x) => x.problem).map((v) => [v, c.problems[v]]) },
   { key: 'start', label: c.filterStart, values: used(['ready', 'automation', 'product'] as const, startKind).map((v) => [v, c.starts[v]]) },
 ];
+const sub = c.sub.replace('{n}', String(cases.length));
+// the landing's facts: one published result from six industries, research and companies' own reports only (no vendor case studies)
+const top = (['online-stores', 'clinics', 'logistics', 'accounting', 'education', 'recruiting'] as const).map((slug) => ({ slug, x: c.items[slug], src: cases.find((u) => u.slug === slug)!.proof[0] }));
 const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: c.items[x.slug as keyof typeof c.items].name, url: new URL(href(lang, `/cases/${x.slug}`), Astro.site).href })) }];
 ---
 
-<Base lang={lang} path="/cases" title={c.h1} description={c.sub} ld={ld}>
-  <PageHero title={c.h1} sub={c.sub}>
+<Base lang={lang} path="/cases" title={c.h1} description={sub} ld={ld}>
+  <PageHero title={c.h1} sub={sub}>
     <p class="uc-honest">{c.honest} <a class="link" href={href(lang, '/work')}>{t.nav.work}</a></p>
     {/* a shelf of the objects the use cases are drawn with */}
     <div class="uc-shelf" slot="media">{cases.slice(0, 6).map((x) => <Icon name={x.icon} />)}</div>
@@ -35,14 +38,31 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
         {groups.map((g) => (
           <div class="filters" role="group" aria-label={g.label}>
             <span class="note">{g.label}</span>
-            <button type="button" data-group={g.key} data-value="" aria-pressed="true">{c.all}</button>
-            {g.values.map(([v, label]) => <button type="button" data-group={g.key} data-value={v} aria-pressed="false">{label}</button>)}
+            <span class="chips">
+              <button type="button" data-group={g.key} data-value="" aria-pressed="true">{c.all}</button>
+              {g.values.map(([v, label]) => <button type="button" data-group={g.key} data-value={v} aria-pressed="false">{label}</button>)}
+            </span>
           </div>
         ))}
         <p class="note" id="uc-found" aria-live="polite" data-tpl={c.found} data-total={cases.length}></p>
       </div>
       <div class="grid cols-3 uc-grid" id="uc-list">{cases.map((x) => <UseCaseCard c={x} lang={lang} h="h2" />)}</div>
       <p class="uc-empty" id="uc-empty" hidden>{c.empty} <button type="button" class="link" id="uc-reset">{c.reset}</button></p>
+    </div>
+  </section>
+  <section class="uc-proof uc-top">
+    <div class="wrap">
+      <div class="head"><h2>{c.proof}</h2><p>{c.proofLand}</p></div>
+      <ul class="facts">
+        {top.map(({ slug, x, src }) => (
+          <li>
+            <b class="price">{x.proof[0].v}</b>
+            <span>{x.proof[0].l}</span>
+            <a class="note" href={src.url} target="_blank" rel="noopener">{x.proof[0].src} · {c.kinds[src.kind]} ↗</a>
+            <a class="link" href={href(lang, `/cases/${slug}`)}>{x.name}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
   <section class="case-end">
