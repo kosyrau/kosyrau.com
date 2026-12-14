@@ -107,6 +107,133 @@
           "d": "The right choice when one process has to work end to end inside your own tools. I find where the hours go, build the system in your accounts for a fixed price and hand it over on a test we agree before the start."
         }
       ]
+    },
+    "h1b": "Let AI take that part.",
+    "trust": "Measured on real projects.",
+    "trustDim": "Every number links to its case.",
+    "card": {
+      "label": "A request at Belcert BY",
+      "pill": "Replay",
+      "was": "was 30–40 min",
+      "steps": [
+        "Request qualified by AI",
+        "In Kommo CRM, with its source",
+        "Contract and documents filled in",
+        "Preliminary answer to the client",
+        "An expert checks and sends"
+      ],
+      "case": "See the case"
+    },
+    "bento": {
+      "eyebrow": "Services",
+      "dim": "From the same desk.",
+      "audit": {
+        "k": "Audit",
+        "t": "Know which hours AI can take.",
+        "pills": [
+          "Three-day time log",
+          "Prototype on your data"
+        ]
+      },
+      "automate": {
+        "k": "Automate",
+        "t": "The same email, answered once.",
+        "l": "a request at Belcert BY, down from 30–40 minutes"
+      },
+      "build": {
+        "k": "Build",
+        "t": "From slide deck to launch day."
+      },
+      "grow": {
+        "k": "Grow",
+        "t": "Know which ad paid.",
+        "flow": [
+          "Ad",
+          "Site",
+          "CRM",
+          "Sale"
+        ],
+        "chip": "Every lead keeps its source"
+      },
+      "pay": {
+        "k": "Payback",
+        "t": "Count it before the call.",
+        "label": "Hours a week of manual work",
+        "per": "a year back",
+        "note": "at $25 an hour, 70% of the work automated",
+        "cta": "Open the calculator"
+      }
+    },
+    "open": {
+      "eyebrow": "In the open",
+      "title": "Know what you pay for.",
+      "dim": "At every step.",
+      "sub": "Three things you can check at any moment: the money, the system's work and the tests it passed.",
+      "rows": [
+        {
+          "n": "01 / Payments",
+          "t": "Every payment has its moment.",
+          "d": "Before the work we sign a one-page scope with the result, the price, the dates and the acceptance test. Each next payment is tied to a result you can see.",
+          "panel": "AI Product Build · payments",
+          "bars": [
+            "At the start",
+            "After the beta passes its test",
+            "After launch"
+          ],
+          "cta": "Services and prices"
+        },
+        {
+          "n": "02 / Activity",
+          "t": "Every step, as it happens.",
+          "d": "The system runs in accounts opened in your name, on your own keys. Its log, its code and its costs are yours to open at any time.",
+          "panel": "Example: a lead agent's log",
+          "cta": "How the systems are built"
+        },
+        {
+          "n": "03 / Checks",
+          "t": "Checked before it's yours.",
+          "d": "A system is accepted only when it passes the test written in the scope. If it doesn't and I haven't fixed it within 30 days, you get that half of the payment back.",
+          "panel": "Acceptance",
+          "checks": [
+            "Passes the acceptance test from the scope",
+            "Accounts and keys in your name",
+            "Models on paid plans, not trained on your data",
+            "Handover document and guides",
+            "Code rights pass to you"
+          ],
+          "passed": "Passed",
+          "cta": "How work is accepted"
+        }
+      ]
+    },
+    "code": {
+      "eyebrow": "For technical teams",
+      "title": "Read the code.",
+      "dim": "The limits are in it.",
+      "sub": "The AI consultant on this site is taken apart on its own page: where its answers come from, what the model may do and which limits no prompt can talk around.",
+      "file": "src/pages/api/chat.ts",
+      "stats": [
+        {
+          "v": "40",
+          "l": "requests an hour from one address"
+        },
+        {
+          "v": "16",
+          "l": "messages of context, no more"
+        },
+        {
+          "v": "4",
+          "l": "rounds of tool calls at most"
+        }
+      ],
+      "cta": "Take it apart",
+      "cta2": "Try the tools first"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Plain answers.",
+      "dim": "No small print.",
+      "all": "All questions"
     }
   },
   "pillars": {

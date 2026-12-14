@@ -107,6 +107,133 @@
           "d": "La opción adecuada cuando un proceso tiene que funcionar de principio a fin dentro de sus propias herramientas. Encuentro adónde se van las horas, construyo el sistema en sus cuentas por un precio fijo y lo entrego con una prueba que acordamos antes de empezar."
         }
       ]
+    },
+    "h1b": "Deja esa parte a la IA.",
+    "trust": "Medido en proyectos reales.",
+    "trustDim": "Cada cifra enlaza a su caso.",
+    "card": {
+      "label": "Una solicitud en Belcert BY",
+      "pill": "Repetición",
+      "was": "antes 30–40 min",
+      "steps": [
+        "La IA califica la solicitud",
+        "En Kommo CRM, con su origen",
+        "Contrato y documentos rellenados",
+        "Respuesta preliminar al cliente",
+        "Un experto revisa y envía"
+      ],
+      "case": "Ver el caso"
+    },
+    "bento": {
+      "eyebrow": "Servicios",
+      "dim": "Desde la misma mesa.",
+      "audit": {
+        "k": "Auditoría",
+        "t": "Sepa qué horas puede asumir la IA.",
+        "pills": [
+          "Registro de tiempo de tres días",
+          "Prototipo con sus datos"
+        ]
+      },
+      "automate": {
+        "k": "Automatizar",
+        "t": "El mismo correo, respondido una vez.",
+        "l": "por solicitud en Belcert BY, antes 30–40 minutos"
+      },
+      "build": {
+        "k": "Construir",
+        "t": "De la presentación al día del lanzamiento."
+      },
+      "grow": {
+        "k": "Crecer",
+        "t": "Sepa qué anuncio dio frutos.",
+        "flow": [
+          "Anuncio",
+          "Web",
+          "CRM",
+          "Venta"
+        ],
+        "chip": "Cada lead conserva su origen"
+      },
+      "pay": {
+        "k": "Retorno",
+        "t": "Calcúlelo antes de la llamada.",
+        "label": "Horas de trabajo manual a la semana",
+        "per": "recuperados al año",
+        "note": "a $25 la hora, con el 70% del trabajo automatizado",
+        "cta": "Abrir la calculadora"
+      }
+    },
+    "open": {
+      "eyebrow": "A la vista",
+      "title": "Sepa qué está pagando.",
+      "dim": "En cada paso.",
+      "sub": "Tres cosas que puede comprobar en cualquier momento: el dinero, el trabajo del sistema y las pruebas que superó.",
+      "rows": [
+        {
+          "n": "01 / Pagos",
+          "t": "Cada pago tiene su momento.",
+          "d": "Antes del trabajo firmamos un alcance de una página con el resultado, el precio, las fechas y la prueba de aceptación. Cada pago siguiente va ligado a un resultado que usted ve.",
+          "panel": "AI Product Build · pagos",
+          "bars": [
+            "Al inicio",
+            "Cuando la beta supera su prueba",
+            "Tras el lanzamiento"
+          ],
+          "cta": "Servicios y precios"
+        },
+        {
+          "n": "02 / Actividad",
+          "t": "Cada paso, en el momento.",
+          "d": "El sistema funciona en cuentas abiertas a su nombre, con sus propias claves. Su registro, su código y sus costes están a su alcance en cualquier momento.",
+          "panel": "Ejemplo: registro de un agente de leads",
+          "cta": "Cómo se construyen los sistemas"
+        },
+        {
+          "n": "03 / Controles",
+          "t": "Comprobado antes de ser suyo.",
+          "d": "Un sistema se acepta solo cuando supera la prueba escrita en el alcance. Si no la supera y no lo corrijo en 30 días, le devuelvo esa mitad del pago.",
+          "panel": "Aceptación",
+          "checks": [
+            "Supera la prueba de aceptación del alcance",
+            "Cuentas y claves a su nombre",
+            "Modelos de pago, sin entrenar con sus datos",
+            "Documento de entrega y guías",
+            "Los derechos del código pasan a usted"
+          ],
+          "passed": "Superado",
+          "cta": "Cómo se acepta el trabajo"
+        }
+      ]
+    },
+    "code": {
+      "eyebrow": "Para equipos técnicos",
+      "title": "Lea el código.",
+      "dim": "Los límites están en él.",
+      "sub": "El consultor de IA de este sitio está desmontado en su propia página: de dónde salen sus respuestas, qué puede hacer el modelo y qué límites ningún prompt puede saltarse.",
+      "file": "src/pages/api/chat.ts",
+      "stats": [
+        {
+          "v": "40",
+          "l": "solicitudes por hora desde una dirección"
+        },
+        {
+          "v": "16",
+          "l": "mensajes de contexto, no más"
+        },
+        {
+          "v": "4",
+          "l": "rondas de herramientas como máximo"
+        }
+      ],
+      "cta": "Desmontarlo",
+      "cta2": "Probar las herramientas primero"
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Respuestas claras.",
+      "dim": "Sin letra pequeña.",
+      "all": "Todas las preguntas"
     }
   },
   "pillars": {
