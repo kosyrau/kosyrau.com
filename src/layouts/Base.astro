@@ -148,6 +148,9 @@ const assistants = [
     <slot name="head" />
   </head>
   <body>
+    {/* Cloudflare would hide the e-mail links behind a script that blocks the page's paint; the address is public
+        anyway (the page's schema.org data), so the page asks it not to (email_off) */}
+    <!--email_off-->
     <a class="btn skip" href="#main">{t.nav.skip}</a>
     {/* How every print gets the theme's ink (src/styles/art.css sets the two colours). */}
     <svg class="defs" width="0" height="0" aria-hidden="true">
@@ -321,6 +324,14 @@ const assistants = [
           !(el.parentElement.closest(el.matches(DRAW) ? WHOLE : `${HEAD}, ${BLOCK}, ${WHOLE}`) || (el.matches('.icon') ? el.parentElement : el).closest(SKIP)));
         const read = all.map((el) => el.closest('.prose, .legal') && el.getBoundingClientRect().top > innerHeight);
         const said = all.map((el) => (el.matches(HEAD) ? el.innerText.replace(/\s+/g, ' ').trim() : ''));
+        // in a flex or grid box every word would become an item of its own: the text moves as one piece. Read
+        // here, before any word is split: a read between the writes would make the browser restyle the page each time
+        const texts = all.map((el, k) => {
+          if (!said[k]) return [];
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+          while (walk.nextNode()) nodes.push([walk.currentNode, /flex|grid/.test(getComputedStyle(walk.currentNode.parentElement).display)]);
+          return nodes;
+        });
         all.forEach((el, k) => {
           if (read[k] || (el.matches(`${HEAD}, ${BLOCK}`) && !el.textContent.trim())) return;
           // a heading with a link in it comes in whole, so the link stays one link with its underline
@@ -330,12 +341,8 @@ const assistants = [
             return seen.observe(el);
           }
           let i = 0;
-          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
-          while (walk.nextNode()) nodes.push(walk.currentNode);
-          nodes.forEach((n) => {
+          texts[k].forEach(([n, whole]) => {
             const out = document.createDocumentFragment();
-            // in a flex or grid box every word would become an item of its own: the text moves as one piece
-            const whole = /flex|grid/.test(getComputedStyle(n.parentElement).display);
             (whole ? [n.data] : n.data.split(/(\s+)/)).forEach((w) => {
               if (!w) return;
               if (!w.trim()) return out.append(w);
@@ -599,5 +606,6 @@ const assistants = [
       };
       document.querySelectorAll('#theme, [data-theme-toggle]').forEach((b) => b.addEventListener('click', turn));
     </script>
+    <!--/email_off-->
   </body>
 </html>
