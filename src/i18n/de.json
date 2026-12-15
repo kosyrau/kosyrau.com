@@ -110,20 +110,8 @@
       ]
     },
     "h1b": "Diesen Teil übernimmt die KI.",
-    "trust": "Gemessen an echten Projekten.",
-    "trustDim": "Jede Zahl führt zu ihrem Fall.",
     "card": {
-      "label": "Eine Anfrage bei Belcert BY, dem Zentrum, das ich leite",
-      "pill": "Wiederholung",
-      "was": "vorher 30–40 Min.",
-      "steps": [
-        "KI qualifiziert die Anfrage",
-        "In Kommo CRM, mit ihrer Quelle",
-        "Vertrag und Unterlagen ausgefüllt",
-        "Vorläufige Antwort an den Kunden",
-        "Ein Experte prüft und sendet"
-      ],
-      "case": "Zum Fall"
+      "pill": "Wiederholung"
     },
     "bento": {
       "eyebrow": "Leistungen",
