@@ -3,6 +3,12 @@ import Base from '../layouts/Base.astro';
 import { useT } from '../i18n';
 import PageHero from '../components/PageHero.astro';
 
+// Rendered on each request, not prerendered, so it can say "never store me". While a deploy switches over, a new
+// page can ask the old server for its new /_astro/ styles and get this 404; without the header Cloudflare kept it at
+// its edge and browsers kept a copy for hours, so the page stayed unstyled long after the new server was up.
+export const prerender = false;
+Astro.response.headers.set('cache-control', 'no-store');
+
 const t = useT('en');
 ---
 
