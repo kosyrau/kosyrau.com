@@ -195,7 +195,20 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
   /* every popup of the header opens from its right corner, so none runs off the left edge */
   .nav-end .drop { position: static; }
 }
-@media (max-width: 480px) { .nav-end > .btn { display: none; } }
+/* a phone: "Book a call" stays in the sticky header on every screen, in its short wording so it keeps one line,
+   and the day/night button goes into the menu; under 360px there is no room for it, and the button goes as before */
+.cta-short { display: none; }
+.menu-theme { display: none; padding: 9px 10px; margin-top: 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--muted); font: inherit; font-size: 0.9375rem; text-align: left; cursor: pointer; }
+.menu-theme:hover { color: var(--text); }
+@media (max-width: 480px) {
+  .nav-in { gap: 16px; }
+  .nav-end > .theme { display: none; }
+  .menu-theme { display: block; }
+  .nav-end > .btn { white-space: nowrap; }
+  .nav-end > .btn .cta-long { display: none; }
+  .nav-end > .btn .cta-short { display: inline; }
+}
+@media (max-width: 359px) { .nav-end > .btn { display: none; } }
 
 /* page heads */
 .page-hero { padding-block: clamp(40px, 6vw, 88px) clamp(28px, 4vw, 56px); }
@@ -340,7 +353,8 @@ input:hover, textarea:hover, select:hover { border-color: var(--ink); }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--bg); }
 textarea { resize: vertical; min-height: 112px; }
 ::placeholder { color: var(--muted); opacity: 0.75; }
-.form { display: grid; gap: 18px; }
+/* the fields stay together at the top when the form stands beside a taller column */
+.form { display: grid; gap: 18px; align-content: start; }
 .hp { position: absolute; left: -9999px; }
 .status { font-size: 1rem; min-height: 1.5em; }
 .status[data-state='ok'] { color: var(--accent); }
@@ -481,6 +495,8 @@ ai-box { display: grid; gap: 12px; }
 
 /* the way into the AI consultant: a field at the foot of the screen, in the middle (Base.astro) */
 .cc-bar { position: fixed; left: 50%; bottom: 20px; z-index: 30; width: min(600px, calc(100vw - 24px)); translate: -50% 0; }
+/* while the visitor fills in a form on the page, the bar steps aside: on a phone it would sit over the field being typed in */
+.cc-bar.away { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s 0.15s; }
 .cc-bar[hidden] { display: none; }
 .cc-bar-field { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); box-shadow: 0 14px 40px color-mix(in srgb, #000 22%, transparent); transition: border-color 0.15s; }
 .cc-bar-field:hover { border-color: var(--ink); }
@@ -702,7 +718,7 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 .foot-top { display: grid; gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding-bottom: clamp(32px, 4vw, 56px); }
 .foot-top .logo { color: var(--text); font-size: 1.75rem; }
 .foot-line { color: var(--text); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
-.foot-line span { display: block; color: color-mix(in srgb, var(--text) 50%, transparent); }
+.foot-line span { display: block; color: color-mix(in srgb, var(--text) 60%, transparent); }
 @media (max-width: 600px) { .foot-cta { display: grid; width: 100%; } }
 @media (min-width: 1000px) { .foot-top { grid-template-columns: auto minmax(0, 1fr) auto; } .foot-cta { display: grid; } }
 .foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 36px clamp(20px, 2.4vw, 32px); }

@@ -17,7 +17,7 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
 <Base lang={lang} path="/contact" title={c.h1} description={c.sub}>
   <PageHero title={c.h1} sub={c.sub} art="telegraph" />
   <section>
-    <div class="wrap grid cols-2">
+    <div class="wrap grid cols-2 contact-grid">
       <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed} data-sprints={JSON.stringify(sprints)}>
         <label>{c.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
         <label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
@@ -29,9 +29,9 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
         <button class="btn" type="submit" style="justify-self:start">{c.send}</button>
         <p class="status" role="status"></p>
       </form>
-      <div class="grid" style="align-content:start">
+      <div class="grid contact-side" style="align-content:start">
         {bookingUrl && (
-          <div class="card">
+          <div class="card contact-book">
             <h2 style="font-size:1.25rem">{c.bookTitle}</h2>
             <p>{c.bookSub}</p>
             <div class="row">
@@ -100,3 +100,12 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
     button.disabled = false;
   });
 </script>
+
+<style>
+  /* on a phone the free call stands above the form: it is the shorter way to a first answer */
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-side { display: contents; }
+    .contact-book { order: -1; }
+  }
+</style>

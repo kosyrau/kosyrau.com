@@ -669,7 +669,8 @@ class AiBox extends HTMLElement {
     // "Book a call" anywhere on the site: the calendar opens in the chat as the assistant's line, no model call needed
     this.addEventListener('book', () => {
       if (busy || calOpen?.node.isConnected) return calOpen?.node.scrollIntoView({ block: 'nearest' });
-      log.querySelector('[data-starters]')?.remove();
+      // the visitor came for the call: the starter questions and the quiz card make way for the calendar (the quiz stays in the bar)
+      log.querySelectorAll('[data-starters], [data-quiz-intro]').forEach((n) => n.remove());
       const m: Msg = { role: 'assistant', content: this.dataset.book!, blocks: [{ type: 'booking', link: this.dataset.cal!, note: '[booking calendar shown]' }] };
       m.ctx = m.blocks![0].note;
       history.push(m);

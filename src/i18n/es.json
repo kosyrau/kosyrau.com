@@ -24,6 +24,7 @@
     "about": "Sobre mí",
     "contact": "Contacto",
     "cta": "Reservar una llamada",
+    "ctaShort": "Reservar cita",
     "telegram": "Escribir por Telegram",
     "menu": "Menú",
     "skip": "Saltar al contenido",
@@ -53,7 +54,7 @@
       },
       {
         "t": "Una sola persona, sin intermediarios",
-        "d": "La estrategia, el código, la infraestructura, el lanzamiento y el marketing los llevo yo. Nada se pierde entre departamentos, porque no los hay."
+        "d": "La estrategia, el código, la infraestructura, el lanzamiento y el marketing los llevo yo. Nada se pierde entre departamentos, porque no los hay. El contrato dice qué pasa si no puedo continuar: entrego todo en 5 días hábiles y devuelvo el anticipo que no haya trabajado."
       },
       {
         "t": "El precio, antes del trabajo",
@@ -77,7 +78,7 @@
     "labCta": "Abrir el Lab",
     "testimonialsTitle": "Opiniones de clientes",
     "testimonialsGoogle": "5 reseñas en Google",
-    "eyebrow": "Vitali Kosyrau — arquitecto y desarrollador de sistemas de IA",
+    "eyebrow": "Vitali Kosyrau · Automatización con IA para equipos pequeños",
     "eraLines": [
       "El vapor se llevó el trabajo pesado.",
       "La electricidad se llevó la oscuridad.",
@@ -112,7 +113,7 @@
     "trust": "Medido en proyectos reales.",
     "trustDim": "Cada cifra enlaza a su caso.",
     "card": {
-      "label": "Una solicitud en Belcert BY",
+      "label": "Una solicitud en Belcert BY, el centro que dirijo",
       "pill": "Repetición",
       "was": "antes 30–40 min",
       "steps": [
@@ -914,7 +915,7 @@
       "mine": "Mi cálculo"
     },
     "checked": "Marcado en la lista",
-    "book": "Elija una hora para una llamada con Vitali.",
+    "book": "Una llamada gratuita de 15 minutos con el propio Vitali: una breve presentación para ver si su tarea encaja. Elija una hora.",
     "booked": "Llamada reservada: {when}. La invitación llegará a su correo.",
     "calLoading": "Cargando el calendario…",
     "calPage": "Abrir en Cal.com",
@@ -2979,7 +2980,8 @@
         "Un registro de tiempo de tres días de quienes hacen el trabajo",
         "Dos entrevistas cortas y la llamada de revisión",
         "Una muestra de datos reales para el prototipo; puede ser anónima"
-      ]
+      ],
+      "promise": "Si el informe sigue sin serle útil después de mis correcciones, le devuelvo los 950 US$. Si un sprint empieza en un plazo de 30 días, se descuentan de su precio."
     }
   }
 }

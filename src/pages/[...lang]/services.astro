@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Plans from '../../components/Plans.astro';
 import Packages from '../../components/Packages.astro';
-import Framework from '../../components/Framework.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import PaySheet from '../../components/PaySheet.astro';
+import Talk from '../../components/Talk.astro';
 import { langPaths, langFrom, useT, href, money, priceOf } from '../../i18n';
 import { services } from '../../data/services';
+import { site, bookingUrl } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
@@ -22,7 +24,13 @@ const ld = [
 ---
 
 <Base lang={lang} path="/services" title={s.h1} description={s.sub} ld={ld}>
-  <PageHero title={s.h1} sub={s.sub} />
+  <PageHero title={s.h1} sub={s.sub}>
+    {/* a visitor who came to compare prices gets the two low-risk next steps before the list */}
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href={bookingUrl || href(lang, '/contact')} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
+      <a class="btn btn-ghost" href={href(lang, '/audit') + '#sample'}>{t.offer.steps[2].cta}</a>
+    </div>
+  </PageHero>
 
   <section>
     <div class="wrap">
@@ -79,15 +87,8 @@ const ld = [
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <h2>{t.home.frameworkTitle}</h2>
-        <p>{t.home.frameworkSub}</p>
-      </div>
-      <Framework lang={lang} />
-    </div>
-  </section>
+  {/* the framework every service links to (#step-n), as the line drawn through its six steps */}
+  <HowItWorks lang={lang} label={t.home.frameworkTitle} />
 
   <section id="faq">
     <div class="wrap faq">
@@ -101,5 +102,6 @@ const ld = [
     </div>
   </section>
 
+  <Talk lang={lang} />
   <PaySheet lang={lang} />
 </Base>
