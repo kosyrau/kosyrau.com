@@ -24,6 +24,7 @@
     "about": "Über mich",
     "contact": "Kontakt",
     "cta": "Gespräch buchen",
+    "ctaShort": "Termin buchen",
     "telegram": "Auf Telegram schreiben",
     "menu": "Menü",
     "skip": "Zum Inhalt springen",
@@ -53,7 +54,7 @@
       },
       {
         "t": "Eine Person, keine Übergaben",
-        "d": "Strategie, Code, Infrastruktur, Start und Marketing liegen bei mir. Zwischen Abteilungen geht nichts verloren. Es gibt nämlich keine."
+        "d": "Strategie, Code, Infrastruktur, Start und Marketing liegen bei mir. Zwischen Abteilungen geht nichts verloren. Es gibt nämlich keine. Im Vertrag steht, was geschieht, wenn ich nicht weitermachen kann: Ich übergebe alles innerhalb von 5 Werktagen und erstatte die noch nicht abgearbeitete Vorauszahlung."
       },
       {
         "t": "Erst der Preis, dann die Arbeit",
@@ -77,7 +78,7 @@
     "labCta": "Lab öffnen",
     "testimonialsTitle": "Kundenstimmen",
     "testimonialsGoogle": "5 Rezensionen bei Google",
-    "eyebrow": "Vitali Kosyrau – KI-Systemarchitekt & Entwickler",
+    "eyebrow": "Vitali Kosyrau · KI-Automatisierung für kleine Teams",
     "eraLines": [
       "Dampf nahm uns das Schleppen ab.",
       "Strom nahm uns die Dunkelheit.",
@@ -112,7 +113,7 @@
     "trust": "Gemessen an echten Projekten.",
     "trustDim": "Jede Zahl führt zu ihrem Fall.",
     "card": {
-      "label": "Eine Anfrage bei Belcert BY",
+      "label": "Eine Anfrage bei Belcert BY, dem Zentrum, das ich leite",
       "pill": "Wiederholung",
       "was": "vorher 30–40 Min.",
       "steps": [
@@ -129,11 +130,7 @@
       "dim": "Vom selben Schreibtisch.",
       "audit": {
         "k": "Audit",
-        "t": "Wissen, welche Stunden die KI übernimmt.",
-        "pills": [
-          "Drei Tage Zeiterfassung",
-          "Prototyp mit Ihren Daten"
-        ]
+        "t": "Wissen, welche Stunden die KI übernimmt."
       },
       "automate": {
         "k": "Automatisieren",
@@ -147,12 +144,6 @@
       "grow": {
         "k": "Wachsen",
         "t": "Wissen, welche Anzeige sich lohnte.",
-        "flow": [
-          "Anzeige",
-          "Website",
-          "CRM",
-          "Verkauf"
-        ],
         "chip": "Jeder Lead behält seine Quelle"
       },
       "pay": {
@@ -914,7 +905,7 @@
       "mine": "Meine Schätzung"
     },
     "checked": "In der Checkliste angekreuzt",
-    "book": "Wählen Sie eine Zeit für ein Gespräch mit Vitali.",
+    "book": "Ein kostenloses 15-Minuten-Gespräch mit Vitali selbst: ein kurzes Kennenlernen, um zu prüfen, ob Ihre Aufgabe passt. Wählen Sie eine Zeit.",
     "booked": "Gespräch gebucht: {when}. Die Einladung kommt per E-Mail.",
     "calLoading": "Kalender wird geladen…",
     "calPage": "Auf Cal.com öffnen",
@@ -2979,7 +2970,8 @@
         "Ein dreitägiges Zeitprotokoll der Personen, die die Arbeit machen",
         "Zwei kurze Interviews und das Auswertungsgespräch",
         "Eine Probe echter Daten für den Prototyp; sie kann anonymisiert sein"
-      ]
+      ],
+      "promise": "Ist der Bericht auch nach meiner Nachbesserung nicht nützlich für Sie, erstatte ich die 950 $. Beginnt ein Sprint innerhalb von 30 Tagen, werden sie auf seinen Preis angerechnet."
     }
   }
 }

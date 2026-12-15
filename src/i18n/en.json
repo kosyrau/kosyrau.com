@@ -24,6 +24,7 @@
     "about": "About",
     "contact": "Contact",
     "cta": "Book a call",
+    "ctaShort": "Book a call",
     "telegram": "Write on Telegram",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -53,7 +54,7 @@
       },
       {
         "t": "One person, no hand-offs",
-        "d": "Strategy, code, infrastructure, launch and marketing sit with me. Nothing gets lost between departments, because there aren't any."
+        "d": "Strategy, code, infrastructure, launch and marketing sit with me. Nothing gets lost between departments, because there aren't any. The contract says what happens if I cannot continue: I hand everything over within 5 business days and return the prepayment I have not worked off."
       },
       {
         "t": "A price before the work",
@@ -77,7 +78,7 @@
     "labCta": "Open the Lab",
     "testimonialsTitle": "Client feedback",
     "testimonialsGoogle": "5 reviews on Google",
-    "eyebrow": "Vitali Kosyrau — AI systems architect & builder",
+    "eyebrow": "Vitali Kosyrau · AI automation for small teams",
     "eraLines": [
       "Steam took the heavy lifting.",
       "Electricity took the dark.",
@@ -112,7 +113,7 @@
     "trust": "Measured on real projects.",
     "trustDim": "Every number links to its case.",
     "card": {
-      "label": "A request at Belcert BY",
+      "label": "A request at Belcert BY, the centre I run",
       "pill": "Replay",
       "was": "was 30–40 min",
       "steps": [
@@ -129,11 +130,7 @@
       "dim": "From the same desk.",
       "audit": {
         "k": "Audit",
-        "t": "Know which hours AI can take.",
-        "pills": [
-          "Three-day time log",
-          "Prototype on your data"
-        ]
+        "t": "Know which hours AI can take."
       },
       "automate": {
         "k": "Automate",
@@ -147,12 +144,6 @@
       "grow": {
         "k": "Grow",
         "t": "Know which ad paid.",
-        "flow": [
-          "Ad",
-          "Site",
-          "CRM",
-          "Sale"
-        ],
         "chip": "Every lead keeps its source"
       },
       "pay": {
@@ -914,7 +905,7 @@
       "mine": "My estimate"
     },
     "checked": "Ticked in the checklist",
-    "book": "Pick a time for a call with Vitali.",
+    "book": "A free 15-minute call with Vitali himself: a short intro to check that your task fits. Pick a time.",
     "booked": "Call booked: {when}. The invitation is on its way to your email.",
     "calLoading": "Loading the calendar…",
     "calPage": "Open it on Cal.com",
@@ -2979,7 +2970,8 @@
         "A three-day time log from the people who do the work",
         "Two short interviews and the walkthrough call",
         "A sample of real data for the prototype; it can be anonymised"
-      ]
+      ],
+      "promise": "If the report is still not useful to you after my fixes, the $950 comes back. If a sprint starts within 30 days, it comes off its price."
     }
   }
 }

@@ -5,8 +5,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PaySheet from '../../components/PaySheet.astro';
 import Talk from '../../components/Talk.astro';
+import Reviews from '../../components/Reviews.astro';
 import { langPaths, langFrom, useT, href, money } from '../../i18n';
 import { services } from '../../data/services';
+import { site, bookingUrl } from '../../data/site';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
@@ -35,9 +37,11 @@ const ld = [{ '@type': 'Service', '@id': `${url}#audit`, name: it.name, descript
     <p slot="before" class="eyebrow">{it.name} · {money(lang, svc.price)}</p>
     <div class="row" style="margin-top:28px">
       <a class="btn" href={href(lang, '/checkout/audit')} data-astro-prefetch="false" data-pay="audit" data-name={it.name} data-price={money(lang, svc.price)}>{a.buy}</a>
-      <a class="btn btn-ghost" href={href(lang, '/contact') + '?service=audit'}>{a.ask}</a>
+      {/* not sure yet: the free call, not a form */}
+      <a class="btn btn-ghost" href={bookingUrl || href(lang, '/contact') + '?service=audit'} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
     </div>
-    <p class="note" style="margin-top:12px">{t.services.refund}</p>
+    {/* the audit's own guarantee, short; the general 14-day refund says less than this */}
+    <p class="note" style="margin-top:12px">{a.promise}</p>
   </PageHero>
 
   <section>
@@ -86,6 +90,9 @@ const ld = [{ '@type': 'Service', '@id': `${url}#audit`, name: it.name, descript
       </figure>
     </div>
   </section>
+
+  {/* proof before the price */}
+  <Reviews lang={lang} />
 
   <section>
     <div class="wrap audit-two">

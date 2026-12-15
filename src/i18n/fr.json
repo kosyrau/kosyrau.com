@@ -24,6 +24,7 @@
     "about": "À propos",
     "contact": "Contact",
     "cta": "Réserver un appel",
+    "ctaShort": "Prendre RDV",
     "telegram": "Écrire sur Telegram",
     "menu": "Menu",
     "skip": "Aller au contenu",
@@ -53,7 +54,7 @@
       },
       {
         "t": "Une seule personne, aucun passage de relais",
-        "d": "Stratégie, code, infrastructure, lancement et marketing : tout passe par moi. Rien ne se perd entre les services, puisqu'il n'y en a pas."
+        "d": "Stratégie, code, infrastructure, lancement et marketing : tout passe par moi. Rien ne se perd entre les services, puisqu'il n'y en a pas. Le contrat prévoit ce qui se passe si je ne peux pas continuer : je remets tout sous 5 jours ouvrés et je rembourse l'acompte non encore travaillé."
       },
       {
         "t": "Le prix avant le travail",
@@ -77,7 +78,7 @@
     "labCta": "Ouvrir le Lab",
     "testimonialsTitle": "Avis clients",
     "testimonialsGoogle": "5 avis sur Google",
-    "eyebrow": "Vitali Kosyrau — architecte et développeur de systèmes d'IA",
+    "eyebrow": "Vitali Kosyrau · Automatisation par l'IA pour les petites équipes",
     "eraLines": [
       "La vapeur a emporté les fardeaux.",
       "L'électricité a emporté la nuit.",
@@ -112,7 +113,7 @@
     "trust": "Mesuré sur de vrais projets.",
     "trustDim": "Chaque chiffre mène à son cas.",
     "card": {
-      "label": "Une demande chez Belcert BY",
+      "label": "Une demande chez Belcert BY, le centre que je dirige",
       "pill": "Rediffusion",
       "was": "avant 30–40 min",
       "steps": [
@@ -129,11 +130,7 @@
       "dim": "Depuis le même bureau.",
       "audit": {
         "k": "Audit",
-        "t": "Savoir quelles heures l’IA peut prendre.",
-        "pills": [
-          "Relevé du temps sur trois jours",
-          "Prototype sur vos données"
-        ]
+        "t": "Savoir quelles heures l’IA peut prendre."
       },
       "automate": {
         "k": "Automatiser",
@@ -147,12 +144,6 @@
       "grow": {
         "k": "Croître",
         "t": "Savoir quelle annonce a payé.",
-        "flow": [
-          "Annonce",
-          "Site",
-          "CRM",
-          "Vente"
-        ],
         "chip": "Chaque lead garde sa source"
       },
       "pay": {
@@ -914,7 +905,7 @@
       "mine": "Mon estimation"
     },
     "checked": "Coché dans la liste",
-    "book": "Choisissez un créneau pour un appel avec Vitali.",
+    "book": "Un appel gratuit de 15 minutes avec Vitali lui-même : une courte présentation pour vérifier que votre tâche s'y prête. Choisissez un créneau.",
     "booked": "Appel réservé : {when}. L’invitation arrive par e-mail.",
     "calLoading": "Chargement du calendrier…",
     "calPage": "Ouvrir sur Cal.com",
@@ -2979,7 +2970,8 @@
         "Un journal de temps de trois jours des personnes qui font le travail",
         "Deux courts entretiens et l'appel de restitution",
         "Un échantillon de données réelles pour le prototype ; il peut être anonymisé"
-      ]
+      ],
+      "promise": "Si le rapport ne vous est toujours pas utile après mes corrections, je vous rembourse les 950 $US. Si un sprint commence dans les 30 jours, ils sont déduits de son prix."
     }
   }
 }

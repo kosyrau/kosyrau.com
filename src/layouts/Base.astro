@@ -200,11 +200,13 @@ const assistants = [
               <path class="rays" fill="none" d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path>
             </svg>
           </button>
-          <a class="btn btn-s" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+          <a class="btn btn-s" href={cta} data-chat-book={site.calLink ? '' : undefined}><span class="cta-long">{t.nav.cta}</span><span class="cta-short">{t.nav.ctaShort}</span></a>
           <details class="drop burger">
             <summary>{t.nav.menu}</summary>
             <nav class="menu" aria-label={t.nav.menu}>
               {links.map((l) => <a href={l.url} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+              {/* on a phone the day/night button moves in here, so "Book a call" has its place in the header */}
+              <button class="menu-theme" type="button" data-theme-toggle>{t.nav.theme}</button>
             </nav>
           </details>
         </div>
@@ -498,6 +500,10 @@ const assistants = [
         if (field.readOnly && !(e.target as Element).closest('button')) open(bar, !matchMedia('(pointer: coarse)').matches);
       });
       document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+      // a form field on the page has the focus: the bar steps aside until it leaves
+      const typing = (e: FocusEvent) => (e.target as Element).matches?.('main :is(input, textarea, select)');
+      document.addEventListener('focusin', (e) => typing(e) && bar.classList.add('away'));
+      document.addEventListener('focusout', (e) => typing(e) && bar.classList.remove('away'));
       // "Answer 6 questions" on a page: the quiz in the chat (the link is the contact page when the chat is off)
       document.querySelectorAll<HTMLElement>('[data-chat-quiz]').forEach((b) =>
         b.addEventListener('click', (e) => {
@@ -513,7 +519,8 @@ const assistants = [
         b.addEventListener('click', (e) => {
           if (off || !box.dataset.cal) return;
           e.preventDefault();
-          open(b);
+          // the focus goes to the conversation, not its field: on a phone no keyboard comes up over the calendar
+          open(b, false);
           box.dispatchEvent(new Event('book'));
         }),
       );
@@ -578,7 +585,7 @@ const assistants = [
       root.toggleAttribute('data-still', matchMedia('(prefers-reduced-motion: reduce)').matches);
       // iOS Safari shows :active (a pressed button or card) only on a page that listens to touches
       document.addEventListener('touchstart', () => {}, { passive: true });
-      document.getElementById('theme')!.addEventListener('click', () => {
+      const turn = () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         const set = () => {
           if (next === 'dark') root.dataset.theme = 'dark';
@@ -589,7 +596,8 @@ const assistants = [
         if (still() || !document.startViewTransition) return set();
         root.dataset.turn = next;
         document.startViewTransition(set).finished.finally(() => delete root.dataset.turn);
-      });
+      };
+      document.querySelectorAll('#theme, [data-theme-toggle]').forEach((b) => b.addEventListener('click', turn));
     </script>
   </body>
 </html>

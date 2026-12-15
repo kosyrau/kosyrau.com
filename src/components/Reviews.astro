@@ -1,0 +1,40 @@
+---
+// What the clients say: the Google rating with its count, their own words, and the client who agreed to talk to a
+// future one. On the home page right after the ways to start, and on /audit before the price.
+import { useT, href, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const ref = projects.find((p) => p.reference);
+---
+
+{site.testimonials.length > 0 && (
+  <section id="reviews">
+    <div class="wrap">
+      <div class="head"><h2>{t.home.testimonialsTitle}</h2></div>
+      <div class="grid cols-3">
+        <a class="card" href={site.google.url} target="_blank" rel="noopener">
+          <span class="price">{site.google.rating.toLocaleString(lang, { minimumFractionDigits: 1 })}</span>
+          <p>{t.home.testimonialsGoogle}</p>
+        </a>
+        {site.testimonials.map((q) => (
+          <figure class="card">
+            {/* the reviews were written in English and stay as written */}
+            <blockquote class="quote" lang="en">{q.quote}</blockquote>
+            <figcaption class="tag">{[q.name, q.role].filter(Boolean).join(' · ')}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {ref && <p class="reviews-ref">{t.work.reference.replace('{name}', ref.reference!)} <a class="link" href={href(lang, '/contact')}>{t.work.referenceCta}</a></p>}
+    </div>
+  </section>
+)}
+
+<style>
+  .reviews-ref { margin-top: clamp(32px, 4vw, 48px); color: var(--muted); }
+</style>
