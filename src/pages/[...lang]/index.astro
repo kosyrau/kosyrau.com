@@ -578,7 +578,9 @@ const faqs = [0, 2, 3, 4, 9, 10].map((i) => t.services.faq[i]).filter(Boolean);
 
   /* hero: the words in the middle, the valley below them, the replay card standing in front of it */
   .dm-hero { padding-block: clamp(36px, 6vw, 96px) 0; overflow: clip; }
-  .dm-hero .hero-text { display: grid; justify-items: center; text-align: center; }
+  /* above the print: its empty sky rises behind the words (.dm-stage's negative margin), and without its own layer
+     the picture would take the clicks meant for the buttons */
+  .dm-hero .hero-text { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
   .dm-hero .display { font-size: clamp(2.4rem, min(5.4vw, 520vw / var(--n)), 5.25rem); line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
   .dm-hero .lead { margin: clamp(20px, 2.4vw, 32px) auto 0; text-align: center; }
   .dm-hero .row { justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
