@@ -130,11 +130,7 @@
       "dim": "Depuis le même bureau.",
       "audit": {
         "k": "Audit",
-        "t": "Savoir quelles heures l’IA peut prendre.",
-        "pills": [
-          "Relevé du temps sur trois jours",
-          "Prototype sur vos données"
-        ]
+        "t": "Savoir quelles heures l’IA peut prendre."
       },
       "automate": {
         "k": "Automatiser",
@@ -148,12 +144,6 @@
       "grow": {
         "k": "Croître",
         "t": "Savoir quelle annonce a payé.",
-        "flow": [
-          "Annonce",
-          "Site",
-          "CRM",
-          "Vente"
-        ],
         "chip": "Chaque lead garde sa source"
       },
       "pay": {

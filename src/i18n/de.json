@@ -130,11 +130,7 @@
       "dim": "Vom selben Schreibtisch.",
       "audit": {
         "k": "Audit",
-        "t": "Wissen, welche Stunden die KI übernimmt.",
-        "pills": [
-          "Drei Tage Zeiterfassung",
-          "Prototyp mit Ihren Daten"
-        ]
+        "t": "Wissen, welche Stunden die KI übernimmt."
       },
       "automate": {
         "k": "Automatisieren",
@@ -148,12 +144,6 @@
       "grow": {
         "k": "Wachsen",
         "t": "Wissen, welche Anzeige sich lohnte.",
-        "flow": [
-          "Anzeige",
-          "Website",
-          "CRM",
-          "Verkauf"
-        ],
         "chip": "Jeder Lead behält seine Quelle"
       },
       "pay": {

@@ -130,11 +130,7 @@
       "dim": "From the same desk.",
       "audit": {
         "k": "Audit",
-        "t": "Know which hours AI can take.",
-        "pills": [
-          "Three-day time log",
-          "Prototype on your data"
-        ]
+        "t": "Know which hours AI can take."
       },
       "automate": {
         "k": "Automate",
@@ -148,12 +144,6 @@
       "grow": {
         "k": "Grow",
         "t": "Know which ad paid.",
-        "flow": [
-          "Ad",
-          "Site",
-          "CRM",
-          "Sale"
-        ],
         "chip": "Every lead keeps its source"
       },
       "pay": {

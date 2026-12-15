@@ -151,55 +151,47 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
         <p>{t.home.pillarsSub}</p>
       </div>
       <div class="bento">
+        {/* each plate: its own engraving on a stage of one height, what it gives, one fact, then its name and price on the last line */}
         <a class="plate-card big" href={href(lang, '/audit')}>
-          <div class="pc-art">
-            <Art name="desk" sizes="(min-width: 1000px) 34vw, 90vw" class="pc-print" />
-            <ul class="pc-pins" aria-hidden="true">{t.home.bento.audit.pills.map((x) => <li><span class="pill">{x}</span></li>)}</ul>
-          </div>
-          <p class="dm-big pc-num"><b>{priceOf(lang, audit)}</b> <span>{t.services.items.audit.duration}</span></p>
-          <span class="dm-k">{t.home.bento.audit.k}</span>
+          <div class="pc-stage" style="--ar: 1.4"><Art name="hours" sizes="(min-width: 1000px) 36vw, 90vw" class="pc-print" /></div>
           <h3>{t.home.bento.audit.t}</h3>
           <p>{t.services.items.audit.for}</p>
+          <p class="pc-fact">{t.services.items.audit.duration}</p>
+          <p class="pc-tag"><span>{t.home.bento.audit.k}</span> <b>{priceOf(lang, audit)}</b></p>
         </a>
         <a class="plate-card big" href={href(lang, '/services') + '#automation'}>
-          <div class="pc-art">
-            <Art name="engine" sizes="(min-width: 1000px) 34vw, 90vw" class="pc-print" />
-            <ul class="pc-chips" aria-hidden="true">{t.pillars.automate.items.slice(0, 2).map((x) => <li class="pill">{x}</li>)}</ul>
-          </div>
-          <p class="dm-big pc-num"><b>{belcert[0].v}</b> <span>{t.home.bento.automate.l}</span></p>
-          <span class="dm-k">{t.home.bento.automate.k} · {priceOf(lang, pillar('automation'))}</span>
+          <div class="pc-stage" style="--ar: 0.94"><Art name="scribe" sizes="(min-width: 1000px) 36vw, 90vw" class="pc-print" /></div>
           <h3>{t.home.bento.automate.t}</h3>
           <p>{t.pillars.automate.d}</p>
+          <p class="pc-fact"><b>{belcert[0].v}</b> {t.home.bento.automate.l}</p>
+          <p class="pc-tag"><span>{t.home.bento.automate.k}</span> <b>{priceOf(lang, pillar('automation'))}</b></p>
         </a>
         <a class="plate-card" href={href(lang, '/services') + '#product'}>
-          <Art name="loom" sizes="(min-width: 1000px) 30vw, 90vw" class="pc-print" />
-          <span class="pill pc-chip">{wang.v} · {wang.l}</span>
-          <span class="dm-k">{t.home.bento.build.k} · {priceOf(lang, pillar('product'))}</span>
+          <div class="pc-stage" style="--ar: 1.55"><Art name="launch" sizes="(min-width: 1000px) 24vw, 90vw" class="pc-print" /></div>
           <h3>{t.home.bento.build.t}</h3>
           <p>{t.pillars.build.items.slice(0, 3).join(' · ')}</p>
+          <p class="pc-fact"><b>{wang.v}</b> {wang.l}</p>
+          <p class="pc-tag"><span>{t.home.bento.build.k}</span> <b>{priceOf(lang, pillar('product'))}</b></p>
         </a>
         <a class="plate-card" href={href(lang, '/services') + '#growth'}>
-          <div class="pc-flow" aria-hidden="true">
-            <Art name="telegraph" sizes="(min-width: 1000px) 30vw, 90vw" class="pc-print" />
-            <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M20 100 C 90 10, 210 10, 280 100" /></svg>
-            <ol>{t.home.bento.grow.flow.map((x) => <li><span class="pill">{x}</span></li>)}</ol>
-          </div>
-          <span class="pill pc-chip">{t.home.bento.grow.chip}</span>
-          <span class="dm-k">{t.home.bento.grow.k} · {priceOf(lang, pillar('growth'))}</span>
+          <div class="pc-stage" style="--ar: 0.74"><Art name="ticker" sizes="(min-width: 1000px) 24vw, 90vw" class="pc-print" /></div>
           <h3>{t.home.bento.grow.t}</h3>
           <p>{t.pillars.grow.items.slice(0, 3).join(' · ')}</p>
+          <p class="pc-fact">{t.home.bento.grow.chip}</p>
+          <p class="pc-tag"><span>{t.home.bento.grow.k}</span> <b>{priceOf(lang, pillar('growth'))}</b></p>
         </a>
         {/* the calculator's own formula (src/lib/roi.ts) for one person, at its starting rate and share */}
         <div class="plate-card pc-pay" data-pay data-lang={lang}>
-          <div class="dm-card pc-slider">
-            <label for="pay-h"><span>{t.home.bento.pay.label}</span> <output for="pay-h">10</output></label>
-            <input id="pay-h" type="range" min="1" max="40" step="1" value="10" />
-            <p class="dm-big"><b data-pay-out>{money(lang, roi({ people: 1, hours: 10, rate: 25, share: 70, cost: 0 }).monthly * 12)}</b> <span>{t.home.bento.pay.per}</span></p>
-            <small>{t.home.bento.pay.note}</small>
+          <div class="pc-stage">
+            <div class="dm-card pc-slider">
+              <label for="pay-h"><span>{t.home.bento.pay.label}</span> <output for="pay-h">10</output></label>
+              <input id="pay-h" type="range" min="1" max="40" step="1" value="10" />
+              <p class="dm-big"><b data-pay-out>{money(lang, roi({ people: 1, hours: 10, rate: 25, share: 70, cost: 0 }).monthly * 12)}</b> <span>{t.home.bento.pay.per}</span></p>
+            </div>
           </div>
-          <span class="dm-k">{t.home.bento.pay.k}</span>
           <h3>{t.home.bento.pay.t}</h3>
-          <a class="link" href={href(lang, '/lab') + '#roi'}>{t.home.bento.pay.cta}</a>
+          <p class="pc-fact">{t.home.bento.pay.note}</p>
+          <a class="pc-tag" href={href(lang, '/lab') + '#roi'}><span>{t.home.bento.pay.k}</span> <b>{t.home.bento.pay.cta}</b></a>
         </div>
       </div>
     </div>
@@ -430,57 +422,47 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
 
   /* services: two large plates over three small ones */
   .bento { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .plate-card { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; min-height: 520px; padding: clamp(22px, 2.4vw, 36px);
+  .plate-card { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.4vw, 36px);
     border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; overflow: hidden; transition: border-color 0.3s; }
-  .plate-card.big { grid-column: span 3; min-height: 580px; }
+  .plate-card.big { grid-column: span 3; }
   a.plate-card:hover { border-color: var(--line-2); }
   .plate-card h3 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.15; }
   .plate-card.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
   .plate-card > p { color: var(--muted); max-width: 32rem; }
-  .plate-card > .dm-k { margin-top: auto; padding-top: 18px; }
-  .pc-num { margin-top: auto; }
-  .pc-num + .dm-k { margin-top: 0; }
-  /* a large plate: the whole print at the top right, its pins and chips on the left beside it */
-  .pc-art { --h: clamp(300px, 30vw, 400px); --pad: clamp(16px, 2vw, 28px); position: relative; height: var(--h); margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 12px; }
-  .pc-art .pc-print { position: absolute; top: var(--pad); right: var(--pad); width: min(64%, (var(--h) - 2 * var(--pad)) * 1.5); }
-  .plate-card:not(.big) > .pc-print { margin-bottom: 8px; }
-  .pc-pins { position: absolute; left: clamp(22px, 2.4vw, 36px); top: 28%; display: grid; gap: 56px; margin: 0; padding: 0; list-style: none; }
-  .pc-pins li { display: flex; align-items: center; gap: 10px; }
-  .pc-pins li::after { content: ''; width: 64px; height: 1px; background: var(--line-2); }
-  .pc-pins li:nth-child(2) { margin-left: 28px; }
+  /* the stage: one height for every plate, the engraving whole on it, standing on its lower edge */
+  .pc-stage { --sh: clamp(200px, 20vw, 280px); height: var(--sh); display: grid; place-items: end center; margin-bottom: 14px; }
+  .plate-card.big .pc-stage { --sh: clamp(240px, 24vw, 340px); }
+  /* each print is trimmed to its subject; --ar (its width / height) lets it fill the stage's height without spilling sideways */
+  .pc-stage .pc-print { width: min(100%, var(--sh) * var(--ar, 1.5)); }
+  .pc-fact { font-size: 0.9375rem; }
+  .plate-card > .pc-fact, .pc-pay > .pc-fact { color: var(--text); padding-left: 14px; border-left: 2px solid var(--ink); }
+  .pc-fact b { font-weight: 500; }
+  /* the last line, like the label under an exhibit: the service and its price */
+  .pc-tag { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+  .plate-card > .pc-tag { color: var(--text); max-width: none; text-decoration: none; }
+  .pc-pay .pc-tag:hover b::after { translate: 4px 0; }
+  .pc-tag b { font-weight: 500; }
+  .pc-tag b::after { content: ' →'; display: inline-block; transition: translate 0.25s var(--out); }
+  a.plate-card:hover .pc-tag b::after { translate: 4px 0; }
   .pill { background: color-mix(in srgb, var(--bg) 70%, transparent); }
-  .pc-chips { position: absolute; left: clamp(22px, 2.4vw, 36px); top: clamp(22px, 2.4vw, 36px); display: grid; justify-items: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .pc-chip { align-self: flex-start; white-space: normal; border-radius: 12px; line-height: 1.3; }
-  .pc-flow { position: relative; margin: -8px -12px 6px; }
-  .pc-flow .pc-print { margin: 0; }
-  .pc-flow svg { position: absolute; inset: 8% 6% 22%; width: 88%; height: 70%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; animation: dm-march 1.6s linear infinite; }
-  @keyframes dm-march { to { stroke-dashoffset: -16; } }
-  .pc-flow ol { position: absolute; inset: auto 2% 14%; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
-  .pc-flow li:nth-child(2), .pc-flow li:nth-child(3) { translate: 0 -150%; }
-  .pc-flow + .pc-chip { position: static; align-self: flex-start; }
+  /* the slider panel may run taller than a print where its label wraps: the stage grows with it */
+  .pc-pay .pc-stage { place-items: end stretch; height: auto; min-height: var(--sh); }
   .pc-pay .dm-big { margin-top: 18px; }
-  .pc-pay small { display: block; margin-top: 8px; color: var(--muted); font-size: 0.8125rem; }
   .pc-pay label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; color: var(--muted); }
   .pc-pay output { color: var(--text); font-variant-numeric: tabular-nums; }
   .pc-pay input { width: 100%; margin: 16px 0 0; accent-color: var(--ink); }
-  .pc-pay .link { margin-top: 6px; align-self: flex-start; }
   @media (max-width: 999px) {
     .bento { grid-template-columns: 1fr 1fr; }
-    .plate-card, .plate-card.big { grid-column: span 1; min-height: 0; }
-    .plate-card.big { grid-column: span 2; min-height: 560px; }
+    .plate-card { grid-column: span 1; }
+    .plate-card.big { grid-column: span 2; }
     .pc-pay { grid-column: span 2; }
   }
   @media (max-width: 639px) {
     .bento { grid-template-columns: 1fr; }
     .plate-card, .plate-card.big, .pc-pay { grid-column: auto; }
-    .plate-card.big { min-height: 0; }
-    .pc-art { --h: auto; height: auto; padding: var(--pad) var(--pad) 0; display: grid; gap: 12px; }
-    .pc-art .pc-print { position: static; width: 100%; }
-    .pc-pins, .pc-chips { position: static; }
-    .pc-pins { gap: 10px; }
-    .pc-pins li::after { display: none; }
-    .pc-pins li:nth-child(2) { margin-left: 0; }
-    .pc-chips { display: flex; flex-wrap: wrap; }
+    /* one column: the stage is only as tall as its print, so no empty band above a narrow one */
+    .pc-stage, .plate-card.big .pc-stage { --sh: 230px; height: auto; }
+    .pc-pay .pc-stage { min-height: 0; }
   }
 
   /* in the open: the words beside a panel on the paper, the panel changing sides from row to row */

@@ -130,11 +130,7 @@
       "dim": "Desde la misma mesa.",
       "audit": {
         "k": "Auditoría",
-        "t": "Sepa qué horas puede asumir la IA.",
-        "pills": [
-          "Registro de tiempo de tres días",
-          "Prototipo con sus datos"
-        ]
+        "t": "Sepa qué horas puede asumir la IA."
       },
       "automate": {
         "k": "Automatizar",
@@ -148,12 +144,6 @@
       "grow": {
         "k": "Crecer",
         "t": "Sepa qué anuncio dio frutos.",
-        "flow": [
-          "Anuncio",
-          "Web",
-          "CRM",
-          "Venta"
-        ],
         "chip": "Cada lead conserva su origen"
       },
       "pay": {
