@@ -403,8 +403,8 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .dm-hero .hero-art { width: min(100%, 1600px); margin-inline: auto; }
   .hero-card { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(440px, 100% - 2 * var(--gutter)); }
   .dm-steps { display: grid; gap: 7px; margin: 18px 0 14px; padding: 0; list-style: none; font-size: 0.9375rem; }
-  /* a step not reached yet stays readable (about 3.5:1); the filled square tells it apart */
-  .dm-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: 0.7; transition: opacity 0.4s, color 0.4s; }
+  /* a step not reached yet stays readable (4.5:1); the filled square and the darker ink tell the reached ones apart */
+  .dm-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: 0.9; transition: opacity 0.4s, color 0.4s; }
   .dm-steps li::before { content: ''; flex: none; width: 9px; height: 9px; border: 1px solid currentColor; transition: background-color 0.3s; }
   .dm-steps li[data-on] { opacity: 1; color: var(--text); }
   .dm-steps li[data-on]::before { background: currentColor; }
