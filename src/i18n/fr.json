@@ -110,20 +110,8 @@
       ]
     },
     "h1b": "Laissez cette part à l’IA.",
-    "trust": "Mesuré sur de vrais projets.",
-    "trustDim": "Chaque chiffre mène à son cas.",
     "card": {
-      "label": "Une demande chez Belcert BY, le centre que je dirige",
-      "pill": "Rediffusion",
-      "was": "avant 30–40 min",
-      "steps": [
-        "L’IA qualifie la demande",
-        "Dans Kommo CRM, avec sa source",
-        "Contrat et documents remplis",
-        "Réponse préliminaire au client",
-        "Un expert vérifie et envoie"
-      ],
-      "case": "Voir le cas"
+      "pill": "Rediffusion"
     },
     "bento": {
       "eyebrow": "Services",

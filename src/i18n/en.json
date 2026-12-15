@@ -110,20 +110,8 @@
       ]
     },
     "h1b": "Let AI take that part.",
-    "trust": "Measured on real projects.",
-    "trustDim": "Every number links to its case.",
     "card": {
-      "label": "A request at Belcert BY, the centre I run",
-      "pill": "Replay",
-      "was": "was 30–40 min",
-      "steps": [
-        "Request qualified by AI",
-        "In Kommo CRM, with its source",
-        "Contract and documents filled in",
-        "Preliminary answer to the client",
-        "An expert checks and sends"
-      ],
-      "case": "See the case"
+      "pill": "Replay"
     },
     "bento": {
       "eyebrow": "Services",

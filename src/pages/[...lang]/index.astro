@@ -28,7 +28,7 @@ const texts = t.projects as Record<string, { results?: { v: string; l: string }[
 // six use cases from different industries; the rest are a filter away on /cases
 const useCases = ['home-services', 'clinics', 'online-stores', 'law-firms', 'real-estate', 'startups'].map((s) => cases.find((c) => c.slug === s)!);
 const belcert = texts.belcert.results!, wang = texts['master-wang'].results![0];
-// the strip under the hero: outcomes, one case after another, and none of them the card's 5–6 minutes right above it
+// the strip under the hero: outcomes, one case after another (Belcert's 5–6 minutes stand on the Automate plate below)
 // (a count of agents set up says less than what they booked, so the moving companies stand last, as breadth)
 const stats = ([['boosted-movers', 0], ['belcert', 1], ['master-wang', 0], ['boosted-movers', 2]] as const)
   .map(([slug, k]) => ({ slug, ...texts[slug]?.results?.[k] }))
@@ -42,7 +42,7 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
 
 <Base lang={lang} path="/">
   {/* the hero: the words in the middle, the surveyor's valley below them (its empty sky rises behind the words),
-     with one real request at Belcert played back on a card in front of it */}
+     then the measured results of real cases */}
   <section class="hero dm-hero">
     <div class="wrap hero-text">
       {/* who, and what for whom: read before the headline's hook */}
@@ -62,15 +62,7 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
     </div>
     <div class="dm-stage">
       <Art name="surveyor" eager sizes="100vw" class="hero-art" />
-      <div class="dm-card hero-card" data-replay>
-        <div class="dm-card-top"><span class="dm-k">{t.home.card.label}</span><span class="pill">{t.home.card.pill}</span></div>
-        <p class="dm-big"><b>{belcert[0].v}</b> <span>{t.home.card.was}</span></p>
-        <ol class="dm-steps">{t.home.card.steps.map((x) => <li>{x}</li>)}</ol>
-        <div class="dm-bar" aria-hidden="true"><i></i></div>
-        <a class="link" href={href(lang, '/work/belcert')}>{t.home.card.case}</a>
-      </div>
     </div>
-    <p class="wrap dm-trust">{t.home.trust} <span class="dim">{t.home.trustDim}</span></p>
     <ul class="wrap dm-stats">{stats.map((x) => <li><a href={href(lang, `/work/${x.slug}`)}><b>{x.v}</b><span>{x.l}</span></a></li>)}</ul>
   </section>
 
@@ -308,20 +300,6 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
     }).observe(el);
   };
 
-  // the hero card replays one request: its steps light one after another, the bar fills, then it starts over
-  const card = document.querySelector<HTMLElement>('[data-replay]');
-  if (card) {
-    const steps = [...card.querySelectorAll('li')], bar = card.querySelector<HTMLElement>('.dm-bar')!;
-    let k = steps.length + 1;
-    const show = () => {
-      k = (k + 1) % (steps.length + 2);
-      steps.forEach((s, i) => s.toggleAttribute('data-on', i < k));
-      bar.style.setProperty('--p', String(Math.min(1, k / steps.length)));
-    };
-    steps.forEach((s) => s.setAttribute('data-on', ''));
-    tick(card, 1100, show);
-  }
-
   // the payback plate: one person's hours a week, at the calculator's starting rate and share
   const pay = document.querySelector<HTMLElement>('[data-pay]');
   if (pay) {
@@ -376,7 +354,7 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .dm-head > p { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 28rem; margin: 0; }
   @media (min-width: 900px) { .dm-head { grid-template-columns: minmax(0, 1fr) auto; } }
 
-  /* hero: the words in the middle, the valley below them, the replay card standing in front of it */
+  /* hero: the words in the middle, the valley below them, the strip of measured results under it */
   .dm-hero { padding-block: clamp(36px, 6vw, 96px) 0; overflow: clip; }
   /* above the print: its empty sky rises behind the words (.dm-stage's negative margin), and without its own layer
      the picture would take the clicks meant for the buttons */
@@ -390,22 +368,8 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .hero-note a:hover { text-decoration-color: currentColor; }
   .hero-note .stars { color: var(--accent); letter-spacing: 0.08em; }
   .dm-stage { position: relative; margin-top: -11vw; }
-  /* the card stands on the lower edge of the print, so the valley stays in view */
-  .dm-hero .dm-stage { padding-bottom: 220px; }
   .dm-hero .hero-art { width: min(100%, 1600px); margin-inline: auto; }
-  .hero-card { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(440px, 100% - 2 * var(--gutter)); }
-  .dm-steps { display: grid; gap: 7px; margin: 18px 0 14px; padding: 0; list-style: none; font-size: 0.9375rem; }
-  /* a step not reached yet stays readable (4.5:1); the filled square and the darker ink tell the reached ones apart */
-  .dm-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: 0.9; transition: opacity 0.4s, color 0.4s; }
-  .dm-steps li::before { content: ''; flex: none; width: 9px; height: 9px; border: 1px solid currentColor; transition: background-color 0.3s; }
-  .dm-steps li[data-on] { opacity: 1; color: var(--text); }
-  .dm-steps li[data-on]::before { background: currentColor; }
-  .dm-bar { height: 2px; background: var(--line); margin-bottom: 18px; overflow: hidden; }
-  .dm-bar i { display: block; height: 100%; width: calc(var(--p, 1) * 100%); background: var(--ink); }
-  .hero-card > .link { display: inline-block; }
-  .dm-trust { margin-top: clamp(40px, 5vw, 72px); text-align: center; font-size: 1.0625rem; }
-  .dm-trust .dim { color: var(--muted); }
-  .dm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(24px, 3vw, 40px); border-block: 1px solid var(--line-2); }
+  .dm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(32px, 4vw, 56px); border-block: 1px solid var(--line-2); }
   .dm-stats li { border-left: 1px solid var(--line); }
   .dm-stats li:first-child { border-left: 0; }
   .dm-stats a { display: grid; gap: 10px; height: 100%; padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); text-decoration: none; transition: background-color 0.3s; }
@@ -413,8 +377,6 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .dm-stats b { font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
   .dm-stats span { color: var(--muted); font-size: 0.9375rem; }
   @media (max-width: 699px) {
-    .dm-hero .dm-stage { padding-bottom: 0; }
-    .hero-card { position: relative; left: auto; bottom: auto; translate: none; margin: -6% auto 0; }
     .dm-stats { grid-template-columns: 1fr 1fr; }
     .dm-stats li:nth-child(3) { border-left: 0; }
     .dm-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
