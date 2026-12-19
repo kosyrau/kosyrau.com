@@ -26,13 +26,13 @@ importers:
       nodemailer:
         specifier: ^10.6.4
         version: 10.6.4
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@26.6.11)
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.2)(typescript@6.0.3)
-      sharp:
-        specifier: 0.35.6
-        version: 0.35.6(@types/node@26.6.11)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
