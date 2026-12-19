@@ -84,11 +84,16 @@ const t = useT(lang);
       svg.querySelectorAll('.how-drop').forEach((p) => p.remove());
       const drops = dd.map((x) => { const p = ink.cloneNode() as SVGPathElement; p.setAttribute('class', 'how-ink how-drop'); p.setAttribute('d', x); svg.insertBefore(p, nib); return p; });
       const len = ink.getTotalLength();
-      // how much ink each card waits for: where the route first enters it
+      // how much ink each card waits for: where the route first enters it. Walked in 24 px strides, then the last
+      // stride again in 3 px: every getPointAtLength reads the whole path, and on a phone 3 px strides alone held
+      // the page for a fifth of a second
       const lit: number[] = [];
       let at = 0;
       rs.forEach((r) => {
-        while (at < len) { const q = ink.getPointAtLength(at); if (q.x >= r.l && q.x <= r.r && q.y >= r.t && q.y <= r.b) break; at += 3; }
+        const inside = (l: number) => { const q = ink.getPointAtLength(l); return q.x >= r.l && q.x <= r.r && q.y >= r.t && q.y <= r.b; };
+        const start = at;
+        while (at < len && !inside(at)) at += 24;
+        for (let b = Math.max(start, at - 21); b < at; b += 3) if (inside(b)) { at = b; break; }
         lit.push(at);
       });
       geo = { y0: s[1], y1: c[c.length - 1][1], y2: target[1], len, lit, drops, dl: drops.map((p) => p.getTotalLength()) };
