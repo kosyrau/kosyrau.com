@@ -57,6 +57,144 @@ function typer(node: HTMLElement, moved: () => void) {
   };
 }
 
+/**
+ * Dictation in a chat's composer, as in Claude's app: the mic starts it, the words come into the field as they are said, a level
+ * line and the time run under them; stop keeps the text to edit, send sends it at once. Uses the browser's own speech recognition
+ * (Chrome, Edge, Safari); where there is none the mic stays hidden. Returns the stop, for a send.
+ */
+function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: string, grow: () => void) {
+  const w = window as any;
+  const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
+  const found = form.querySelector<HTMLButtonElement>('.ai-mic');
+  if (!SR || !found) return () => {};
+  const mic = found;
+  mic.hidden = false;
+  const bars = [...form.querySelectorAll<HTMLElement>('.ai-wave i')];
+  const time = form.querySelector<HTMLElement>('.ai-time')!;
+  const hint = field.placeholder;
+  // Chrome on Android repeats words in continuous mode, so there each phrase is its own session, restarted at its end
+  const android = /Android/i.test(navigator.userAgent);
+  let sr: any;
+  let on = false;
+  let before = ''; // what was in the field already
+  let kept = ''; // phrases of the sessions that ended
+  let loud = 0; // until when the fallback line shows speech
+  let started = 0;
+  let run = 0; // which recording a late microphone stream belongs to
+  let timer = 0;
+  let audio: { stream: MediaStream; ctx: AudioContext; an: AnalyserNode } | undefined;
+  const levels: number[] = bars.map(() => 0);
+  const join = (...parts: string[]) => parts.map((p) => p.trim()).filter(Boolean).join(' ');
+
+  const listen = () => {
+    sr = new SR();
+    sr.lang = navigator.language.toLowerCase().startsWith(lang) ? navigator.language : { en: 'en-US', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU' }[lang] ?? lang;
+    sr.continuous = !android;
+    sr.interimResults = true;
+    let now = '';
+    sr.onresult = (e: any) => {
+      now = join(...[...e.results].map((r: any) => r[0].transcript));
+      field.value = join(before, kept, now);
+      grow();
+      field.scrollTop = field.scrollHeight;
+      loud = performance.now() + 400;
+    };
+    sr.onerror = (e: any) => {
+      if (e.error !== 'not-allowed' && e.error !== 'service-not-allowed' && e.error !== 'audio-capture') return; // no-speech, aborted: onend decides
+      field.placeholder = field.dataset.off!;
+      end();
+    };
+    sr.onend = () => {
+      kept = join(kept, now);
+      now = ''; // the same recognizer starts again with no results
+      if (on) sr.start(); // the browser stops after a pause: keep listening until the visitor stops
+    };
+    sr.start();
+  };
+
+  // the level line moves right to left, one bar every 70 ms: the microphone's level on a computer; on a phone (where a second use
+  // of the microphone can stop the recognition) a lively line while words come and a low one between them
+  const tick = () => {
+    if (!on) return;
+    let l: number;
+    if (audio) {
+      const data = new Uint8Array(audio.an.fftSize);
+      audio.an.getByteTimeDomainData(data);
+      let sum = 0;
+      for (const v of data) sum += ((v - 128) / 128) ** 2;
+      l = Math.min(1, Math.sqrt(sum / data.length) * 4);
+    } else l = performance.now() < loud ? 0.35 + Math.random() * 0.6 : Math.random() * 0.12;
+    levels.push(l);
+    levels.shift();
+    bars.forEach((b, i) => b.style.setProperty('--l', levels[i].toFixed(2)));
+    const s = Math.floor((Date.now() - started) / 1000);
+    time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    timer = window.setTimeout(tick, 70);
+  };
+
+  const start = async () => {
+    on = true;
+    const mine = ++run;
+    before = field.value;
+    kept = '';
+    started = Date.now();
+    levels.fill(0);
+    form.toggleAttribute('data-rec', true);
+    mic.setAttribute('aria-pressed', 'true');
+    mic.setAttribute('aria-label', mic.dataset.stop!);
+    mic.title = mic.dataset.stop!;
+    field.placeholder = field.dataset.listening!;
+    try {
+      listen();
+    } catch {
+      return end();
+    }
+    tick();
+    if (matchMedia('(pointer: fine)').matches && navigator.mediaDevices?.getUserMedia)
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!on || mine !== run) return stream.getTracks().forEach((t) => t.stop()); // stopped, or a newer recording started meanwhile
+        const ctx = new AudioContext();
+        const an = ctx.createAnalyser();
+        an.fftSize = 512;
+        ctx.createMediaStreamSource(stream).connect(an);
+        audio = { stream, ctx, an };
+      } catch {} // no levels then: the fallback line
+  };
+
+  function end() {
+    if (!on) return;
+    on = false;
+    clearTimeout(timer);
+    if (sr) (sr.onend = sr.onresult = sr.onerror = null), sr.abort(); // the words on screen stay as they are
+    audio?.stream.getTracks().forEach((t) => t.stop());
+    audio?.ctx.close();
+    audio = undefined;
+    form.removeAttribute('data-rec');
+    mic.setAttribute('aria-pressed', 'false');
+    mic.setAttribute('aria-label', mic.dataset.run!);
+    mic.title = mic.dataset.run!;
+    if (field.placeholder === field.dataset.listening) field.placeholder = hint;
+    grow();
+  }
+
+  mic.addEventListener('click', () => {
+    if (on) {
+      end();
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+    } else start();
+  });
+  field.addEventListener('input', () => {
+    end(); // typing takes over from the voice
+    if (field.placeholder === field.dataset.off) field.placeholder = hint;
+  });
+  field.addEventListener('keydown', (e) => e.key === 'Escape' && on && (e.preventDefault(), e.stopPropagation(), end()));
+  document.addEventListener('visibilitychange', () => document.hidden && end());
+  form.closest('dialog')?.addEventListener('close', end);
+  return end;
+}
+
 class AiBox extends HTMLElement {
   connectedCallback() {
     const log = this.querySelector<HTMLElement>('.ai-log')!;
@@ -656,8 +794,11 @@ class AiBox extends HTMLElement {
         if (!busy && field.value.trim()) form.requestSubmit();
       });
 
+    const hush = chat ? dictation(form, field as HTMLTextAreaElement, lang!, grow) : () => {};
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      hush(); // send pressed while recording: what was said so far goes
       if (busy) return;
       const q = field.value;
       if (chat) field.value = '';

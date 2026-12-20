@@ -855,6 +855,10 @@
     "limit": "Too many requests. Try again in an hour.",
     "failed": "Something went wrong. Try again.",
     "stop": "Stop",
+    "dictate": "Dictate",
+    "dictateStop": "Stop recording",
+    "listening": "Listening…",
+    "dictateOff": "Microphone access is blocked in the browser",
     "retry": "Try again"
   },
   "chat": {

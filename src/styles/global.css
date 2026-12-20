@@ -416,7 +416,7 @@ ai-box { display: grid; gap: 12px; }
 @keyframes think-sweep { to { background-position: 0 0; } }
 @keyframes blink { 50% { opacity: 0; } }
 .ai-form { display: grid; gap: 10px; }
-.ai-form.inline { grid-template-columns: 1fr auto; }
+.ai-form.inline { grid-template-columns: 1fr; grid-auto-flow: column; } /* the field, then a column per button shown */
 /* a chat's composer: one sheet holding the field that grows with the text and a round button, send or stop (ai-box.ts) */
 .ai-form.inline { align-items: end; gap: 8px; padding: 5px 5px 5px 16px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: color-mix(in srgb, var(--surface) 55%, transparent); transition: border-color 0.15s; }
 .ai-form.inline:hover { border-color: var(--ink); }
@@ -429,6 +429,24 @@ ai-box { display: grid; gap: 12px; }
 .ai-send:not([data-busy]) .ai-halt, .ai-send[data-busy] .ai-go { display: none; }
 .ai-form.inline:has(textarea:placeholder-shown) .ai-send:not([data-busy]) { opacity: 0.4; } /* nothing to send yet */
 .ai-send:active { scale: 0.92; }
+/* dictation, as in Claude's app: the words come into the field as they are said, a level line and the time run under them,
+   beside them stop (keeps the text to edit) and send */
+.ai-mic { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color 0.15s, background-color 0.15s, scale 0.15s; }
+.ai-mic[hidden], .ai-form:has(.ai-send[data-busy]) .ai-mic { display: none; }
+.ai-mic:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.ai-mic:active { scale: 0.92; }
+.ai-mic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ai-mic .ai-halt { fill: currentColor; stroke: none; }
+.ai-mic[aria-pressed=false] .ai-halt, .ai-mic[aria-pressed=true] .ai-go { display: none; }
+.ai-mic[aria-pressed=true] { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
+.ai-rec { display: none; }
+.ai-form.inline[data-rec] { grid-template-columns: 1fr auto auto; grid-auto-flow: row; row-gap: 2px; }
+.ai-form.inline[data-rec] textarea { grid-column: 1 / -1; }
+.ai-form[data-rec] .ai-rec { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; color: var(--accent); }
+.ai-wave { display: flex; flex: 1; align-items: center; justify-content: flex-end; gap: 3px; height: 24px; overflow: hidden; }
+.ai-wave i { flex: none; width: 3px; height: calc(3px + var(--l, 0) * 21px); border-radius: 2px; background: currentColor; transition: height 0.08s linear; }
+.ai-time { flex: none; min-width: 2.6em; color: var(--muted); font: 500 0.8125rem/1 var(--font); font-variant-numeric: tabular-nums; }
+.ai-time::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #e5484d; vertical-align: 1px; animation: pulse 1.6s ease-in-out infinite; }
 .ai-retry { margin-left: 4px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 500 0.875rem/1.4 var(--font); cursor: pointer; }
 .ai-retry:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .ai-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
