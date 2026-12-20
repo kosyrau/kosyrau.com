@@ -864,7 +864,7 @@
   "chat": {
     "open": "Interroger le consultant IA",
     "bar": "Posez votre question au consultant IA…",
-    "expand": "Ouvrir le chat",
+    "collapse": "Réduire",
     "resume": "Reprendre la conversation",
     "title": "Consultant IA",
     "hello": "Bonjour, je suis le consultant IA de Vitali. Choisissez par où commencer ou posez directement votre question.",

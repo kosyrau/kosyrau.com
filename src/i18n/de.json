@@ -864,7 +864,7 @@
   "chat": {
     "open": "KI-Berater fragen",
     "bar": "Fragen Sie den KI-Berater, was Sie möchten…",
-    "expand": "Chat öffnen",
+    "collapse": "Minimieren",
     "resume": "Gespräch fortsetzen",
     "title": "KI-Berater",
     "hello": "Hallo, ich bin Vitalis KI-Berater. Wählen Sie einen Einstieg oder stellen Sie einfach Ihre Frage.",

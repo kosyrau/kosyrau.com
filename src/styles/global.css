@@ -521,7 +521,7 @@ ai-box { display: grid; gap: 12px; }
 .cc-bar-field:has(input:focus) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cc-bar-dot { flex: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { scale: 0.55; opacity: 0.6; } }
-.cc-bar input { flex: 1; min-width: 0; padding: 10px 0; border: 0; border-radius: 0; background: none; color: var(--text); font: 400 1rem/1.4 var(--font); }
+.cc-bar input { flex: 1; min-width: 0; text-overflow: ellipsis; padding: 10px 0; border: 0; border-radius: 0; background: none; color: var(--text); font: 400 1rem/1.4 var(--font); }
 .cc-bar input:focus-visible { outline: none; background: none; }
 .cc-bar input::placeholder { color: var(--muted); }
 .cc-bar input[readonly] { cursor: pointer; }
