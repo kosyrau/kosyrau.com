@@ -859,6 +859,7 @@
     "dictateStop": "Aufnahme beenden",
     "listening": "Ich höre zu…",
     "dictateOff": "Der Mikrofonzugriff ist im Browser blockiert",
+    "speechLang": "Sprache der Spracheingabe",
     "retry": "Erneut versuchen"
   },
   "chat": {
