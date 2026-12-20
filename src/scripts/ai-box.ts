@@ -80,6 +80,7 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
   let kept = ''; // phrases of the sessions that ended
   let loud = 0; // until when the fallback line shows speech
   let started = 0;
+  let run = 0; // which recording a late microphone stream belongs to
   let timer = 0;
   let audio: { stream: MediaStream; ctx: AudioContext; an: AnalyserNode } | undefined;
   const levels: number[] = bars.map(() => 0);
@@ -105,6 +106,7 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
     };
     sr.onend = () => {
       kept = join(kept, now);
+      now = ''; // the same recognizer starts again with no results
       if (on) sr.start(); // the browser stops after a pause: keep listening until the visitor stops
     };
     sr.start();
@@ -132,6 +134,7 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
 
   const start = async () => {
     on = true;
+    const mine = ++run;
     before = field.value;
     kept = '';
     started = Date.now();
@@ -150,7 +153,7 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
     if (matchMedia('(pointer: fine)').matches && navigator.mediaDevices?.getUserMedia)
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (!on) return stream.getTracks().forEach((t) => t.stop());
+        if (!on || mine !== run) return stream.getTracks().forEach((t) => t.stop()); // stopped, or a newer recording started meanwhile
         const ctx = new AudioContext();
         const an = ctx.createAnalyser();
         an.fftSize = 512;
