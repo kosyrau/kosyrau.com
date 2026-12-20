@@ -859,6 +859,7 @@
     "dictateStop": "Arrêter l’enregistrement",
     "listening": "J’écoute…",
     "dictateOff": "L’accès au micro est bloqué dans le navigateur",
+    "speechLang": "Langue de la dictée",
     "retry": "Réessayer"
   },
   "chat": {

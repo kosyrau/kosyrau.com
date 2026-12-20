@@ -149,9 +149,11 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
           {/* one line that grows with the text; Enter sends, Shift+Enter starts a new line (ai-box.ts) */}
           <textarea name="q" rows="1" placeholder={placeholder} aria-label={placeholder} maxlength="1000" autocomplete="off" enterkeyhint="send" required data-listening={t.listening} data-off={t.dictateOff} />
           {/* dictation (ai-box.ts, only where the browser recognises speech): while it records, a moving level line and the time sit under the text */}
-          <div class="ai-rec" aria-hidden="true">
-            <span class="ai-wave">{Array.from({ length: 32 }, () => <i />)}</span>
-            <span class="ai-time">0:00</span>
+          <div class="ai-rec">
+            {/* the language listened for: the browser hears one at a time, so a tap switches it (remembered) */}
+            <button class="ai-lang" type="button" data-label={t.speechLang} />
+            <span class="ai-wave" aria-hidden="true">{Array.from({ length: 32 }, () => <i />)}</span>
+            <span class="ai-time" aria-hidden="true">0:00</span>
           </div>
           <button class="ai-mic" type="button" hidden aria-label={t.dictate} title={t.dictate} data-run={t.dictate} data-stop={t.dictateStop} aria-pressed="false">
             <svg class="ai-go" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.25" y="2.5" width="5.5" height="9.5" rx="2.75" /><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" /></svg>

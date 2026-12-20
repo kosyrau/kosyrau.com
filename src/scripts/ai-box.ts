@@ -84,14 +84,40 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
   let timer = 0;
   let audio: { stream: MediaStream; ctx: AudioContext; an: AnalyserNode } | undefined;
   const levels: number[] = bars.map(() => 0);
+  let now = ''; // what the running session has heard
+  // the language listened for: the browser hears one at a time and cannot tell them apart. First the browser's own (what the visitor
+  // most likely speaks, even on a page they read in another language), then the page's, then the site's other languages; a tap on
+  // the chip goes to the next, and the choice is remembered
+  const site: Record<string, string> = { en: 'en-US', ru: 'ru-RU', es: 'es-ES', de: 'de-DE', fr: 'fr-FR' };
+  const tongues = [...navigator.languages, site[lang] ?? lang, ...Object.values(site)].filter(
+    (l, i, all) => all.findIndex((m) => m.slice(0, 2).toLowerCase() === l.slice(0, 2).toLowerCase()) === i,
+  );
+  let speech = localStorage.getItem('ai:speech') ?? tongues[0];
+  const chip = form.querySelector<HTMLButtonElement>('.ai-lang')!;
+  const names = new Intl.DisplayNames([lang], { type: 'language' });
+  const paint = () => {
+    chip.textContent = speech.slice(0, 2).toUpperCase();
+    chip.title = chip.ariaLabel = `${chip.dataset.label}: ${names.of(speech.slice(0, 2)) ?? speech}`;
+  };
+  paint();
+  chip.addEventListener('click', () => {
+    speech = tongues[(tongues.findIndex((l) => l.slice(0, 2) === speech.slice(0, 2)) + 1) % tongues.length];
+    localStorage.setItem('ai:speech', speech);
+    paint();
+    if (!on) return;
+    // listen again in the new language; what was heard stays
+    kept = join(kept, now);
+    now = '';
+    (sr.onend = sr.onresult = sr.onerror = null), sr.abort();
+    listen();
+  });
   const join = (...parts: string[]) => parts.map((p) => p.trim()).filter(Boolean).join(' ');
 
   const listen = () => {
     sr = new SR();
-    sr.lang = navigator.language.toLowerCase().startsWith(lang) ? navigator.language : { en: 'en-US', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ru: 'ru-RU' }[lang] ?? lang;
+    sr.lang = speech;
     sr.continuous = !android;
     sr.interimResults = true;
-    let now = '';
     sr.onresult = (e: any) => {
       now = join(...[...e.results].map((r: any) => r[0].transcript));
       field.value = join(before, kept, now);
@@ -137,6 +163,7 @@ function dictation(form: HTMLFormElement, field: HTMLTextAreaElement, lang: stri
     const mine = ++run;
     before = field.value;
     kept = '';
+    now = '';
     started = Date.now();
     levels.fill(0);
     form.toggleAttribute('data-rec', true);

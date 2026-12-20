@@ -445,6 +445,8 @@ ai-box { display: grid; gap: 12px; }
 .ai-form[data-rec] .ai-rec { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; color: var(--accent); }
 .ai-wave { display: flex; flex: 1; align-items: center; justify-content: flex-end; gap: 3px; height: 24px; overflow: hidden; }
 .ai-wave i { flex: none; width: 3px; height: calc(3px + var(--l, 0) * 21px); border-radius: 2px; background: currentColor; transition: height 0.08s linear; }
+.ai-lang { flex: none; height: 26px; padding: 0 9px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--text); font: 600 0.75rem/1 var(--font); letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.15s; }
+.ai-lang:hover { border-color: var(--ink); }
 .ai-time { flex: none; min-width: 2.6em; color: var(--muted); font: 500 0.8125rem/1 var(--font); font-variant-numeric: tabular-nums; }
 .ai-time::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #e5484d; vertical-align: 1px; animation: pulse 1.6s ease-in-out infinite; }
 .ai-retry { margin-left: 4px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 500 0.875rem/1.4 var(--font); cursor: pointer; }

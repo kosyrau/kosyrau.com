@@ -859,6 +859,7 @@
     "dictateStop": "Stop recording",
     "listening": "Listening…",
     "dictateOff": "Microphone access is blocked in the browser",
+    "speechLang": "Speech language",
     "retry": "Try again"
   },
   "chat": {
