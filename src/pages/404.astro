@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { useT } from '../i18n';
+import { href, langFrom, useT } from '../i18n';
 import PageHero from '../components/PageHero.astro';
 
 // Rendered on each request, not prerendered, so it can say "never store me". While a deploy switches over, a new
@@ -9,11 +9,17 @@ import PageHero from '../components/PageHero.astro';
 export const prerender = false;
 Astro.response.headers.set('cache-control', 'no-store');
 
-const t = useT('en');
+// in the language of the address that was asked for (/ru/…)
+const lang = langFrom(Astro.url.pathname.split('/')[1]);
+const t = useT(lang);
 ---
 
-<Base lang="en" path="/404" title={t.notFound.h1} noindex>
+<Base lang={lang} path="/404" title={t.notFound.h1} noindex>
   <PageHero title={t.notFound.h1} sub={t.notFound.sub} art="bridge">
-    <p style="margin-top:28px"><a class="btn" href="/">{t.notFound.back}</a></p>
+    <p style="margin-top:28px"><a class="btn" href={href(lang)}>{t.notFound.back}</a></p>
+    <nav aria-labelledby="useful" style="margin-top:36px">
+      <p id="useful" class="note">{t.notFound.useful}</p>
+      <ul class="index">{(['services', 'cases', 'work', 'blog', 'contact'] as const).map((k) => <li><a href={href(lang, `/${k}`)}>{t.nav[k]}</a></li>)}</ul>
+    </nav>
   </PageHero>
 </Base>

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Art from '../../../components/Art.astro';
 import Tags from '../../../components/Tags.astro';
+import Talk from '../../../components/Talk.astro';
 import PageHero from '../../../components/PageHero.astro';
 import { site } from '../../../data/site';
 import { faq } from '../../../lib/seo';
@@ -35,6 +36,11 @@ for (const h of headings) {
 }
 const minutes = Math.max(1, Math.round(body.split(/\s+/).length / 220));
 const [category, ...rest] = tags;
+// what to read after it: the articles that share the most topics, the newest first
+const shared = (e: typeof entry) => e.data.tags.filter((x) => tags.includes(x)).length;
+const next = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`) && e.id !== entry.id))
+  .sort((a, b) => shared(b) - shared(a) || +b.data.date - +a.data.date)
+  .slice(0, 3);
 const published = new Intl.DateTimeFormat(lang, { dateStyle: 'medium' }).format(date);
 const [text, link] = [title, url].map(encodeURIComponent);
 const shares = [
@@ -141,6 +147,22 @@ const ld = [
       </div>
     </section>
   </article>
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>{t.blog.next}</h2></div>
+      <div class="grid cols-3">
+        {next.map((post) => (
+          <div class="card linked">
+            <span class="tag"><Tags tags={post.data.tags} to={href(lang, '/blog')} /></span>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+            <a class="cover" href={href(lang, `/blog/${post.id.split('/')[0]}`)} aria-label={post.data.title} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Talk lang={lang} />
 </Base>
 
 <script>

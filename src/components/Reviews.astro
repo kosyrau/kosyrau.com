@@ -30,7 +30,7 @@ const ref = projects.find((p) => p.reference);
           </figure>
         ))}
       </div>
-      {ref && <p class="reviews-ref">{t.work.reference.replace('{name}', ref.reference!)} <a class="link" href={href(lang, '/contact')}>{t.work.referenceCta}</a></p>}
+      {ref && <p class="reviews-ref">{t.work.reference.replace('{name}', ref.reference!)} <a class="link" href={`${href(lang, '/contact')}#note=${encodeURIComponent(t.contact.intro.replace('{name}', ref.reference!))}`}>{t.work.referenceCta}</a></p>}
     </div>
   </section>
 )}

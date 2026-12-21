@@ -32,7 +32,7 @@
     "theme": "Zwischen Tag und Nacht wechseln",
     "day": "Tag",
     "night": "Nacht",
-    "cases": "Anwendungsfälle"
+    "cases": "Branchen"
   },
   "home": {
     "h1": "Ihr Team wurde nicht zum Abtippen eingestellt.",
@@ -85,8 +85,6 @@
       "KI nimmt uns das Abtippen ab."
     ],
     "eraSub": "Jedes Jahrhundert bekommt seine Maschine. Ich baue Ihre.",
-    "leaksSub": "Zehn Stellen, an denen kleine Teams Stunden mit Handarbeit verlieren. Jede davon lässt sich einem KI-Agenten oder einer Integration übergeben.",
-    "leaksCta": "Eigene Stunden zählen",
     "versus": {
       "title": "Wann Sie mich beauftragen sollten und wann nicht",
       "sub": "Einen Prozess kann man auf vier Wegen automatisieren. Jeder ist für etwas der richtige.",
@@ -452,7 +450,8 @@
         "q": "Wofür ist das kostenlose Gespräch?",
         "a": "Zum Kennenlernen und um zu prüfen, ob ich bei Ihrer Aufgabe helfen kann: 15 Minuten per Video, kostenlos und ohne Analyse. Eine ausgearbeitete Antwort gibt das Strategiegespräch: 60 Minuten zu Ihrem Prozess mit einem schriftlichen Plan. Bestellen Sie danach das Audit, werden die 150 $ des Gesprächs auf dessen Preis angerechnet."
       }
-    ]
+    ],
+    "glance": "Preise auf einen Blick"
   },
   "plans": {
     "title": "Monatspakete für laufende Arbeit",
@@ -703,7 +702,8 @@
     "email": "E-Mail",
     "copyUrl": "Link kopieren",
     "copyMd": "Markdown kopieren",
-    "copied": "Kopiert"
+    "copied": "Kopiert",
+    "next": "Als Nächstes lesen"
   },
   "lab": {
     "h1": "KI-Tools und Demos zum Testen",
@@ -790,7 +790,9 @@
           "Rechnungen werden von Hand in die Buchhaltung getippt, etwa vierzig pro Woche.",
           "Leads von der Website warten bis zum nächsten Morgen auf die erste Antwort.",
           "Jeden Montag baut eine Person den Vertriebsbericht aus fünf Tabellen."
-        ]
+        ],
+        "discuss": "Diesen Plan besprechen",
+        "mine": "Mein Prozess"
       },
       "agent": {
         "name": "Demo eines Vertriebsagenten",
@@ -879,7 +881,7 @@
     ],
     "legal": "Mit der Nutzung des Chats stimmen Sie der <privacy>Datenschutzerklärung</privacy> zu.",
     "agree": "Ich habe die <privacy>Datenschutzerklärung</privacy> gelesen.",
-    "sent": "Anfrage gesendet. Vitali antwortet per E-Mail.",
+    "sent": "Anfrage gesendet. Vitali antwortet innerhalb eines Werktags.",
     "notSent": "Die Anfrage wurde nicht gesendet. Versuchen Sie es in einer Minute erneut.",
     "sliders": {
       "hours": "Stunden pro Woche für Routineaufgaben",
@@ -1143,7 +1145,7 @@
   },
   "contact": {
     "h1": "Kontakt und Projektanfragen",
-    "sub": "Beschreiben Sie die Aufgabe in wenigen Zeilen. Ich lese jede Nachricht selbst und antworte per E-Mail.",
+    "sub": "Beschreiben Sie die Aufgabe in wenigen Zeilen. Ich lese jede Nachricht selbst und antworte innerhalb eines Werktags.",
     "name": "Name",
     "email": "E-Mail",
     "company": "Unternehmen oder Website",
@@ -1151,7 +1153,6 @@
     "message": "Was Sie automatisieren oder bauen möchten",
     "send": "Anfrage senden",
     "sending": "Wird gesendet",
-    "sent": "Anfrage gesendet. Ich antworte per E-Mail.",
     "failed": "Die Anfrage wurde nicht gesendet. Versuchen Sie es in einer Minute erneut oder nutzen Sie den Chat.",
     "bookTitle": "Kostenloses 15-Minuten-Gespräch",
     "bookSub": "Ein kurzes Kennenlernen, um zu prüfen, ob die Aufgabe passt, ohne Analyse. Wählen Sie eine Zeit, die Ihnen passt.",
@@ -1162,7 +1163,12 @@
       "Arbeitssprachen: Englisch und Russisch",
       "Ich antworte innerhalb eines Werktags"
     ],
-    "bot": "Telegram-Bot"
+    "bot": "Telegram-Bot",
+    "topic": "Ihre Anfrage",
+    "clear": "Thema entfernen",
+    "sentNext": "Ich lese sie selbst und antworte innerhalb eines Werktags an {contact}.",
+    "sentCall": "Lieber früher sprechen? Wählen Sie jetzt einen Termin im Kalender.",
+    "intro": "Bitte stellen Sie den Kontakt zu {name} her."
   },
   "checkout": {
     "h1": "Kasse",
@@ -1196,7 +1202,8 @@
   "notFound": {
     "h1": "Hier fehlt die Brücke",
     "sub": "Diese Seite gibt es nicht, oder noch nicht. Der Rest der Strecke ist frei.",
-    "back": "Zur Startseite"
+    "back": "Zur Startseite",
+    "useful": "Oder direkt zu"
   },
   "for": {
     "title": "Mit wem ich arbeite",

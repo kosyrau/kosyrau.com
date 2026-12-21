@@ -4,13 +4,16 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { langPaths, langFrom, useT } from '../../i18n';
 import { site, bookingUrl } from '../../data/site';
-import { packages } from '../../data/services';
+import { packages, plans, services } from '../../data/services';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const c = t.contact;
 // a "Request this sprint" button names its sprint (?sprint=<id>): the message starts with the sprint's name
+const ideas = t.chat.quiz.ideas; // the same contact field as in the chat's quiz, and its words
+// what a "Request a quote" or a calculator was about, shown over the form (?service=<id>)
+const topics = Object.fromEntries([...services.map((s) => [s.id, t.services.items[s.id].name]), ...plans.map((p) => [p.id, t.plans.items[p.id].name])]);
 const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x.id].name]));
 ---
 
@@ -18,9 +21,10 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
   <PageHero title={c.h1} sub={c.sub} art="telegraph" />
   <section>
     <div class="wrap grid cols-2 contact-grid">
-      <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-sent={c.sent} data-failed={c.failed} data-sprints={JSON.stringify(sprints)}>
+      <form class="card form" id="lead" data-lang={lang} data-sending={c.sending} data-failed={c.failed} data-bad={ideas.bad} data-topics={JSON.stringify(topics)} data-sprints={JSON.stringify(sprints)}>
+        <p class="topic" hidden><span>{c.topic}: <b></b></span> <button type="button" aria-label={c.clear} title={c.clear}>×</button></p>
         <label>{c.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
-        <label>{c.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+        <label>{ideas.contact}<input name="contact" inputmode="email" autocomplete="email" maxlength="200" placeholder={ideas.contactPh} required /></label>
         <label>{c.company} ({c.optional})<input name="company" autocomplete="organization" maxlength="200" /></label>
         <label>{c.message}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
         <!-- honeypot: people never see it, bots fill it -->
@@ -29,6 +33,14 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
         <button class="btn" type="submit" style="justify-self:start">{c.send}</button>
         <p class="status" role="status"></p>
       </form>
+      {/* takes the form's place once the request is saved: what happens next, and the shorter way */}
+      <div class="card" id="lead-done" tabindex="-1" hidden>
+        <Icon name="trumpet" />
+        <h2>{ideas.done}</h2>
+        <p data-next={c.sentNext}></p>
+        {bookingUrl && <p>{c.sentCall}</p>}
+        {bookingUrl && <a class="btn" href={bookingUrl} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>}
+      </div>
       <div class="grid contact-side" style="align-content:start">
         {bookingUrl && (
           <div class="card contact-book">
@@ -47,7 +59,7 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
             {site.telegram.chat && <li><a class="link" href={`https://t.me/${site.telegram.chat}`} rel="me noopener">Telegram @{site.telegram.chat}</a></li>}
             {site.telegram.bot && <li><a class="link" href={`https://t.me/${site.telegram.bot}`} rel="noopener">{c.bot} @{site.telegram.bot}</a></li>}
           </ul>
-          <ul class="facts" style="grid-template-columns:1fr">{c.facts.map((f) => <li>{f}</li>)}</ul>
+          <ul class="facts" style="grid-template-columns:1fr;margin-top:14px">{c.facts.map((f) => <li>{f}</li>)}</ul>
         </div>
         {site.socials.length > 0 && (
           <div class="card">
@@ -69,19 +81,43 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
 </Base>
 
 <script>
+  import { hit } from '../../scripts/hit';
+  import { reachIn } from '../../scripts/reach';
+
   const form = document.querySelector<HTMLFormElement>('#lead')!;
   const status = form.querySelector<HTMLElement>('.status')!;
   const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   // "Request a quote" and the calculator pass the service along
   const asked = new URLSearchParams(location.search);
-  (form.elements.namedItem('service') as HTMLInputElement).value = asked.get('service') ?? '';
+  const service = form.elements.namedItem('service') as HTMLInputElement;
+  service.value = asked.get('service') ?? '';
+  // it stands over the form by its name, with a way to take it off
+  const topic = form.querySelector<HTMLElement>('.topic')!;
+  const about = (JSON.parse(form.dataset.topics!) as Record<string, string>)[service.value];
+  topic.hidden = !about;
+  topic.querySelector('b')!.textContent = about ?? '';
+  topic.querySelector('button')!.addEventListener('click', () => {
+    topic.hidden = true;
+    service.value = '';
+    (form.elements.namedItem('name') as HTMLElement).focus(); // the pressed button is gone
+  });
   // the chosen ready-made sprint goes into the message, so the request says which one (the visitor can edit it)
   const sprint = (JSON.parse(form.dataset.sprints!) as Record<string, string>)[asked.get('sprint') ?? ''];
   const message = form.elements.namedItem('message') as HTMLTextAreaElement;
   if (sprint && !message.value) message.value = `${sprint}\n`;
+  // figures from the Lab come after the # (…#note=), which the browser keeps to itself: the server's logs do not see them
+  if (location.hash.startsWith('#note=')) {
+    try {
+      message.value = `${decodeURIComponent(location.hash.slice(6)).slice(0, 2000)}\n`;
+    } catch {}
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  form.addEventListener('input', () => hit('form'));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const reach = reachIn(form, form.dataset.bad!);
+    if (!reach) return;
     button.disabled = true;
     status.dataset.state = '';
     status.textContent = form.dataset.sending!;
@@ -94,14 +130,33 @@ const sprints = Object.fromEntries(packages.map((x) => [x.id, t.packages.items[x
       const body = { ...Object.fromEntries(new FormData(form)), lang: form.dataset.lang, first };
       ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok;
     } catch {}
-    status.dataset.state = ok ? 'ok' : 'err';
-    status.textContent = ok ? form.dataset.sent! : form.dataset.failed!;
-    if (ok) form.reset();
     button.disabled = false;
+    if (!ok) {
+      status.dataset.state = 'err';
+      status.textContent = form.dataset.failed!;
+      return;
+    }
+    hit('sent');
+    const done = document.querySelector<HTMLElement>('#lead-done')!;
+    const next = done.querySelector<HTMLElement>('[data-next]')!;
+    const [before, after] = next.dataset.next!.split('{contact}');
+    next.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: reach.email || reach.phone }), after);
+    form.hidden = true;
+    done.hidden = false;
+    done.focus(); // the pressed button went with the form
   });
 </script>
 
 <style>
+  .topic { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border: 1px solid var(--line-2); border-radius: var(--r-s); color: var(--muted); }
+  .topic b { color: var(--text); font-weight: 500; }
+  .topic button { flex: none; width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font: 400 1.375rem/1 var(--font); cursor: pointer; }
+  .topic button:hover { color: var(--text); }
+  /* figures brought from the Lab show whole */
+  #lead textarea { field-sizing: content; min-height: 10.5rem; max-height: 28rem; }
+  #lead-done { scroll-margin-top: 110px; outline: none; align-content: start; }
+  #lead-done h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  #lead-done .btn { align-self: flex-start; margin-top: 12px; }
   /* on a phone the free call stands above the form: it is the shorter way to a first answer */
   @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; }

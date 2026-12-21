@@ -17,14 +17,15 @@ export type Project = {
   detailed?: boolean;
   /** systems and tools of the project, named on its case page */
   stack?: string[];
+  /** no public screenshot: an engraved object stands on its card instead (src/assets/art/icons) */
+  icon?: string;
   /** a client who agreed to talk to future clients: name, role, company */
   reference?: string;
 };
 
 export const projects: Project[] = [
-  // Own products and businesses
-  { slug: 'accountant-ai', name: 'Accountant AI', tags: 'AI SaaS · FinTech', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
-  { slug: 'vernu', name: 'Vernu', url: 'https://vernu.by/', tags: 'B2B SaaS · Document automation', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
+  // Projects with a page of their own, in the order the lists show them: measured results first, then work that can be seen, then the rest
+  { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', featured: true, detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'], links: [{ label: 'Instagram', url: 'https://www.instagram.com/boostedmovers/' }], reference: 'Dmitry Krotov, CEO, Boosted Movers' },
   { slug: 'belcert', name: 'Belcert BY', url: 'https://belcert.by/', tags: 'B2B · AI · Compliance', pillar: 'automate', kind: 'own', status: 'live', featured: true, detailed: true, stack: ['Kommo CRM', 'OpenAI', 'Asterisk', 'Brevo'] },
   {
     slug: 'master-wang', name: 'Master Wang', url: 'https://masterwang.by/', tags: 'EdTech · Mobile apps', pillar: 'build', kind: 'joint', status: 'live', featured: true, detailed: true,
@@ -36,24 +37,23 @@ export const projects: Project[] = [
       { label: 'Product Hunt', url: 'https://www.producthunt.com/posts/master-wang' },
     ],
   },
-  { slug: 'dotwatt', name: 'Dotwatt', url: 'https://dotwatt.app/', tags: 'macOS · Native app', pillar: 'build', kind: 'own', status: 'built', featured: true, detailed: true },
-  { slug: 'kadroved', name: 'КадроВед AI', url: 'https://kadroved.by/', tags: 'AI SaaS · HR Tech · Legal Tech', pillar: 'automate', kind: 'own', status: 'built', detailed: true },
-  { slug: 'submitpilot', name: 'SubmitPilot', tags: 'AI SaaS · Marketing automation', pillar: 'grow', kind: 'own', status: 'built', detailed: true },
-  { slug: 'newdesk', name: 'NewDesk', url: 'https://newdesk.app/', tags: 'macOS · Productivity', pillar: 'build', kind: 'own', status: 'development', detailed: true },
-  { slug: 'shopik', name: 'Shopik', url: 'https://shopik.by/', tags: 'E-commerce directory · Web app', pillar: 'build', kind: 'own', status: 'built', detailed: true },
-  { slug: 'berezka', name: 'Berezka', tags: 'E-commerce · Cross-border shopping', pillar: 'build', kind: 'own', status: 'prototype', detailed: true },
-
-  // Client work with a known scope
   { slug: 'edstone-design-studio', name: 'EdStone Design Studio', url: 'https://edstone.netlify.app/', tags: 'Generative AI · Lead generation', pillar: 'automate', kind: 'client', featured: true, detailed: true },
-  { slug: 'apis-cor', name: 'Apis Cor', url: 'https://apis-cor.com/', tags: 'Construction tech · 3D printing', pillar: 'build', kind: 'client', featured: true },
+  { slug: 'vernu', name: 'Vernu', url: 'https://vernu.by/', tags: 'B2B SaaS · Document automation', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
   { slug: 'reviewbooster', name: 'ReviewBooster AI', url: 'https://reviewbooster.ai/', tags: 'AI SaaS · Reputation management', pillar: 'automate', kind: 'worked', featured: true, detailed: true },
-  { slug: 'edstone-inc', name: 'EdStone Inc.', url: 'https://edstoneinc.com/', tags: 'Construction · Home improvement', pillar: 'grow', kind: 'client', detailed: true },
-  { slug: 'greeklife', name: 'GreekLife.Store', url: 'https://greeklife.store/', tags: 'Shopify · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
+  { slug: 'dotwatt', name: 'Dotwatt', url: 'https://dotwatt.app/', tags: 'macOS · Native app', pillar: 'build', kind: 'own', status: 'built', featured: true, detailed: true },
   { slug: 'grumpy-dad-co', name: 'Grumpy Dad Co.', url: 'https://grumpydadco.com/', tags: 'WooCommerce · E-commerce', pillar: 'grow', kind: 'client', detailed: true },
   { slug: 'completesoft', name: 'CompleteSoft', url: 'https://completesoft.net/', tags: 'Web development · DevOps', pillar: 'build', kind: 'client', detailed: true },
-  { slug: 'mural-artist', name: 'Jenny Rozalsky Custom Murals', url: 'https://jennyrozalsky.com/', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true },
-  { slug: 'boosted-movers', name: 'Boosted Movers', url: 'https://boostedmovers.com/', tags: 'Moving industry · Voice AI agents · CRM integration', pillar: 'automate', kind: 'client', featured: true, detailed: true, stack: ['Retell AI', 'ElevenLabs', 'SmartMoving', 'Supermove', 'MoveitPro', 'n8n', 'OpenAI'], links: [{ label: 'Instagram', url: 'https://www.instagram.com/boostedmovers/' }], reference: 'Dmitry Krotov, CEO, Boosted Movers' },
-  { slug: 'dependable-movers', name: 'Dependable Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true },
+  { slug: 'newdesk', name: 'NewDesk', url: 'https://newdesk.app/', tags: 'macOS · Productivity', pillar: 'build', kind: 'own', status: 'development', detailed: true },
+  { slug: 'dependable-movers', name: 'Dependable Movers', tags: 'Moving services · Marketing automation', pillar: 'automate', kind: 'client', detailed: true, icon: 'crate' },
+  { slug: 'edstone-inc', name: 'EdStone Inc.', url: 'https://edstoneinc.com/', tags: 'Construction · Home improvement', pillar: 'grow', kind: 'client', detailed: true, icon: 'trowel' },
+  { slug: 'accountant-ai', name: 'Accountant AI', tags: 'AI SaaS · FinTech', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true, icon: 'abacus' },
+  { slug: 'kadroved', name: 'КадроВед AI', url: 'https://kadroved.by/', tags: 'AI SaaS · HR Tech · Legal Tech', pillar: 'automate', kind: 'own', status: 'built', detailed: true, icon: 'scroll' },
+  { slug: 'shopik', name: 'Shopik', url: 'https://shopik.by/', tags: 'E-commerce directory · Web app', pillar: 'build', kind: 'own', status: 'built', detailed: true, icon: 'magnifier' },
+  { slug: 'greeklife', name: 'GreekLife.Store', url: 'https://greeklife.store/', tags: 'Shopify · E-commerce', pillar: 'grow', kind: 'client', detailed: true, icon: 'parcel' },
+  { slug: 'mural-artist', name: 'Jenny Rozalsky Custom Murals', url: 'https://jennyrozalsky.com/', tags: 'Creative services · Local business', pillar: 'grow', kind: 'client', detailed: true, icon: 'townhouse' },
+  { slug: 'submitpilot', name: 'SubmitPilot', tags: 'AI SaaS · Marketing automation', pillar: 'grow', kind: 'own', status: 'built', detailed: true, icon: 'trumpet' },
+  { slug: 'berezka', name: 'Berezka', tags: 'E-commerce · Cross-border shopping', pillar: 'build', kind: 'own', status: 'prototype', detailed: true, icon: 'ship' },
+  { slug: 'apis-cor', name: 'Apis Cor', url: 'https://apis-cor.com/', tags: 'Construction tech · 3D printing', pillar: 'build', kind: 'client', featured: true },
 
   // Website projects (scope not specified in the registry → generic label, no case page)
   { slug: '51-state-insurance', name: '51 State Insurance', url: 'https://51stateinsurance.com/', tags: 'Insurance', pillar: 'build', kind: 'client' },

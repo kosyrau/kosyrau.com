@@ -16,14 +16,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!b) return json(400, { error: 'bad_request' });
   if (str(b.website, 10)) return json(200); // honeypot filled → a bot; pretend it worked
 
-  // the quiz's "5 personal ideas": an email or a messenger (lib/ideas.ts), their site, and the day the ideas are promised by
+  // how to answer: an email or a messenger (lib/ideas.ts)
+  const reach = reachOf(str(b.contact, 200) || str(b.email, 200));
+  // the quiz's "5 personal ideas": the visitor's site, and the day the ideas are promised by
   const ideas = b.kind === 'ideas';
-  const reach = ideas ? reachOf(str(b.contact, 120)) : null;
   const site = ideas ? str(b.site, 200) : '';
   const due = dueOf(new Date());
   const lead = {
     name: str(b.name, 120),
-    email: reach ? reach.email : str(b.email, 200),
+    email: reach?.email ?? '',
     phone: reach?.phone ?? '',
     company: str(b.company, 200),
     message: ideas ? `Wants 5 personal ideas by ${due}${site ? ` · website ${site}` : ''}` : str(b.message, 5000),
@@ -31,7 +32,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     lang: str(b.lang, 5),
     at: new Date().toISOString(),
   };
-  if (!lead.name || (ideas ? !reach : !lead.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))) return json(400, { error: 'bad_request' });
+  if (!lead.name || !lead.message || !reach) return json(400, { error: 'bad_request' });
 
   // Never report success for a request that was not saved: the visitor is told to try another channel.
   try {

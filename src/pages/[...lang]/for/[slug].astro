@@ -27,6 +27,10 @@ const cta = bookingUrl || href(lang, '/contact');
 <Base lang={lang} path={`/for/${a.slug}`} title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, ...worked].join(', ')}>
   <PageHero title={x.h1} sub={x.sub}>
     <p class="eyebrow" slot="before">{x.name}</p>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+      <a class="btn btn-ghost" href={href(lang, `/work/${a.case}`)}>{t.for.caseCta}</a>
+    </div>
     <div class="hero-icon" slot="media"><Icon name={a.icon} /></div>
   </PageHero>
 

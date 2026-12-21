@@ -1,8 +1,9 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { href, useT, type Lang } from '../i18n';
-import { photo, shot, type Project } from '../data/projects';
+import { ownProducts, photo, shot, type Project } from '../data/projects';
 import Tags from './Tags.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   p: Project;
@@ -12,7 +13,8 @@ interface Props {
 }
 const { p, lang, wide } = Astro.props;
 const t = useT(lang);
-const text = (t.projects as Record<string, { d: string } | undefined>)[p.slug];
+const text = (t.projects as Record<string, { d: string; results?: { v: string; l: string }[] } | undefined>)[p.slug];
+const result = text?.results?.[0];
 const img = shot(p.slug);
 const sizes = wide ? '(max-width: 950px) 100vw, (max-width: 1400px) 46vw, 640px' : '(max-width: 700px) 100vw, 400px';
 const ph = img && photo(p.slug);
@@ -25,16 +27,17 @@ const Title = wide ? 'h3' : 'h2';
 ---
 
 <!-- the card's link lies over the whole card; the tags are links of their own above it -->
-<div class:list={['card', { linked: url }]} data-pillar={p.pillar} data-tags={p.tags}>
+<div class:list={['card', { linked: url }]} data-pillar={[p.pillar, ownProducts.includes(p) && 'own'].filter(Boolean).join(' ')} data-tags={p.tags}>
   <span class="shot" data-color={color || undefined} data-sizes={color ? sizes : undefined}>
     {img ? (
       <Image src={img} alt={p.name} widths={[400, 800, 1280]} sizes={sizes} />
     ) : (
-      // no public screenshot yet: keep the grid even with a name plate
-      <span class="shot-name" aria-hidden="true">{p.name}</span>
+      // no public screenshot yet: an engraved object of the trade keeps the grid even
+      <Icon name={p.icon!} />
     )}
   </span>
   <Title>{p.name}</Title>
+  {result && <p class="card-result"><b>{result.v}</b> {result.l}</p>}
   <p>{text?.d ?? t.work.websiteProject}</p>
   <span class="tag"><Tags tags={p.tags.split(' · ')} to={href(lang, '/work')} /></span>
   {url && <a class="cover" href={url} aria-label={p.name} {...external} />}

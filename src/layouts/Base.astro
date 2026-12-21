@@ -68,18 +68,19 @@ const graph = [
   ...ld,
 ];
 const cta = bookingUrl || href(lang, '/contact');
-const links = (['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const).map((k) => ({
+const menu = ['services', 'cases', 'work', 'blog', 'lab', 'about', 'contact'] as const;
+const links = menu.map((k) => ({
   label: t.nav[k],
   url: href(lang, `/${k}`),
   current: path === `/${k}` || path.startsWith(`/${k}/`),
 }));
 // the footer: the slogan's second sentence goes in the second, paler line
 const slogan = t.footer.tagline.split(/(?<=[.!?])\s+/);
-const page = Object.fromEntries(links.map((l, i) => [(['services', 'work', 'products', 'blog', 'lab', 'about', 'contact'] as const)[i], l]));
+const page = Object.fromEntries(links.map((l, i) => [menu[i], l]));
 // four columns; Work and Blog show five (the latest articles) and the way to all of them; the current page is marked
 const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
 const columns = [
-  { ...page.services, title: t.nav.services, links: [...services.map((x) => ({ label: t.services.items[x.id].name, url: `${page.services.url}#${x.id}` })), ...audiences.map((a) => ({ label: t.for.items[a.slug].name, url: href(lang, `/for/${a.slug}`) })), { label: `${t.cases.nav} · ${cases.length}`, url: href(lang, '/cases') }] },
+  { ...page.services, title: t.nav.services, links: [...services.map((x) => ({ label: t.services.items[x.id].name, url: x.id === 'audit' ? href(lang, '/audit') : `${page.services.url}#${x.id}` })), ...audiences.map((a) => ({ label: t.for.items[a.slug].name, url: href(lang, `/for/${a.slug}`) })), { label: `${t.cases.nav} · ${cases.length}`, url: href(lang, '/cases') }] },
   { ...page.work, title: t.nav.work, more: `${t.work.all} · ${projects.length}`, links: projects.filter((p) => p.featured && p.detailed).slice(0, 5).map((p) => ({ label: p.name, url: `${page.work.url}/${p.slug}` })) },
   { ...page.lab, title: t.nav.lab, links: [['roi', t.lab.roi.title], ['leaks', t.lab.leaks.name], ...Object.entries(t.lab.tools).map(([id, x]) => [id, x.name])].map(([id, label]) => ({ label, url: `${page.lab.url}#${id}` })) },
   { ...page.blog, title: t.nav.blog, more: `${t.work.all} · ${posts.length}`, links: posts.slice(0, 5).map((p) => ({ label: p.data.title, url: `${page.blog.url}/${p.id.split('/')[0]}` })) },
@@ -134,7 +135,7 @@ const assistants = [
       <script is:inline define:vars={{ alt: Object.fromEntries(langs.map((l) => [l, href(l, path)])) }}>
         try {
           const pick = localStorage.getItem('lang') || (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent) ? 'en' : (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l in alt));
-          if (pick && pick !== 'en' && alt[pick]) location.replace(alt[pick] + location.search + location.hash);
+          if (pick && pick !== 'en' && alt[pick]) sessionStorage.setItem('came', document.referrer), location.replace(alt[pick] + location.search + location.hash);
         } catch {}
       </script>
     )}
@@ -285,7 +286,8 @@ const assistants = [
       try {
         const f = JSON.parse(localStorage.getItem('first') || 'null');
         if (!f || !(Date.now() - f.at < 7776e6)) {
-          const ref = document.referrer ? new URL(document.referrer).origin : '';
+          const came = sessionStorage.getItem('came') ?? document.referrer; // the page before the switch of language in the head
+          const ref = came ? new URL(came).origin : '';
           localStorage.setItem('first', JSON.stringify({ ref: ref === location.origin ? '' : ref, page: location.pathname + location.search, at: Date.now() }));
         }
       } catch {}
@@ -402,7 +404,7 @@ const assistants = [
          A modal <dialog> keeps the keyboard inside, closes on Esc and makes the page under it inert. The conversation lives on per tab. -->
     {/* the way in: a field at the foot of the screen, in the middle. Pointing at it (tapping it on a phone) brings up three questions
          over it; a question picked or typed opens the window with it asked */}
-    <div class="cc-bar" id="chat-bar">
+    <div class="cc-bar" id="chat-bar" role="region" aria-label={t.chat.title}>
       <div class="cc-bar-q" data-starters>
         {/* the qualifying quiz on top: it opens the window on its first question */}
         <button type="button" class="cc-bar-quiz" data-quiz style={`--i:${t.chat.starters.length}`}>{t.chat.quiz.start} →</button>
@@ -437,6 +439,8 @@ const assistants = [
     </dialog>
 
     <script>
+      import { visit } from '../scripts/hit';
+      visit();
       const dialog = document.getElementById('chat') as HTMLDialogElement;
       const bar = document.getElementById('chat-bar')!;
       const fab = bar.querySelector<HTMLElement>('.ai-send')!; // where the focus goes back to
