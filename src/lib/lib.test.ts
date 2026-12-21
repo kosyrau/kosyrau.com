@@ -506,7 +506,9 @@ test("the AI's read of a deal: it sees the request and the feed oldest first, an
   const id = s.addLead({ name: 'Ann', email: 'ann@x.com', company: 'Acme', service: 'site', message: 'Need a site by May', source: 'form', lang: 'de' });
   s.say(id, 'mail_out', 'Hello Ann', 'Your request');
   s.say(id, 'mail_in', 'Budget is 3000');
+  s.say(id, 'call_out', 'Agreed on $900 by phone');
   const text = dealText(s.lead(id)!, s.events(id), { stage: 'New', service: 'Website' });
+  assert.match(text, /a call or an answer outside the CRM: Agreed on \$900 by phone/, 'the AI reads what was agreed in a call');
   assert.match(text, /Client: Ann, Acme\nStage: New\nService asked about: Website/);
   assert.match(text, /Their request:\nNeed a site by May/);
   assert.ok(text.indexOf('Vitali, email (Your request): Hello Ann') < text.indexOf('Client, email: Budget is 3000'), 'oldest first');
@@ -588,6 +590,7 @@ test('a client waits from their message until the owner answers or calls; a lett
   crm.identify(chat, { name: 'Eve', email: 'eve@example.com', message: 'Hi' });
   crm.say(chat, 'chat_in', 'Form in chat · Eve');
   assert.ok(crm.lead(chat)!.waiting_at, 'with a contact left, the visitor is a client who waits');
+  assert.ok(crm.lead(crm.addLead({ name: 'Flo', source: 'chat' }))!.waiting_at, 'the form sent in the chat before any message is a request too');
 });
 
 test('the upgrade marks who was waiting: unread messages and unanswered requests, not deals already in work', () => {

@@ -156,7 +156,7 @@ const MIGRATIONS = [
      AND NOT EXISTS (SELECT 1 FROM tasks t WHERE t.lead_id = leads.id AND t.kind = 'call')`,
 ];
 /** a deal the client started by writing: they wait for an answer from its first minute (a payment: until the money comes) */
-const ASKS = ['form', 'telegram', 'payment'];
+const ASKS = ['form', 'chat', 'telegram', 'payment'];
 
 export function createStore(path: string) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
@@ -246,7 +246,7 @@ export function createStore(path: string) {
       const client = input.client ? { id: input.client } : contact(input, at);
       const { id } = one<{ id: number }>(
         `INSERT INTO leads (client_id, created_at, updated_at, closed_at, waiting_at, source, service, lang, message, status, amount, origin, landing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-        client.id, at, at, isClosed(status) ? at : null, ASKS.includes(input.source) && !isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0, input.origin ?? '', input.landing ?? '',
+        client.id, at, at, isClosed(status) ? at : null, ASKS.includes(input.source) && status !== CHAT && !isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0, input.origin ?? '', input.landing ?? '',
       )!;
       run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
       log(id, 'created', input.source);

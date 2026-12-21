@@ -7,7 +7,7 @@ export const HOT = ['hot', 'warm', 'cold'] as const;
 export type Brief = { at: string; hot: (typeof HOT)[number]; why: string; summary: string; next: string; subject: string; reply: string };
 
 const who: Partial<Record<Event['kind'], string>> = {
-  mail_in: 'Client, email', mail_out: 'Vitali, email', tg_in: 'Client, Telegram', tg_out: 'Vitali, Telegram',
+  mail_in: 'Client, email', mail_out: 'Vitali, email', tg_in: 'Client, Telegram', tg_out: 'Vitali, Telegram', call_out: 'Vitali, a call or an answer outside the CRM',
   chat_in: 'Client, website chat', chat_bot: 'AI consultant on the website', note: "Vitali's note", status: 'Stage', task: 'Task done', auto: 'CRM',
 };
 
