@@ -85,8 +85,6 @@
       "AI takes the copy-paste."
     ],
     "eraSub": "Every century gets its machine. I build yours.",
-    "leaksSub": "Ten places where small teams lose hours to manual work. Each of them can be handed to an AI agent or an integration.",
-    "leaksCta": "Count your hours",
     "versus": {
       "title": "When to hire me, and when not",
       "sub": "There are four ways to get a process automated. Each is the right one for something.",
@@ -452,7 +450,8 @@
         "q": "What is the free call for?",
         "a": "To get acquainted and check that your task is one I can help with: 15 minutes on video, free, with no analysis. A worked answer is what the Strategy session is for: 60 minutes on your process with a written plan. If you order the audit afterwards, the session's $150 comes off its price."
       }
-    ]
+    ],
+    "glance": "Prices at a glance"
   },
   "plans": {
     "title": "Monthly plans for ongoing work",
@@ -703,7 +702,8 @@
     "email": "Email",
     "copyUrl": "Copy URL",
     "copyMd": "Copy markdown",
-    "copied": "Copied"
+    "copied": "Copied",
+    "next": "Read next"
   },
   "lab": {
     "h1": "AI tools and demos to try",
@@ -790,7 +790,9 @@
           "Invoices are typed into accounting by hand, about forty a week.",
           "Website leads wait until the next morning for a first reply.",
           "Every Monday one person builds the sales report from five spreadsheets."
-        ]
+        ],
+        "discuss": "Discuss this plan",
+        "mine": "My process"
       },
       "agent": {
         "name": "Sales agent demo",
@@ -879,7 +881,7 @@
     ],
     "legal": "By chatting, you agree to the <privacy>privacy policy</privacy>.",
     "agree": "I have read and agree to the <privacy>Privacy policy</privacy>.",
-    "sent": "Request sent. Vitali will reply by email.",
+    "sent": "Request sent. Vitali will reply within one business day.",
     "notSent": "The request was not sent. Try again in a minute.",
     "sliders": {
       "hours": "Hours a week spent on routine work",
@@ -1143,7 +1145,7 @@
   },
   "contact": {
     "h1": "Contact and project requests",
-    "sub": "Describe the task in a few lines. I read every message myself and reply by email.",
+    "sub": "Describe the task in a few lines. I read every message myself and reply within one business day.",
     "name": "Name",
     "email": "Email",
     "company": "Company or website",
@@ -1151,7 +1153,6 @@
     "message": "What do you want to automate or build",
     "send": "Send the request",
     "sending": "Sending",
-    "sent": "Request sent. I'll reply by email.",
     "failed": "The request was not sent. Try again in a minute or use the chat.",
     "bookTitle": "Free 15-minute call",
     "bookSub": "A short intro to check that the task fits, without analysis. Pick a time that suits you.",
@@ -1162,7 +1163,12 @@
       "Working languages: English and Russian",
       "I reply within one business day"
     ],
-    "bot": "Telegram bot"
+    "bot": "Telegram bot",
+    "topic": "Your request",
+    "clear": "Remove the topic",
+    "sentNext": "I read it myself and reply to {contact} within one business day.",
+    "sentCall": "Want to talk sooner? Pick a time in the calendar now.",
+    "intro": "Please introduce me to {name}."
   },
   "checkout": {
     "h1": "Checkout",
@@ -1196,7 +1202,8 @@
   "notFound": {
     "h1": "The bridge is out",
     "sub": "This page doesn't exist, or not yet. The rest of the road is fine.",
-    "back": "Go to the home page"
+    "back": "Go to the home page",
+    "useful": "Or go straight to"
   },
   "for": {
     "title": "Who I work with",

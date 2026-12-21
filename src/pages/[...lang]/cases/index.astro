@@ -90,6 +90,8 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
 </Base>
 
 <script>
+  import { edge } from '../../../scripts/edge';
+
   // Filters: one value per group, all groups at once; the choice is kept in the address (?sector=&problem=&start=)
   // so a filtered list can be shared and survives going back from a case.
   const box = document.getElementById('uc-filters')!;
@@ -134,7 +136,6 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
     b.addEventListener('click', () => {
       pick[b.dataset.group!] = b.dataset.value!;
       drops.forEach((d) => (d.open = false));
-      if (b.parentElement === tabs) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       show();
     }),
   );
@@ -142,11 +143,7 @@ const ld = [{ '@type': 'ItemList', name: c.h1, itemListElement: cases.map((x, i)
   document.getElementById('uc-reset')!.addEventListener('click', reset);
   clear.addEventListener('click', reset);
   document.addEventListener('keydown', (e) => e.key === 'Escape' && drops.forEach((d) => d.open && ((d.open = false), d.querySelector('summary')!.focus())));
-  // the tabs fade at the right edge while more of them are hidden there
-  const edge = () => tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
-  tabs.addEventListener('scroll', edge, { passive: true });
-  addEventListener('resize', edge);
-  edge();
+  edge(tabs);
   const q = new URLSearchParams(location.search);
   keys.forEach((k) => { const v = q.get(k); if (v && buttons.some((b) => b.dataset.group === k && b.dataset.value === v)) pick[k] = v; });
   show();

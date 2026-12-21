@@ -48,6 +48,7 @@ const t = useT(lang);
 </style>
 
 <script>
+  import { hit } from '../scripts/hit';
   const sheet = document.querySelector<HTMLDialogElement>('#pay-sheet')!;
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-pay]');
@@ -58,6 +59,7 @@ const t = useT(lang);
     sheet.querySelector('[data-price]')!.textContent = a.dataset.price!;
     sheet.querySelector<HTMLInputElement>('[name=service]')!.value = a.dataset.pay!;
     sheet.showModal();
+    hit('checkout');
   });
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet || (e.target as Element).closest('.sheet-x')) sheet.close();

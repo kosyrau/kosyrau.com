@@ -54,6 +54,8 @@ const undo = q.get('ok') === 'done' && Number(q.get('task'));
   </head>
   <body class="crm">
     <a class="btn btn-s skip" href="#main">Skip to content</a>
+    {/* signed in: this browser's visits to the website are the owner's, not a visitor's (scripts/hit.ts) */}
+    {nav && <script is:inline>try { localStorage.setItem('owner', '1'); } catch {}</script>}
     <header class="nav">
       <div class="wrap nav-in">
         <a class="logo" href="/crm/desk">kosyrau<span>.crm</span></a>

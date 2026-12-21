@@ -2,9 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import AiBox from '../../components/AiBox.astro';
-import { langPaths, langFrom, useT, href, priceOf } from '../../i18n';
-import { services } from '../../data/services';
-import { leakHours } from '../../lib/roi';
+import Leaks from '../../components/Leaks.astro';
+import { langPaths, langFrom, useT, href } from '../../i18n';
 import '../../styles/lab.css';
 
 export const getStaticPaths = langPaths;
@@ -24,8 +23,6 @@ const fields = [
 ];
 // starting points for lab.roi.preset, in the order of the fields: people, hours, rate, share, cost
 const presets = ['3,6,25,70,3500', '5,10,30,60,6000', '12,15,22,75,18000'];
-// the services the checklist can point to (see leaks() in src/lib/roi.ts)
-const fits = services.filter((s) => s.id !== 'product');
 const index = [
   { id: 'roi', name: r.title },
   { id: 'leaks', name: lk.name },
@@ -40,7 +37,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
 
 <Base lang={lang} path="/lab" title={t.lab.h1} description={t.lab.sub}>
   <PageHero title={t.lab.h1} sub={t.lab.sub} art="engine">
-    <ol class="lab-index" aria-label={t.lab.index}>
+    <ol class="index" aria-label={t.lab.index}>
       {index.map((x) => <li><a href={`#${x.id}`}><span class="num">{no(x.id)}</span>{x.name}</a></li>)}
     </ol>
   </PageHero>
@@ -52,7 +49,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
         <h2>{r.title}</h2>
         <p>{r.sub}</p>
       </div>
-      <form class="card roi lab-roi" id="roi-form" data-lang={lang} data-months={r.months} data-never={r.never} data-beyond={r.beyond}>
+      <form class="card roi lab-roi" id="roi-form" data-lang={lang} data-months={r.months} data-never={r.never} data-beyond={r.beyond} data-mine={t.chat.calc.mine}>
         <div class="lab-in">
           {/* hours or leads: the same arithmetic under other names (the script swaps each label with its data-alt) */}
           <div class="filters lab-presets">
@@ -119,40 +116,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
         <h2>{lk.name}</h2>
         <p>{lk.d}</p>
       </div>
-      <div class="card" id="leaks-box">
-        <p class="num lab-unit">{lk.unit}</p>
-        <ul class="lab-checks">
-          {lk.tasks.map((task, i) => (
-            <li>
-              <label>
-                <input type="checkbox" data-lo={leakHours[i].hours[0]} data-hi={leakHours[i].hours[1]} data-fit={leakHours[i].fit} />
-                <span>{task}</span>
-                <span class="num">{leakHours[i].hours[0]}–{leakHours[i].hours[1]}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-        <div class="lab-verdict" aria-live="polite">
-          <p class="lab-empty">{lk.empty}</p>
-          <div class="lab-result" hidden>
-            <div>
-              <span class="lab-k">{lk.range}</span>
-              <output class="lab-big"></output>
-              <span class="lab-k">{lk.unit}</span>
-            </div>
-            {fits.map((s) => (
-              <div class="lab-fit" data-fit={s.id} hidden>
-                <span class="lab-k">{lk.fit}</span>
-                <b>{t.services.items[s.id].name} <small>{priceOf(lang, s)}</small></b>
-                <p>{lk.why[s.id as keyof typeof lk.why]}</p>
-                <a class="btn" href={`${contact}?service=${s.id}`}>{lk.cta}</a>
-              </div>
-            ))}
-            <p class="lab-next"><a class="link" href="#roi" data-to-calc>{lk.toCalc}</a></p>
-            <p class="note">{lk.note}</p>
-          </div>
-        </div>
-      </div>
+      <Leaks lang={lang} calc="#roi" />
     </div>
   </section>
 
@@ -164,7 +128,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
         <p>{tools.audit.d}</p>
       </div>
       <div class="card">
-        <AiBox mode="audit" lang={lang} placeholder={tools.audit.placeholder} run={tools.audit.run} examples={same(tools.audit.examples)} copy contact={contact} />
+        <AiBox mode="audit" lang={lang} placeholder={tools.audit.placeholder} run={tools.audit.run} examples={same(tools.audit.examples)} copy discuss={{ label: tools.audit.discuss, mine: tools.audit.mine, href: `${contact}?service=audit` }} contact={contact} />
       </div>
     </div>
   </section>
@@ -213,7 +177,8 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
 </Base>
 
 <script>
-  import { roi, horizon, leaks, type Leak } from '../../lib/roi';
+  import { hit } from '../../scripts/hit';
+  import { roi, horizon } from '../../lib/roi';
 
   const form = document.querySelector<HTMLFormElement>('#roi-form')!;
   const { lang, months, never, beyond } = form.dataset;
@@ -289,6 +254,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
     chart(s);
   };
   const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const ask = form.querySelector<HTMLAnchorElement>('.roi-out > a')!;
   const label = (name: string) => out(name).previousElementSibling!.textContent;
   let perSecond = 0, perDay = 0;
   const update = () => {
@@ -301,6 +267,14 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
     const from = shown, t0 = performance.now();
     // no run on the first paint, and none to or from "nothing saved": the payback would count through millions of months on the way
     const jump = !from?.monthly || !to.monthly;
+    // the request takes the figures along, so they are not typed again: every field on screen, then the results
+    const note = [
+      form.dataset.mine,
+      ...numbers.filter((n) => !n.closest('[hidden]')).map((n) => `${n.labels![0].textContent}: ${n.value}`),
+      `${label('payback')}: ${pay(res.payback)}`,
+      `${label('monthly')}: ${usd.format(res.monthly)}`,
+    ].join('\n');
+    ask.hash = `note=${encodeURIComponent(note)}`;
     const step = (now: number) => {
       const k = jump || still() ? 1 : Math.min(1, (now - t0) / 500), e = 1 - (1 - k) ** 3;
       const mix = (key: keyof State) => from![key] + (to[key] - from![key]) * e;
@@ -326,6 +300,7 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
     });
   const press = (on?: HTMLButtonElement) => chips.forEach((c) => c.setAttribute('aria-pressed', String(c === on)));
   form.addEventListener('input', (e) => {
+    hit('tool');
     const el = e.target as HTMLInputElement;
     if (el.type === 'range') field(el.dataset.for!).value = el.value;
     press();
@@ -401,28 +376,17 @@ const same = (texts: string[]) => texts.map((text) => ({ label: text, text }));
   count();
   setInterval(count, 250);
 
-  // --- where the hours go: tick the lines, get the hours added up and the service that fits
-  const box = document.querySelector<HTMLElement>('#leaks-box')!;
-  const checks = [...box.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
-  const toCalc = box.querySelector<HTMLElement>('[data-to-calc]')!;
-  const judge = () => {
-    const verdict = leaks(checks.filter((c) => c.checked).map((c): Leak => ({ hours: [+c.dataset.lo!, +c.dataset.hi!], fit: c.dataset.fit as Leak['fit'] })));
-    box.querySelector<HTMLElement>('.lab-empty')!.hidden = !!verdict;
-    box.querySelector<HTMLElement>('.lab-result')!.hidden = !verdict;
-    if (!verdict) return;
-    box.querySelector('output')!.value = `${verdict.lo}–${verdict.hi}`;
-    box.querySelectorAll<HTMLElement>('.lab-fit').forEach((f) => (f.hidden = f.dataset.fit !== verdict.service));
-    toCalc.dataset.hours = String(Math.min(80, Math.round((verdict.lo + verdict.hi) / 2)));
-  };
-  box.addEventListener('change', judge);
-  judge(); // a reload or the back button can bring the page back with lines already ticked
   // the middle of the range goes to the calculator as one person's hours; the link itself scrolls there
-  toCalc.addEventListener('click', () => {
+  const one = (hours: string) => {
     mode('hours');
     field('people').value = '1';
-    field('hours').value = toCalc.dataset.hours!;
+    field('hours').value = hours;
     press();
     sync();
     update();
-  });
+  };
+  const toCalc = document.querySelector<HTMLElement>('[data-to-calc]')!;
+  toCalc.addEventListener('click', () => one(toCalc.dataset.hours!));
+  const given = new URLSearchParams(location.search).get('hours'); // the same link pressed on the home page
+  if (Number(given)) one(given!);
 </script>

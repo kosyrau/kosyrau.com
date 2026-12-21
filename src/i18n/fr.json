@@ -85,8 +85,6 @@
       "L'IA emporte le copier-coller."
     ],
     "eraSub": "Chaque siècle a sa machine. Je construis la vôtre.",
-    "leaksSub": "Dix endroits où les petites équipes perdent des heures en travail manuel. Chacun peut être confié à un agent IA ou à une intégration.",
-    "leaksCta": "Comptez vos heures",
     "versus": {
       "title": "Quand faire appel à moi, et quand ne pas le faire",
       "sub": "Il y a quatre façons d'automatiser un processus. Chacune est la bonne pour quelque chose.",
@@ -452,7 +450,8 @@
         "q": "À quoi sert l'appel gratuit ?",
         "a": "À faire connaissance et à vérifier que je peux vous aider sur votre tâche : 15 minutes en vidéo, gratuites et sans analyse. Pour une réponse approfondie, il y a la séance stratégique : 60 minutes sur votre processus, avec un plan écrit. Si vous commandez ensuite l'audit, les 150 $US de la séance sont déduits de son prix."
       }
-    ]
+    ],
+    "glance": "Les prix en un coup d'œil"
   },
   "plans": {
     "title": "Forfaits mensuels pour un travail continu",
@@ -703,7 +702,8 @@
     "email": "E-mail",
     "copyUrl": "Copier le lien",
     "copyMd": "Copier le markdown",
-    "copied": "Copié"
+    "copied": "Copié",
+    "next": "À lire ensuite"
   },
   "lab": {
     "h1": "Outils et démos IA à essayer",
@@ -790,7 +790,9 @@
           "Les factures sont saisies à la main en comptabilité, une quarantaine par semaine.",
           "Les leads du site attendent le lendemain matin pour une première réponse.",
           "Chaque lundi, une personne monte le rapport des ventes à partir de cinq tableurs."
-        ]
+        ],
+        "discuss": "Discuter de ce plan",
+        "mine": "Mon processus"
       },
       "agent": {
         "name": "Démo d'agent commercial",
@@ -879,7 +881,7 @@
     ],
     "legal": "En utilisant le chat, vous acceptez la <privacy>politique de confidentialité</privacy>.",
     "agree": "J'ai lu et j'accepte la <privacy>Politique de confidentialité</privacy>.",
-    "sent": "Demande envoyée. Vitali vous répondra par e-mail.",
+    "sent": "Demande envoyée. Vitali vous répondra sous un jour ouvré.",
     "notSent": "La demande n'a pas été envoyée. Réessayez dans une minute.",
     "sliders": {
       "hours": "Heures par semaine consacrées aux tâches répétitives",
@@ -1143,7 +1145,7 @@
   },
   "contact": {
     "h1": "Contact et demandes de projet",
-    "sub": "Décrivez votre besoin en quelques lignes. Je lis chaque message moi-même et je réponds par e-mail.",
+    "sub": "Décrivez votre besoin en quelques lignes. Je lis chaque message moi-même et je réponds sous un jour ouvré.",
     "name": "Nom",
     "email": "E-mail",
     "company": "Entreprise ou site web",
@@ -1151,7 +1153,6 @@
     "message": "Ce que vous souhaitez automatiser ou créer",
     "send": "Envoyer la demande",
     "sending": "Envoi en cours",
-    "sent": "Demande envoyée. Je vous répondrai par e-mail.",
     "failed": "La demande n'a pas été envoyée. Réessayez dans une minute ou utilisez le chat.",
     "bookTitle": "Appel gratuit de 15 minutes",
     "bookSub": "Une courte prise de contact pour vérifier que la tâche convient, sans analyse. Choisissez le créneau qui vous convient.",
@@ -1162,7 +1163,12 @@
       "Langues de travail : anglais et russe",
       "Je réponds sous un jour ouvré"
     ],
-    "bot": "Bot Telegram"
+    "bot": "Bot Telegram",
+    "topic": "Votre demande",
+    "clear": "Retirer le sujet",
+    "sentNext": "Je la lis moi-même et je réponds à {contact} sous un jour ouvré.",
+    "sentCall": "Vous préférez en parler plus tôt ? Choisissez un créneau dès maintenant.",
+    "intro": "Merci de me mettre en contact avec {name}."
   },
   "checkout": {
     "h1": "Paiement",
@@ -1196,7 +1202,8 @@
   "notFound": {
     "h1": "Le pont est coupé",
     "sub": "Cette page n'existe pas, ou pas encore. Le reste de la route est praticable.",
-    "back": "Revenir à l'accueil"
+    "back": "Revenir à l'accueil",
+    "useful": "Ou allez directement à"
   },
   "for": {
     "title": "Avec qui je travaille",

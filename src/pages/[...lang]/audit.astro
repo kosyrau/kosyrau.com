@@ -125,8 +125,8 @@ const ld = [{ '@type': 'Service', '@id': `${url}#audit`, name: it.name, descript
   .report-table th, .report-table td { text-align: left; padding: 12px 16px 12px 0; border-top: 1px solid var(--line-2); vertical-align: baseline; }
   .report-table th { color: var(--muted); font-weight: 400; font-size: 0.875rem; }
   .report-table td:nth-child(n + 3), .report-table th:nth-child(n + 3) { white-space: nowrap; }
-  /* on a phone each task becomes a short block: its name, then the figures under their column names */
-  @media (max-width: 700px) {
+  /* on a phone or a tablet each task becomes a short block: its name, then the figures under their column names */
+  @media (max-width: 1020px) {
     .report-table :is(table, tbody, tr, td) { display: block; }
     .report-table thead { display: none; }
     .report-table tr { border-top: 1px solid var(--line-2); padding: 14px 0; }

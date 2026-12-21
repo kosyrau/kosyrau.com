@@ -12,12 +12,13 @@ Entrepreneur individuel Vitali Kosyrau, enregistré en Géorgie (Batoumi), numé
 
 ## 2. Quelles données sont collectées
 
-- **Formulaire de contact.** Votre nom, votre adresse e-mail, votre entreprise (si vous l'indiquez), votre message, le service sur lequel porte votre demande et la langue de la page.
+- **Formulaire de contact.** Votre nom, votre adresse e-mail ou votre contact sur une messagerie, votre entreprise (si vous l'indiquez), votre message, le service sur lequel porte votre demande et la langue de la page.
 - **Paiement.** Votre nom, votre adresse e-mail et la note que vous ajoutez à la commande. Après le paiement, PayPal me communique les numéros de commande et de transaction, le montant, le statut du paiement, ainsi que le nom et l'adresse e-mail du compte PayPal qui a payé. Les données de carte et les données bancaires n'arrivent jamais sur ce site web. Si je vous envoie un lien de paiement personnel, le site web enregistre le moment où vous ouvrez cette page.
 - **Consultant IA et outils du Lab.** Le texte que vous saisissez est envoyé au fournisseur d'IA pour produire la réponse. Une conversation avec le consultant IA est enregistrée avec mes dossiers clients, avec la page où elle a commencé et sa langue, afin que je puisse la lire et y donner suite ; si vous envoyez le formulaire du chat, votre nom et votre adresse e-mail sont enregistrés avec elle. Ce que vous saisissez dans les outils du Lab n'est pas enregistré sur mon serveur.
 - **Correspondance.** Si vous m'écrivez par e-mail ou via une messagerie, je conserve les messages avec votre demande.
 - **Données techniques.** Votre adresse IP et les informations sur votre navigateur sont traitées pour diffuser les pages, limiter le nombre de requêtes et protéger le site web. Elles peuvent apparaître dans les journaux du serveur et du fournisseur de réseau.
 - **Stockage de votre navigateur.** Le site web conserve dans votre navigateur votre thème, votre réglage d'animation et l'état du Consultant IA. Pendant 90 jours, il y conserve aussi l'adresse du site qui vous a amené et la première page que vous avez ouverte, avec les balises de campagne du lien s'il en avait ; elles ne sont envoyées qu'avec une demande ou un message dans le chat, pour que je sache où les clients me trouvent. Il n'utilise ni cookies publicitaires ou d'analyse, ni traceurs. Le fournisseur de réseau peut déposer un cookie technique dont il a besoin pour protéger le site web.
+- **Totaux de visites.** Le site web compte le nombre de visites, de discussions et de demandes par jour et par rubrique. Ce ne sont que des totaux : aucun cookie, identifiant ni adresse IP n'est enregistré avec eux, ils ne permettent donc pas de remonter jusqu'à vous.
 
 ## 3. À quoi elles servent
 

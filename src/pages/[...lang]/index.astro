@@ -5,6 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Icon from '../../components/Icon.astro';
 import Talk from '../../components/Talk.astro';
 import Reviews from '../../components/Reviews.astro';
+import Leaks from '../../components/Leaks.astro';
 import { langPaths, langFrom, useT, href, priceOf, money } from '../../i18n';
 import { featured, shot, projects } from '../../data/projects';
 import { services } from '../../data/services';
@@ -63,7 +64,7 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
     <div class="dm-stage">
       <Art name="surveyor" eager sizes="100vw" class="hero-art" />
     </div>
-    <ul class="wrap dm-stats">{stats.map((x) => <li><a href={href(lang, `/work/${x.slug}`)}><b>{x.v}</b><span>{x.l}</span></a></li>)}</ul>
+    <ul class="wrap dm-stats" style={`--c:${Math.max(...stats.map((x) => x.v!.length))}`}>{stats.map((x) => <li><a href={href(lang, `/work/${x.slug}`)}><b>{x.v}</b><span>{x.l}</span></a></li>)}</ul>
   </section>
 
   <section class="era">
@@ -74,13 +75,12 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap tool">
       <div class="head">
         <h2>{t.lab.leaks.name}</h2>
-        <p>{t.home.leaksSub}</p>
+        <p>{t.lab.leaks.d}</p>
       </div>
-      <ul class="facts">{t.lab.leaks.tasks.map((x) => <li>{x}</li>)}</ul>
-      <p style="margin-top:40px"><a class="link" href={href(lang, '/lab') + '#leaks'}>{t.home.leaksCta}</a></p>
+      <Leaks lang={lang} calc={`${href(lang, '/lab')}#roi`} />
     </div>
   </section>
 
@@ -372,12 +372,14 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .dm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(32px, 4vw, 56px); border-block: 1px solid var(--line-2); }
   .dm-stats li { border-left: 1px solid var(--line); }
   .dm-stats li:first-child { border-left: 0; }
-  .dm-stats a { display: grid; gap: 10px; height: 100%; padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); text-decoration: none; transition: background-color 0.3s; }
+  .dm-stats a { display: grid; align-content: start; gap: 10px; height: 100%; padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); text-decoration: none; transition: background-color 0.3s; }
   .dm-stats a:hover { background: var(--surface); }
-  .dm-stats b { font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .dm-stats b { white-space: nowrap; font-size: clamp(2.2rem, 3.6vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
   .dm-stats span { color: var(--muted); font-size: 0.9375rem; }
   @media (max-width: 699px) {
-    .dm-stats { grid-template-columns: 1fr 1fr; }
+    .dm-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    /* --c: the longest figure's length, so "60 000+ $US" stays on one line too */
+    .dm-stats b { font-size: min(2.2rem, calc(66vw / var(--c))); }
     .dm-stats li:nth-child(3) { border-left: 0; }
     .dm-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   }
@@ -451,6 +453,12 @@ const faqs = [11, 1, 10, 2, 3, 4].map((i) => t.services.faq[i]).filter(Boolean);
   .dm-log li { display: grid; grid-template-columns: 8ch 10ch minmax(0, 1fr) minmax(0, auto); gap: 12px; white-space: nowrap; }
   .dm-log li > :nth-child(n + 3) { overflow: hidden; text-overflow: ellipsis; }
   .dm-log li > :first-child, .dm-log li > :last-child { color: var(--muted); }
+  /* a phone: a line for the step and what happened, its outcome under it, nothing cut off */
+  @media (max-width: 560px) {
+    .dm-log ol { height: 17em; letter-spacing: 0.02em; }
+    .dm-log li { grid-template-columns: 8ch 9ch minmax(0, 1fr); gap: 2px 10px; }
+    .dm-log li > :nth-child(4) { grid-column: 3; white-space: normal; }
+  }
   .dm-log li:last-child > :last-child::after { content: ''; display: inline-block; width: 0.6em; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: var(--ink); animation: dm-caret 1s steps(1) infinite; }
   @keyframes dm-caret { 50% { opacity: 0; } }
   @media (min-width: 900px) {

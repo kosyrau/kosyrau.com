@@ -4,12 +4,18 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Art from '../../../components/Art.astro';
 import Tags from '../../../components/Tags.astro';
+import Talk from '../../../components/Talk.astro';
 import { langPaths, langFrom, useT, href } from '../../../i18n';
 
 export const getStaticPaths = langPaths;
 const lang = langFrom(Astro.params.lang);
 const t = useT(lang);
 const posts = (await getCollection('blog', (e) => e.id.endsWith(`/${lang}`))).sort((a, b) => +b.data.date - +a.data.date);
+// the topics as tabs, the most written about first (one with few articles is a tag away: its tab shows once it is asked for); the page opens with the latest articles, the rest are one press away
+const count = new Map<string, number>();
+posts.forEach((post) => post.data.tags.forEach((tag) => count.set(tag, (count.get(tag) ?? 0) + 1)));
+const topics = [...count].sort((a, b) => b[1] - a[1]);
+const FIRST = 12, FEW = 5;
 const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
 const at = (post: (typeof posts)[number]) => href(lang, `/blog/${post.id.split('/')[0]}`);
 // for search engines: the blog as a list of its articles
@@ -27,10 +33,9 @@ const ld = [{
   <PageHero title={t.blog.h1} sub={t.blog.sub} art="desk" />
   <section>
     <div class="wrap posts" id="filters">
-      {/* shown only for a tag from an article (?tag=): all articles, and the tag pressed */}
-      <div class="filters" hidden>
-        <button type="button" aria-pressed="false">{t.work.all}</button>
-        <button type="button" aria-pressed="true"></button>
+      <div class="uc-tabs list-tabs" role="group" aria-label={t.blog.tags}>
+        <button type="button" data-tag="" aria-pressed="true"><span>{t.work.all}</span><span class="n">{posts.length}</span></button>
+        {topics.map(([tag, n]) => <button type="button" data-tag={tag} aria-pressed="false" hidden={n < FEW}><span>{tag}</span><span class="n">{n}</span></button>)}
       </div>
       {posts.map((post) => (
         <div class="card post linked" data-tags={post.data.tags.join('|')}>
@@ -45,25 +50,43 @@ const ld = [{
         </div>
       ))}
     </div>
+    {/* the script shows it while articles are kept back */}
+    <p class="wrap posts-more" hidden><button class="btn btn-ghost" type="button" data-first={FIRST}>{t.work.all} · {posts.length}</button></p>
   </section>
+  <Talk lang={lang} />
 </Base>
 
 <script>
-  const tag = new URLSearchParams(location.search).get('tag');
-  const posts = document.querySelectorAll<HTMLElement>('.posts > [data-tags]');
-  const has = (p: HTMLElement) => p.dataset.tags!.split('|').includes(tag!);
-  if (tag && [...posts].some(has)) {
-    const row = document.querySelector<HTMLElement>('.posts > .filters')!;
-    const [all, on] = row.querySelectorAll('button');
-    on.textContent = `${tag} ×`;
-    row.hidden = false;
-    posts.forEach((p) => (p.hidden = !has(p)));
-    const reset = () => {
-      row.hidden = true;
-      posts.forEach((p) => (p.hidden = false));
-      history.replaceState(null, '', location.pathname + location.hash);
-    };
-    all.addEventListener('click', reset);
-    on.addEventListener('click', reset);
-  }
+  import { edge } from '../../../scripts/edge';
+
+  // the topic and "all of them" are kept in the address (?tag=…, ?all), so a list can be shared and is there again on the way back from an article
+  const tabs = document.querySelector<HTMLElement>('.posts > .uc-tabs')!;
+  const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('button')];
+  const posts = [...document.querySelectorAll<HTMLElement>('.posts > [data-tags]')];
+  const more = document.querySelector<HTMLElement>('.posts-more')!;
+  const first = Number(more.querySelector('button')!.dataset.first);
+  const asked = new URLSearchParams(location.search);
+  let tag = buttons.some((b) => b.dataset.tag === asked.get('tag')) ? asked.get('tag')! : '';
+  let all = asked.has('all');
+  const show = () => {
+    buttons.forEach((b) => (b.setAttribute('aria-pressed', String(b.dataset.tag === tag)), b.dataset.tag === tag && (b.hidden = false)));
+    posts.forEach((p, i) => (p.hidden = tag ? !p.dataset.tags!.split('|').includes(tag) : !all && i >= first));
+    more.hidden = !!tag || all || posts.length <= first;
+  };
+  const go = () => {
+    history.replaceState(null, '', location.pathname + (tag ? `?${new URLSearchParams({ tag })}` : all ? '?all' : '') + location.hash);
+    show();
+  };
+  tabs.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-tag]');
+    if (b) (tag = b.dataset.tag!), go();
+  });
+  more.querySelector('button')!.addEventListener('click', () => {
+    all = true;
+    go();
+    posts[first].querySelector<HTMLElement>('.cover')!.focus({ preventScroll: true }); // the pressed button is gone
+  });
+  show();
+  edge(tabs);
+  tabs.querySelector('[aria-pressed=true]')!.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 </script>
