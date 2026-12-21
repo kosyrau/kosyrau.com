@@ -12,7 +12,8 @@ import { createStore, day } from './db.ts';
 import { onTelegram, onMail, reply, plainOf, onOwner, alertDeal, dealButtons, today, firstTouch } from './inbox.ts';
 import { sendMail } from './mail.ts';
 import { brief, briefOf, dealText, parse } from './brief.ts';
-import { issue, valid, same } from './auth.ts';
+import { aged, back, issue, valid, same } from './auth.ts';
+import { nextUp, recipes } from './queue.ts';
 
 const cfg: PayPalCfg = { clientId: 'id', secret: 'secret', env: 'sandbox' };
 
@@ -170,11 +171,11 @@ test('crm keeps one contact per email, logs stage moves and filters deals', asyn
   const stats = crm.stats();
   assert.deepEqual([stats.count, stats.sum.won, stats.total], [{ new: 1, contacted: 0, proposal: 0, won: 2, lost: 1 }, 4450, 4]);
   const report = crm.report();
-  assert.deepEqual({ ...report.kpi, cycle: 0 }, { created: 4, won: 2, lost: 1, sum: 4450, cycle: 0 });
+  assert.deepEqual({ ...crm.kpi(), cycle: 0 }, { created: 4, won: 2, lost: 1, sum: 4450, cycle: 0 });
   assert.deepEqual(report.reached.map((s) => [s.key, s.n]), [['new', 4], ['contacted', 2], ['proposal', 2], ['won', 2]], 'a deal dragged past a stage counts as having passed it');
   assert.deepEqual({ ...report.sources.find((r) => r.key === 'form') }, { key: 'form', n: 1, won: 1, sum: 3500 });
   assert.deepEqual(report.lost.map((r) => ({ ...r })), [{ reason: '', n: 1 }]);
-  assert.equal(crm.report('2999-01-01').kpi.created, 0, 'nothing after a future date');
+  assert.deepEqual([crm.kpi('2999-01-01').created, crm.kpi('', '2000-01-01').created], [0, 0], 'nothing after a future date, nothing before the first deal');
 
   assert.equal(crm.updateClient(crm.lead(first)!.client_id, { name: 'Ann', email: 'ann@example.com', phone: '', company: '' }), true);
   const bob = crm.clients().find((c) => c.name === 'Боб')!;
@@ -285,7 +286,7 @@ test('crm moves website chats without a contact out of the first stage', () => {
   // what a release before the chats list left: every dialog a deal in the first stage, with the task its rule gave it
   db.exec(`
     PRAGMA user_version = 3;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; -- later migrations add them back
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; -- later migrations add them back
     INSERT INTO clients (id, email, name, phone, company, created_at) VALUES
       (1, NULL, 'Chat visitor', '', '', '2026-12-01'), (2, 'bob@example.com', 'Bob', '', '', '2026-12-01'), (3, NULL, 'Chat visitor', '', '', '2026-12-01'), (4, NULL, 'Eve', '+1 555', '', '2026-12-01');
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
@@ -299,7 +300,7 @@ test('crm moves website chats without a contact out of the first stage', () => {
   assert.deepEqual([crm.tasks(1).map((t) => t.text), crm.tasks(2).length], [['Ask what bot they need'], 1], "a rule's task closes, one added by hand stays");
   assert.deepEqual(crm.leads().map((l) => l.id).sort(), [2, 3, 4], 'chats are not in the pipeline');
   assert.deepEqual(crm.leads({ status: 'chat' }).map((l) => l.id), [1]);
-  assert.deepEqual([crm.stats().total, crm.stats().chats, crm.report().kpi.created], [3, 1, 3]);
+  assert.deepEqual([crm.stats().total, crm.stats().chats, crm.kpi().created], [3, 1, 3]);
   assert.deepEqual(crm.clients().map((c) => c.name).sort(), ['Bob', 'Chat visitor', 'Eve'], 'a contact with only a chat is not listed');
 });
 
@@ -328,7 +329,7 @@ test('crm upgrades a database of the first release without losing data', async (
     const crm = createStore(file);
     await crm.runRules(send);
     const l = crm.lead(1)!;
-    assert.deepEqual([l.name, l.status, l.amount, l.tags, l.extra, l.unread, l.stage_at], ['Ann', 'contacted', 500, 'vip', '{}', 0, '2026-12-02T10:00:00.000Z'], pass);
+    assert.deepEqual([l.name, l.status, l.amount, l.tags, l.extra, l.waiting_at, l.stage_at], ['Ann', 'contacted', 500, 'vip', '{}', null, '2026-12-02T10:00:00.000Z'], pass);
     assert.deepEqual(crm.tasks(1).map((t) => [t.text, t.kind, t.time]), [['Send the quote', 'todo', '']], 'the stage task is not added a second time');
     assert.deepEqual(crm.rules().map((r) => [r.stage, r.action, r.arg, r.due]), [['contacted', 'task', 'Send the quote', 2], ['proposal', 'task', 'Remind', 3]], 'a blank stage task was off and stays off');
     assert.equal(crm.events(1).length, 2);
@@ -345,7 +346,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
   // the state a release before English left: its default texts, plus the owner's own
   db.exec(`
     PRAGMA user_version = 2;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; -- later migrations add them back
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; -- later migrations add them back
     UPDATE stages SET name = CASE key WHEN 'new' THEN 'Новая заявка' WHEN 'contacted' THEN 'Звонок' WHEN 'proposal' THEN 'Предложение' WHEN 'won' THEN 'Сделка' ELSE 'Отказ' END;
     UPDATE rules SET arg = 'Связаться с клиентом' WHERE stage = 'new';
     INSERT INTO clients VALUES (1, NULL, 'Посетитель чата', '', '', '2026-12-01T10:00:00.000Z', NULL), (2, NULL, 'Боб', '', '', '2026-12-01T10:00:00.000Z', NULL);
@@ -389,9 +390,9 @@ test('incoming Telegram messages and letters find their deal', () => {
   assert.equal(say('42', `/start c${client}-forged`).lead, undefined);
   assert.deepEqual(say('42', `/start c${client}-sig${client}`, 'ru'), { reply: 'Готово. Сообщения от Виталия будут приходить сюда, отвечать можно здесь же.', alert: 'Ann connected Telegram', lead: open });
   assert.equal(say('42', 'Is Friday ok?').lead, open, 'the open deal, not the won one');
-  assert.deepEqual([crm.lead(open)!.unread, crm.unreadCount(), crm.events(open)[0].kind], [1, 1, 'tg_in']);
+  assert.deepEqual([!!crm.lead(open)!.waiting_at, crm.waitingCount(), crm.events(open)[0].kind], [true, 1, 'tg_in']);
   crm.say(open, 'tg_out', 'Yes');
-  assert.equal(crm.lead(open)!.unread, 0, 'an answer clears the unread mark');
+  assert.equal(crm.lead(open)!.waiting_at, null, 'an answer ends the wait');
 
   // an unknown sender becomes a deal with the chat bound
   const stranger = say('99', 'Need a site');
@@ -449,7 +450,7 @@ test('the alerts chat: a reply to an alert reaches the client, buttons and comma
   const t = today(crm, base);
   assert.equal(t.empty, false);
   assert.match(t.text, /^Tasks for today: \d+\n1\. Overdue · 10:00 Call back · Cy/);
-  assert.match(t.text, /Awaiting your answer: 1\n• Ann, Acme/);
+  assert.match(t.text, /Awaiting your answer: 2\n• Ann, Acme.+\n• Bob/, 'Ann wrote by email, Bob sent the form: who waits longer stands first');
   assert.deepEqual(t.buttons, [[{ text: '✓ 1. Call back', data: `dn:${crm.tasks(nobody)[0].id}` }]]);
   assert.deepEqual(onOwner(crm, { text: '/today' }, base).buttons, t.buttons);
 });
@@ -505,7 +506,9 @@ test("the AI's read of a deal: it sees the request and the feed oldest first, an
   const id = s.addLead({ name: 'Ann', email: 'ann@x.com', company: 'Acme', service: 'site', message: 'Need a site by May', source: 'form', lang: 'de' });
   s.say(id, 'mail_out', 'Hello Ann', 'Your request');
   s.say(id, 'mail_in', 'Budget is 3000');
+  s.say(id, 'call_out', 'Agreed on $900 by phone');
   const text = dealText(s.lead(id)!, s.events(id), { stage: 'New', service: 'Website' });
+  assert.match(text, /a call or an answer outside the CRM: Agreed on \$900 by phone/, 'the AI reads what was agreed in a call');
   assert.match(text, /Client: Ann, Acme\nStage: New\nService asked about: Website/);
   assert.match(text, /Their request:\nNeed a site by May/);
   assert.ok(text.indexOf('Vitali, email (Your request): Hello Ann') < text.indexOf('Client, email: Budget is 3000'), 'oldest first');
@@ -559,4 +562,133 @@ test('crm session tokens expire and cannot be forged', () => {
   assert.equal(valid(`999999999.${token.split('.')[1]}`, 'pw', 999), false, 'tampered expiry');
   assert.equal(valid(undefined, 'pw'), false);
   assert.ok(same('pw', 'pw') && !same('pw', 'pW'));
+});
+
+test('a client waits from their message until the owner answers or calls; a letter from a rule is no answer', () => {
+  const crm = createStore(':memory:');
+  const id = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'form' });
+  const at = crm.lead(id)!.waiting_at;
+  assert.equal(at, crm.lead(id)!.created_at, 'a request waits from its first minute');
+  crm.say(id, 'mail_out', 'We got your request', 'Hello', true);
+  crm.say(id, 'mail_in', 'Any news?');
+  crm.say(id, 'note', 'busy week');
+  assert.equal(crm.lead(id)!.waiting_at, at, 'an automatic letter, a second message and a note change nothing');
+  assert.deepEqual([crm.leads({ waiting: true }).length, crm.waitingCount()], [1, 1]);
+  crm.say(id, 'call_out', 'Talked on the phone');
+  assert.equal(crm.lead(id)!.waiting_at, null, 'a logged call is an answer');
+  assert.ok(crm.report().replies[0] !== null);
+  crm.say(id, 'tg_in', 'One more thing');
+  crm.move(id, 'lost');
+  assert.equal(crm.lead(id)!.waiting_at, null, 'a closed deal waits for nothing');
+  crm.say(id, 'mail_in', 'I changed my mind');
+  assert.equal(crm.waitingCount(), 1, 'until the client writes again');
+  // deals the owner started, a call the client booked, a chat the consultant answers
+  for (const source of ['manual', 'cal']) assert.equal(crm.lead(crm.addLead({ name: 'Bo', source }))!.waiting_at, null);
+  const chat = crm.addLead({ name: 'Chat visitor', source: 'chat', status: 'chat' });
+  crm.say(chat, 'chat_in', 'Hi');
+  assert.equal(crm.lead(chat)!.waiting_at, null);
+  crm.identify(chat, { name: 'Eve', email: 'eve@example.com', message: 'Hi' });
+  crm.say(chat, 'chat_in', 'Form in chat · Eve');
+  assert.ok(crm.lead(chat)!.waiting_at, 'with a contact left, the visitor is a client who waits');
+  assert.ok(crm.lead(crm.addLead({ name: 'Flo', source: 'chat' }))!.waiting_at, 'the form sent in the chat before any message is a request too');
+});
+
+test('the upgrade marks who was waiting: unread messages and unanswered requests, not deals already in work', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'crm-')), 'crm.db');
+  createStore(file);
+  const db = new DatabaseSync(file);
+  db.exec(`
+    PRAGMA user_version = 6;
+    ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off;
+    INSERT INTO clients (id, email, name, phone, company, created_at) VALUES (1, 'ann@example.com', 'Ann', '', '', '2026-12-01');
+    INSERT INTO leads (id, client_id, created_at, updated_at, source, status, unread) VALUES
+      (1, 1, '2026-12-01', '2026-12-05', 'form', 'contacted', 1), (2, 1, '2026-12-02', '2026-12-02', 'form', 'new', 0), (3, 1, '2026-12-02', '2026-12-02', 'form', 'new', 0),
+      (4, 1, '2026-12-02', '2026-12-02', 'form', 'contacted', 0), (5, 1, '2026-12-02', '2026-12-02', 'manual', 'new', 0), (6, 1, '2026-12-02', '2026-12-02', 'chat', 'chat', 1);
+    INSERT INTO events (lead_id, at, kind, text) VALUES (1, '2026-12-04', 'mail_in', 'Hi'), (3, '2026-12-03', 'mail_out', 'Hello');
+  `);
+  db.close();
+  const crm = createStore(file);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((id) => crm.lead(id)!.waiting_at), ['2026-12-04', '2026-12-02', null, null, null, null]);
+});
+
+test('the desk: every deal once, under its strongest reason, the most urgent first', () => {
+  const crm = createStore(':memory:');
+  const add = (name: string, source = 'manual', hot = '') => {
+    const id = crm.addLead({ name, source });
+    if (hot) crm.setAi(id, JSON.stringify({ hot }));
+    return id;
+  };
+  const list = (now?: Date) => nextUp(crm, now).map((n) => [n.lead.name, n.why]);
+  assert.deepEqual(list(), []);
+  add('Cold form', 'form', 'cold');
+  const hot = add('Hot form', 'form', 'hot');
+  add('Buyer', 'payment');
+  const late = add('Late');
+  add('Idle');
+  const fine = add('Fine');
+  crm.addTask(hot, 'Contact the client', day(-3));
+  crm.addTask(late, 'Send', day(-1));
+  crm.addTask(fine, 'Call', day(2));
+  assert.deepEqual(list(), [['Hot form', 'waiting'], ['Cold form', 'waiting'], ['Buyer', 'checkout'], ['Late', 'late'], ['Idle', 'idle']]);
+  crm.say(hot, 'mail_out', 'Hello');
+  assert.deepEqual(list().slice(2, 4), [['Hot form', 'late'], ['Late', 'late']], 'answered: its overdue task is what is left');
+  crm.move(fine, 'contacted');
+  assert.deepEqual(list(new Date(Date.now() + 8 * 86_400_000)).find(([n]) => n === 'Fine'), ['Fine', 'late']);
+  crm.doneTask(crm.tasks(fine)[0].id);
+  assert.deepEqual(list(new Date(Date.now() + 8 * 86_400_000)).find(([n]) => n === 'Fine'), ['Fine', 'cold']);
+  crm.move(fine, 'won');
+  assert.equal(list().some(([n]) => n === 'Fine'), false, 'a closed deal needs nothing');
+});
+
+test('tasks move, change, reopen and go; a paused rule rests and then leaves the deals there alone', async () => {
+  const crm = createStore(':memory:');
+  const id = crm.addLead({ name: 'Ann', source: 'manual' });
+  const t = crm.addTask(id, 'Send', day());
+  crm.snoozeTask(t, day(3));
+  crm.editTask(t, { text: 'Send the offer', due: day(4), time: '10:00', kind: 'mail' });
+  assert.deepEqual(crm.tasks(id).map((x) => [x.text, x.due, x.time, x.kind]), [['Send the offer', day(4), '10:00', 'mail']]);
+  crm.say(id, 'note', 'x');
+  crm.doneTask(t, 'agreed');
+  crm.reopenTask(t);
+  assert.deepEqual([crm.tasks(id).length, crm.events(id).map((e) => e.kind)], [1, ['note', 'created']], 'undone: the task is back, its line is gone');
+  crm.deleteTask(t);
+  assert.equal(crm.tasks(id).length, 0);
+
+  const rule = crm.rules().find((r) => r.stage === 'new')!;
+  crm.pauseRule(rule.id, true);
+  await crm.runRules(send);
+  assert.equal(crm.tasks(id).length, 0, 'paused');
+  crm.pauseRule(rule.id, false);
+  await crm.runRules(send);
+  assert.equal(crm.tasks(id).length, 0, 'started again: not for a deal already in the stage');
+  crm.editRule(rule.id, { days: 0, arg: 'Write to them', due: 0 });
+  const next = crm.addLead({ name: 'Bob', source: 'manual' });
+  await crm.runRules(send);
+  assert.deepEqual(crm.tasks(next).map((x) => [x.text, x.due]), [['Write to them', day()]]);
+
+  // the ready-made rules name stages that exist, also when the owner removed "Proposal"
+  crm.deleteStage('proposal');
+  const keys = crm.stages().map((s) => s.key);
+  for (const r of recipes(crm.stages()).flatMap((x) => x.rules)) assert.ok(keys.includes(r.stage) && (r.action !== 'move' || keys.includes(r.arg)), r.arg);
+});
+
+test('erasing a contact takes their deals; a deal can be added for a known contact; a patch changes only what it names', () => {
+  const crm = createStore(':memory:');
+  const a = crm.addLead({ name: 'Ann', phone: '+1 555', source: 'manual' });
+  const client = crm.lead(a)!.client_id;
+  const b = crm.addLead({ client, name: 'Ann', source: 'manual' });
+  assert.equal(crm.clients().length, 1);
+  crm.updateLead(a, { amount: 500, tags: 'vip', extra: { 1: 'x' } });
+  crm.updateLead(a, { offer: 'A site in two weeks', service: 'audit' });
+  crm.addTag(a, 'spring');
+  const l = crm.lead(a)!;
+  assert.deepEqual([l.amount, l.tags, l.extra, l.offer, l.service], [500, 'vip, spring', '{"1":"x"}', 'A site in two weeks', 'audit']);
+  crm.deleteClient(client);
+  assert.deepEqual([crm.client(client), crm.lead(a), crm.lead(b), crm.clients().length], [undefined, undefined, undefined, 0]);
+});
+
+test('after the login the owner lands only on an address inside the crm', () => {
+  assert.deepEqual(['/crm/lead/5', '/crm?waiting=on', '/crm'].map(back), ['/crm/lead/5', '/crm?waiting=on', '/crm']);
+  for (const bad of [undefined, null, '', 'https://evil.com', '//evil.com', '/crm.evil.com', '/crmx', '/crm/login?next=/crm', '/crm/\\evil.com']) assert.equal(back(bad), '/crm/desk');
+  assert.deepEqual([aged(issue('pw', 7 * 86_400_000, 0), 0), aged(issue('pw', 7 * 86_400_000, 0), 2 * 86_400_000)], [false, true]);
 });

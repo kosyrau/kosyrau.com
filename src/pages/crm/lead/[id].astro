@@ -1,9 +1,13 @@
 ---
-// Deal card: the stage bar, fields and contact, tasks, and the feed with notes, letters and Telegram messages.
+// Deal card: what the client waits for and the answer first, then tasks and the feed; the money, fields and contact beside them.
 import Crm from '../../../layouts/Crm.astro';
 import Lost from '../../../components/crm/Lost.astro';
-import { TASK_KINDS, isTaskKind, isDay, isTime, day, tagsOf, CHAT, type Event } from '../../../lib/db';
-import { store, sourceLabel, serviceName, taskLabel, stageNames, due, move, mailTo, tgTo, tgLink, channels, fill, calLink, readDeal, heatLabel, payLink, usd } from '../../../lib/crm';
+import Reach from '../../../components/crm/Reach.astro';
+import TaskRow from '../../../components/crm/TaskRow.astro';
+import { TASK_KINDS, isTaskKind, isDay, isTime, isClosed, day, tagsOf, CHAT, type Event } from '../../../lib/db';
+import { store, sourceLabel, serviceName, taskLabel, stageNames, ago, when, move, mailTo, tgTo, tgLink, channels, fill, calLink, readDeal, heatLabel, payLink, usd, onTask } from '../../../lib/crm';
+import { answerBy } from '../../../lib/inbox';
+import { services, plans } from '../../../data/services';
 import { briefOf } from '../../../lib/brief';
 import { MODELS, settings } from '../../../lib/assistant';
 import { str } from '../../../lib/http';
@@ -19,23 +23,26 @@ const fields = store.fields();
 
 let error = '';
 // what was typed into the composer when sending failed: a long letter must not be lost
-let draft = { ch: 'note', subject: '', text: '' };
+let draft: { ch: string; subject: string; text: string } | undefined;
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   const act = f.get('do');
   if (act === 'delete') {
     store.deleteLead(id);
-    return Astro.redirect('/crm');
+    return Astro.redirect('/crm?ok=deleted');
   }
+  // what happened, for the page's note
+  let ok = onTask(f) ?? { move: 'moved', task: 'task', ai: 'ai' }[String(act)] ?? 'saved';
   if (act === 'move') await move(id, str(f.get('status'), 40), str(f.get('reason'), 200));
   else if (act === 'say') {
-    draft = { ch: str(f.get('ch'), 4), subject: str(f.get('subject'), 300), text: str(f.get('text'), 10_000) };
+    draft = { ch: str(f.get('ch'), 8), subject: str(f.get('subject'), 300), text: str(f.get('text'), 10_000) };
     try {
       if (!draft.text) error = 'Write some text.';
       else if (draft.ch === 'mail' && !draft.subject) error = 'The email needs a subject.';
       else if (draft.ch === 'mail') await mailTo(lead, draft.subject, draft.text);
       else if (draft.ch === 'tg') await tgTo(lead, draft.text);
-      else store.say(id, 'note', draft.text);
+      else store.say(id, draft.ch === 'call_out' ? 'call_out' : 'note', draft.text);
+      ok = draft.ch;
     } catch (err) {
       error = `Not sent: ${err instanceof Error ? err.message : String(err)}`;
     }
@@ -44,18 +51,17 @@ if (Astro.request.method === 'POST') {
     const [date, kind, time] = [f.get('due'), f.get('kind'), f.get('time')];
     if (text && isDay(date)) store.addTask(id, text, date, isTaskKind(kind) ? kind : 'todo', isTime(time) ? time : '');
     else error = 'A task needs text and a date.';
-  } else if (act === 'done') {
-    store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
+  } else if (act === 'answered') {
+    store.say(id, 'call_out', 'Answered outside the CRM');
+    ok = 'answered';
+  } else if (act === 'offer') {
+    store.updateLead(id, { amount: Math.max(0, Number(f.get('amount')) || 0), offer: str(f.get('offer'), 3000) });
   } else if (act === 'ai') {
     try {
       await readDeal(id);
     } catch (err) {
       error = `The AI could not read the deal: ${err instanceof Error ? err.message : String(err)}`;
     }
-  } else if (act === 'merge') {
-    // the contact picked in the list: "Name · email · #id"
-    const other = Number(/#(\d+)\s*$/.exec(str(f.get('other'), 400))?.[1]);
-    if (!other || !store.mergeClients(lead.client_id, other)) error = 'Pick another contact from the list.';
   } else if (act === 'save') {
     const name = str(f.get('name'), 120);
     const email = str(f.get('email'), 200);
@@ -63,17 +69,16 @@ if (Astro.request.method === 'POST') {
     else if (!store.updateClient(lead.client_id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200) })) error = 'This email already belongs to another contact.';
     else {
       store.updateLead(id, {
-        amount: Math.max(0, Number(f.get('amount')) || 0),
+        service: str(f.get('service'), 40),
         tags: str(f.get('tags'), 200),
         // values of deleted fields are kept: only the fields on the form are rewritten
         extra: { ...JSON.parse(lead.extra), ...Object.fromEntries(fields.map((x) => [x.id, str(f.get(`f${x.id}`), 500)])) },
       });
     }
   }
-  if (!error) return Astro.redirect(`/crm/lead/${id}`);
+  if (!error) return Astro.redirect(`/crm/lead/${id}?ok=${ok}`);
   lead = store.lead(id)!;
 }
-store.seen(id);
 
 const stages = store.stages();
 const stage = stageNames();
@@ -88,16 +93,20 @@ const mailOff = !channels.mail ? 'email is not connected (Settings → Channels)
 const tgOff = !channels.tg ? 'the bot is not connected (Settings → Channels)' : !lead.tg ? 'the client has not messaged the bot yet' : '';
 const ai = briefOf(lead);
 const model = MODELS.find((m) => m.id === settings(store).model)?.name;
-const namesakes = store.namesakes(lead.client_id);
-const others = store.clients().filter((c) => c.id !== lead.client_id);
-const pick = (c: { id: number; name: string; email: string | null; tg: string | null }) => `${c.name}${c.email ? ` · ${c.email}` : c.tg ? ' · Telegram' : ''} · #${c.id}`;
-const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' });
-const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const twin = store.namesakes(lead.client_id)[0];
+const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23' });
+// a waiting client gets an answer by default, on the channel they wrote from; else the box takes a note, so a private line is never sent by habit
+const { via, subject } = answerBy(lead, events, { mail: !mailOff, tg: !tgOff });
+const reply = !!lead.waiting_at || Astro.url.searchParams.has('reply');
+draft ??= { ch: reply && via ? via : 'note', subject: subject || ai?.subject || '', text: '' };
+const opened = store.kv(`opened:${id}`);
+const pay = payLink(lead);
 const bubble: Partial<Record<Event['kind'], [dir: string, label: string]>> = {
   note: ['note', 'Note'],
   mail_out: ['out', 'Email to client'],
   mail_in: ['in', `Email · ${lead.name}`],
   tg_out: ['out', 'Telegram'],
+  call_out: ['note', 'Call or answer outside the CRM'],
   tg_in: ['in', `Telegram · ${lead.name}`],
   chat_in: ['in', `Website chat · ${lead.name}`],
   chat_bot: ['out', 'AI consultant'],
@@ -112,11 +121,13 @@ const line = (e: Event) => {
 ---
 
 <Crm title={lead.name}>
-  <p>{lead.status === CHAT ? <a class="muted" href="/crm/list?status=chat">← Website chats</a> : <a class="muted" href="/crm">← Pipeline</a>}</p>
+  <p class="crm-back">{lead.status === CHAT ? <a class="muted" href="/crm/list?status=chat">← Website chats</a> : <a class="muted" href="/crm">← Pipeline</a>}</p>
   <div class="crm-head" style="margin:8px 0 0">
-    <h1>{lead.name}{lead.company && <span class="muted"> · {lead.company}</span>}</h1>
-    <span class="chips">{lead.service && <span class="chip">{serviceName(lead.service)}</span>}{tagsOf(lead.tags).map((t) => <span class="chip">{t}</span>)}</span>
+    <h1><a href={`/crm/contact/${lead.client_id}`} title="Open the contact">{lead.name}</a>{lead.company && <span class="muted"> · {lead.company}</span>}</h1>
+    {lead.amount > 0 && <b class="mono-s">{usd.format(lead.amount)}</b>}
+    <span class="chips">{ai && <span class="chip" data-heat={ai.hot} title={ai.why}>{heatLabel[ai.hot]}</span>}{lead.service && <span class="chip">{serviceName(lead.service)}</span>}{tagsOf(lead.tags).map((t) => <span class="chip">{t}</span>)}</span>
   </div>
+  <Reach phone={lead.phone} email={lead.email} />
   {lead.status === CHAT && <p class="note">A website chat without a contact: it is not in the pipeline yet. Pick a stage to take it in.</p>}
   <form method="post" class="steps" aria-label="Deal stage">
     <input type="hidden" name="do" value="move" />
@@ -125,13 +136,132 @@ const line = (e: Event) => {
     ))}
   </form>
   {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
+  {lead.waiting_at && lead.status !== CHAT && (
+    <form method="post" class="wait">
+      <span><b>{lead.name} has been waiting {ago(lead.waiting_at)}.</b> {via ? 'Answer below, or say that you already did.' : 'Call or write, then say that you did.'}</span>
+      <button class="btn btn-ghost btn-s" name="do" value="answered">Answered elsewhere</button>
+    </form>
+  )}
 
   <div class="deal-grid">
     <div class="grid">
+      {(channels.ai || ai) && (
+        <section class="card brief">
+          <div class="crm-head">
+            <h2>AI read</h2>
+            {ai && <span class="note">{when.format(new Date(ai.at))}{model ? ` · ${model}` : ''}</span>}
+          </div>
+          {ai ? (
+            <>
+              <p class="lead-text">{ai.summary} <span class="muted">{ai.why}</span></p>
+              {ai.next && <p class="lead-text"><b>Next step.</b> {ai.next}</p>}
+              <details>
+                <summary>Draft reply</summary>
+                {ai.subject && <b>{ai.subject}</b>}
+                <p class="draft">{ai.reply}</p>
+              </details>
+            </>
+          ) : (
+            <p class="note">The AI reads the request and the feed: what the client needs, how hot the deal is, the next step, and a reply in the client's language. New requests are read when they arrive.</p>
+          )}
+          <form method="post" class="row" data-ai>
+            <input type="hidden" name="do" value="ai" />
+            {ai && <button class="btn btn-s" type="button" id="use-draft" data-subject={ai.subject} data-body={ai.reply}>Use the draft</button>}
+            <button class={ai ? 'btn btn-ghost btn-s' : 'btn btn-s'} type="submit" disabled={!channels.ai} data-off={channels.ai ? undefined : ''}>{ai ? 'Read again' : 'Read the deal'}</button>
+            {!channels.ai ? <span class="note">The Anthropic API key is not set.</span> : !ai && model && <span class="note">{model}, set in the AI Center</span>}
+          </form>
+        </section>
+      )}
+
+      <section class="card" id="reply">
+        <h2>Conversation</h2>
+        <form method="post" class="composer" data-deal={id} data-ok={Astro.url.searchParams.get('ok')}>
+          <input type="hidden" name="do" value="say" />
+          <div class="tabs" role="radiogroup" aria-label="What to add">
+            <label title={mailOff && `Unavailable: ${mailOff}`}><input type="radio" name="ch" value="mail" checked={draft.ch === 'mail'} disabled={!!mailOff} />Email</label>
+            <label title={tgOff && `Unavailable: ${tgOff}`}><input type="radio" name="ch" value="tg" checked={draft.ch === 'tg'} disabled={!!tgOff} />Telegram</label>
+            <label title="A call, WhatsApp or a meeting: the client is no longer waiting"><input type="radio" name="ch" value="call_out" checked={draft.ch === 'call_out'} />Log a call</label>
+            <label title="Only you see it"><input type="radio" name="ch" value="note" checked={draft.ch === 'note'} />Note</label>
+          </div>
+          {templates.length > 0 && (
+            <select id="tpl" data-for="mail tg" aria-label="Message template">
+              <option value="">Insert template…</option>
+              {templates.map((t) => <option data-subject={fill(t.subject, lead)} data-body={fill(t.body, lead)}>{t.name}</option>)}
+            </select>
+          )}
+          <input name="subject" data-for="mail" maxlength="300" placeholder="Email subject" aria-label="Email subject" value={draft.subject} />
+          <textarea name="text" rows="4" maxlength="10000" placeholder="Write here. Ctrl/⌘ Enter sends" aria-label="Text" aria-keyshortcuts="Control+Enter Meta+Enter" required>{draft.text}</textarea>
+          <div class="row">
+            <button class="btn btn-s" type="submit"><span data-for="mail">Send email</span><span data-for="tg">Send to Telegram</span><span data-for="call_out">Log it</span><span data-for="note">Add note</span></button>
+            <span class="chips" data-for="mail tg">
+              {booking && <button class="chip" type="button" data-put={booking}>+ booking link</button>}
+              {lead.amount > 0 && <button class="chip" type="button" data-put={pay}>+ pay link</button>}
+            </span>
+            {(mailOff || tgOff) && <span class="note">{[mailOff && `Email: ${mailOff}`, tgOff && `Telegram: ${tgOff}`].filter(Boolean).join(' · ')}</span>}
+          </div>
+        </form>
+        <div class="feed">
+          {events.map((e) => {
+            const b = bubble[e.kind];
+            return b ? (
+              <div class="msg" data-dir={b[0]}><small><span>{b[1]}</span><time datetime={e.at}>{when.format(new Date(e.at))}</time></small>{e.subject && <b>{e.subject}</b>}<p>{e.text}</p></div>
+            ) : (
+              <>
+                {/* the request the deal began with is the client's first message; a website chat has it as its own first line */}
+                {e.kind === 'created' && lead!.message && !events.some((x) => x.kind === 'chat_in') && <div class="msg" data-dir="in"><small><span>{lead!.name}</span><time datetime={e.at}>{when.format(new Date(e.at))}</time></small><p>{lead!.message}</p></div>}
+                <p class="sys"><time datetime={e.at}>{when.format(new Date(e.at))}</time>{line(e)}</p>
+              </>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card" id="tasks">
+        <h2>Tasks</h2>
+        {tasks.length === 0 && lead.status !== CHAT && !isClosed(lead.status) && <p class="due" data-state="none">No tasks: the deal may get lost.</p>}
+        {tasks.map((t) => <TaskRow task={t} />)}
+        <form method="post" class="form add-task">
+          <input type="hidden" name="do" value="task" />
+          <input name="text" maxlength="300" placeholder="New task: what to do" aria-label="Task text" required />
+          <select name="kind" aria-label="Task type">{TASK_KINDS.map((k) => <option value={k}>{taskLabel[k]}</option>)}</select>
+          <input type="date" name="due" value={day(1)} min={day()} aria-label="Due date" required />
+          <input type="time" name="time" aria-label="Time" />
+          <button class="btn btn-s" type="submit">Add</button>
+        </form>
+      </section>
+
       <form method="post" class="card form">
+        <h2>Offer and payment</h2>
+        <input type="hidden" name="do" value="offer" />
+        <label>Budget, USD<input type="number" name="amount" min="0" step="1" value={lead.amount} /></label>
+        <label>What the client gets<textarea name="offer" rows="4" maxlength="3000" placeholder={'In the client\'s language, one line each:\nwhat is built, by when, what is included'}>{lead.offer}</textarea></label>
+        <div class="row"><button class="btn btn-s" type="submit">Save</button></div>
+        {lead.amount > 0 && lead.status !== CHAT && (
+          <>
+            <p class="note">The client's own page shows this text, {usd.format(lead.amount)} and the PayPal button, in their language. Once they pay, the deal moves to Won. In letters and rules it is {'{pay}'}.</p>
+            <div class="row"><button class="btn btn-ghost btn-s" type="button" data-copy={pay}>Copy pay link</button><a class="note" href={`${new URL(pay).pathname}#preview`} target="_blank" rel="noopener">See the page ↗</a></div>
+            <p class="due" data-state={opened ? 'today' : undefined}>{opened ? `The client opened it ${when.format(new Date(opened))}` : 'Not opened by the client yet'}</p>
+          </>
+        )}
+      </form>
+
+      {(booking || (link && !lead.tg)) && (
+        <section class="card">
+          <h2>Links for this client</h2>
+          <div class="lines">
+            {booking && <p><span>Book a call<br /><span class="note">Cal.com with their name filled in; the call comes back here. In letters: {'{booking}'}</span></span><button class="btn btn-ghost btn-s" type="button" data-copy={booking}>Copy</button></p>}
+            {link && !lead.tg && <p><span>Connect Telegram<br /><span class="note">After they press “Start”, you can write to them from here</span></span><button class="btn btn-ghost btn-s" type="button" data-copy={link}>Copy</button></p>}
+          </div>
+        </section>
+      )}
+
+      <form method="post" class="card form">
+        <h2>Details</h2>
         <input type="hidden" name="do" value="save" />
         <div class="pair">
-          <label>Budget, USD<input type="number" name="amount" min="0" step="1" value={lead.amount} /></label>
+          <label>Service<select name="service"><option value="">Not chosen</option>{[...new Set([...services.map((x) => x.id), ...plans.map((x) => x.id), ...(lead.service ? [lead.service] : [])])].map((x) => <option value={x} selected={x === lead!.service}>{serviceName(x)}</option>)}</select></label>
           <label>Tags, comma-separated<input name="tags" maxlength="200" value={lead.tags} /></label>
         </div>
         {fields.map((x) => (
@@ -146,149 +276,26 @@ const line = (e: Event) => {
             )}
           </label>
         ))}
-        <h3>Contact</h3>
         <label>Name<input name="name" maxlength="120" value={lead.name} required /></label>
+        <label>Email<input name="email" type="email" maxlength="200" value={lead.email} /></label>
         <div class="pair">
-          <label>Email<input name="email" type="email" maxlength="200" value={lead.email} /></label>
           <label>Phone or messenger<input name="phone" maxlength="40" value={lead.phone} /></label>
+          <label>Company<input name="company" maxlength="200" value={lead.company} /></label>
         </div>
-        <label>Company<input name="company" maxlength="200" value={lead.company} /></label>
         <div class="row"><button class="btn btn-s" type="submit">Save</button><a class="note" href="/crm/setup">Set up fields</a></div>
         <p class="note">
           Received {date.format(new Date(lead.created_at))} · {sourceLabel[lead.source] ?? lead.source}{lead.lang && ` · ${lead.lang.toUpperCase()}`}.{' '}
           {lead.origin && <>Came from {lead.origin}{lead.landing && <>, first page {lead.landing}</>}. </>}
           {lead.lost_reason && <>Reason for loss: {lead.lost_reason}. </>}
-          <a href={`/crm/list?client=${lead.client_id}`}>All of the contact's deals</a>.
+          <a href={`/crm/contact/${lead.client_id}`}>All of the contact's deals</a>.
+          {twin && <> There is another contact named {twin.name}: <a href={`/crm/contact/${lead.client_id}`}>merge them</a> if it is one person.</>}
           {site.portalUrl && <> The project and the client's invite are in <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>.</>}
         </p>
       </form>
-      {others.length > 0 && (
-        <details class="card" open={namesakes.length > 0}>
-          <summary>{namesakes.length ? `Same person as another ${namesakes[0].name}?` : 'Merge with another contact'}</summary>
-          <form method="post" class="form" style="margin-top:8px" onsubmit="return confirm('Merge the contacts? The deals, email and Telegram of the other contact come to this one, and the other contact is removed. This cannot be undone.')">
-            <input type="hidden" name="do" value="merge" />
-            <p class="note">For one person who wrote through two channels. The other contact's deals, email and Telegram come to this contact, which keeps the name {lead.name}.</p>
-            <label>Other contact<input name="other" list="others" maxlength="400" required placeholder="Name, email or Telegram" value={namesakes[0] && pick(namesakes[0])} /></label>
-            <datalist id="others">{others.map((c) => <option value={pick(c)} />)}</datalist>
-            <div class="row"><button class="btn btn-s" type="submit">Merge into this contact</button></div>
-          </form>
-        </details>
-      )}
-      {lead.message && <div class="card"><h2>Client's message</h2><p style="white-space:pre-wrap;color:var(--text)">{lead.message}</p></div>}
-      {link && !lead.tg && (
-        <div class="card">
-          <h2>Client's Telegram</h2>
-          <p class="note">Send the client this link. Once they open it and press “Start”, their chat is linked to the deal and you can write to them from here.</p>
-          <input readonly value={link} aria-label="Link for the client" onfocus="this.select()" />
-        </div>
-      )}
-      {booking && (
-        <div class="card">
-          <h2>Booking link</h2>
-          <p class="note">This client's own Cal.com link: name and email filled in, and the call they book comes back to this deal as a task. In letters and rules it is {'{booking}'}.</p>
-          <input readonly value={booking} aria-label="Booking link for the client" onfocus="this.select()" />
-        </div>
-      )}
-      {lead.amount > 0 && lead.status !== CHAT && (
-        <div class="card">
-          <h2>Pay link</h2>
-          <p class="note">The client pays the budget, {usd.format(lead.amount)}, with PayPal on this page, in their language. When the money arrives, the deal moves to Won and you get an alert. In letters and rules it is {'{pay}'}.</p>
-          <input readonly value={payLink(lead)} aria-label="Pay link for the client" onfocus="this.select()" />
-        </div>
-      )}
       <form method="post" onsubmit="return confirm('Delete the deal with its feed and tasks? This cannot be undone.')">
         <input type="hidden" name="do" value="delete" />
         <button class="x" type="submit">Delete deal</button>
       </form>
-    </div>
-
-    <div class="grid">
-      {(channels.ai || ai) && (
-        <div class="card brief">
-          <div class="crm-head">
-            <h2>AI read</h2>
-            {ai && <span class="chip" data-heat={ai.hot}>{heatLabel[ai.hot]}</span>}
-          </div>
-          {ai ? (
-            <>
-              <p class="lead-text">{ai.summary}</p>
-              {ai.why && <p class="note">{ai.why}</p>}
-              {ai.next && <p><b>Next step.</b> {ai.next}</p>}
-              <details>
-                <summary>Draft reply</summary>
-                {ai.subject && <b>{ai.subject}</b>}
-                <p class="draft">{ai.reply}</p>
-              </details>
-            </>
-          ) : (
-            <p class="note">The AI reads the request and the feed: what the client needs, how hot the deal is, the next step, and a reply in the client's language. New requests are read when they arrive.</p>
-          )}
-          <form method="post" class="row" data-ai>
-            <input type="hidden" name="do" value="ai" />
-            {ai && <button class="btn btn-s" type="button" id="use-draft" data-subject={ai.subject} data-body={ai.reply}>Put the draft in the message box</button>}
-            <button class={ai ? 'btn btn-ghost btn-s' : 'btn btn-s'} type="submit" disabled={!channels.ai}>{ai ? 'Read again' : 'Read the deal'}</button>
-            <span class="note">{!channels.ai ? 'The Anthropic API key is not set.' : ai ? `Read ${when.format(new Date(ai.at))}${model ? ` · ${model}` : ''}` : model && `${model}, set in the AI Center`}</span>
-          </form>
-        </div>
-      )}
-      <div class="card">
-        <h2>Tasks</h2>
-        {tasks.length === 0 && lead.status !== CHAT && <p class="due" data-state="none">No tasks: the deal may get lost.</p>}
-        {tasks.map((t) => {
-          const d = due(t.due, t.time);
-          return (
-            <form method="post" class="task">
-              <input type="hidden" name="do" value="done" />
-              <input type="hidden" name="task" value={t.id} />
-              <span><span class="chip">{taskLabel[t.kind]}</span> {t.text}<br /><span class="due" data-state={d.state}>{d.text}</span></span>
-              <input name="result" maxlength="300" placeholder="Result" aria-label="Task result" />
-              <button class="btn btn-ghost btn-s" type="submit">Done</button>
-            </form>
-          );
-        })}
-        <form method="post" class="inline" style="margin-top:12px">
-          <input type="hidden" name="do" value="task" />
-          <select name="kind" aria-label="Task type">{TASK_KINDS.map((k) => <option value={k}>{taskLabel[k]}</option>)}</select>
-          <input name="text" maxlength="300" placeholder="What to do" aria-label="Task text" required />
-          <input type="date" name="due" value={day(1)} min={day()} aria-label="Due date" required />
-          <input type="time" name="time" aria-label="Time" />
-          <button class="btn btn-s" type="submit">Add</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Feed</h2>
-        <form method="post" class="composer">
-          <input type="hidden" name="do" value="say" />
-          <div class="tabs" role="radiogroup" aria-label="What to add to the feed">
-            <label><input type="radio" name="ch" value="note" checked={draft.ch === 'note'} />Note</label>
-            <label title={mailOff && `Unavailable: ${mailOff}`}><input type="radio" name="ch" value="mail" checked={draft.ch === 'mail'} disabled={!!mailOff} />Email</label>
-            <label title={tgOff && `Unavailable: ${tgOff}`}><input type="radio" name="ch" value="tg" checked={draft.ch === 'tg'} disabled={!!tgOff} />Telegram</label>
-          </div>
-          {templates.length > 0 && (
-            <select id="tpl" data-for="mail tg" aria-label="Message template">
-              <option value="">Insert template…</option>
-              {templates.map((t) => <option data-subject={fill(t.subject, lead)} data-body={fill(t.body, lead)}>{t.name}</option>)}
-            </select>
-          )}
-          <input name="subject" data-for="mail" maxlength="300" placeholder="Email subject" aria-label="Email subject" value={draft.subject} />
-          <textarea name="text" rows="3" maxlength="10000" placeholder="What you agreed on, what the client said, or a message to the client" aria-label="Text" required>{draft.text}</textarea>
-          <div class="row">
-            <button class="btn btn-s" type="submit"><span data-for="note">Add note</span><span data-for="mail">Send email</span><span data-for="tg">Send to Telegram</span></button>
-            {(mailOff || tgOff) && <span class="note">{[mailOff && `Email: ${mailOff}`, tgOff && `Telegram: ${tgOff}`].filter(Boolean).join(' · ')}</span>}
-          </div>
-        </form>
-        <div class="feed">
-          {events.map((e) => {
-            const b = bubble[e.kind];
-            return b ? (
-              <div class="msg" data-dir={b[0]}><small><span>{b[1]}</span><time datetime={e.at}>{when.format(new Date(e.at))}</time></small>{e.subject && <b>{e.subject}</b>}<p>{e.text}</p></div>
-            ) : (
-              <p class="sys"><time datetime={e.at}>{when.format(new Date(e.at))}</time>{line(e)}</p>
-            );
-          })}
-        </div>
-      </div>
     </div>
   </div>
   <Lost />
@@ -301,21 +308,55 @@ const line = (e: Event) => {
     e.preventDefault();
     lost.showModal();
   });
+  // on a phone the stages scroll sideways: start at the current one
+  const steps = document.querySelector('.steps')!;
+  steps.scrollLeft = (steps.querySelector<HTMLElement>('[aria-current]')?.offsetLeft ?? 0) - 100;
   // reading takes a few seconds: say so on the button
   document.querySelector('form[data-ai]')?.addEventListener('submit', (e) => {
-    const b = (e.currentTarget as HTMLFormElement).querySelector<HTMLButtonElement>('[type=submit]')!;
-    b.textContent = 'Reading…';
-    b.disabled = true;
+    (e.currentTarget as HTMLFormElement).querySelector('[type=submit]')!.textContent = 'Reading…';
   });
-  // the AI's draft goes into the composer on the client's channel: email when it can go, else Telegram
+  const form = document.querySelector<HTMLFormElement>('form.composer')!;
+  const text = form.elements.namedItem('text') as HTMLTextAreaElement;
+  const subject = form.elements.namedItem('subject') as HTMLInputElement;
+  const pickCh = (v: string) => {
+    const r = form.querySelector<HTMLInputElement>(`[name=ch][value="${v}"]:not(:disabled)`);
+    if (r) r.checked = true;
+    return !!r;
+  };
+  // what is typed survives a closed tab or an expired login, with its channel: a private note must not come back as a letter.
+  // It goes once the server says the message is out.
+  const kept = `crm-draft-${form.dataset.deal}`;
+  const keep = () => (text.value ? localStorage.setItem(kept, JSON.stringify([new FormData(form).get('ch'), text.value])) : localStorage.removeItem(kept));
+  if (['mail', 'tg', 'note', 'call_out'].includes(form.dataset.ok ?? '')) localStorage.removeItem(kept);
+  else if (!text.value && localStorage.getItem(kept)) {
+    const [ch, typed] = JSON.parse(localStorage.getItem(kept)!) as [string, string];
+    text.value = typed;
+    if (!pickCh(ch)) pickCh('note');
+  }
+  form.addEventListener('input', keep);
+  text.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || form.hasAttribute('data-busy')) return;
+    e.preventDefault();
+    form.requestSubmit();
+  });
+  // "+ pay link" puts the client's own link where the cursor is
+  form.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLElement>('[data-put]')?.dataset.put;
+    if (!link) return;
+    // on its own line, not glued to the word before it
+    text.setRangeText((/\S$/.test(text.value.slice(0, text.selectionStart)) ? '\n' : '') + link, text.selectionStart, text.selectionEnd, 'end');
+    text.focus();
+    keep();
+  });
+  if (location.hash === '#reply') text.focus({ preventScroll: true });
+  // the AI's draft goes into the composer on the client's channel
   document.querySelector<HTMLButtonElement>('#use-draft')?.addEventListener('click', (e) => {
     const d = (e.currentTarget as HTMLButtonElement).dataset;
-    const form = document.querySelector<HTMLFormElement>('form.composer')!;
-    const ch = ['mail', 'tg', 'note'].map((v) => form.querySelector<HTMLInputElement>(`[name=ch][value=${v}]`)!).find((r) => !r.disabled)!;
-    ch.checked = true;
-    (form.elements.namedItem('subject') as HTMLInputElement).value = d.subject ?? '';
-    const text = form.elements.namedItem('text') as HTMLTextAreaElement;
+    if (!['mail', 'tg'].includes(String(new FormData(form).get('ch')))) ['mail', 'tg', 'note'].some(pickCh);
+    // letters go on under their own subject
+    subject.value ||= d.subject ?? '';
     text.value = d.body ?? '';
+    keep();
     text.scrollIntoView({ block: 'center', behavior: 'smooth' });
     text.focus({ preventScroll: true });
   });
@@ -323,10 +364,10 @@ const line = (e: Event) => {
   const tpl = document.querySelector<HTMLSelectElement>('#tpl');
   tpl?.addEventListener('change', () => {
     const o = tpl.selectedOptions[0];
-    const form = tpl.form!;
     if (!o.dataset.body) return;
-    (form.elements.namedItem('subject') as HTMLInputElement).value = o.dataset.subject ?? '';
-    (form.elements.namedItem('text') as HTMLTextAreaElement).value = o.dataset.body;
+    subject.value = o.dataset.subject ?? '';
+    text.value = o.dataset.body;
+    keep();
     tpl.value = '';
   });
 </script>

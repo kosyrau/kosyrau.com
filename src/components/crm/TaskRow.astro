@@ -1,0 +1,57 @@
+---
+// One open task: done in one press, moved to another day in two, changed or deleted under ⋯. The page's POST goes to onTask (lib/crm.ts).
+import { TASK_KINDS, type Task } from '../../lib/db';
+import { due, taskLabel } from '../../lib/crm';
+
+interface Props {
+  task: Task;
+  /** name the deal: on a page that lists tasks of many */
+  deal?: boolean;
+}
+const { task: t, deal } = Astro.props;
+const d = due(t.due, t.time);
+---
+
+<div class="task">
+  <form method="post">
+    <input type="hidden" name="task" value={t.id} />
+    <button class="tick" name="do" value="done" aria-label={`Done: ${t.text}`} title="Done"></button>
+  </form>
+  <div>
+    <p>{t.text}</p>
+    <p class="due" data-state={d.state}>{taskLabel[t.kind]} · {d.text}{deal && <> · <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && `, ${t.company}`}</a></>}</p>
+  </div>
+  <details class="more">
+    <summary aria-label={`Move or change: ${t.text}`}>⋯</summary>
+    <form method="post" class="form">
+      <input type="hidden" name="task" value={t.id} />
+      <button class="sr-only" name="do" value="task-save" tabindex="-1" aria-hidden="true">Save</button>
+      <div class="chips" role="group" aria-label="Move to">
+        <button class="btn btn-ghost btn-s" name="do" value="snooze" data-days="1">Tomorrow</button>
+        <button class="btn btn-ghost btn-s" name="do" value="snooze" data-days="3">In 3 days</button>
+        <button class="btn btn-ghost btn-s" name="do" value="snooze" data-days="7">In a week</button>
+        <input type="hidden" name="days" value="1" />
+      </div>
+      <label>Task<input name="text" maxlength="300" value={t.text} /></label>
+      <div class="pair">
+        <label>Day<input type="date" name="due" value={t.due} /></label>
+        <label>Time<input type="time" name="time" value={t.time} /></label>
+        <label>Type<select name="kind">{TASK_KINDS.map((k) => <option value={k} selected={k === t.kind}>{taskLabel[k]}</option>)}</select></label>
+      </div>
+      <label>How it went (kept in the feed)<input name="result" maxlength="300" placeholder="Agreed on Friday" /></label>
+      <div class="row">
+        <button class="btn btn-s" name="do" value="task-save">Save</button>
+        <button class="btn btn-ghost btn-s" name="do" value="done">Done</button>
+        <button class="x" name="do" value="task-del">Delete</button>
+      </div>
+    </form>
+  </details>
+</div>
+
+<script>
+  // "In 3 days" sends its own number of days
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-days]');
+    if (b) b.form!.querySelector<HTMLInputElement>('[name=days]')!.value = b.dataset.days!;
+  });
+</script>

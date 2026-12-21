@@ -41,7 +41,7 @@ const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100)
     {steps.every((s) => !s.n) && <p class="muted">No data yet: counting starts with the first visitor after this update.</p>}
     <div class="meters">
       {steps.map((s) => (
-        <div class="meter" title={`${s.label}: ${s.n}`}>
+        <div class="meter wide" title={`${s.label}: ${s.n}`}>
           <span>{s.label}</span>
           <i style={width(s.n)}></i>
           <span>{s.n} · {pct(s.n)}</span>
@@ -67,9 +67,4 @@ const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100)
 
 <style>
   .funnel { margin-bottom: 16px; }
-  .meters { display: grid; gap: 8px; }
-  .meter { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 12px; align-items: center; margin: 0; font-size: 0.875rem; }
-  .meter.wide { grid-template-columns: 90px minmax(0, 1fr) 170px; }
-  .meter i { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
-  .meter > :last-child { text-align: right; color: var(--muted); font: 500 0.75rem/1.2 var(--mono); }
 </style>

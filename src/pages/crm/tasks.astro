@@ -1,48 +1,33 @@
 ---
 // Every open task across deals: overdue first, then today, then later.
 import Crm from '../../layouts/Crm.astro';
+import TaskRow from '../../components/crm/TaskRow.astro';
 import { day } from '../../lib/db';
-import { store, due, taskLabel } from '../../lib/crm';
-import { str } from '../../lib/http';
+import { store, onTask } from '../../lib/crm';
 
 export const prerender = false;
 
-if (Astro.request.method === 'POST') {
-  const f = await Astro.request.formData();
-  store.doneTask(Number(f.get('task')), str(f.get('result'), 300));
-  return Astro.redirect('/crm/tasks');
-}
+if (Astro.request.method === 'POST') return Astro.redirect(`/crm/tasks?ok=${onTask(await Astro.request.formData()) ?? ''}`);
 
 const tasks = store.tasks();
 const today = day();
 const groups = [
   { title: 'Overdue', items: tasks.filter((t) => t.due < today) },
   { title: 'Today', items: tasks.filter((t) => t.due === today) },
-  { title: 'Later', items: tasks.filter((t) => t.due > today) },
+  { title: 'Next 7 days', items: tasks.filter((t) => t.due > today && t.due <= day(7)) },
+  { title: 'Later', items: tasks.filter((t) => t.due > day(7)) },
 ].filter((g) => g.items.length);
 ---
 
 <Crm title="Tasks">
   <div class="crm-head"><h1>Tasks</h1><span class="muted">Open: {tasks.length}</span></div>
   {groups.length === 0 && <p class="card muted">No open tasks. Tasks are created on a deal page and by automation rules.</p>}
-  {groups.map((g) => (
-    <section style="margin-bottom:24px">
-      <h2 style="margin-bottom:8px">{g.title} · {g.items.length}</h2>
-      <div class="table">
-        {g.items.map((t) => {
-          const d = due(t.due, t.time);
-          return (
-            <form method="post" class="card" style="grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr) 170px auto">
-              <input type="hidden" name="task" value={t.id} />
-              <span class="due" data-state={d.state}>{d.text}</span>
-              <span><span class="chip">{taskLabel[t.kind]}</span> {t.text}</span>
-              <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && ` · ${t.company}`}</a>
-              <input name="result" maxlength="300" placeholder="Result" aria-label="Task result" />
-              <button class="btn btn-ghost btn-s" type="submit">Done</button>
-            </form>
-          );
-        })}
-      </div>
-    </section>
-  ))}
+  <div class="grid narrow">
+    {groups.map((g) => (
+      <section class="card">
+        <h2>{g.title} · {g.items.length}</h2>
+        <div>{g.items.map((t) => <TaskRow task={t} deal />)}</div>
+      </section>
+    ))}
+  </div>
 </Crm>

@@ -74,7 +74,8 @@ const it = t.services.items[l.service as keyof typeof t.services.items] ?? t.pla
       <div class="card svc">
         {/* what is paid for: the service, or else whom the link was made for */}
         <h2>{it?.name ?? (l.company || l.name)}</h2>
-        {it && 'd' in it && <p>{it.d}</p>}
+        {/* what was agreed with this client, else what the service is */}
+        {l.offer ? <p class="offer">{l.offer}</p> : it && 'd' in it && <p>{it.d}</p>}
         {/* the form names the total next to its button; without the form the price stands here */}
         {(paid || !on || !open) && cents > 0 && <p class="price"><small>{c.total}: </small>{money(lang, cents / 100)}</p>}
       </div>
@@ -92,4 +93,15 @@ const it = t.services.items[l.service as keyof typeof t.services.items] ?? t.pla
       </div>
     </div>
   </section>
+  {open && !paid && <div id="opened" data-token={link} hidden></div>}
 </Base>
+
+<style>
+  .offer { white-space: pre-wrap; }
+</style>
+
+<script>
+  // tells the CRM that the client is here; the owner's own look from the CRM (#preview) does not count
+  const token = document.querySelector<HTMLElement>('#opened')?.dataset.token;
+  if (token && location.hash !== '#preview') navigator.sendBeacon('/api/opened', token);
+</script>

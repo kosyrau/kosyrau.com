@@ -14,28 +14,37 @@ interface Props {
 }
 const { title, nav = true, wide } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
-const dueNow = nav ? store.dueCount() : 0;
-const unread = nav ? store.unreadCount() : 0;
+const q = Astro.url.searchParams;
 const under = (...roots: string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
-const chats = path === '/crm/list' && Astro.url.searchParams.get('status') === 'chat';
+const chats = path === '/crm/list' && q.get('status') === 'chat';
+// `day`: the pages of every day. They stay in the header when it gets narrow and make the bar at the foot of a phone (with an icon)
 const links = [
-  { url: '/crm/desk', label: 'Desk' },
-  { url: '/crm', label: 'Pipeline', on: !chats && (path === '/crm' || under('/crm/list', '/crm/lead')), badge: unread, hint: 'Deals with an unread client message' },
-  { url: '/crm/list?status=chat', label: 'Chats', on: chats },
-  { url: '/crm/tasks', label: 'Tasks', badge: dueNow, hint: 'Tasks due today and overdue' },
-  { url: '/crm/clients', label: 'Contacts' },
+  { url: '/crm/desk', label: 'Desk', day: 'M4 11.5 12 5l8 6.5V19H4z' },
+  { url: '/crm', label: 'Pipeline', day: 'M5 5h3.5v14H5zM10.3 5h3.5v9h-3.5zM15.6 5h3.5v6h-3.5z', on: !chats && (path === '/crm' || under('/crm/list', '/crm/lead')), badge: nav ? store.waitingCount() : 0, hint: 'Clients waiting for your answer' },
+  { url: '/crm/list?status=chat', label: 'Chats', day: 'M4 5h16v11h-9l-4 3.5V16H4z', on: chats },
+  { url: '/crm/tasks', label: 'Tasks', day: 'M5 5h14v14H5zM8.5 12l2.5 2.5 4.5-5', badge: nav ? store.dueCount() : 0, hint: 'Tasks due today and overdue' },
+  { url: '/crm/clients', label: 'Contacts', day: 'M12 11.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M5.5 19c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5', on: under('/crm/clients', '/crm/contact') },
   { url: '/crm/stats', label: 'Analytics' },
   { url: '/crm/auto', label: 'Automation' },
   { url: '/crm/assistant', label: 'AI Center' },
   { url: '/crm/setup', label: 'Settings' },
-];
+].map((l) => ({ ...l, current: (l.on ?? path === l.url) ? ('page' as const) : undefined }));
+
+// what the last form did, said once (?ok=…): the script below takes it out of the address
+const NOTES: Record<string, string> = {
+  done: 'Task done', undone: 'The task is open again', snoozed: 'Task moved', 'task-del': 'Task deleted', task: 'Task added',
+  mail: 'Email sent', tg: 'Telegram message sent', note: 'Note added', call_out: 'Logged. The client is no longer waiting', answered: 'Marked as answered',
+  moved: 'Stage changed', saved: 'Saved', merged: 'Contacts merged', deleted: 'Deleted', ai: 'The AI has read the deal', bulk: 'Done for all selected deals', added: 'Added',
+};
+const note = NOTES[q.get('ok') ?? ''];
+const undo = q.get('ok') === 'done' && Number(q.get('task'));
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} — CRM</title>
     <ThemeBoot />
@@ -44,39 +53,189 @@ const links = [
     <Font cssVariable="--font-mono" />
   </head>
   <body class="crm">
+    <a class="btn btn-s skip" href="#main">Skip to content</a>
     {/* signed in: this browser's visits to the website are the owner's, not a visitor's (scripts/hit.ts) */}
     {nav && <script is:inline>try { localStorage.setItem('owner', '1'); } catch {}</script>}
     <header class="nav">
       <div class="wrap nav-in">
         <a class="logo" href="/crm/desk">kosyrau<span>.crm</span></a>
         {nav && (
-          <nav class="nav-links crm-nav" aria-label="CRM">
-            {links.map((l) => (
-              <a href={l.url} aria-current={(l.on ?? path === l.url) ? 'page' : undefined}>
-                {l.label}
-                {!!l.badge && <span class="badge" title={l.hint}>{l.badge}</span>}
-              </a>
-            ))}
-            {site.portalUrl && <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen</a>}
-            <a href="/">Website</a>
-          </nav>
-        )}
-        {nav && (
-          <form method="post" action="/crm/login" class="nav-end">
-            <input type="hidden" name="logout" value="1" />
-            <button class="btn btn-ghost btn-s" type="submit">Log out</button>
-          </form>
+          <>
+            <nav class="nav-links crm-nav" aria-label="CRM">
+              {links.map((l) => (
+                <a href={l.url} aria-current={l.current} data-rare={l.day ? undefined : ''}>{l.label}{!!l.badge && <span class="badge" title={l.hint}>{l.badge}</span>}</a>
+              ))}
+            </nav>
+            <div class="nav-end">
+              <button class="theme find-open" type="button" aria-label="Search deals, contacts and pages" title="Search (Ctrl/⌘ K)" aria-keyshortcuts="Control+K Meta+K /">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13M15.5 15.5 20 20"></path></svg>
+                <span>Search</span><kbd>⌘K</kbd>
+              </button>
+              <button class="theme" type="button" id="theme" aria-label="Day or night" title="Day or night">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path><path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z"></path></svg>
+              </button>
+              <details class="drop">
+                <summary aria-label="More">⋯</summary>
+                <nav class="menu" aria-label="More">
+                  {links.filter((l) => !l.day).map((l) => <a href={l.url} aria-current={l.current} data-rare="">{l.label}</a>)}
+                  {site.portalUrl && <a href={site.portalUrl} target="_blank" rel="noopener">Kitchen ↗</a>}
+                  <a href="/">Website</a>
+                  <form method="post" action="/crm/login"><input type="hidden" name="logout" value="1" /><button class="menu-btn" type="submit">Log out</button></form>
+                </nav>
+              </details>
+            </div>
+          </>
         )}
       </div>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <div class:list={['crm-page', { wrap: !wide }]}><slot /></div>
     </main>
+    {nav && (
+      <>
+        <nav class="tabbar" aria-label="CRM, main pages">
+          {links.filter((l) => l.day).map((l) => (
+            <a href={l.url} aria-current={l.current}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={l.day}></path></svg>
+              {l.label}{!!l.badge && <span class="badge">{l.badge}</span>}
+            </a>
+          ))}
+        </nav>
+        <dialog class="find" id="find" aria-label="Search">
+          <form action="/crm/list" role="search">
+            <input type="search" name="q" placeholder="Name, email, company, tag or a page" aria-label="Search deals, contacts and pages" autocomplete="off" autofocus />
+          </form>
+          <div class="find-out" aria-live="polite"></div>
+          <p class="note"><kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to open. Anywhere: <kbd>/</kbd> search, <kbd>N</kbd> new deal</p>
+        </dialog>
+      </>
+    )}
+    <div class="toast" role="status" hidden={!note}>
+      <span>{note}</span>
+      {!!undo && <form method="post" action={path}><input type="hidden" name="do" value="undone" /><input type="hidden" name="task" value={undo} /><button class="link-btn">Undo</button></form>}
+    </div>
   </body>
 </html>
 
+<script>
+  const $ = <T extends Element>(s: string, from: ParentNode = document) => from.querySelector<T>(s);
+
+  // ── what the last form did ──
+  const toast = $<HTMLElement>('.toast')!;
+  let hide = 0;
+  const say = (text?: string) => {
+    if (text) toast.replaceChildren(Object.assign(document.createElement('span'), { textContent: text }));
+    toast.hidden = false;
+    clearTimeout(hide);
+    hide = window.setTimeout(() => (toast.hidden = true), 8000);
+  };
+  addEventListener('crm:say', (e) => say((e as CustomEvent<string>).detail));
+  if (!toast.hidden) {
+    say();
+    const url = new URL(location.href);
+    ['ok', 'task'].forEach((k) => url.searchParams.delete(k));
+    history.replaceState(history.state, '', url);
+  }
+
+  // ── a form is sent once: a second press while the server works would send the letter twice ──
+  const busy = (form: HTMLFormElement, on: boolean) => {
+    form.toggleAttribute('data-busy', on);
+    form.querySelectorAll<HTMLButtonElement>('button:not([type=button])').forEach((b) => (b.disabled = on || b.hasAttribute('data-off')));
+  };
+  document.addEventListener('submit', (e) => {
+    const form = e.target as HTMLFormElement;
+    // after the browser has read the form: a disabled button would leave its value out
+    if (!e.defaultPrevented && form.method === 'post') setTimeout(() => busy(form, true));
+  });
+  addEventListener('pageshow', (e) => e.persisted && document.querySelectorAll<HTMLFormElement>('form[data-busy]').forEach((f) => busy(f, false)));
+
+  // ── copy a link, close a menu by a click beside it or Escape ──
+  document.addEventListener('click', async (e) => {
+    const at = e.target as Element;
+    document.querySelectorAll<HTMLDetailsElement>('details:is(.drop, .more)[open]').forEach((d) => !d.contains(at) && (d.open = false));
+    const copy = at.closest<HTMLElement>('[data-copy]');
+    if (!copy) return;
+    await navigator.clipboard.writeText(copy.dataset.copy!).then(() => say('Link copied'), () => say('The browser did not allow copying'));
+  });
+
+  // ── day and night, remembered for the site too ──
+  $('#theme')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    $<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#0a0d14' : '#e6dbc7';
+  });
+
+  // ── search from any page ──
+  const find = $<HTMLDialogElement>('#find');
+  if (find) {
+    const input = $<HTMLInputElement>('input', find)!;
+    const out = $<HTMLElement>('.find-out', find)!;
+    const pages = [...document.querySelectorAll<HTMLAnchorElement>('.crm-nav a')].map((a) => ({ url: a.getAttribute('href')!, title: a.firstChild!.textContent!, sub: 'Page' }));
+    pages.push({ url: '/crm?new', title: 'New deal', sub: 'Add by hand' });
+    type Hit = { url: string; title: string; sub: string };
+    const show = (hits: Hit[], empty = '') =>
+      out.replaceChildren(
+        ...hits.map((h) => {
+          const a = Object.assign(document.createElement('a'), { href: h.url });
+          a.append(Object.assign(document.createElement('b'), { textContent: h.title }), Object.assign(document.createElement('span'), { textContent: h.sub }));
+          return a;
+        }),
+        ...(hits.length || !empty ? [] : [Object.assign(document.createElement('p'), { className: 'muted', textContent: empty })]),
+      );
+    let turn = 0;
+    const look = async () => {
+      const text = input.value.trim();
+      const mine = ++turn;
+      const near = pages.filter((x) => x.title.toLowerCase().includes(text.toLowerCase()));
+      if (!text) return show(near);
+      await new Promise((r) => setTimeout(r, 120)); // the last of quick key presses asks
+      if (mine !== turn) return;
+      const hits: Hit[] = await fetch(`/crm/find?q=${encodeURIComponent(text)}`).then((r) => r.json(), () => []).catch(() => []);
+      if (mine === turn) show([...hits, ...near], 'Nothing found');
+    };
+    const open = () => {
+      input.value = '';
+      show(pages);
+      find.showModal();
+    };
+    input.addEventListener('input', look);
+    $('.find-open')!.addEventListener('click', open);
+    // a click on the dim page around the window closes it
+    find.addEventListener('click', (e) => e.target === find && find.close());
+    find.addEventListener('keydown', (e) => {
+      const all = [...out.querySelectorAll('a')];
+      const i = all.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') all[Math.min(i + 1, all.length - 1)]?.focus();
+      else if (e.key === 'ArrowUp') (i > 0 ? all[i - 1] : input).focus();
+      else if (e.key === 'Enter' && document.activeElement === input && all[0]) all[0].click();
+      else if (e.key === 'Escape') find.close(); // a search field spends the first Escape on its own text
+      else return;
+      e.preventDefault();
+    });
+    addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        return find.open ? find.close() : open();
+      }
+      const typing = (e.target as Element).closest?.('input, textarea, select, dialog');
+      if (e.key === 'Escape') document.querySelectorAll<HTMLDetailsElement>('details:is(.drop, .more)[open]').forEach((d) => (d.open = false));
+      if (typing || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+      if (e.key === '/') {
+        e.preventDefault();
+        open();
+      } else if (e.code === 'KeyN') location.assign('/crm?new'); // by its place on the keyboard: the layout may be Cyrillic
+    });
+  }
+</script>
+
 <style is:global>
   /* CRM-only styles: kept out of the public site's stylesheet. A working tool: its cards are boxes, its type and controls are small */
+  /* by day a card is a lighter sheet on the paper, so what is on it stands out */
+  html:not([data-theme='dark']) .crm { --surface: #f4edde; --surface-2: #e9dfca; }
+  .crm { --warn: color-mix(in srgb, var(--err) 12%, transparent); }
   .crm .card { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
   .crm h1 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; }
   .crm h2 { font-size: 1rem; }
@@ -92,24 +251,65 @@ const links = [
   .crm .note, .crm .card p.note { font-size: 0.8125rem; }
   .crm .card p { font-size: 0.9375rem; }
   .crm-page { padding-block: 24px 64px; }
-  .crm-page:not(.wrap) { padding-inline: var(--gutter); }
-  .crm-nav { display: flex; overflow-x: auto; flex: 1; min-width: 0; gap: 22px; }
+  /* the board takes the whole width, and the header lines up with it */
+  .crm-page:not(.wrap) { padding-inline: max(var(--gutter), min(80px, (100% - var(--wrap)) / 2)); }
+  .crm:has(.crm-page:not(.wrap)) .nav-in { width: calc(100% - 2 * max(var(--gutter), min(80px, (100% - var(--wrap)) / 2))); }
+  .crm .nav-in { gap: 24px; height: 60px; }
+  .crm .crm-nav { display: flex; flex: 1; min-width: 0; margin: 0; gap: 20px; }
   .crm-nav a { white-space: nowrap; }
-  @media (max-width: 480px) { .crm .nav-end > .btn { display: inline-flex; } }
+  .crm .nav-end { position: static; margin-left: auto; }
+  .crm .nav-end .theme { display: grid; }
+  .crm .nav-end .drop { position: relative; }
+  .find-open { grid-auto-flow: column; gap: 8px; }
+  kbd { padding: 2px 5px; border: 1px solid var(--line-2); border-radius: 4px; font: 500 0.6875rem/1.2 var(--mono); color: var(--muted); }
+  .menu-btn { width: 100%; padding: 9px 10px; border: 0; border-radius: 4px; background: none; color: var(--muted); font: 400 0.9375rem var(--font); text-align: left; cursor: pointer; }
+  .menu-btn:hover { background: var(--line); color: var(--text); }
+  .link-btn { padding: 0; border: 0; background: none; color: inherit; font: 600 0.875rem var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  @media (min-width: 1200px) { .menu [data-rare] { display: none; } }
+  @media (max-width: 1199px) { .crm-nav [data-rare], .find-open :is(span, kbd) { display: none; } }
+  /* a phone: the pages of every day are a bar under the thumb, the rest is in the ⋯ menu */
+  .tabbar { display: none; }
+  @media (max-width: 760px) {
+    .crm .crm-nav { display: none; }
+    .tabbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line-2); background: var(--bg); }
+    .tabbar a { position: relative; display: grid; justify-items: center; gap: 3px; padding: 8px 2px 7px; color: var(--muted); font: 500 0.6875rem/1.1 var(--font); text-decoration: none; }
+    .tabbar a[aria-current] { color: var(--text); box-shadow: inset 0 2px var(--accent); }
+    .tabbar a[aria-current] svg { stroke-width: 2.1; }
+    .tabbar .badge { position: absolute; top: 4px; left: calc(50% + 6px); margin: 0; }
+    .crm main { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+    .crm-page { padding-block: 16px 32px; }
+    /* iOS zooms the page into a field with smaller type */
+    .crm :is(input, select, textarea) { font-size: 1rem; }
+  }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; translate: -50% 0; display: flex; gap: 16px; align-items: center; width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 500; box-shadow: 0 12px 32px -12px #000; }
+  @media (max-width: 760px) { .toast { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+  @media (prefers-reduced-motion: no-preference) { .toast { animation: toast 0.3s var(--out); } @keyframes toast { from { opacity: 0; translate: -50% 12px; } } }
+  form[data-busy] { opacity: 0.6; cursor: progress; }
+  .find { width: min(560px, 100% - 24px); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg); color: var(--text); box-shadow: 0 32px 80px -24px #000; overflow: hidden; }
+  .crm .find input { padding: 16px 18px; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; font-size: 1.0625rem; outline: none; }
+  .find-out { display: grid; max-height: 50vh; overflow-y: auto; padding: 6px; }
+  .find-out a { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 9px 12px; border-radius: var(--r-s); text-decoration: none; font-size: 0.9375rem; }
+  .find-out a:is(:hover, :focus-visible), .find-out:not(:focus-within) a:first-child { background: var(--surface-2); outline: none; }
+  .find-out b { font-weight: 600; }
+  .find-out span { color: var(--muted); font-size: 0.8125rem; text-align: right; }
+  .find-out p { padding: 12px; }
+  .find > .note { padding: 10px 18px; border-top: 1px solid var(--line); }
+  @media (hover: none) { .find > .note { display: none; } }
   .badge { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: var(--err); color: var(--bg); font: 600 0.6875rem/1.2 var(--mono); }
   .crm-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
   .crm-head h1 { margin-right: auto; }
+  .crm-head .chip { background: var(--surface); }
+  .crm-head h1 a { text-decoration: none; }
+  .crm-head h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .crm-back { font-size: 0.875rem; }
+  .crm .nav-end .drop summary { font-size: 1.125rem; }
   .crm-head .muted, .mono-s { font: 500 0.8125rem/1.3 var(--mono); }
-  .table { display: grid; gap: 6px; }
-  .table > .card { display: grid; gap: 14px; align-items: center; padding: 10px 14px; font-size: 0.9375rem; }
-  .table > a.card:hover { border-color: var(--line-2); }
-  @media (max-width: 820px) { .table > .card { grid-template-columns: 1fr !important; gap: 6px; } }
-  .due { font: 500 0.75rem/1.3 var(--mono); color: var(--muted); }
-  .due[data-state='none'], .due[data-state='late'] { color: var(--err); }
-  .due[data-state='today'] { color: var(--accent); font-weight: 600; }
+  .due, .crm .card p.due { font: 500 0.75rem/1.3 var(--mono); color: var(--muted); }
+  .crm .due:is([data-state='none'], [data-state='late']) { color: var(--err); }
+  .crm .due[data-state='today'] { color: var(--accent); font-weight: 600; }
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chip { font: 500 0.6875rem/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--text); white-space: nowrap; }
-  .chip.hot { background: var(--accent); color: var(--accent-ink); }
+  .chip { font: 500 0.6875rem/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: var(--surface-2); color: var(--text); white-space: nowrap; }
+  .chip.hot { background: var(--err); color: var(--bg); }
   /* the AI's read of a deal: a dot shows how hot it is */
   .chip[data-heat]::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; background: var(--muted); }
   .chip[data-heat='hot']::before { background: var(--err); }
@@ -118,9 +318,8 @@ const links = [
   .brief h2 { margin-right: auto; }
   .brief .lead-text, .brief .draft { color: var(--text); }
   .brief .draft { white-space: pre-wrap; margin-top: 6px; }
-  .brief details { margin: 12px 0; }
+  .brief details { margin: 0; }
   .brief summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
-  .brief p + p { margin-top: 8px; }
   .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .check input { width: auto; }
   .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r-s); overflow: hidden; }
@@ -140,10 +339,11 @@ const links = [
   .fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
   .fbar input[type='search'] { width: 250px; }
   .fbar select { width: auto; max-width: 190px; }
+  @media (max-width: 560px) { .fbar { display: grid; grid-template-columns: 1fr 1fr; } .fbar :is(input[type='search'], select) { width: 100%; max-width: none; } .fbar input[type='search'] { grid-column: 1 / -1; } }
   .fbar select[data-on] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
   /* pipeline board: a column is a drop zone under a bar that gets darker stage by stage */
-  .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 8px; overflow-x: auto; min-height: 64vh; padding-bottom: 12px; }
+  .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(205px, 1fr); gap: 8px; overflow-x: auto; min-height: 64vh; padding-bottom: 12px; }
   .col { display: flex; flex-direction: column; gap: 8px; padding: 0 6px 8px; border-radius: var(--r-l); transition: background 0.15s; }
   .col.over { background: var(--surface); outline: 1px dashed var(--line-2); outline-offset: -1px; }
   .col > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; padding: 10px 2px 2px; border-top: 3px solid color-mix(in srgb, var(--ink) calc(18% + 82% * var(--p, 0)), transparent); }
@@ -152,10 +352,18 @@ const links = [
   .col > header span { font: 500 0.75rem/1 var(--mono); color: var(--muted); white-space: nowrap; }
   .col > header .sum { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--text); }
   .deals { display: grid; gap: 6px; align-content: start; flex: 1; }
-  .deal { display: grid; gap: 5px; padding: 10px 12px; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); font-size: 0.8125rem; cursor: grab; transition: translate 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .deal { position: relative; display: grid; gap: 5px; padding: 10px 12px; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); font-size: 0.8125rem; cursor: grab; transition: translate 0.15s, border-color 0.15s, box-shadow 0.15s; }
   .deal:hover { border-color: var(--line-2); translate: 0 -1px; box-shadow: 0 6px 16px -10px var(--ink); }
   .deal.dragging { opacity: 0.35; }
-  .deal[data-unread] { border-left: 3px solid var(--accent); }
+  .deal[data-waiting] { border-left: 3px solid var(--err); }
+  .cover-link { text-decoration: none; }
+  .cover-link::before { content: ''; position: absolute; inset: 0; }
+  .cover-link:focus-visible { outline: none; }
+  .deal:has(.cover-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* another way to move a card than dragging it: always there on a touch screen, else once the keyboard reaches it */
+  .crm .deal-move { position: relative; width: 100%; padding: 7px 8px; font-size: 0.8125rem; }
+  @media (hover: hover) { .deal-move:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 760px) { .board { grid-auto-columns: min(82%, 320px); scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); } .col { scroll-snap-align: start; } }
   .deal-top, .deal-foot { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .deal b { font-size: 0.9375rem; overflow-wrap: anywhere; }
   .deal-top > span { font: 500 0.8125rem/1 var(--mono); white-space: nowrap; }
@@ -171,12 +379,103 @@ const links = [
   .steps button[data-on] { border-color: var(--accent); color: var(--text); }
   .steps button[aria-current] { background: var(--surface); font-weight: 600; }
   .steps button[value='lost'][aria-current] { border-color: var(--err); color: var(--err); }
-  @media (max-width: 700px) { .steps { overflow-x: auto; } .steps button { flex: 0 0 auto; } }
-  .deal-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
-  @media (max-width: 900px) { .deal-grid { grid-template-columns: 1fr; } }
-  .task { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .task > span { flex: 1; min-width: 150px; }
-  .task input { width: 150px; }
+  @media (max-width: 700px) { .steps { overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .steps button { flex: 0 0 auto; padding-block: 12px; } }
+  .deal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .deal-grid { grid-template-columns: minmax(0, 1fr); } }
+  .task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .crm .task p { color: var(--text); overflow-wrap: anywhere; }
+  .crm .task .due { margin-top: 3px; }
+  .tick { display: block; position: relative; width: 22px; height: 22px; padding: 0; border: 1.5px solid var(--line-2); border-radius: 50%; background: none; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .tick::before { content: ''; position: absolute; inset: -11px; } /* a finger gets 44 px */
+  .tick::after { content: ''; position: absolute; left: 7px; top: 3px; width: 4px; height: 9px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; rotate: 45deg; opacity: 0; }
+  .tick:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); }
+  .tick:is(:hover, :focus-visible)::after { opacity: 1; }
+  /* ⋯: what else can be done with a line, in a small window over the page */
+  .more { position: relative; }
+  .more > summary { display: grid; place-items: center; width: 36px; height: 32px; border-radius: var(--r-s); color: var(--muted); list-style: none; cursor: pointer; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary:hover, .more[open] > summary { background: var(--line); color: var(--text); }
+  .more > .form { position: absolute; right: 0; top: calc(100% + 4px); z-index: 6; width: min(380px, 100vw - 56px); padding: 14px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--bg); box-shadow: 0 18px 40px -16px #000; }
+  .crm .add-task { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .add-task > [name='text'] { grid-column: 1 / -1; }
+
+  /* desk: what to do next */
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px; align-items: start; }
+  @media (max-width: 1000px) { .desk { grid-template-columns: 1fr; } }
+  .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .queue:first-of-type > .next:first-child { border-top: 0; }
+  .crm .next p { color: var(--text); }
+  .next-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 5px; }
+  .why { padding: 4px 7px; border-radius: 4px; background: var(--surface-2); font: 600 0.75rem/1 var(--font); }
+  .next:is([data-why='waiting'], [data-why='checkout']) .why { background: var(--err); color: var(--bg); }
+  .next:is([data-why='late'], [data-why='idle']) .why { background: var(--warn); color: var(--err); }
+  .next[data-why='today'] .why { background: var(--accent); color: var(--accent-ink); }
+  .who { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+  .who a { text-decoration: none; }
+  .who a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .crm .next .what { margin-top: 2px; color: var(--muted); font-size: 0.875rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .next-act { display: flex; gap: 6px; min-width: 164px; justify-content: flex-end; }
+  @media (max-width: 620px) { .next { grid-template-columns: 1fr; } .next-act { justify-content: flex-start; } .next-act > * { flex: 1; } }
+  .kpis [data-alert] .kpi { color: var(--err); }
+  .crm summary { cursor: pointer; }
+  .crm .kpis p { color: inherit; }
+
+  /* the client waits: over the deal */
+  .wait { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--err); border-radius: var(--r-m); background: var(--warn); font-size: 0.9375rem; }
+  .reach { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.875rem; }
+  .reach a { padding-block: 4px; text-underline-offset: 3px; }
+  button.chip { border: 1px dashed var(--line-2); background: none; padding: 7px 9px; cursor: pointer; }
+  button.chip:hover { border-color: var(--ink); }
+
+  /* deals and contacts as a table; on a phone each row is a card */
+  .rows { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); font-size: 0.9375rem; }
+  .rows th { padding: 9px 10px; text-align: left; font: 500 0.75rem/1.3 var(--font); color: var(--muted); white-space: nowrap; }
+  .rows th a { text-decoration: none; }
+  .rows th a:hover { color: var(--text); }
+  .rows th[aria-sort] { color: var(--text); font-weight: 600; }
+  .rows th[aria-sort='ascending'] a::after { content: ' ↑'; }
+  .rows th[aria-sort='descending'] a::after { content: ' ↓'; }
+  .rows td { padding: 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .rows td a { text-decoration: none; }
+  .rows td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .rows tbody tr:hover, .rows tr:has(:checked) { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .crm .rows input { width: 16px; height: 16px; margin: 0; display: block; }
+  .rows .mono-s, .rows .due[data-state] { white-space: nowrap; }
+  .cut { display: block; max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
+  .only-phone { display: none; }
+  @media (max-width: 820px) {
+    .rows, .rows :is(tbody, tr, td) { display: block; }
+    .rows thead { display: none; }
+    .rows { border: 0; background: none; }
+    .rows tr { position: relative; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+    .rows td { min-width: 0; max-width: 100%; padding: 0; border: 0; }
+    .rows td:empty { display: none; }
+    .rows td:has(> a) { flex: 1 1 100%; order: -1; padding-right: 32px; }
+    .rows td:has(> [type='checkbox']) { position: absolute; right: 14px; top: 14px; }
+    .only-phone { display: inline; }
+  }
+  .manybar { display: none; }
+  .many:has([name='id']:checked) .manybar { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: var(--r-m); background: var(--bg); box-shadow: 0 12px 32px -16px #000; font-size: 0.875rem; }
+  .manybar :is(select, input) { width: auto; }
+  .manybar [name='tag'] { width: 120px; margin-left: 12px; }
+  .manybar:not(:has([value='lost']:checked)) [name='reason'] { display: none; }
+  @media (max-width: 760px) { .many:has([name='id']:checked) .manybar { bottom: calc(66px + env(safe-area-inset-bottom)); } .manybar [name='tag'] { margin-left: 0; } }
+
+  /* automation: ready-made rules; settings: what is connected */
+  .recipes, .parts { margin: 4px 0 0; }
+  .recipes form { align-content: start; justify-items: start; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-m); font-size: 0.9375rem; }
+  .recipes .btn { margin-top: 4px; }
+  .crm .recipes form { grid-template-rows: auto 1fr auto; }
+  .crm .rule { flex-wrap: nowrap; }
+  .rule > form { display: flex; gap: 4px; }
+  .rule > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .rule .chip { margin-left: 6px; }
+  .rule[data-paused] > :first-child { opacity: 0.65; }
+  .parts li { align-content: start; padding-left: 18px; position: relative; font-size: 0.9375rem; }
+  .parts li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 9px; height: 9px; border: 2px solid var(--err); border-radius: 50%; }
+  .parts li[data-on]::before { border-color: var(--accent); background: var(--accent); }
+  .narrow { max-width: 820px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .composer { display: grid; gap: 8px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
   .tabs label { display: inline-flex; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); font-size: 0.8125rem; cursor: pointer; }
@@ -185,11 +484,13 @@ const links = [
   .tabs label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tabs label:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
   .composer [data-for] { display: none; }
-  .composer:has([value='note']:checked) [data-for~='note'], .composer:has([value='mail']:checked) [data-for~='mail'], .composer:has([value='tg']:checked) [data-for~='tg'] { display: revert; }
+  .composer:has([value='note']:checked) [data-for~='note'], .composer:has([value='mail']:checked) [data-for~='mail'], .composer:has([value='tg']:checked) [data-for~='tg'], .composer:has([value='call_out']:checked) [data-for~='call_out'] { display: revert; }
+  .composer:has([value='note']:checked, [value='call_out']:checked) textarea { border-style: dashed; }
+  .composer .chip + .chip { margin-left: 6px; }
   .feed { display: grid; gap: 10px; margin-top: 14px; }
   .msg { max-width: min(88%, 640px); padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; justify-self: start; background: var(--bg); }
   .msg p { white-space: pre-wrap; color: inherit; font-size: 0.9375rem; }
-  .msg b { display: block; margin-bottom: 2px; }
+  .msg b { display: block; margin-bottom: 2px; font-size: 0.9375rem; }
   .msg[data-dir='out'] { justify-self: end; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .msg[data-dir='note'] { justify-self: stretch; max-width: none; border-style: dashed; border-color: var(--line-2); }
   .msg small { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; font: 500 0.6875rem/1.3 var(--mono); opacity: 0.75; }
@@ -197,9 +498,12 @@ const links = [
   .sys time { font: 500 0.6875rem/1.3 var(--mono); white-space: nowrap; }
 
   /* rules, stages, fields: one line per item */
-  .lines { display: grid; }
+  .lines { display: grid; grid-template-columns: minmax(0, 1fr); }
   .lines > * { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
-  .lines > * > :first-child { flex: 1; min-width: 160px; }
+  .lines > * > :first-child { flex: 1; min-width: 100px; }
+  .lines > a { color: inherit; text-decoration: none; }
+  .lines > a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .crm .lines > p { color: var(--text); }
   .ruleform [data-for] { display: none; }
   .ruleform:has([name='action'] [value='task']:checked) [data-for~='task'], .ruleform:has([name='action'] [value='mail']:checked) [data-for~='mail'],
   .ruleform:has([name='action'] [value='tg']:checked) [data-for~='tg'], .ruleform:has([name='action'] [value='tag']:checked) [data-for~='tag'],
@@ -209,16 +513,16 @@ const links = [
 
   /* desk and analytics */
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
-  .kpis > * { display: grid; gap: 4px; text-decoration: none; color: inherit; }
-  .kpi { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .bars { display: grid; gap: 8px; }
-  .bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 170px; gap: 12px; align-items: center; font-size: 0.875rem; }
-  .bar i { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
-  .bar[data-status='lost'] i { background: var(--err); }
-  .bar > :last-child { text-align: right; color: var(--muted); font: 500 0.75rem/1.2 var(--mono); }
-  .bar.wide { grid-template-columns: 150px minmax(0, 1fr) 230px; }
-  .bar > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  @media (max-width: 560px) { .bar, .bar.wide { grid-template-columns: 90px minmax(0, 1fr); } .bar > :last-child { grid-column: 1 / -1; text-align: left; } }
+  .kpis > * { display: grid; gap: 4px; align-content: start; text-decoration: none; color: inherit; }
+  .kpi, .crm .card p.kpi { font-size: 1.625rem; color: inherit; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .meters { display: grid; gap: 8px; }
+  .meter { display: grid; grid-template-columns: 130px minmax(0, 1fr) 170px; gap: 12px; align-items: center; font-size: 0.875rem; }
+  .meter i { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
+  .meter[data-status='lost'] i { background: var(--err); }
+  .meter > :last-child { text-align: right; color: var(--muted); font: 500 0.75rem/1.2 var(--mono); }
+  .meter.wide { grid-template-columns: 150px minmax(0, 1fr) 230px; }
+  .meter > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 560px) { .meter, .meter.wide { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; } .meter i { grid-area: 2 / 1 / auto / -1; justify-self: start; } }
   .cols-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; height: 180px; }
   .cols-chart > div { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; font: 500 0.6875rem/1.2 var(--mono); color: var(--muted); }
   .cols-chart b { padding-bottom: 4px; }

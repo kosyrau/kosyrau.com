@@ -1,0 +1,20 @@
+---
+// One-press ways to reach a client outside the CRM: a call, WhatsApp, Telegram by username, the mail program.
+import { reachOf } from '../../lib/ideas';
+
+interface Props {
+  phone: string;
+  email: string | null;
+}
+const { phone, email } = Astro.props;
+// "Phone or messenger" holds either a number or a Telegram name
+const at = reachOf(phone)?.phone ?? '';
+const number = at && !at.startsWith('@') ? at.replace(/[^\d+]/g, '') : '';
+---
+
+<span class="reach">
+  {number && <a href={`tel:${number}`}>Call</a>}
+  {number.startsWith('+') && <a href={`https://wa.me/${number.slice(1)}`} target="_blank" rel="noopener">WhatsApp ↗</a>}
+  {at.startsWith('@') && <a href={`https://t.me/${at.slice(1)}`} target="_blank" rel="noopener">Telegram {at} ↗</a>}
+  {email && !email.endsWith('.invalid') && <a href={`mailto:${email}`}>{email}</a>}
+</span>

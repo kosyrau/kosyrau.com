@@ -58,14 +58,14 @@ test('a chat dialog is a deal: the first message opens it, the token continues i
   const first = hear(store, { text: 'What does an audit cost?', lang: 'en', page: '/services' });
   assert.equal(first.fresh, true);
   const deal = store.lead(first.id)!;
-  assert.deepEqual([deal.source, deal.lang, deal.message, deal.email, deal.unread, deal.status], ['chat', 'en', 'What does an audit cost?', null, 1, 'chat']);
+  assert.deepEqual([deal.source, deal.lang, deal.message, deal.email, deal.waiting_at, deal.status], ['chat', 'en', 'What does an audit cost?', null, null, 'chat']);
   // without a contact it waits outside the pipeline: no stage, no rules, not counted as a message to answer
   await store.runRules(async () => '');
-  assert.deepEqual([store.leads().length, store.tasks(first.id).length, store.unreadCount()], [0, 0, 0]);
+  assert.deepEqual([store.leads().length, store.tasks(first.id).length, store.waitingCount()], [0, 0, 0]);
 
   // the consultant's answer is in the feed and does not mark the dialog as answered by the owner
   store.say(first.id, 'chat_bot', 'It costs $950.\n[cards shown: AI Business Audit]');
-  assert.equal(store.lead(first.id)!.unread, 1);
+  assert.equal(store.lead(first.id)!.waiting_at, null, 'the consultant answers it: nobody waits');
 
   // the same browser goes on in the same deal; a forged token, another deal's signature or a non-chat deal starts a new one
   const next = hear(store, { token: first.token, text: 'Book a call', lang: 'en', page: '/services' });

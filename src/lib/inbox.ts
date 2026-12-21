@@ -1,6 +1,6 @@
 // What comes into the CRM from outside: Telegram messages and letters, and what the owner writes or presses in the
 // alerts chat. No network here: the caller sends the replies.
-import { day, isClosed, type Store } from './db.ts';
+import { day, isClosed, type Event, type Lead, type Store } from './db.ts';
 
 export type TgMessage = { chat: string; name: string; text: string; lang?: string };
 
@@ -128,7 +128,7 @@ export function today(store: Store, base: string) {
   const now = day();
   const due = store.tasks().filter((t) => t.due <= now);
   const tasks = due.slice(0, 10);
-  const waiting = store.leads({ unread: true });
+  const waiting = store.leads({ waiting: true }).sort((a, b) => a.waiting_at!.localeCompare(b.waiting_at!));
   const deal = (id: number) => `${base}/crm/lead/${id}`;
   const lines = [
     ...(due.length ? [`Tasks for today: ${due.length}`, ...tasks.map((t, i) => `${i + 1}. ${t.due < now ? 'Overdue · ' : ''}${t.time && `${t.time} `}${t.text} · ${t.name} ${deal(t.lead_id)}`)] : []),
@@ -171,13 +171,21 @@ export function onOwner(store: Store, m: { text: string; replyTo?: string }, bas
   }
   if (!l || cmd || !text) return { reply: m.replyTo !== undefined && !l && !cmd ? `That message is not about a deal: reply to an alert that ends with a link to one.\n\n${HELP}` : HELP };
 
-  // the channel the client last wrote from; else Telegram if they connected it, else email
-  const last = store.events(l.id).find((e) => e.kind === 'tg_in' || e.kind === 'mail_in')?.kind;
-  const mail = !!l.email && !l.email.endsWith('.invalid');
-  const via = l.tg && (last !== 'mail_in' || !mail) ? 'tg' : mail ? 'mail' : undefined;
+  const { via, subject } = answerBy(l, store.events(l.id));
   if (!via) return { reply: `${l.name} has no Telegram or email yet: nothing to send to. The message was not saved.` };
-  const subject = store.events(l.id).find((e) => (e.kind === 'mail_in' || e.kind === 'mail_out') && e.subject)?.subject;
-  return { reply: '', send: { lead: l.id, via, subject: !subject ? 'Your request' : /^re:/i.test(subject) ? subject : `Re: ${subject}`, text } };
+  return { reply: '', send: { lead: l.id, via, subject: subject || 'Your request', text } };
+}
+
+/**
+ * How to answer a client: the channel they last wrote from, else Telegram if they connected it, else email; and the subject
+ * that continues their letters ('' before the first one). `can` leaves out a channel that is not connected.
+ */
+export function answerBy(l: Pick<Lead, 'email' | 'tg'>, events: Event[], can = { mail: true, tg: true }) {
+  const last = events.find((e) => e.kind === 'tg_in' || e.kind === 'mail_in')?.kind;
+  const mail = can.mail && !!l.email && !l.email.endsWith('.invalid');
+  const via: 'tg' | 'mail' | undefined = can.tg && l.tg && (last !== 'mail_in' || !mail) ? 'tg' : mail ? 'mail' : undefined;
+  const subject = events.find((e) => (e.kind === 'mail_in' || e.kind === 'mail_out') && e.subject)?.subject ?? '';
+  return { via, subject: !subject || /^re:/i.test(subject) ? subject : `Re: ${subject}` };
 }
 
 // ── where a visitor came from ─────────────────────────────────────────────
