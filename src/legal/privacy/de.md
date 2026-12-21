@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: "Welche personenbezogenen Daten kosyrau.com erhebt, wofür sie verwendet werden, wer sie erhält und wie Sie sie löschen lassen können."
-updated: "Stand: 9. Dezember 2026"
+updated: "Stand: 22. Dezember 2026"
 ---
 
 Diese Erklärung erläutert, welche personenbezogenen Daten kosyrau.com erhebt, wofür sie verwendet werden und worum Sie mich in Bezug auf diese Daten bitten können.
@@ -13,7 +13,7 @@ Einzelunternehmer Vitali Kosyrau, registriert in Georgien (Batumi), Identifikati
 ## 2. Welche Daten erhoben werden
 
 - **Kontaktformular.** Ihr Name, Ihre E-Mail-Adresse, Ihr Unternehmen (wenn Sie es angeben), Ihre Nachricht, die Leistung, nach der Sie gefragt haben, und die Sprache der Seite.
-- **Kasse.** Ihr Name, Ihre E-Mail-Adresse und die Anmerkung, die Sie der Bestellung hinzufügen. Nach der Zahlung teilt mir PayPal die Bestell- und die Transaktionsnummer, den Betrag, den Zahlungsstatus sowie den Namen und die E-Mail-Adresse des PayPal-Kontos mit, von dem bezahlt wurde. Karten- und Bankdaten gelangen nie auf diese Website.
+- **Kasse.** Ihr Name, Ihre E-Mail-Adresse und die Anmerkung, die Sie der Bestellung hinzufügen. Nach der Zahlung teilt mir PayPal die Bestell- und die Transaktionsnummer, den Betrag, den Zahlungsstatus sowie den Namen und die E-Mail-Adresse des PayPal-Kontos mit, von dem bezahlt wurde. Karten- und Bankdaten gelangen nie auf diese Website. Wenn ich Ihnen einen persönlichen Zahlungslink schicke, hält die Website fest, wann Sie diese Seite öffnen.
 - **KI-Berater und Tools im Lab.** Der Text, den Sie eingeben, wird an den KI-Anbieter gesendet, um die Antwort zu erzeugen. Ein Gespräch mit dem KI-Berater wird bei meinen Kundendaten gespeichert, zusammen mit der Seite, auf der es begonnen hat, und seiner Sprache, damit ich es lesen und darauf antworten kann; wenn Sie das Formular im Chat absenden, werden Ihr Name und Ihre E-Mail-Adresse dazu gespeichert. Was Sie in die Tools im Lab eingeben, wird nicht auf meinem Server gespeichert.
 - **Korrespondenz.** Wenn Sie mir per E-Mail oder in einem Messenger schreiben, bewahre ich die Nachrichten zusammen mit Ihrer Anfrage auf.
 - **Technische Daten.** Ihre IP-Adresse und Angaben zu Ihrem Browser werden verarbeitet, um die Seiten auszuliefern, die Zahl der Anfragen zu begrenzen und die Website zu schützen. Diese Daten können in den Protokollen des Servers und des Netzwerkanbieters erscheinen.

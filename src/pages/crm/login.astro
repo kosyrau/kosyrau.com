@@ -1,7 +1,7 @@
 ---
 import { CRM_PASSWORD } from 'astro:env/server';
 import Crm from '../../layouts/Crm.astro';
-import { issue, same } from '../../lib/auth';
+import { back, same, session } from '../../lib/auth';
 import { allow } from '../../lib/limit';
 
 export const prerender = false;
@@ -15,8 +15,8 @@ if (Astro.request.method === 'POST') {
   }
   if (!allow(`login:${Astro.clientAddress}`, 10)) error = 'Too many attempts. Try again in an hour.';
   else if (same(String(form.get('password') ?? ''), CRM_PASSWORD!)) {
-    Astro.cookies.set('crm', issue(CRM_PASSWORD!), { path: '/crm', httpOnly: true, sameSite: 'lax', secure: import.meta.env.PROD, maxAge: 7 * 24 * 3600 });
-    return Astro.redirect('/crm/desk');
+    Astro.cookies.set(...session(CRM_PASSWORD!));
+    return Astro.redirect(back(Astro.url.searchParams.get('next')));
   } else error = 'Wrong password.';
 }
 ---

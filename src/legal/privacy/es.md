@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: "Qué datos personales recoge kosyrau.com, para qué se usan, quién los recibe y cómo pedir que se eliminen."
-updated: "Última actualización: 9 de diciembre de 2026"
+updated: "Última actualización: 22 de diciembre de 2026"
 ---
 
 Esta política explica qué datos personales recoge kosyrau.com, para qué se usan y qué puede pedirme que haga con ellos.
@@ -13,7 +13,7 @@ Empresario individual Vitali Kosyrau, registrado en Georgia (Batumi), número de
 ## 2. Qué datos se recogen
 
 - **Formulario de contacto.** Su nombre, su dirección de correo electrónico, su empresa (si la indica), su mensaje, el servicio por el que preguntó y el idioma de la página.
-- **Pago.** Su nombre, su dirección de correo electrónico y la nota que añade al pedido. Después del pago, PayPal me comunica los números de pedido y de transacción, el importe, el estado del pago, y el nombre y la dirección de correo electrónico de la cuenta de PayPal que pagó. Los datos de la tarjeta y del banco nunca llegan a este sitio web.
+- **Pago.** Su nombre, su dirección de correo electrónico y la nota que añade al pedido. Después del pago, PayPal me comunica los números de pedido y de transacción, el importe, el estado del pago, y el nombre y la dirección de correo electrónico de la cuenta de PayPal que pagó. Los datos de la tarjeta y del banco nunca llegan a este sitio web. Si le envío un enlace de pago personal, el sitio web registra cuándo abre usted esa página.
 - **Consultor de IA y herramientas del Lab.** El texto que usted escribe se envía al proveedor de IA para generar la respuesta. La conversación con el consultor de IA se guarda con mis registros de clientes, junto con la página en la que empezó y su idioma, para que yo pueda leerla y darle seguimiento; si envía el formulario del chat, su nombre y su correo electrónico se guardan con ella. Lo que escribe en las herramientas del Lab no se guarda en mi servidor.
 - **Correspondencia.** Si me escribe por correo electrónico o por una aplicación de mensajería, conservo los mensajes junto con su solicitud.
 - **Datos técnicos.** Su dirección IP y los datos de su navegador se tratan para servir las páginas, limitar el número de peticiones y proteger el sitio web. Pueden aparecer en los registros del servidor y del proveedor de red.

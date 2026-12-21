@@ -14,22 +14,25 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium' });
 <Crm title="Contacts">
   <div class="crm-head">
     <h1>Contacts</h1>
-    <span class="muted">Total {all.length}</span>
+    <span class="muted">Total {all.length} · paid {usd.format(all.reduce((a, c) => a + c.paid, 0))}</span>
     <form method="get" role="search"><input type="search" name="q" value={q} placeholder="Search: name, email, company" aria-label="Search contacts" /></form>
   </div>
   {clients.length === 0 ? (
     <p class="card muted">{q ? 'No contacts match this search.' : 'No contacts yet. A contact is created automatically from its first deal.'}</p>
   ) : (
-    <div class="table">
-      {clients.map((c) => (
-        <a class="card" href={`/crm/list?client=${c.id}`} style="grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) 100px 90px 110px">
-          <span><b>{c.name}</b>{c.company && <span class="muted"> · {c.company}</span>}</span>
-          <span class="muted">{[c.email, c.phone, c.tg && 'Telegram'].filter(Boolean).join(' · ')}</span>
-          <span class="muted">Deals: {c.leads}</span>
-          <span>{c.paid > 0 && usd.format(c.paid)}</span>
-          <span class="mono-s muted">{date.format(new Date(c.last_at))}</span>
-        </a>
-      ))}
-    </div>
+    <table class="rows">
+      <thead><tr><th>Name</th><th>Reach</th><th>Deals</th><th>Paid</th><th>Last deal</th></tr></thead>
+      <tbody>
+        {clients.map((c) => (
+          <tr>
+            <td><a href={`/crm/contact/${c.id}`}><b>{c.name}</b>{c.company && ` · ${c.company}`}</a></td>
+            <td class="muted">{[c.email, c.phone, c.tg && 'Telegram'].filter(Boolean).join(' · ')}</td>
+            <td class="mono-s">{c.leads}<span class="only-phone"> {c.leads === 1 ? 'deal' : 'deals'}</span></td>
+            <td class="mono-s">{c.paid > 0 && usd.format(c.paid)}</td>
+            <td class="mono-s muted">{date.format(new Date(c.last_at))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   )}
 </Crm>

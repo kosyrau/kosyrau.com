@@ -1,0 +1,103 @@
+---
+// One contact: details, their deals and what they paid, merging with a second contact of the same person, erasing.
+import Crm from '../../../layouts/Crm.astro';
+import Reach from '../../../components/crm/Reach.astro';
+import { store, stageNames, serviceName, sourceLabel, usd, when, due } from '../../../lib/crm';
+import { isClosed, CHAT } from '../../../lib/db';
+import { str } from '../../../lib/http';
+
+export const prerender = false;
+
+const id = Number(Astro.params.id);
+const c = store.client(id);
+if (!c) return Astro.redirect('/crm/clients');
+
+let error = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  const act = f.get('do');
+  let ok = 'saved';
+  if (act === 'delete') {
+    store.deleteClient(id);
+    return Astro.redirect('/crm/clients?ok=deleted');
+  }
+  if (act === 'merge') {
+    // the contact picked in the list: "Name · email · #id"
+    const other = Number(/#(\d+)\s*$/.exec(str(f.get('other'), 400))?.[1]);
+    ok = 'merged';
+    if (!other || !store.mergeClients(id, other)) error = 'Pick another contact from the list.';
+  } else {
+    const [name, email] = [str(f.get('name'), 120), str(f.get('email'), 200)];
+    if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) error = 'A name is required; an email, if given, must be valid.';
+    else if (!store.updateClient(id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200) })) error = 'This email already belongs to another contact.';
+  }
+  if (!error) return Astro.redirect(`/crm/contact/${id}?ok=${ok}`);
+}
+
+const stage = stageNames();
+// website chats included: erasing a person must not leave one out of sight
+const deals = [...store.leads({ client: id }), ...store.leads({ client: id, status: CHAT })];
+const won = deals.filter((l) => l.status === 'won');
+const others = store.clients().filter((x) => x.id !== id);
+const namesakes = store.namesakes(id);
+const pick = (x: { id: number; name: string; email: string | null; tg: string | null }) => `${x.name}${x.email ? ` · ${x.email}` : x.tg ? ' · Telegram' : ''} · #${x.id}`;
+---
+
+<Crm title={c.name}>
+  <p class="crm-back"><a class="muted" href="/crm/clients">← Contacts</a></p>
+  <div class="crm-head" style="margin-top:8px">
+    <h1>{c.name}{c.company && <span class="muted"> · {c.company}</span>}</h1>
+    <Reach phone={c.phone} email={c.email} />
+    <a class="btn btn-s" href={`/crm?new&client=${id}`}>New deal</a>
+  </div>
+  {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
+
+  <div class="deal-grid">
+    <section class="card">
+      <h2>Deals · {deals.length}</h2>
+      <p class="note">{won.length ? `Paid ${usd.format(won.reduce((a, l) => a + l.amount, 0))} in ${won.length} ${won.length === 1 ? 'deal' : 'deals'}. ` : ''}In the CRM since {when.format(new Date(c.created_at))}.{c.tg && ' Telegram is connected.'}</p>
+      {deals.length === 0 && <p>No deals yet.</p>}
+      <div class="lines">
+        {deals.map((l) => {
+          const task = due(l.next_due);
+          return (
+            <a href={`/crm/lead/${l.id}`}>
+              <span><b>{l.service ? serviceName(l.service) : (sourceLabel[l.source] ?? l.source)}</b><span class="cut muted">{l.message}</span></span>
+              {!isClosed(l.status) && l.status !== CHAT && <span class="due" data-state={task.state}>{task.text}</span>}
+              <span class="chip">{stage[l.status] ?? 'Website chat'}</span>
+              <span class="mono-s">{l.amount > 0 && usd.format(l.amount)}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <div class="grid">
+      <form method="post" class="card form">
+        <h2>Details</h2>
+        <input type="hidden" name="do" value="save" />
+        <label>Name<input name="name" maxlength="120" value={c.name} required /></label>
+        <label>Email<input name="email" type="email" maxlength="200" value={c.email} /></label>
+        <label>Phone or messenger<input name="phone" maxlength="40" value={c.phone} /></label>
+        <label>Company<input name="company" maxlength="200" value={c.company} /></label>
+        <div class="row"><button class="btn btn-s" type="submit">Save</button></div>
+      </form>
+      {others.length > 0 && (
+        <details class="card" open={namesakes.length > 0}>
+          <summary>{namesakes.length ? `Same person as another ${c.name}?` : 'Merge with another contact'}</summary>
+          <form method="post" class="form" onsubmit="return confirm('Merge the contacts? The deals, email and Telegram of the other contact come to this one, and the other contact is removed. This cannot be undone.')">
+            <input type="hidden" name="do" value="merge" />
+            <p class="note">For one person who wrote through two channels. The other contact's deals, email and Telegram come to this contact, which keeps the name {c.name}.</p>
+            <label>Other contact<input name="other" list="others" maxlength="400" required placeholder="Name, email or Telegram" value={namesakes[0] && pick(namesakes[0])} /></label>
+            <datalist id="others">{others.map((x) => <option value={pick(x)} />)}</datalist>
+            <div class="row"><button class="btn btn-s" type="submit">Merge into this contact</button></div>
+          </form>
+        </details>
+      )}
+      <form method="post" onsubmit={`return confirm('Erase this contact with all their deals (${deals.length}), letters and tasks? This cannot be undone.')`}>
+        <input type="hidden" name="do" value="delete" />
+        <button class="x" type="submit">Erase contact and all their data</button>
+      </form>
+    </div>
+  </div>
+</Crm>

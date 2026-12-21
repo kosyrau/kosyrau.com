@@ -9,7 +9,7 @@ interface Props {
 const { keep = {} } = Astro.props;
 const p = Astro.url.searchParams;
 const kept = Object.entries(keep).filter(([, v]) => v);
-const active = ['q', 'source', 'tag', 'task', 'days', 'unread'].some((k) => p.get(k));
+const active = ['q', 'source', 'tag', 'task', 'days', 'waiting'].some((k) => p.get(k));
 const on = (name: string) => (p.get(name) ? '' : undefined);
 const tasks = { none: 'No tasks', late: 'Task overdue', today: 'Task due today' };
 const periods = { 7: 'Created in 7 days', 30: 'Created in 30 days', 90: 'Created in 90 days' };
@@ -17,7 +17,7 @@ const periods = { 7: 'Created in 7 days', 30: 'Created in 30 days', 90: 'Created
 
 <form method="get" class="fbar" role="search">
   {kept.map(([k, v]) => <input type="hidden" name={k} value={v} />)}
-  <input type="search" name="q" value={p.get('q')} placeholder="Search: name, company, tag, field" aria-label="Search deals" />
+  <input type="search" name="q" value={p.get('q')} placeholder="Name, company, tag…" aria-label="Search deals" />
   <select name="source" aria-label="Source" data-on={on('source')}>
     <option value="">All sources</option>
     {store.sources().map((s) => <option value={s} selected={p.get('source') === s}>{sourceLabel[s] ?? s}</option>)}
@@ -34,7 +34,7 @@ const periods = { 7: 'Created in 7 days', 30: 'Created in 30 days', 90: 'Created
     <option value="">All time</option>
     {Object.entries(periods).map(([k, v]) => <option value={k} selected={p.get('days') === k}>{v}</option>)}
   </select>
-  <label class="check"><input type="checkbox" name="unread" checked={p.has('unread')} />Awaiting reply</label>
+  <label class="check"><input type="checkbox" name="waiting" checked={p.has('waiting')} />Waiting for you</label>
   {active && <a class="x" href={`${Astro.url.pathname}${kept.length ? `?${new URLSearchParams(kept.map(([k, v]) => [k, String(v)]))}` : ''}`}>Reset</a>}
 </form>
 

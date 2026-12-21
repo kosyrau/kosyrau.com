@@ -7,7 +7,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { gzipSync } from 'node:zlib';
 import Anthropic from '@anthropic-ai/sdk';
 import { ANTHROPIC_API_KEY, CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, IMAP_HOST } from 'astro:env/server';
-import { createStore, day, isClosed, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
+import { createStore, day, isClosed, isDay, isTaskKind, isTime, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram, onOwner, dealButtons, today, type Button } from './inbox';
@@ -44,8 +44,28 @@ export const serviceName = (id: string) => (Object.hasOwn(en.plans.items, id) ? 
 export const usd = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 /** whole days since a moment */
 export const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86_400_000));
+/** the middle value; null for an empty list */
+export function median(list: number[]) {
+  const s = list.toSorted((a, b) => a - b);
+  return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null;
+}
 /** the moment `days` ago as the store's `since`; '' (all time) for 0 */
 export const since = (days: number) => (days > 0 ? new Date(Date.now() - days * 86_400_000).toISOString() : '');
+
+/** a moment as the CRM prints it: 24 hours, on one line */
+export const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+/** how long ago, for someone who waits: "12 min", "5 h", "3 d" */
+export const ago = (iso: string) => {
+  const min = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60_000));
+  return min < 60 ? `${min} min` : min < 48 * 60 ? `${Math.round(min / 60)} h` : `${Math.round(min / 1440)} d`;
+};
+/** What the open deals should bring: each stage's money times the share of closed deals from there that were won. */
+export function forecast() {
+  const names = stageNames();
+  const board = store.stats();
+  const rows = store.report().chances.map((c) => ({ ...c, name: names[c.stage], n: board.count[c.stage], sum: board.sum[c.stage], chance: c.closed ? c.won / c.closed : null, brings: c.closed ? (c.won / c.closed) * board.sum[c.stage] : 0 }));
+  return { rows, open: rows.reduce((a, r) => a + r.sum, 0), expected: rows.reduce((a, r) => a + r.brings, 0) };
+}
 
 const shortDay = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' });
 /** How a task's due date reads on a card. A deal in work without a task is the thing to notice. */
@@ -67,7 +87,7 @@ export function filterOf(p: URLSearchParams): Filter {
     tag: str(p.get('tag'), 200) || undefined,
     task: task === 'none' || task === 'late' || task === 'today' ? task : undefined,
     since: since(Number(p.get('days')) || 0) || undefined,
-    unread: p.has('unread') || undefined,
+    waiting: p.has('waiting') || undefined,
   };
 }
 
@@ -155,19 +175,19 @@ export async function alertOwner(text: string, path = '', buttons?: Button[][]) 
   }
 }
 
-/** A letter to the deal's contact, kept in the feed. Throws with a reason the owner can read. */
-export async function mailTo(l: Lead, subject: string, text: string) {
+/** A letter to the deal's contact, kept in the feed; `auto` when a rule sent it. Throws with a reason the owner can read. */
+export async function mailTo(l: Lead, subject: string, text: string, auto = false) {
   if (!mail) throw new Error('email is not connected');
   if (!l.email || l.email.endsWith('.invalid')) throw new Error('the contact has no email');
   await sendMail(mail, l.email, subject, text);
-  store.say(l.id, 'mail_out', text, subject);
+  store.say(l.id, 'mail_out', text, subject, auto);
 }
 /** A Telegram message to the deal's contact, kept in the feed. */
-export async function tgTo(l: Lead, text: string) {
+export async function tgTo(l: Lead, text: string, auto = false) {
   if (!TELEGRAM_BOT_TOKEN) throw new Error('the Telegram bot is not connected');
   if (!l.tg) throw new Error('the client has not messaged the bot yet');
   await tg('sendMessage', { chat_id: l.tg, text });
-  store.say(l.id, 'tg_out', text);
+  store.say(l.id, 'tg_out', text, '', auto);
 }
 
 type TgButton = { text: string; url?: string; callback_data?: string };
@@ -265,8 +285,8 @@ async function send(r: Rule, l: Lead) {
   if (r.action === 'mail' || r.action === 'tg') {
     const t = store.templates().find((x) => x.id === Number(r.arg));
     if (!t) throw new Error('the template was deleted');
-    if (r.action === 'mail') await mailTo(l, fill(t.subject, l), fill(t.body, l));
-    else await tgTo(l, fill(t.body, l));
+    if (r.action === 'mail') await mailTo(l, fill(t.subject, l), fill(t.body, l), true);
+    else await tgTo(l, fill(t.body, l), true);
     return `Automation: sent template “${t.name}”`;
   }
   if (r.action === 'hook') {
@@ -282,6 +302,23 @@ export const runRules = () => store.runRules(send).catch((err) => console.error(
 /** The rules an event starts for a deal (the client wrote, a call was booked), then whatever a move made due. Never throws. */
 export const fire = (id: number, event: Rule['event']) =>
   store.fire(id, event, send).then(runRules, (err) => console.error('[rules]', String(err)));
+
+/**
+ * What the buttons of a task row do (components/crm/TaskRow.astro), on the Desk, the task list and the deal page.
+ * Returns the page's note about it (Crm.astro), or undefined when the form was not a task's.
+ */
+export function onTask(f: FormData) {
+  const act = f.get('do');
+  const id = Number(f.get('task'));
+  if (act === 'done') return store.doneTask(id, str(f.get('result'), 300)), `done&task=${id}`;
+  if (act === 'undone') return store.reopenTask(id), 'undone';
+  if (act === 'snooze') return store.snoozeTask(id, day(Math.min(365, Math.max(1, Number(f.get('days')) || 1)))), 'snoozed';
+  if (act === 'task-del') return store.deleteTask(id), 'task-del';
+  if (act !== 'task-save') return;
+  const [text, due, kind, time] = [str(f.get('text'), 300), f.get('due'), f.get('kind'), f.get('time')];
+  if (text && isDay(due)) store.editTask(id, { text, due, time: isTime(time) ? time : '', kind: isTaskKind(kind) ? kind : 'todo' });
+  return 'saved';
+}
 
 /** Moves a deal to a stage and runs that stage's rules; a won deal lets the outgoing hook invite the client to Kitchen.co. */
 export async function move(id: number, status: string, reason = '') {
@@ -353,6 +390,26 @@ function digest() {
   if (!t.empty) void alertOwner(t.text, '', t.buttons);
 }
 
+/** An hour after a buyer went to PayPal and has not paid: the owner hears about it once, while a letter can still bring them back. */
+function checkouts() {
+  for (const l of store.leads({ source: 'payment', waiting: true })) {
+    const key = `left:${l.id}`;
+    if (l.waiting_at !== l.created_at || Date.now() - Date.parse(l.created_at) < 3_600_000 || store.kv(key)) continue;
+    store.setKv(key, '1');
+    // a deal from before this check existed is old news
+    if (daysSince(l.created_at) < 2) void alertOwner(`Went to pay ${usd.format(l.amount)} and did not finish · ${l.name}: ${serviceName(l.service)}`, `/crm/lead/${l.id}`);
+  }
+}
+
+/** The client opened their pay page: a line in the feed and an alert, at most twice a day. */
+export function payOpened(id: number) {
+  const key = `opened:${id}`;
+  if (Date.now() - Date.parse(store.kv(key) ?? '0') < 43_200_000) return;
+  store.setKv(key, new Date().toISOString());
+  store.say(id, 'auto', 'The client opened the payment page');
+  void alertOwner(`Opened the payment page · ${store.lead(id)!.name}`, `/crm/lead/${id}`);
+}
+
 /**
  * once a night after 3:00: a copy of the whole database, gzipped, to the alerts chat. The way back if the server's disk is lost;
  * it holds every contact and letter, so it goes only to the owner's own chat.
@@ -384,5 +441,5 @@ async function backup() {
 // (/api/health) as soon as the server is up.
 const g = globalThis as { crmTimers?: NodeJS.Timeout[] };
 g.crmTimers?.forEach(clearInterval); // dev: a reloaded module must not leave the old timers running
-g.crmTimers = [setInterval(() => (void runRules(), digest(), void backup()), 600_000), setInterval(pullMail, 120_000)];
+g.crmTimers = [setInterval(() => (void runRules(), checkouts(), digest(), void backup()), 600_000), setInterval(pullMail, 120_000)];
 g.crmTimers.forEach((t) => t.unref());

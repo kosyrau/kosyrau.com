@@ -4,7 +4,8 @@ import Crm from '../../layouts/Crm.astro';
 import Filters from '../../components/crm/Filters.astro';
 import Lost from '../../components/crm/Lost.astro';
 import { isClosed, tagsOf } from '../../lib/db';
-import { store, serviceName, usd, due, daysSince, move, runRules, filterOf, heatLabel } from '../../lib/crm';
+import { store, serviceName, usd, due, ago, daysSince, move, runRules, filterOf, heatLabel } from '../../lib/crm';
+import { services, plans } from '../../data/services';
 import { briefOf } from '../../lib/brief';
 import { str } from '../../lib/http';
 
@@ -20,26 +21,33 @@ if (Astro.request.method === 'POST') {
     return new Response(null, { status: 204 });
   }
   // manual entry: a request that came by phone, messenger or social network
-  const name = str(f.get('name'), 120);
+  const client = store.client(Number(f.get('client')));
+  const name = client?.name ?? str(f.get('name'), 120);
   const email = str(f.get('email'), 200);
   if (name && (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
     const id = store.addLead({
+      client: client?.id,
       name,
       email,
       phone: str(f.get('phone'), 40),
       company: str(f.get('company'), 200),
       message: str(f.get('message'), 5000),
+      service: str(f.get('service'), 40),
+      origin: str(f.get('origin'), 100),
       amount: Math.max(0, Number(f.get('amount')) || 0),
       status: str(f.get('status'), 40),
       source: 'manual',
     });
     await runRules();
-    return Astro.redirect(`/crm/lead/${id}`);
+    return Astro.redirect(`/crm/lead/${id}?ok=added`);
   }
   error = 'A name is required; an email, if given, must be valid.';
 }
 
-const leads = store.leads(filterOf(Astro.url.searchParams));
+const q = Astro.url.searchParams;
+// a new deal for a contact the CRM knows (the button on the contact's page)
+const known = store.client(Number(q.get('client')));
+const leads = store.leads(filterOf(q));
 const stages = store.stages();
 const stats = store.stats();
 const open = stages.filter((s) => !isClosed(s.key)).reduce((a, s) => a + stats.sum[s.key], 0);
@@ -74,12 +82,12 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
               const task = due(l.next_due);
               const heat = briefOf(l);
               return (
-                <a class="deal" href={`/crm/lead/${l.id}`} draggable="true" data-id={l.id} data-unread={l.unread ? '' : undefined}>
-                  <span class="deal-top"><b>{l.name}</b>{l.amount > 0 && <span>{usd.format(l.amount)}</span>}</span>
+                <article class="deal" draggable="true" data-id={l.id} data-waiting={l.waiting_at ? '' : undefined}>
+                  <span class="deal-top"><a class="cover-link" href={`/crm/lead/${l.id}`} draggable="false"><b>{l.name}</b></a>{l.amount > 0 && <span>{usd.format(l.amount)}</span>}</span>
                   {l.company && <span class="muted">{l.company}</span>}
-                  {(!!l.unread || l.service || l.tags || heat) && (
+                  {(l.waiting_at || l.service || l.tags || heat) && (
                     <span class="chips">
-                      {!!l.unread && <span class="chip hot">Awaiting reply</span>}
+                      {l.waiting_at && <span class="chip hot">Waiting {ago(l.waiting_at)}</span>}
                       {heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}
                       {l.service && <span class="chip">{serviceName(l.service)}</span>}
                       {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
@@ -89,7 +97,10 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
                     {closed ? <span class="due">{l.lost_reason}</span> : <span class="due" data-state={task.state}>{task.text}</span>}
                     <span title="Days the deal has been in this stage">{daysSince(l.stage_at)} d</span>
                   </span>
-                </a>
+                  <select class="deal-move" aria-label={`Move ${l.name} to another stage`} autocomplete="off">
+                    {stages.map((x) => <option value={x.key} selected={x.key === s.key}>{x.key === s.key ? 'Move to…' : x.name}</option>)}
+                  </select>
+                </article>
               );
             })}
             {all.length > shown.length && <a class="muted" href={`/crm/list?status=${s.key}`}>{all.length - shown.length} more in the list →</a>}
@@ -100,19 +111,31 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
   </div>
   {leads.length === 0 && <p class="muted" style="margin-top:8px">{Astro.url.search ? 'No deals match these filters.' : 'No deals yet. They come from the website form, PayPal payments, Telegram bot messages, or are added by hand.'}</p>}
 
-  <dialog class="card" id="new" open={!!error}>
+  <dialog class="card" id="new" data-open={error || q.has('new') ? '' : undefined}>
     <form method="post" class="form">
       <h2>New deal</h2>
       <input type="hidden" name="status" />
-      <label>Name<input name="name" maxlength="120" required autofocus /></label>
+      {known ? (
+        <>
+          <p class="note">For {known.name}{known.company && `, ${known.company}`}</p>
+          <input type="hidden" name="client" value={known.id} />
+        </>
+      ) : (
+        <>
+          <label>Name<input name="name" maxlength="120" required autofocus /></label>
+          <div class="pair">
+            <label>Email<input name="email" type="email" maxlength="200" /></label>
+            <label>Phone or messenger<input name="phone" maxlength="40" /></label>
+          </div>
+          <label>Company<input name="company" maxlength="200" /></label>
+        </>
+      )}
       <div class="pair">
-        <label>Email<input name="email" type="email" maxlength="200" /></label>
-        <label>Phone or messenger<input name="phone" maxlength="40" /></label>
-      </div>
-      <div class="pair">
-        <label>Company<input name="company" maxlength="200" /></label>
+        <label>Service<select name="service"><option value="">Not chosen</option>{[...services, ...plans].map((x) => <option value={x.id}>{serviceName(x.id)}</option>)}</select></label>
         <label>Budget, USD<input type="number" name="amount" min="0" step="1" /></label>
       </div>
+      <label>Where they came from<input name="origin" maxlength="100" list="origins" placeholder="Referral, Instagram, an event" /></label>
+      <datalist id="origins">{store.origins().map((x) => <option value={x} />)}</datalist>
       <label>What they need<textarea name="message" rows="3" maxlength="5000"></textarea></label>
       <div class="row">
         <button class="btn btn-s" type="submit">Create deal</button>
@@ -125,23 +148,43 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
 </Crm>
 
 <script>
-  // Drag a card to another column: the server moves the deal and runs the stage's rules, then the board is redrawn
-  // from the server's page without a reload. On touch screens, where native drag does not start, the stage is changed inside the deal card.
+  // Drag a card to another column, or pick the stage in the card (touch, keyboard): the server moves the deal and runs the stage's
+  // rules, then the board is redrawn from the server's page without a reload.
   const board = document.querySelector<HTMLElement>('.board')!;
   const lost = document.querySelector<HTMLDialogElement>('#lost')!;
   const fresh = document.querySelector<HTMLDialogElement>('#new')!;
+  if (fresh.dataset.open !== undefined) {
+    fresh.showModal();
+    const url = new URL(location.href);
+    url.searchParams.delete('new');
+    history.replaceState(history.state, '', url);
+  }
   let dragged: HTMLElement | null = null;
   const colOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('.col');
   const calm = () => board.querySelectorAll('.over').forEach((c) => c.classList.remove('over'));
 
   async function redraw() {
     const page = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html');
+    if (board.querySelector('.dragging')) return; // the next card is already in the hand: its drop redraws
     board.replaceChildren(...page.querySelector('.board')!.children);
     document.querySelector('#sums')!.textContent = page.querySelector('#sums')!.textContent;
   }
   async function post(id: string, status: string, reason = '') {
     const res = await fetch('/crm', { method: 'POST', body: new URLSearchParams({ do: 'move', id, status, reason }) }).catch(() => null);
-    if (!res?.ok) alert('Could not move the deal. Reload the page and try again.');
+    const name = board.querySelector(`.col[data-status="${status}"] h2`)?.textContent;
+    dispatchEvent(new CustomEvent('crm:say', { detail: res?.ok ? `Moved to ${name}` : 'Could not move the deal. Reload the page and try again.' }));
+  }
+  /** the card lands at once, the server's board follows; the lost stage asks for a reason first */
+  async function send(card: HTMLElement, col: HTMLElement) {
+    const id = card.dataset.id!;
+    col.querySelector('.deals')!.prepend(card);
+    if (col.dataset.status === 'lost') {
+      lost.querySelector<HTMLInputElement>('[name=id]')!.value = id;
+      lost.querySelector<HTMLInputElement>('[name=reason]')!.value = '';
+      return lost.showModal();
+    }
+    await post(id, col.dataset.status!);
+    await redraw();
   }
 
   board.addEventListener('dragstart', (e) => {
@@ -159,22 +202,17 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
     if (!col.classList.contains('over')) calm();
     col.classList.add('over');
   });
-  board.addEventListener('drop', async (e) => {
+  board.addEventListener('drop', (e) => {
     const col = colOf(e);
     e.preventDefault();
-    if (!col || !dragged || dragged.closest('.col') === col) return;
-    const id = dragged.dataset.id!;
-    col.querySelector('.deals')!.prepend(dragged); // the card lands at once, the server's board follows
-    if (col.dataset.status === 'lost') {
-      lost.querySelector<HTMLInputElement>('[name=id]')!.value = id;
-      lost.querySelector<HTMLInputElement>('[name=reason]')!.value = '';
-      lost.showModal();
-    } else {
-      await post(id, col.dataset.status!);
-      await redraw();
-    }
+    if (col && dragged && dragged.closest('.col') !== col) send(dragged, col);
   });
-  // the reason is asked first; closing the dialog without one puts the card back
+  board.addEventListener('change', (e) => {
+    const pick = e.target as HTMLSelectElement;
+    const col = board.querySelector<HTMLElement>(`.col[data-status="${pick.value}"]`);
+    if (col) send(pick.closest<HTMLElement>('.deal')!, col);
+  });
+  // closing the dialog without a reason puts the card back
   lost.querySelector('form')!.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget as HTMLFormElement);

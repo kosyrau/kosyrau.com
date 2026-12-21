@@ -1,9 +1,9 @@
 ---
 // Setup: the pipeline's stages, the deal's custom fields and the channels (mailbox, Telegram bot, outgoing hook).
-import { MAIL_USER } from 'astro:env/server';
+import { MAIL_USER, CAL_WEBHOOK_SECRET, PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_ENV } from 'astro:env/server';
 import Crm from '../../layouts/Crm.astro';
 import { FIELD_KINDS, isFieldKind, isClosed } from '../../lib/db';
-import { store, fieldLabel, channels, tgConnect, tgOwnerLink, tgDelivery } from '../../lib/crm';
+import { store, fieldLabel, channels, tgConnect, tgOwnerLink, tgDelivery, when, calLink } from '../../lib/crm';
 import { str } from '../../lib/http';
 
 export const prerender = false;
@@ -34,7 +34,7 @@ if (Astro.request.method === 'POST') {
       error = `Telegram did not connect: ${err instanceof Error ? err.message : String(err)}`;
     }
   } else if (act === 'tg-owner') store.setKv('tg_owner', '');
-  if (!error) return Astro.redirect('/crm/setup');
+  if (!error) return Astro.redirect(`/crm/setup?ok=${String(act).endsWith('-del') ? 'deleted' : String(act).endsWith('-add') ? 'added' : 'saved'}`);
 }
 
 const stages = store.stages();
@@ -44,12 +44,25 @@ const bot = store.kv('tg_bot');
 const owner = store.kv('tg_owner');
 const hook = channels.tg && bot ? await tgDelivery() : undefined;
 const here = `${Astro.url.origin}/api/tg`;
-const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const backup = store.kv('backup');
+/** what works and what needs a key, in one look: name, on or not, what it does or what is missing */
+const parts: [string, boolean, string][] = [
+  ['Email', channels.mail, channels.mail ? `Letters go from ${MAIL_USER}, replies come to the deals` : 'Set MAIL_USER and MAIL_PASS'],
+  ['Telegram', channels.tg && !!bot && !!owner, !channels.tg ? 'Set TELEGRAM_BOT_TOKEN' : !bot ? 'Press Connect bot below' : owner ? 'Clients write to the bot, alerts come to you' : 'Link your own chat below to get alerts'],
+  ['Cal.com bookings', !!CAL_WEBHOOK_SECRET && !!calLink(), !CAL_WEBHOOK_SECRET ? 'Set CAL_WEBHOOK_SECRET' : calLink() ? `Calls booked at ${calLink()} become tasks` : 'Choose an event in the AI Center'],
+  ['PayPal', !!(PAYPAL_CLIENT_ID && PAYPAL_SECRET) && PAYPAL_ENV === 'live', !(PAYPAL_CLIENT_ID && PAYPAL_SECRET) ? 'Set PAYPAL_CLIENT_ID and PAYPAL_SECRET' : PAYPAL_ENV === 'live' ? 'Clients can pay by link' : 'Sandbox: test money only. Set PAYPAL_ENV to live'],
+  ['AI', channels.ai, channels.ai ? 'Answers in the site chat and reads new deals' : 'Set ANTHROPIC_API_KEY'],
+  ['Nightly backup', !!backup, backup ? `Last sent to your Telegram ${backup}` : 'Starts once your Telegram chat is linked'],
+];
 ---
 
 <Crm title="Settings">
   <div class="crm-head"><h1>Settings</h1></div>
   {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
+  <section class="card" style="margin-bottom:16px">
+    <h2>What is connected · {parts.filter(([, on]) => on).length} of {parts.length}</h2>
+    <ul class="kpis parts">{parts.map(([name, on, text]) => <li data-on={on ? '' : undefined}><b>{name}<span class="sr-only">{on ? ': works' : ': needs attention'}</span></b><span class="note">{text}</span></li>)}</ul>
+  </section>
   <div class="grid cols-2">
     <div class="grid">
       <div class="card">
@@ -65,7 +78,7 @@ const when = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', hou
                 <>
                   <button class="btn btn-ghost btn-s" name="do" value="stage-up" disabled={s === open[0]} aria-label="Earlier in the pipeline" title="Earlier in the pipeline">↑</button>
                   <button class="btn btn-ghost btn-s" name="do" value="stage-down" disabled={s === open.at(-1)} aria-label="Later in the pipeline" title="Later in the pipeline">↓</button>
-                  <button class="x" name="do" value="stage-del">Delete</button>
+                  <button class="x" name="do" value="stage-del" onclick="return confirm('Delete the stage and its rules?')">Delete</button>
                 </>
               )}
             </form>

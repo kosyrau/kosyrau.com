@@ -28,8 +28,10 @@ export type Lead = {
   status: string; amount: number; tags: string; lost_reason: string;
   /** custom field values as JSON: { [field id]: value } */
   extra: string;
-  /** 1 while the client's last message has not been opened */
-  unread: number;
+  /** since when the client has been waiting for the owner's answer; null when nobody waits */
+  waiting_at: string | null;
+  /** what the client gets for the budget, in the owner's words: shown on their pay page */
+  offer: string;
   name: string; email: string | null; phone: string; company: string;
   /** the contact's Telegram chat, null until they write to the bot */
   tg: string | null;
@@ -41,8 +43,8 @@ export type Lead = {
 /** A website chat whose visitor has left no contact yet: its deal waits outside the pipeline in this status, which is not a stage. */
 export const CHAT = 'chat';
 export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; created_at: string; leads: number; paid: number; last_at: string };
-/** chat_in is the visitor's line in the site's AI chat, chat_bot the consultant's answer */
-export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'chat_in' | 'chat_bot' | 'auto';
+/** chat_in is the visitor's line in the site's AI chat, chat_bot the consultant's answer; call_out is a call or an answer given outside the CRM */
+export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'call_out' | 'chat_in' | 'chat_bot' | 'auto';
 export type Event = { id: number; lead_id: number; at: string; kind: EventKind; subject: string; text: string };
 export type Task = { id: number; lead_id: number; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
 export type Field = { id: number; name: string; kind: (typeof FIELD_KINDS)[number]; options: string };
@@ -51,8 +53,8 @@ export type Template = { id: number; name: string; subject: string; body: string
  * In `stage`, after `days` without activity (0 = on entry), or when `event` happens there, do `action` with `arg`;
  * `due` is the new task's deadline in days.
  */
-export type Rule = { id: number; stage: string; days: number; event: '' | (typeof EVENTS)[number]; action: (typeof ACTIONS)[number]; arg: string; due: number };
-export type Filter = { status?: string; client?: number; q?: string; source?: string; tag?: string; task?: 'none' | 'late' | 'today'; since?: string; unread?: boolean };
+export type Rule = { id: number; stage: string; days: number; event: '' | (typeof EVENTS)[number]; action: (typeof ACTIONS)[number]; arg: string; due: number; /** 1 while the owner has paused it */ off: number };
+export type Filter = { status?: string; client?: number; q?: string; source?: string; tag?: string; task?: 'none' | 'late' | 'today'; since?: string; waiting?: boolean };
 export type Store = ReturnType<typeof createStore>;
 
 /** Local calendar date as YYYY-MM-DD; the server's TZ variable decides what "today" is. */
@@ -143,7 +145,18 @@ const MIGRATIONS = [
   // 6: rules started by an event, and the AI's read of a deal
   `ALTER TABLE rules ADD COLUMN event TEXT NOT NULL DEFAULT '';
    ALTER TABLE leads ADD COLUMN ai TEXT NOT NULL DEFAULT ''`,
+  // 7: who waits for an answer (it replaces unread, which opening the deal cleared; that column stays, so the release before this one
+  // still runs on the file), what the client gets on the pay page, paused rules
+  `ALTER TABLE leads ADD COLUMN waiting_at TEXT;
+   ALTER TABLE leads ADD COLUMN offer TEXT NOT NULL DEFAULT '';
+   ALTER TABLE rules ADD COLUMN off INTEGER NOT NULL DEFAULT 0;
+   UPDATE leads SET waiting_at = COALESCE((SELECT MAX(at) FROM events e WHERE e.lead_id = leads.id AND e.kind IN ('mail_in', 'tg_in', 'chat_in')), updated_at) WHERE unread = 1 AND status != '${CHAT}';
+   UPDATE leads SET waiting_at = created_at WHERE waiting_at IS NULL AND source IN ('form', 'chat', 'telegram', 'payment') AND status = (SELECT key FROM stages ORDER BY pos LIMIT 1)
+     AND NOT EXISTS (SELECT 1 FROM events e WHERE e.lead_id = leads.id AND e.kind IN ('mail_out', 'tg_out'))
+     AND NOT EXISTS (SELECT 1 FROM tasks t WHERE t.lead_id = leads.id AND t.kind = 'call')`,
 ];
+/** a deal the client started by writing: they wait for an answer from its first minute (a payment: until the money comes) */
+const ASKS = ['form', 'telegram', 'payment'];
 
 export function createStore(path: string) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
@@ -198,7 +211,7 @@ export function createStore(path: string) {
     const names = Object.fromEntries(stages().map((s) => [s.key, s.name]));
     if (!from || from === status || !names[status]) return;
     const at = now();
-    run(`UPDATE leads SET status = ?, updated_at = ?, closed_at = ?, lost_reason = ? WHERE id = ?`, status, at, isClosed(status) ? at : null, status === 'lost' ? reason : '', id);
+    run(`UPDATE leads SET status = ?1, updated_at = ?2, closed_at = ?3, lost_reason = ?4, waiting_at = CASE WHEN ?3 IS NULL THEN waiting_at END WHERE id = ?5`, status, at, isClosed(status) ? at : null, status === 'lost' ? reason : '', id);
     run(`UPDATE stage_log SET left_at = ? WHERE lead_id = ? AND left_at IS NULL`, at, id);
     run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
     // a lost deal has nothing left to do: its open tasks must not stay in "overdue" forever
@@ -206,6 +219,8 @@ export function createStore(path: string) {
     log(id, 'status', `${from === CHAT ? 'Website chat' : (names[from] ?? from)} → ${names[status]}${status === 'lost' && reason ? ` · ${reason}` : ''}`);
     return from;
   };
+
+  const addTag = (id: number, tag: string) => void run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(id)?.tags ?? ''), ...tagsOf(tag)])].join(', '), id);
 
   type Send = (rule: Rule, lead: Lead) => Promise<string>;
   /** One rule for one deal. Tasks, tags and moves happen here; `send` does what leaves the CRM and returns a line for the feed. */
@@ -215,7 +230,7 @@ export function createStore(path: string) {
     try {
       if (r.action === 'task') addTask(id, r.arg, day(r.due));
       else if (r.action === 'move') move(id, r.arg, r.arg !== 'lost' ? '' : r.days ? `Automation: no activity for ${r.days} days` : 'Automation');
-      else if (r.action === 'tag') run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(id)!.tags), r.arg])].join(', '), id);
+      else if (r.action === 'tag') addTag(id, r.arg);
       else log(id, 'auto', await send(r, lead(id)!));
     } catch (err) {
       log(id, 'auto', `Rule failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -223,15 +238,15 @@ export function createStore(path: string) {
   };
 
   return {
-    /** A request from the site, a PayPal payment, a Telegram chat or a manual entry. One contact per email; without an email it is always a new contact. */
-    addLead(input: { name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string; origin?: string; landing?: string }) {
+    /** A request from the site, a PayPal payment, a Telegram chat or a manual entry. One contact per email; without an email it is always a new contact, unless `client` names one. */
+    addLead(input: { client?: number; name: string; email?: string; phone?: string; company?: string; message?: string; service?: string; lang?: string; source: string; status?: string; amount?: number; tg?: string; origin?: string; landing?: string }) {
       const at = now();
       const list = stages();
       const status = input.status === CHAT || list.some((s) => s.key === input.status) ? input.status! : list[0].key;
-      const client = contact(input, at);
+      const client = input.client ? { id: input.client } : contact(input, at);
       const { id } = one<{ id: number }>(
-        `INSERT INTO leads (client_id, created_at, updated_at, closed_at, source, service, lang, message, status, amount, origin, landing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-        client.id, at, at, isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0, input.origin ?? '', input.landing ?? '',
+        `INSERT INTO leads (client_id, created_at, updated_at, closed_at, waiting_at, source, service, lang, message, status, amount, origin, landing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+        client.id, at, at, isClosed(status) ? at : null, ASKS.includes(input.source) && !isClosed(status) ? at : null, input.source, input.service ?? '', input.lang ?? '', input.message ?? '', status, input.amount ?? 0, input.origin ?? '', input.landing ?? '',
       )!;
       run(`INSERT INTO stage_log (lead_id, stage, at) VALUES (?, ?, ?)`, id, status, at);
       log(id, 'created', input.source);
@@ -245,7 +260,7 @@ export function createStore(path: string) {
         where.push(`${column} :${key}`);
         params[key] = f[key]!;
       }
-      if (f.unread) where.push('l.unread = 1');
+      if (f.waiting) where.push('l.waiting_at IS NOT NULL');
       if (!f.status) where.push(`l.status != '${CHAT}'`);
       const rows = db.prepare(`${select} ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY l.created_at DESC LIMIT 2000`).all(params) as Lead[];
       // shortcut: search, tag and task filters scan the latest 2000 deals in memory (SQLite LIKE ignores case only for Latin letters), move to FTS5 beyond that
@@ -260,9 +275,14 @@ export function createStore(path: string) {
     },
     lead,
     move,
-    updateLead(id: number, patch: { amount: number; tags: string; extra: Record<string, string> }) {
-      run(`UPDATE leads SET amount = ?, tags = ?, extra = ?, updated_at = ? WHERE id = ?`, patch.amount, tagsOf(patch.tags).join(', '), JSON.stringify(patch.extra), now(), id);
+    /** changes only what the patch names */
+    updateLead(id: number, patch: { amount?: number; tags?: string; extra?: Record<string, string>; service?: string; offer?: string }) {
+      run(
+        `UPDATE leads SET amount = COALESCE(?, amount), tags = COALESCE(?, tags), extra = COALESCE(?, extra), service = COALESCE(?, service), offer = COALESCE(?, offer), updated_at = ? WHERE id = ?`,
+        patch.amount ?? null, patch.tags === undefined ? null : tagsOf(patch.tags).join(', '), patch.extra ? JSON.stringify(patch.extra) : null, patch.service ?? null, patch.offer ?? null, now(), id,
+      );
     },
+    addTag,
     /** false when the email already belongs to another contact */
     updateClient(id: number, patch: { name: string; email?: string; phone: string; company: string }) {
       try {
@@ -319,18 +339,26 @@ export function createStore(path: string) {
         client,
       ),
     deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
-    /** the deal was opened: the client's message is read */
-    seen: (id: number) => void run(`UPDATE leads SET unread = 0 WHERE id = ?`, id),
-    unreadCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE unread = 1 AND status != '${CHAT}'`)!.n,
+    client: (id: number) => one<Omit<Client, 'leads' | 'paid' | 'last_at'>>(`SELECT * FROM clients WHERE id = ?`, id),
+    /** the contact with everything the CRM holds about them: deals, feeds, tasks go too (a person may ask to be erased) */
+    deleteClient: (id: number) => void run(`DELETE FROM clients WHERE id = ?`, id),
+    waitingCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE waiting_at IS NOT NULL AND status != '${CHAT}'`)!.n,
     /** values the filters offer */
     tags: () => [...new Set(all<{ tags: string }>(`SELECT DISTINCT tags FROM leads WHERE tags != ''`).flatMap((r) => tagsOf(r.tags)))].sort(),
     sources: () => all<{ source: string }>(`SELECT DISTINCT source FROM leads ORDER BY source`).map((r) => r.source),
+    origins: () => all<{ o: string }>(`SELECT DISTINCT origin AS o FROM leads WHERE origin != '' ORDER BY o LIMIT 50`).map((x) => x.o),
     lostReasons: () => all<{ r: string }>(`SELECT DISTINCT lost_reason AS r FROM leads WHERE lost_reason != '' ORDER BY r`).map((x) => x.r),
 
-    /** A note, a letter or a Telegram message in the deal's feed. An incoming one marks the deal unread, an outgoing one clears the mark. */
-    say(lead: number, kind: Exclude<EventKind, 'created' | 'status' | 'task'>, text: string, subject = '') {
+    /**
+     * A note, a letter or a Telegram message in the deal's feed. From the client's message on they wait, until the owner writes or calls;
+     * a letter a rule sent (`auto`) is no answer. A website chat without a contact waits for nobody: the consultant answers it.
+     */
+    say(lead: number, kind: Exclude<EventKind, 'created' | 'status' | 'task'>, text: string, subject = '', auto = false) {
       log(lead, kind, text, subject);
-      run(`UPDATE leads SET updated_at = ?, unread = COALESCE(?, unread) WHERE id = ?`, now(), kind.endsWith('_in') ? 1 : kind.endsWith('_out') ? 0 : null, lead);
+      const at = now();
+      run(`UPDATE leads SET updated_at = ? WHERE id = ?`, at, lead);
+      if (kind.endsWith('_in')) run(`UPDATE leads SET waiting_at = COALESCE(waiting_at, ?) WHERE id = ? AND status != '${CHAT}'`, at, lead);
+      else if (kind.endsWith('_out') && !auto) run(`UPDATE leads SET waiting_at = NULL WHERE id = ?`, lead);
     },
     /** the deal's feed, newest first */
     events: (lead: number) => all<Event>(`SELECT * FROM events WHERE lead_id = ? ORDER BY id DESC`, lead),
@@ -350,6 +378,15 @@ export function createStore(path: string) {
       log(t.lead_id, 'task', result ? `${t.text} — ${result}` : t.text);
       touch(t.lead_id);
     },
+    /** "Done" pressed by mistake: the task is open again and its line leaves the feed */
+    reopenTask(id: number) {
+      const t = one<{ lead_id: number; text: string }>(`UPDATE tasks SET done_at = NULL WHERE id = ? AND done_at IS NOT NULL RETURNING lead_id, text`, id);
+      if (t) run(`DELETE FROM events WHERE id = (SELECT MAX(id) FROM events WHERE lead_id = ?1 AND kind = 'task' AND (text = ?2 OR substr(text, 1, length(?2) + 3) = ?2 || ' — '))`, t.lead_id, t.text);
+    },
+    editTask: (id: number, t: Pick<Task, 'text' | 'due' | 'time' | 'kind'>) => void run(`UPDATE tasks SET text = ?, due = ?, time = ?, kind = ? WHERE id = ? AND done_at IS NULL`, t.text, t.due, t.time, t.kind, id),
+    /** the same task on another day */
+    snoozeTask: (id: number, due: string) => void run(`UPDATE tasks SET due = ? WHERE id = ? AND done_at IS NULL`, due, id),
+    deleteTask: (id: number) => void run(`DELETE FROM tasks WHERE id = ?`, id),
     /** open tasks, nearest first (within a day: the timed ones, then the rest): of one deal or of all */
     tasks(lead?: number) {
       const sql = `SELECT t.*, c.name, c.company FROM tasks t JOIN leads l ON l.id = t.lead_id JOIN clients c ON c.id = l.client_id WHERE t.done_at IS NULL`;
@@ -408,13 +445,20 @@ export function createStore(path: string) {
      * A new rule works for deals that enter the stage after it: a rule must not write to everyone who is already there.
      * A rule started by an event waits for the next one, so it holds for the deals there now.
      */
-    addRule(r: Omit<Rule, 'id' | 'event'> & { event?: Rule['event'] }) {
+    addRule(r: Omit<Rule, 'id' | 'event' | 'off'> & { event?: Rule['event'] }) {
       const { id } = one<{ id: number }>(
         `INSERT INTO rules (stage, days, event, action, arg, due) VALUES (?, ?, ?, ?, ?, ?) RETURNING id`, r.stage, r.event ? 0 : r.days, r.event ?? '', r.action, r.arg, r.due,
       )!;
       if (!r.event) run(`INSERT INTO rule_runs SELECT ?, id FROM stage_log WHERE stage = ? AND left_at IS NULL`, id, r.stage);
     },
     deleteRule: (id: number) => void run(`DELETE FROM rules WHERE id = ?`, id),
+    /** what the rule does and when; its stage and action stay */
+    editRule: (id: number, r: Pick<Rule, 'days' | 'arg' | 'due'>) => void run(`UPDATE rules SET days = ?, arg = ?, due = ? WHERE id = ?`, r.days, r.arg, r.due, id),
+    /** Pauses a rule or starts it again: like a new one, it then leaves alone the deals that are already in the stage. */
+    pauseRule(id: number, off: boolean) {
+      run(`UPDATE rules SET off = ? WHERE id = ?`, off ? 1 : 0, id);
+      if (!off) run(`INSERT OR IGNORE INTO rule_runs SELECT r.id, g.id FROM rules r JOIN stage_log g ON g.stage = r.stage AND g.left_at IS NULL WHERE r.id = ? AND r.event = ''`, id);
+    },
     /**
      * Runs every rule that is due, once per stay of a deal in a stage. Tasks, tags and moves happen here;
      * `send` does what leaves the CRM (letter, Telegram, webhook, notice to the owner) and returns a line for the feed.
@@ -425,11 +469,11 @@ export function createStore(path: string) {
         const due = all<Rule & { lead_id: number; log_id: number }>(
           `SELECT r.*, l.id AS lead_id, g.id AS log_id FROM rules r
            JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
-           WHERE r.event = '' AND (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
+           WHERE r.off = 0 AND r.event = '' AND (r.days = 0 OR julianday(?) - julianday(l.updated_at) >= r.days)
              AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id)
              -- a reminder to the client, or giving up on them, waits while the client's own message is the last word in the feed
              AND NOT (r.days > 0 AND r.action IN ('mail', 'tg', 'move') AND COALESCE((
-               SELECT kind FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_in', 'tg_in', 'chat_in', 'mail_out', 'tg_out') ORDER BY e.id DESC LIMIT 1
+               SELECT kind FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_in', 'tg_in', 'chat_in', 'mail_out', 'tg_out', 'call_out') ORDER BY e.id DESC LIMIT 1
              ), '') IN ('mail_in', 'tg_in', 'chat_in'))
            ORDER BY r.id`,
           (at ?? new Date()).toISOString(),
@@ -442,7 +486,7 @@ export function createStore(path: string) {
     async fire(id: number, event: Rule['event'], send: Send) {
       const due = all<Rule & { log_id: number }>(
         `SELECT r.*, g.id AS log_id FROM rules r JOIN leads l ON l.status = r.stage JOIN stage_log g ON g.lead_id = l.id AND g.left_at IS NULL
-         WHERE l.id = ? AND r.event = ? AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id) ORDER BY r.id`,
+         WHERE l.id = ? AND r.off = 0 AND r.event = ? AND NOT EXISTS (SELECT 1 FROM rule_runs x WHERE x.rule_id = r.id AND x.log_id = g.id) ORDER BY r.id`,
         id, event,
       );
       for (const r of due) await act(r, id, r.log_id, send);
@@ -463,7 +507,17 @@ export function createStore(path: string) {
       const chats = rows.find((r) => r.status === CHAT)?.n ?? 0;
       return { count: of('n'), sum: of('sum'), total: rows.reduce((a, r) => a + r.n, 0) - chats, chats };
     },
-    /** Analytics since a moment (ISO string; '' = all time): deals count by when they were created, wins and losses by when they closed. */
+    /** The period's totals: deals count by when they were created, wins and losses by when they closed. */
+    kpi: (since = '', until = '9') =>
+      one<{ created: number; won: number; lost: number; sum: number; cycle: number | null }>(
+        `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1 AND created_at < ?2 AND status != '${CHAT}') AS created,
+           COALESCE(SUM(status = 'won'), 0) AS won, COALESCE(SUM(status = 'lost'), 0) AS lost,
+           COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum,
+           AVG(CASE WHEN status = 'won' THEN julianday(closed_at) - julianday(created_at) END) AS cycle
+         FROM leads WHERE closed_at >= ?1 AND closed_at < ?2`,
+        since, until,
+      )!,
+    /** Analytics since a moment (ISO string; '' = all time), beside its kpi. */
     report(since = '') {
       const tops = all<{ top: number; n: number }>(
         `SELECT top, COUNT(*) AS n FROM (
@@ -480,12 +534,9 @@ export function createStore(path: string) {
           since,
         );
       return {
-        kpi: one<{ created: number; won: number; lost: number; sum: number; cycle: number | null }>(
-          `SELECT (SELECT COUNT(*) FROM leads WHERE created_at >= ?1 AND status != '${CHAT}') AS created,
-             COALESCE(SUM(status = 'won'), 0) AS won, COALESCE(SUM(status = 'lost'), 0) AS lost,
-             COALESCE(SUM(CASE WHEN status = 'won' THEN amount END), 0) AS sum,
-             AVG(CASE WHEN status = 'won' THEN julianday(closed_at) - julianday(created_at) END) AS cycle
-           FROM leads WHERE closed_at >= ?1`,
+        /** the site's AI chat: conversations, how many left a contact, how many of those became clients */
+        chats: one<{ n: number; contacts: number; won: number }>(
+          `SELECT COUNT(*) AS n, COALESCE(SUM(status != '${CHAT}'), 0) AS contacts, COALESCE(SUM(status = 'won'), 0) AS won FROM leads WHERE source = 'chat' AND created_at >= ?`,
           since,
         )!,
         /** how many deals got as far as each stage (a deal dragged past a stage counts as having passed it) */
@@ -500,11 +551,11 @@ export function createStore(path: string) {
         landings: by('landing').filter((x) => x.key),
         services: by('service'),
         /**
-         * Days from a request to the first email or Telegram message sent from the CRM, for the requests the client started
+         * Days from a request to the first email, Telegram message or logged call, for the requests the client started
          * (the form, the chat, the bot) in the period; null while unanswered.
          */
         replies: all<{ days: number | null }>(
-          `SELECT julianday((SELECT MIN(at) FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_out', 'tg_out'))) - julianday(l.created_at) AS days
+          `SELECT julianday((SELECT MIN(at) FROM events e WHERE e.lead_id = l.id AND e.kind IN ('mail_out', 'tg_out', 'call_out'))) - julianday(l.created_at) AS days
            FROM leads l WHERE l.created_at >= ? AND l.status != '${CHAT}' AND l.source IN ('form', 'chat', 'telegram')`,
           since,
         ).map((r) => r.days),

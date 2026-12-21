@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: "What personal data kosyrau.com collects, what it is used for, who receives it and how to have it deleted."
-updated: "Last updated: 9 December 2026"
+updated: "Last updated: 22 December 2026"
 ---
 
 This policy explains what personal data kosyrau.com collects, what it is used for and what you can ask me to do with it.
@@ -13,7 +13,7 @@ Individual Entrepreneur Vitali Kosyrau, registered in Georgia (Batumi), identifi
 ## 2. What data is collected
 
 - **Contact form.** Your name, email address, company (if you give it), your message, the service you asked about and the language of the page.
-- **Checkout.** Your name, email address and the note you add to the order. After the payment PayPal tells me the order and transaction numbers, the amount, the payment status, and the name and email address of the PayPal account that paid. Card and bank details never reach this website.
+- **Checkout.** Your name, email address and the note you add to the order. After the payment PayPal tells me the order and transaction numbers, the amount, the payment status, and the name and email address of the PayPal account that paid. Card and bank details never reach this website. If I send you a personal payment link, the website records when you open that page.
 - **AI consultant and Lab tools.** The text you type is sent to the AI provider to produce the answer. A conversation with the AI consultant is saved with my client records, together with the page it started on and its language, so that I can read it and follow up; if you send the form in the chat, your name and email address are saved with it. What you type into the Lab tools is not saved on my server.
 - **Correspondence.** If you write to me by email or in a messenger, I keep the messages together with your request.
 - **Technical data.** Your IP address and browser details are processed to deliver the pages, to limit the number of requests and to protect the website. They can appear in the logs of the server and of the network provider.
