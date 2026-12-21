@@ -9,6 +9,7 @@ import { site, bookingUrl } from '../../../data/site';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import Art from '../../../components/Art.astro';
 import Tags from '../../../components/Tags.astro';
+import Icon from '../../../components/Icon.astro';
 
 export const getStaticPaths = () =>
   locales.flatMap((l) =>
@@ -49,17 +50,21 @@ const talk = { href: bookingUrl || href(lang, '/contact'), 'data-chat-book': sit
 
 <Base lang={lang} path={`/work/${p.slug}`} title={`${p.name}: ${p.tags}`} description={[text.d, text.scope].filter(Boolean).join(' ')} keywords={[p.name, ...p.tags.split(' · ')].join(', ')}>
   <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">{t.work.kinds[p.kind]}</p>
-      <div class="head">
-        <h1>{p.name}</h1>
-        <p>{text.d}</p>
+    <div class:list={['wrap', !img && 'page-hero-in']}>
+      <div>
+        <p class="eyebrow">{t.work.kinds[p.kind]}</p>
+        <div class="head">
+          <h1>{p.name}</h1>
+          <p>{text.d}</p>
+        </div>
+        <div class="row">
+          {/* the call first: the client's own site is a link out of this one */}
+          <a class="btn" {...talk}>{t.work.next}</a>
+          {links.map((l) => <a class="btn btn-ghost" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+        </div>
       </div>
-      <div class="row">
-        {/* the call first: the client's own site is a link out of this one */}
-        <a class="btn" {...talk}>{t.work.next}</a>
-        {links.map((l) => <a class="btn btn-ghost" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
-      </div>
+      {/* no public screenshot: the engraved object from its card */}
+      {!img && <div class="hero-icon"><Icon name={p.icon!} /></div>}
       {img && (
         <figure class="case-shot">
           <span class="case-bar" aria-hidden="true"><i></i><i></i><i></i>{host && <span>{host}</span>}</span>
@@ -89,7 +94,7 @@ const talk = { href: bookingUrl || href(lang, '/contact'), 'data-chat-book': sit
           ))}
         </div>
       )}
-      {p.reference && <p class="case-ref">{t.work.reference.replace('{name}', p.reference)} <a class="link" href={href(lang, '/contact')}>{t.work.referenceCta}</a></p>}
+      {p.reference && <p class="case-ref">{t.work.reference.replace('{name}', p.reference)} <a class="link" href={`${href(lang, '/contact')}#note=${encodeURIComponent(t.contact.intro.replace('{name}', p.reference))}`}>{t.work.referenceCta}</a></p>}
       <div class="case-facts">
         {text.scope && (
           <div class="head">

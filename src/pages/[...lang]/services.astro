@@ -7,7 +7,7 @@ import HowItWorks from '../../components/HowItWorks.astro';
 import PaySheet from '../../components/PaySheet.astro';
 import Talk from '../../components/Talk.astro';
 import { langPaths, langFrom, useT, href, money, priceOf } from '../../i18n';
-import { services } from '../../data/services';
+import { packages, plans, services } from '../../data/services';
 import { site, bookingUrl } from '../../data/site';
 
 export const getStaticPaths = langPaths;
@@ -30,10 +30,19 @@ const ld = [
       <a class="btn" href={bookingUrl || href(lang, '/contact')} data-chat-book={site.calLink ? '' : undefined}>{t.offer.ctaMain}</a>
       <a class="btn btn-ghost" href={href(lang, '/audit') + '#sample'}>{t.offer.steps[2].cta}</a>
     </div>
+    {/* every price on one screen; each line goes to its details below */}
+    <nav slot="media" aria-labelledby="glance">
+      <p id="glance" class="eyebrow">{s.glance}</p>
+      <ul class="index prices">
+        {services.map((x) => <li><a href={`#${x.id}`}><span>{s.items[x.id].name}</span><b>{priceOf(lang, x)}</b></a></li>)}
+        {packages.map((x) => x.price && <li><a href={`#sprint-${x.id}`}><span>{t.packages.items[x.id].name}</span><b>{money(lang, x.price)}</b></a></li>)}
+        {plans.map((x) => <li><a href={`#plan-${x.id}`}><span>{t.plans.items[x.id].name}</span><b>{money(lang, x.price)} <small>{t.plans.perMonth}</small></b></a></li>)}
+      </ul>
+    </nav>
   </PageHero>
 
   <section>
-    <div class="wrap">
+    <div class="wrap svc-list">
       {services.map((svc) => {
         const it = s.items[svc.id];
         return (

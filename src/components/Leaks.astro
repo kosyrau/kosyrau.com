@@ -1,0 +1,104 @@
+---
+// "Where the hours go": tick the lines you recognise, get the hours added up and the service that fits (src/lib/roi.ts).
+// On the Lab page and on the home page.
+import { href, priceOf, useT, type Lang } from '../i18n';
+import { services } from '../data/services';
+import { leakHours } from '../lib/roi';
+
+interface Props {
+  lang: Lang;
+  /** where the payback calculator is, seen from this page */
+  calc: string;
+}
+const { lang, calc } = Astro.props;
+const t = useT(lang);
+const lk = t.lab.leaks;
+const contact = href(lang, '/contact');
+// the services the checklist can point to (see leaks() in src/lib/roi.ts)
+const fits = services.filter((s) => s.id !== 'product');
+---
+
+<div class="card" data-leaks data-mine={t.chat.checked}>
+  <p class="num lab-unit">{lk.unit}</p>
+  <ul class="lab-checks">
+    {lk.tasks.map((task, i) => (
+      <li>
+        <label>
+          <input type="checkbox" data-lo={leakHours[i].hours[0]} data-hi={leakHours[i].hours[1]} data-fit={leakHours[i].fit} />
+          <span>{task}</span>
+          <span class="num">{leakHours[i].hours[0]}–{leakHours[i].hours[1]}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+  <div class="lab-verdict" aria-live="polite">
+    <p class="lab-empty">{lk.empty}</p>
+    <div class="lab-result" hidden>
+      <div>
+        <span class="lab-k">{lk.range}</span>
+        <output class="lab-big"></output>
+        <span class="lab-k">{lk.unit}</span>
+      </div>
+      {fits.map((s) => (
+        <div class="lab-fit" data-fit={s.id} hidden>
+          <span class="lab-k">{lk.fit}</span>
+          <b>{t.services.items[s.id].name} <small>{priceOf(lang, s)}</small></b>
+          <p>{lk.why[s.id as keyof typeof lk.why]}</p>
+          <a class="btn" href={`${contact}?service=${s.id}`}>{lk.cta}</a>
+        </div>
+      ))}
+      <p class="lab-next"><a class="link" href={calc} data-to-calc>{lk.toCalc}</a></p>
+      <p class="note">{lk.note}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { hit } from '../scripts/hit';
+  import { leaks, type Leak } from '../lib/roi';
+
+  const box = document.querySelector<HTMLElement>('[data-leaks]')!;
+  const checks = [...box.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+  const toCalc = box.querySelector<HTMLAnchorElement>('[data-to-calc]')!;
+  const unit = box.querySelector('.lab-unit')!.textContent;
+  const judge = () => {
+    const verdict = leaks(checks.filter((c) => c.checked).map((c): Leak => ({ hours: [+c.dataset.lo!, +c.dataset.hi!], fit: c.dataset.fit as Leak['fit'] })));
+    box.querySelector<HTMLElement>('.lab-empty')!.hidden = !!verdict;
+    box.querySelector<HTMLElement>('.lab-result')!.hidden = !verdict;
+    if (!verdict) return;
+    box.querySelector('output')!.value = `${verdict.lo}–${verdict.hi}`;
+    box.querySelectorAll<HTMLElement>('.lab-fit').forEach((f) => (f.hidden = f.dataset.fit !== verdict.service));
+    // the calculator gets the middle of the range as one person's hours: on the Lab page by its own script, from elsewhere in the address
+    toCalc.dataset.hours = String(Math.min(80, Math.round((verdict.lo + verdict.hi) / 2)));
+    if (toCalc.pathname !== location.pathname) toCalc.search = `?hours=${toCalc.dataset.hours}`;
+    // the request says what was ticked, so it is not typed again
+    const ticked = checks.filter((c) => c.checked).map((c) => `— ${c.nextElementSibling!.textContent}`);
+    const note = [`${box.dataset.mine}:`, ...ticked, `${box.querySelector('output')!.value} ${unit}`].join('\n');
+    box.querySelectorAll<HTMLAnchorElement>('.lab-fit a').forEach((a) => (a.hash = `note=${encodeURIComponent(note)}`));
+  };
+  box.addEventListener('change', () => (hit('tool'), judge()));
+  judge(); // a reload or the back button can bring the page back with lines already ticked
+</script>
+
+<style is:global>
+  .lab-unit { text-align: right; }
+  .lab-checks { border-bottom: 1px solid var(--line-2); }
+  .lab-checks label { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding-block: 13px; border-top: 1px solid var(--line-2); color: var(--text); font-size: 1rem; cursor: pointer; transition: padding 0.3s var(--out); }
+  .lab-checks label:hover { padding-left: 6px; }
+  .lab-checks input { display: grid; place-content: center; width: 20px; height: 20px; padding: 0; border: 1px solid var(--line-2); border-radius: 4px; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .lab-checks input::before { content: ''; width: 10px; height: 6px; border: solid var(--accent-ink); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -1px; scale: 0; transition: scale 0.2s var(--out); }
+  .lab-checks input:checked { background: var(--accent); border-color: var(--accent); }
+  .lab-checks input:checked::before { scale: 1; }
+  .lab-checks label:has(:checked) .num { color: var(--text); }
+  .lab-verdict { margin-top: 16px; }
+  .lab-result { display: grid; gap: 22px clamp(20px, 3vw, 44px); }
+  @media (min-width: 640px) {
+    .lab-result { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .lab-result > p { grid-column: 1 / -1; }
+  }
+  .lab-k { display: block; color: var(--muted); font-size: 0.9375rem; }
+  .lab-big { display: block; font: 500 clamp(2.5rem, 4.4vw, 4rem) / 1.1 var(--font); letter-spacing: -0.04em; }
+  .lab-fit b { display: block; margin-top: 4px; font: 500 clamp(1.4rem, 2vw, 1.75rem) / 1.2 var(--font); letter-spacing: -0.025em; }
+  .lab-fit small { color: var(--muted); font: 400 0.9375rem var(--font); letter-spacing: 0; white-space: nowrap; }
+  .lab-fit p { margin-block: 8px 16px; }
+</style>

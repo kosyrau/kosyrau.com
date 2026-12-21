@@ -141,6 +141,8 @@ a.card:hover::before, .linked:hover::before { scale: 1 1; }
 .cover { position: absolute; inset: 0; }
 .card .tag:has(.tag-link) { position: relative; z-index: 1; align-self: flex-start; }
 .tag-link { text-decoration: none; text-underline-offset: 3px; transition: color 0.15s; }
+/* a finger needs a taller target than the line of text gives it; the padding does not move the lines */
+@media (pointer: coarse) { .tag-link { padding-block: 5px; } }
 .tag-link:hover { color: var(--text); text-decoration: underline; }
 .pill { display: inline-block; font: 500 0.8125rem/1 var(--font); padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); white-space: nowrap; }
 .pill-on { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
@@ -154,14 +156,20 @@ a.card:hover::before, .linked:hover::before { scale: 1 1; }
 a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scale: 1.03; }
 .shot canvas { transition: scale 0.6s var(--out); }
 /* no public screenshot yet: the name set as the picture */
-.shot-name { display: flex; align-items: flex-end; height: 100%; padding: clamp(16px, 2vw, 24px); font: 500 clamp(1.75rem, 3vw, 2.75rem)/0.95 var(--font); letter-spacing: -0.05em; color: var(--ink); text-wrap: balance; }
+/* a project without a public screenshot: an engraved object stands on the plate */
+.card .shot > .icon { display: grid; place-items: center; width: auto; height: 100%; margin: 0; }
+.card .shot > .icon img { width: auto; height: 78%; aspect-ratio: 1; object-fit: contain; }
+/* the measured result of a case, over its description */
+.card-result { padding-left: 14px; border-left: 2px solid var(--ink); }
+.card > .card-result { color: var(--text); }
+.card-result b { font-weight: 500; }
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 68px; }
 .logo { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.03em; text-decoration: none; }
 .logo span { color: var(--muted); font-weight: 400; }
-.nav-links { display: flex; gap: 26px; margin-inline: auto; }
+.nav-links { display: flex; gap: clamp(16px, 1.9vw, 26px); margin-inline: auto; white-space: nowrap; }
 .nav-links a, .menu a { color: var(--muted); text-decoration: none; font-size: 0.9375rem; transition: color 0.15s; }
 .nav-links a:hover, .nav-links a[aria-current], .menu a:hover, .menu a[aria-current] { color: var(--text); }
 .nav-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -204,7 +212,10 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
   .nav-in { gap: 16px; }
   .nav-end > .theme { display: none; }
   .menu-theme { display: block; }
-  .nav-end > .btn { white-space: nowrap; }
+}
+/* the short wording also where the whole menu stands in a narrow window */
+.nav-end > .btn { white-space: nowrap; }
+@media (max-width: 480px), (min-width: 961px) and (max-width: 1140px) {
   .nav-end > .btn .cta-long { display: none; }
   .nav-end > .btn .cta-short { display: inline; }
 }
@@ -246,7 +257,11 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 .svc-row:last-child { border-bottom: 1px solid var(--line-2); }
 .svc-row > div { display: grid; gap: 12px; align-content: start; justify-items: start; }
 .svc-row h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.04em; }
-@media (min-width: 900px) { .svc-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(max-content, 3fr); } } /* price and button never wrap */
+/* one set of columns for the whole list, so every price starts on the same line; price and button never wrap */
+@media (min-width: 900px) {
+  .svc-list { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(max-content, 3fr); column-gap: clamp(24px, 4vw, 64px); }
+  .svc-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
 .svc .ticks { margin-bottom: 10px; }
 /* a note under the price wraps to the column and never widens it */
 .svc-row > div > .note { width: 0; min-width: 100%; }
@@ -301,6 +316,20 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 @media (min-width: 640px) { .meta-long { grid-template-columns: 16rem 1fr; } }
 @media (max-width: 639px) { .meta-long { grid-template-columns: 1fr; } .meta-long dt { padding-bottom: 4px; } .meta-long dd { border-top: 0; padding-top: 0; } }
 .page-hero .head + .row { margin-top: 28px; }
+/* what a page holds, line by line, in its head: the Lab's instruments (numbered), the prices, the ways on from a missing page */
+.index { margin-top: clamp(24px, 3vw, 40px); max-width: 34rem; border-bottom: 1px solid var(--line-2); }
+.index a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding-block: 11px; border-top: 1px solid var(--line-2); text-decoration: none; font-size: 1.0625rem; letter-spacing: -0.01em; transition: padding 0.3s var(--out); }
+ol.index a { grid-template-columns: 2.25rem minmax(0, 1fr) auto; }
+.index a::after { content: '→'; color: var(--muted); transition: translate 0.3s var(--out), color 0.15s; }
+.index a[href^='#']::after { content: '↓'; }
+.index a:hover { padding-left: 8px; }
+.index a:hover::after { translate: 3px 0; color: var(--text); }
+.index a[href^='#']:hover::after { translate: 0 3px; }
+/* the prices: the figure stands at the end of the line in the arrow's place */
+.index.prices { max-width: none; margin-top: 0; }
+.index.prices a::after { content: none; }
+.index.prices b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.index.prices small { color: var(--muted); font-size: 0.875rem; }
 .head .case-did { margin-top: 0; max-width: none; color: var(--text); font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
 .case-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .case-links a { text-underline-offset: 3px; }
@@ -314,7 +343,7 @@ a.card:hover .shot :is(img, canvas), .linked:hover .shot :is(img, canvas) { scal
 .case-svc > div > p:not(.price, .eyebrow, .tag) { color: var(--muted); max-width: 34rem; }
 .case-svc .eyebrow { margin-bottom: 0; }
 .case-steps { list-style: none; padding: 0; border-bottom: 1px solid var(--line-2); }
-.case-steps li { display: grid; grid-template-columns: 3ch 1fr; gap: 4px 20px; padding-block: 16px; border-top: 1px solid var(--line-2); color: color-mix(in srgb, var(--muted) 55%, transparent); }
+.case-steps li { display: grid; grid-template-columns: 3ch 1fr; gap: 4px 20px; padding-block: 16px; border-top: 1px solid var(--line-2); color: var(--muted); }
 .case-steps span { font-size: 0.9375rem; font-variant-numeric: tabular-nums; padding-top: 0.3em; }
 .case-steps b { font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.03em; }
 .case-steps li.on { color: var(--text); border-top-color: var(--ink); }
@@ -427,6 +456,7 @@ ai-box { display: grid; gap: 12px; }
 .ai-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ai-send .ai-halt { fill: currentColor; stroke: none; }
 .ai-send:not([data-busy]) .ai-halt, .ai-send[data-busy] .ai-go { display: none; }
+.ai-form.inline textarea::placeholder { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* the field is one line: a longer hint ends in an ellipsis, not half a second line */
 .ai-form.inline:has(textarea:placeholder-shown) .ai-send:not([data-busy]) { opacity: 0.4; } /* nothing to send yet */
 .ai-send:active { scale: 0.92; }
 /* dictation, as in Claude's app: the words come into the field as they are said, a level line and the time run under them,
@@ -752,7 +782,8 @@ footer > .wrap > * + * { border-top: 1px solid var(--line); padding-block: clamp
 .foot a.foot-all::after { content: '→'; display: inline-block; margin-left: 0.4em; transition: translate 0.25s var(--out); }
 .foot a.foot-all:hover { color: var(--text); background-size: 0 1px; }
 .foot a.foot-all:hover::after { translate: 4px 0; }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); hyphens: auto; } }
+@media (pointer: coarse) { .foot ul { gap: 0; } .foot ul a { display: inline-block; padding-block: 6px; } .foot a.foot-h { padding-block: 5px; } .legal a { padding-block: 5px; } }
 .foot-ask { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
 .foot-ask .row { gap: 14px; align-items: center; }
 .marks { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -920,6 +951,8 @@ footer > .art { margin-top: clamp(8px, 2vw, 32px); }
 .uc-filters { display: grid; gap: 20px; margin-bottom: clamp(32px, 4vw, 48px); }
 /* industry: text tabs on one line with a hairline under them; they scroll sideways when they do not fit */
 .uc-tabs { display: flex; gap: clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: none; }
+/* the same tabs over the projects and the articles */
+.list-tabs { margin-bottom: clamp(24px, 3vw, 40px); }
 .uc-tabs::-webkit-scrollbar { display: none; }
 .uc-tabs.more { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
 .uc-tabs button { flex: none; display: flex; align-items: baseline; gap: 6px; padding: 10px 0 14px; margin-bottom: -1px; font: 500 0.9375rem var(--font); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.15s, border-color 0.15s; }

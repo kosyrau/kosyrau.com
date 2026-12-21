@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: "What personal data kosyrau.com collects, what it is used for, who receives it and how to have it deleted."
-updated: "Last updated: 9 December 2026"
+updated: "Last updated: 22 December 2026"
 ---
 
 This policy explains what personal data kosyrau.com collects, what it is used for and what you can ask me to do with it.
@@ -12,12 +12,13 @@ Individual Entrepreneur Vitali Kosyrau, registered in Georgia (Batumi), identifi
 
 ## 2. What data is collected
 
-- **Contact form.** Your name, email address, company (if you give it), your message, the service you asked about and the language of the page.
+- **Contact form.** Your name, email address or messenger contact, company (if you give it), your message, the service you asked about and the language of the page.
 - **Checkout.** Your name, email address and the note you add to the order. After the payment PayPal tells me the order and transaction numbers, the amount, the payment status, and the name and email address of the PayPal account that paid. Card and bank details never reach this website.
 - **AI consultant and Lab tools.** The text you type is sent to the AI provider to produce the answer. A conversation with the AI consultant is saved with my client records, together with the page it started on and its language, so that I can read it and follow up; if you send the form in the chat, your name and email address are saved with it. What you type into the Lab tools is not saved on my server.
 - **Correspondence.** If you write to me by email or in a messenger, I keep the messages together with your request.
 - **Technical data.** Your IP address and browser details are processed to deliver the pages, to limit the number of requests and to protect the website. They can appear in the logs of the server and of the network provider.
 - **Your browser's storage.** The website keeps your theme, your motion setting and the state of the AI consultant in your browser. For 90 days it also keeps there the address of the website that sent you and the first page you opened, with the campaign tags of the link if it had them; they are sent only with a request or a chat message, so that I can see where clients find me. It uses no advertising or analytics cookies and no trackers. The network provider may set a technical cookie that it needs to protect the website.
+- **Visit totals.** The website counts how many visits, chats and requests it had in a day and in which section. These are totals only: no cookie, identifier or IP address is stored with them, so they cannot be traced to you.
 
 ## 3. What it is used for
 

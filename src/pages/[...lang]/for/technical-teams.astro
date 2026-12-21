@@ -23,6 +23,10 @@ const cta = bookingUrl || href(lang, '/contact');
 <Base lang={lang} path="/for/technical-teams" title={`${x.name}: ${x.h1}`} description={x.sub} keywords={[x.name, ...stack].join(', ')}>
   <PageHero title={x.h1} sub={x.sub}>
     <p class="eyebrow" slot="before">{x.name}</p>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href={cta} data-chat-book={site.calLink ? '' : undefined}>{t.nav.cta}</a>
+      <button class="btn btn-ghost" type="button" data-chat-open>{t.chat.open}</button>
+    </div>
   </PageHero>
 
   <section>

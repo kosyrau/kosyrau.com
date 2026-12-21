@@ -17,10 +17,12 @@ interface Props {
   examples?: { label: string; text: string }[];
   /** a button under the answer that copies it */
   copy?: boolean;
+  /** a button under the answer that opens the request form with what the visitor wrote */
+  discuss?: { label: string; mine: string; href: string };
   /** where an error sends the visitor instead: the contact page */
   contact?: string;
 }
-const { mode, lang, chat, hello, placeholder, run, examples, copy, contact } = Astro.props;
+const { mode, lang, chat, hello, placeholder, run, examples, copy, discuss, contact } = Astro.props;
 const t = useT(lang).lab;
 // the site's consultant has more than text: questions to start with, a request form and a slider it can show (lib/chat.ts)
 const c = mode === 'consultant' ? useT(lang) : undefined;
@@ -66,6 +68,8 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
       <p><button class="btn btn-s" type="button" data-quiz>{quiz.start}</button><span class="ai-note">{quiz.time}</span></p>
     </div>
   )}{c && <div class="ai-chips" data-starters>{c.chat.starters.map((q) => <button type="button" data-ask>{q}</button>)}</div>}</div>
+  {/* under a finished answer: a request that takes the visitor's own words along (ai-box.ts) */}
+  {discuss && <a class="btn ai-discuss" href={discuss.href} data-mine={discuss.mine}>{discuss.label}</a>}
   {copy && <button class="ai-copy" type="button" data-copy data-done={t.copied}>{t.copy}</button>}
   {/* shown in the answer bubble until the first word arrives: a 5x5 dot matrix that ripples from its centre (--d = ring) */}
   <template>
@@ -81,9 +85,9 @@ const privacy = (text: string) => text.replace(/<privacy>(.*?)<\/privacy>/, (_, 
       <>
         <script type="application/json" data-quiz-data set:html={JSON.stringify(quiz).replaceAll('<', '\\u003c')} />
         <template data-block="form">
-          <form class="ai-lead" data-sent={c.chat.sent}>
+          <form class="ai-lead" data-sent={c.chat.sent} data-bad={c.chat.quiz.ideas.bad}>
             <label>{c.contact.name}<input name="name" autocomplete="name" maxlength="120" required /></label>
-            <label>{c.contact.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+            <label>{c.chat.quiz.ideas.contact}<input name="contact" inputmode="email" autocomplete="email" maxlength="200" placeholder={c.chat.quiz.ideas.contactPh} required /></label>
             <label>{c.contact.message}<textarea name="message" rows="3" maxlength="5000" required /></label>
             {/* honeypot: people never see it, bots fill it */}
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>

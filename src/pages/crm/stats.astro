@@ -1,6 +1,7 @@
 ---
 // Analytics for a period: the result, how far deals get in the pipeline, where they wait, where they come from and why they are lost.
 import Crm from '../../layouts/Crm.astro';
+import Funnel from '../../components/crm/Funnel.astro';
 import { store, sourceLabel, serviceName, usd, since } from '../../lib/crm';
 
 export const prerender = false;
@@ -53,6 +54,8 @@ const lists = [
       <span class="muted">First reply</span><span class="kpi">{median === null ? '—' : span(median)}</span><span class="due">Within a day: {answered.filter((d) => d <= 1).length} of {r.replies.length}</span>
     </div>
   </div>
+
+  <Funnel days={days} />
 
   <div class="grid cols-2">
     <div class="grid">

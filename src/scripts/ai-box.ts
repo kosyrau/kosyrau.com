@@ -2,7 +2,9 @@
 // The site's consultant also gets blocks to show under its answer: cards, a request form, a slider, questions to press.
 import type { Block } from '../lib/chat';
 import { leaks, roi } from '../lib/roi';
-import { dueOf, reachOf } from '../lib/ideas';
+import { dueOf } from '../lib/ideas';
+import { hit } from './hit';
+import { reachIn } from './reach';
 
 /** `ctx` stands for the blocks shown with an answer when the conversation goes back to the model */
 type Msg = { role: 'user' | 'assistant'; content: string; ctx?: string; blocks?: Block[] };
@@ -331,6 +333,7 @@ class AiBox extends HTMLElement {
         w.Cal.ns.book('on', {
           action: 'bookingSuccessfulV2',
           callback: (e: CustomEvent<{ data: { startTime?: string } }>) => {
+            hit('booked');
             const at = e.detail.data?.startTime ? new Date(e.detail.data.startTime) : null;
             const line = this.dataset.booked!.replace('{when}', at && !Number.isNaN(+at) ? at.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) : '');
             if (calOpen) {
@@ -471,15 +474,12 @@ class AiBox extends HTMLElement {
         return box;
       };
       if (b.sent) done(b.sent);
-      const contact = form.elements.namedItem('contact') as HTMLInputElement;
-      contact.addEventListener('input', () => contact.setCustomValidity(''));
       const status = form.querySelector<HTMLElement>('.status')!;
       const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        // an email, a Telegram @username or a WhatsApp number: the same check as the server's
-        const reach = reachOf(contact.value);
-        if (!reach) return void (contact.setCustomValidity(node.dataset.bad!), contact.reportValidity());
+        const reach = reachIn(form, node.dataset.bad!);
+        if (!reach) return;
         button.disabled = true;
         status.dataset.state = '';
         status.textContent = button.dataset.sending!;
@@ -496,6 +496,7 @@ class AiBox extends HTMLElement {
           button.disabled = false;
           return;
         }
+        hit('ideas');
         b.sent = { contact: reach.email || reach.phone, due: by };
         b.note = `[the visitor asked for the 5 ideas: Vitali sends them by ${by}]`;
         of.ctx = of.blocks?.map((x) => x.note).filter(Boolean).join('\n');
@@ -707,6 +708,7 @@ class AiBox extends HTMLElement {
         (lead.elements.namedItem('service') as HTMLInputElement).value = b.service;
         lead.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (!reachIn(lead, lead.dataset.bad!)) return;
           button.disabled = true;
           status.dataset.state = '';
           status.textContent = button.dataset.sending!;
@@ -722,6 +724,7 @@ class AiBox extends HTMLElement {
             button.disabled = false;
             return;
           }
+          hit('sent');
           // sent: the form gives way to a line of the dialog, which the consultant reads too
           of.blocks = of.blocks?.filter((x) => x !== b);
           lead.remove();
@@ -836,6 +839,7 @@ class AiBox extends HTMLElement {
     // a new conversation (the button in the Command Center's head): the dialog and its deal are forgotten, the next message opens a new one
     // "Book a call" anywhere on the site: the calendar opens in the chat as the assistant's line, no model call needed
     this.addEventListener('book', () => {
+      hit('call');
       if (busy || calOpen?.node.isConnected) return calOpen?.node.scrollIntoView({ block: 'nearest' });
       // the visitor came for the call: the starter questions and the quiz card make way for the calendar (the quiz stays in the bar)
       log.querySelectorAll('[data-starters], [data-quiz-intro]').forEach((n) => n.remove());
@@ -850,6 +854,7 @@ class AiBox extends HTMLElement {
     // "Sort out my task" in the empty chat: the quiz takes the place of the card, no model call needed
     const startQuiz = () => {
       if (busy || !quizData) return;
+      hit('quiz');
       log.querySelectorAll('[data-starters], [data-quiz-intro]').forEach((n) => n.remove());
       const m: Msg = { role: 'assistant', content: '', blocks: [{ type: 'quiz', note: '[quiz shown]' }] };
       m.ctx = m.blocks![0].note;
@@ -887,6 +892,7 @@ class AiBox extends HTMLElement {
       const q = text.trim();
       if (!q || busy) return;
       setBusy(true);
+      if (!quiz) hit(mode === 'consultant' ? 'chat' : 'tool'); // the quiz is counted as it opens
       const gen = ++turn;
       stop = new AbortController();
       let mine: HTMLElement | undefined;
@@ -903,6 +909,8 @@ class AiBox extends HTMLElement {
         log.replaceChildren();
         history = [];
       }
+      const discuss = this.querySelector<HTMLAnchorElement>('.ai-discuss');
+      if (discuss) discuss.hash = `note=${encodeURIComponent(`${discuss.dataset.mine}: ${q}`)}`;
       const asked: Msg = { role: 'user', content: q };
       history.push(asked);
 

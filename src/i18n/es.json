@@ -85,8 +85,6 @@
       "La IA se lleva el copiar y pegar."
     ],
     "eraSub": "Cada siglo tiene su máquina. Yo construyo la de su empresa.",
-    "leaksSub": "Diez lugares donde los equipos pequeños pierden horas en trabajo manual. Cada uno puede pasar a un agente de IA o a una integración.",
-    "leaksCta": "Cuente sus horas",
     "versus": {
       "title": "Cuándo contratarme y cuándo no",
       "sub": "Hay cuatro formas de automatizar un proceso. Cada una es la adecuada para algo.",
@@ -452,7 +450,8 @@
         "q": "¿Para qué sirve la llamada gratuita?",
         "a": "Para conocernos y comprobar que puedo ayudarle con su tarea: 15 minutos por video, gratis y sin análisis. Para una respuesta trabajada está la sesión de estrategia: 60 minutos sobre su proceso, con un plan por escrito. Si después encarga la auditoría, los 150 US$ de la sesión se descuentan de su precio."
       }
-    ]
+    ],
+    "glance": "Precios de un vistazo"
   },
   "plans": {
     "title": "Planes mensuales para trabajo continuo",
@@ -703,7 +702,8 @@
     "email": "Correo",
     "copyUrl": "Copiar enlace",
     "copyMd": "Copiar markdown",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "next": "Siguiente lectura"
   },
   "lab": {
     "h1": "Herramientas y demos de IA para probar",
@@ -790,7 +790,9 @@
           "Las facturas se teclean a mano en contabilidad, unas cuarenta por semana.",
           "Los leads de la web esperan hasta la mañana siguiente la primera respuesta.",
           "Cada lunes una persona monta el informe de ventas a partir de cinco hojas de cálculo."
-        ]
+        ],
+        "discuss": "Hablar de este plan",
+        "mine": "Mi proceso"
       },
       "agent": {
         "name": "Demo de agente de ventas",
@@ -879,7 +881,7 @@
     ],
     "legal": "Al usar el chat, acepta la <privacy>política de privacidad</privacy>.",
     "agree": "He leído y acepto la <privacy>Política de privacidad</privacy>.",
-    "sent": "Solicitud enviada. Vitali le responderá por correo electrónico.",
+    "sent": "Solicitud enviada. Vitali le responderá en un día hábil.",
     "notSent": "La solicitud no se envió. Vuelva a intentarlo en un minuto.",
     "sliders": {
       "hours": "Horas a la semana dedicadas a tareas rutinarias",
@@ -1143,7 +1145,7 @@
   },
   "contact": {
     "h1": "Contacto y solicitudes de proyecto",
-    "sub": "Describa la tarea en unas líneas. Leo cada mensaje personalmente y respondo por correo electrónico.",
+    "sub": "Describa la tarea en unas líneas. Leo cada mensaje personalmente y respondo en un día hábil.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "company": "Empresa o sitio web",
@@ -1151,7 +1153,6 @@
     "message": "Qué quiere automatizar o construir",
     "send": "Enviar la solicitud",
     "sending": "Enviando",
-    "sent": "Solicitud enviada. Le responderé por correo electrónico.",
     "failed": "La solicitud no se envió. Vuelva a intentarlo en un minuto o use el chat.",
     "bookTitle": "Llamada gratuita de 15 minutos",
     "bookSub": "Una breve presentación para comprobar que la tarea encaja, sin análisis. Elija la hora que le convenga.",
@@ -1162,7 +1163,12 @@
       "Idiomas de trabajo: inglés y ruso",
       "Respondo en un día hábil"
     ],
-    "bot": "Bot de Telegram"
+    "bot": "Bot de Telegram",
+    "topic": "Su solicitud",
+    "clear": "Quitar el tema",
+    "sentNext": "La leo personalmente y respondo a {contact} en un día hábil.",
+    "sentCall": "¿Prefiere hablar antes? Elija ahora una hora en el calendario.",
+    "intro": "Póngame en contacto con {name}, por favor."
   },
   "checkout": {
     "h1": "Pago",
@@ -1196,7 +1202,8 @@
   "notFound": {
     "h1": "El puente está caído",
     "sub": "Esta página no existe, o todavía no. El resto del camino está bien.",
-    "back": "Ir al inicio"
+    "back": "Ir al inicio",
+    "useful": "O vaya directamente a"
   },
   "for": {
     "title": "Con quién trabajo",

@@ -1,0 +1,75 @@
+---
+// The way from a visit to a request, from the site's own daily totals (lib/hits.ts). `days` as on the Analytics page: 0 is all time.
+import { store } from '../../lib/crm';
+import { day } from '../../lib/db';
+import { tally, type Hit } from '../../lib/hits';
+
+interface Props {
+  days: number;
+}
+// shortcut: "all time" reads the last two years, a row a day; keep a running total if the site outlives that
+const by = tally(store, Array.from({ length: Astro.props.days || 730 }, (_, i) => day(-i)));
+const of = (h: Hit, sections = Object.values(by)) => sections.reduce((a, s) => a + (s[h] ?? 0), 0);
+const visits = of('visit');
+const STEPS: [Hit, string][] = [
+  ['visit', 'Visits'],
+  ['tool', 'Tried a Lab tool'],
+  ['chat', 'Asked the chat'],
+  ['quiz', 'Opened the quiz'],
+  ['call', 'Opened the calendar'],
+  ['form', 'Started the form'],
+  ['checkout', 'Opened checkout'],
+  ['ideas', 'Asked for 5 ideas'],
+  ['sent', 'Sent a request'],
+  ['booked', 'Booked a call'],
+];
+const steps = STEPS.map(([h, label]) => ({ label, n: of(h) }));
+const asked = (s: (typeof by)[string]) => of('ideas', [s]) + of('sent', [s]) + of('booked', [s]);
+const sections = Object.entries(by)
+  .map(([name, s]) => ({ name, visits: s.visit ?? 0, asked: asked(s) }))
+  .filter((s) => s.visits || s.asked)
+  .sort((a, b) => b.visits - a.visits);
+const pct = (n: number) => (visits ? `${((n / visits) * 100).toFixed(n && n < visits / 10 ? 1 : 0)}%` : '—');
+// a tool used on a second page of one visit counts again, so a bar never runs past the visits' own
+const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100) : 0}%`;
+---
+
+<div class="grid cols-2 funnel">
+  <div class="card">
+    <h2>From visit to request</h2>
+    <p class="note">What visitors did on the website in the period, and the share of all visits. Counted without cookies; robots and any browser where you have signed in here are left out.</p>
+    {steps.every((s) => !s.n) && <p class="muted">No data yet: counting starts with the first visitor after this update.</p>}
+    <div class="meters">
+      {steps.map((s) => (
+        <div class="meter" title={`${s.label}: ${s.n}`}>
+          <span>{s.label}</span>
+          <i style={width(s.n)}></i>
+          <span>{s.n} · {pct(s.n)}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="card">
+    <h2>Where visits start</h2>
+    <p class="note">The section of the website a visit began in, and the requests and bookings made from its pages.</p>
+    {sections.length === 0 && <p class="muted">No data yet.</p>}
+    <div class="meters">
+      {sections.map((s) => (
+        <div class="meter wide" title={`${s.name}: ${s.visits} visits, ${s.asked} requests`}>
+          <span>{s.name[0].toUpperCase() + s.name.slice(1)}</span>
+          <i style={width(s.visits)}></i>
+          <span>{s.visits} visits · {s.asked} requests</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .funnel { margin-bottom: 16px; }
+  .meters { display: grid; gap: 8px; }
+  .meter { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 12px; align-items: center; margin: 0; font-size: 0.875rem; }
+  .meter.wide { grid-template-columns: 90px minmax(0, 1fr) 170px; }
+  .meter i { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
+  .meter > :last-child { text-align: right; color: var(--muted); font: 500 0.75rem/1.2 var(--mono); }
+</style>
