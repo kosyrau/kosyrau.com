@@ -5,6 +5,9 @@ import type { Hit } from '../lib/hits';
 const told = new Set<Hit>();
 export function hit(what: Hit) {
   if (told.has(what)) return;
+  try {
+    if (localStorage.getItem('owner')) return; // a browser the CRM was opened in (layouts/Crm.astro)
+  } catch {}
   told.add(what);
   navigator.sendBeacon?.('/api/hit', new Blob([JSON.stringify({ what, page: location.pathname })], { type: 'application/json' }));
 }

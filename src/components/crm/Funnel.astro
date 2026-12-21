@@ -37,7 +37,7 @@ const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100)
 <div class="grid cols-2 funnel">
   <div class="card">
     <h2>From visit to request</h2>
-    <p class="note">What visitors did on the website in the period, and the share of all visits. Counted without cookies; your own visits while signed in here and robots are left out.</p>
+    <p class="note">What visitors did on the website in the period, and the share of all visits. Counted without cookies; robots and any browser where you have signed in here are left out.</p>
     {steps.every((s) => !s.n) && <p class="muted">No data yet: counting starts with the first visitor after this update.</p>}
     <div class="meters">
       {steps.map((s) => (
