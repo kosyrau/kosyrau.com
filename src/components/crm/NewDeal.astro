@@ -1,0 +1,41 @@
+---
+// A deal added by hand: a request that came by phone, messenger or social network. On every page (layouts/Crm.astro), posted to /crm.
+import { store, serviceName } from '../../lib/crm';
+import { services, plans } from '../../data/services';
+import type { Lead } from '../../lib/db';
+
+const { client } = Astro.props as { client?: Pick<Lead, 'name' | 'company'> & { id: number } };
+---
+
+<dialog class="card" id="new" data-open={Astro.url.searchParams.has('new') ? '' : undefined}>
+  <form method="post" action="/crm" class="form">
+    <h2>New deal</h2>
+    <input type="hidden" name="status" />
+    {client ? (
+      <>
+        <p class="note">For {client.name}{client.company && `, ${client.company}`}</p>
+        <input type="hidden" name="client" value={client.id} />
+      </>
+    ) : (
+      <>
+        <label>Name<input name="name" maxlength="120" required autofocus /></label>
+        <div class="pair">
+          <label>Email<input name="email" type="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="name@company.com" maxlength="200" /></label>
+          <label>Phone or messenger<input name="phone" maxlength="40" /></label>
+        </div>
+        <label>Company<input name="company" maxlength="200" /></label>
+      </>
+    )}
+    <div class="pair">
+      <label>Service<select name="service"><option value="">Not chosen</option>{[...services, ...plans].map((x) => <option value={x.id}>{serviceName(x.id)}</option>)}</select></label>
+      <label>Budget, USD<input type="number" name="amount" min="0" step="1" /></label>
+    </div>
+    <label>Where they came from<input name="origin" maxlength="100" list="origins" placeholder="Referral, Instagram, an event" /></label>
+    <datalist id="origins">{store.origins().map((x) => <option value={x} />)}</datalist>
+    <label>What they need<textarea name="message" rows="3" maxlength="5000"></textarea></label>
+    <div class="row">
+      <button class="btn btn-s" type="submit">Create deal</button>
+      <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button>
+    </div>
+  </form>
+</dialog>

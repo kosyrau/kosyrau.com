@@ -8,7 +8,7 @@ import PayForm from '../../../components/PayForm.astro';
 import { isLang, useT, href, money, type Lang } from '../../../i18n';
 import { buyable } from '../../../data/services';
 import { allow } from '../../../lib/limit';
-import { store, notify, move } from '../../../lib/crm';
+import { store, notify, paidOnline, serviceName } from '../../../lib/crm';
 import { captureOrder } from '../../../lib/paypal';
 
 export const prerender = false;
@@ -31,21 +31,11 @@ async function settle(orderId: string): Promise<'paid' | 'cancelled' | 'failed'>
     const r = await captureOrder({ clientId: PAYPAL_CLIENT_ID!, secret: PAYPAL_SECRET!, env: PAYPAL_ENV }, orderId, (s) => buyable(s)?.price);
     // a second visit to the same address: the first one took the payment and recorded it
     if (!r.ok) return r.issue === 'ORDER_ALREADY_CAPTURED' ? 'paid' : r.issue === 'ORDER_NOT_APPROVED' ? 'cancelled' : 'failed';
-    const line = `Paid online. PayPal order ${orderId}, capture ${r.captureId} (${r.captureStatus}). Payer: ${[r.payerName, r.payerEmail].filter(Boolean).join(', ')}`;
     // The money is already taken and recorded by PayPal; a CRM hiccup must not turn that into an error page.
     try {
-      const lead = Number(r.ref);
-      if (lead && store.lead(lead)) {
-        // shortcut: the CRM store is being rewritten on another branch: a deal's feed is written with `note` today
-        // and with `say` once that lands. Keep the one call that exists then.
-        const feed = store as unknown as { say?: (lead: number, kind: 'note', text: string) => void; note?: (lead: number, text: string) => void };
-        if (feed.say) feed.say(lead, 'note', line);
-        else feed.note?.(lead, line);
-        await move(lead, 'won');
-      } else {
-        // the order was made without a deal (the CRM was down then): keep what PayPal knows about the payer
-        store.addLead({ name: r.payerName || r.payerEmail || 'PayPal buyer', email: r.payerEmail ?? `order-${orderId}@paypal.invalid`, message: line, service: r.service, source: 'payment', status: 'won', amount: Number(r.amount) });
-      }
+      // an order made without a deal (the CRM was down then): keep what PayPal knows about the payer
+      const lead = store.lead(Number(r.ref))?.id ?? store.addLead({ name: r.payerName || r.payerEmail || 'PayPal buyer', email: r.payerEmail ?? `order-${orderId}@paypal.invalid`, service: r.service, source: 'payment', status: 'won', amount: Number(r.amount) });
+      await paidOnline(lead, r, orderId, serviceName(r.service));
     } catch (err) {
       console.error('[paypal] paid but not saved to CRM:', String(err), orderId);
     }

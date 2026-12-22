@@ -1,0 +1,49 @@
+---
+// One line of the money, new or changed: a payment from a client or a cost. The page's POST goes to onMoney (lib/crm.ts).
+import { type Money, day } from '../../lib/db';
+import { METHODS, COSTS, store, dealPick } from '../../lib/crm';
+
+interface Props {
+  dir: Money['dir'];
+  /** the line to change; without it the form adds one */
+  line?: Money;
+  /** the page is a deal's: it needs no choice of the deal */
+  deal?: boolean;
+}
+const { dir, line: m, deal } = Astro.props;
+const cost = dir === 'out';
+const deals = !m && !deal && !cost ? store.leads().filter((l) => l.status !== 'lost').slice(0, 300) : [];
+const sum = (cents = 0) => (cents ? (cents / 100).toFixed(cents % 100 ? 2 : 0) : '');
+---
+
+<form method="post" class="form">
+  <input type="hidden" name="dir" value={dir} />
+  {m && <input type="hidden" name="line" value={m.id} />}
+  <div class="pair">
+    <label>Amount, USD<input name="amount" inputmode="decimal" maxlength="16" value={sum(m?.cents)} required placeholder="1,750" /></label>
+    <label>Day<input type="date" name="date" value={m ? (m.paid ?? m.due) : day()} required /></label>
+  </div>
+  {!cost && <label class="check"><input type="checkbox" name="paid" checked={!!m?.paid} /><span>The money is here. Without the tick it is expected on that day.</span></label>}
+  {deals.length > 0 && (
+    <label>Deal<input name="deal" list="money-deals" maxlength="400" placeholder="Start typing a name; empty if there is no deal" autocomplete="off" />
+      <datalist id="money-deals">{deals.map((l) => <option value={dealPick(l)} />)}</datalist>
+    </label>
+  )}
+  <div class="pair">
+    {cost ? (
+      <label>Type<select name="cat">{[...new Set([...COSTS, ...(m?.cat ? [m.cat] : [])])].map((x) => <option selected={x === m?.cat}>{x}</option>)}</select></label>
+    ) : (
+      <label>What for<input name="what" maxlength="200" value={m?.what} placeholder="First half" /></label>
+    )}
+    <label>How<select name="method"><option value="">Not said</option>{[...new Set([...METHODS, ...(m?.method ? [m.method] : [])])].map((x) => <option selected={x === m?.method}>{x}</option>)}</select></label>
+  </div>
+  <div class="pair">
+    {(cost || (!deal && !m?.lead_id)) && <label>{cost ? 'Paid to' : 'From, if there is no deal'}<input name="who" maxlength="200" value={m?.who} /></label>}
+    {cost ? <label>What for<input name="what" maxlength="200" value={m?.what} /></label> : <label>Fee taken, USD<input name="fee" inputmode="decimal" maxlength="16" value={sum(m?.fee)} placeholder="0" /></label>}
+  </div>
+  <div class="row">
+    <button class="btn btn-s" name="do" value={m ? 'money-save' : 'money-add'}>{m ? 'Save' : cost ? 'Add cost' : 'Add payment'}</button>
+    {m && <button class="x" name="do" value="money-del" formnovalidate onclick="return confirm('Delete this line from the books? This cannot be undone.')">Delete</button>}
+    <slot />
+  </div>
+</form>

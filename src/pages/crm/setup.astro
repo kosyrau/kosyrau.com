@@ -1,9 +1,9 @@
 ---
-// Setup: the pipeline's stages, the deal's custom fields and the channels (mailbox, Telegram bot, outgoing hook).
+// Setup: the pipeline's stages, the deal's custom fields, what invoices say and the channels (mailbox, Telegram bot, outgoing hook).
 import { MAIL_USER, CAL_WEBHOOK_SECRET, PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_ENV } from 'astro:env/server';
 import Crm from '../../layouts/Crm.astro';
 import { FIELD_KINDS, isFieldKind, isClosed } from '../../lib/db';
-import { store, fieldLabel, channels, tgConnect, tgOwnerLink, tgDelivery, when, calLink } from '../../lib/crm';
+import { store, fieldLabel, channels, tgConnect, tgOwnerLink, tgDelivery, when, calLink, seller } from '../../lib/crm';
 import { str } from '../../lib/http';
 
 export const prerender = false;
@@ -34,6 +34,10 @@ if (Astro.request.method === 'POST') {
       error = `Telegram did not connect: ${err instanceof Error ? err.message : String(err)}`;
     }
   } else if (act === 'tg-owner') store.setKv('tg_owner', '');
+  else if (act === 'invoices') {
+    store.setKv('seller', str(f.get('seller'), 1000));
+    store.setKv('bank', str(f.get('bank'), 2000));
+  }
   if (!error) return Astro.redirect(`/crm/setup?ok=${String(act).endsWith('-del') ? 'deleted' : String(act).endsWith('-add') ? 'added' : 'saved'}`);
 }
 
@@ -113,6 +117,14 @@ const parts: [string, boolean, string][] = [
     </div>
 
     <div class="grid">
+      <form method="post" class="card form" id="invoices">
+        <h2>Invoices</h2>
+        <p class="note">An invoice is made from a payment on a deal's page, numbered by itself, and printed or saved as PDF. The client's own address and tax number are on their contact page.</p>
+        <label>From: your legal name, address, tax number<textarea name="seller" rows="4" maxlength="1000">{seller()}</textarea></label>
+        <label>Bank details for a transfer<textarea name="bank" rows="5" maxlength="2000" placeholder={'Beneficiary, bank, IBAN, SWIFT.\nLeave empty to offer only the online payment'}>{store.kv('bank')}</textarea></label>
+        <div class="row"><button class="btn btn-s" name="do" value="invoices">Save</button></div>
+      </form>
+
       <div class="card">
         <h2>Email <span class="pill" class:list={{ 'pill-on': channels.mail }}>{channels.mail ? 'Connected' : 'Not connected'}</span></h2>
         {channels.mail ? (

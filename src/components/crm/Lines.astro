@@ -1,0 +1,25 @@
+---
+// Analytics: deals by one of their sides (source, channel, page, service), a bar per value: how many, how many of them won, their money.
+import { usd, many } from '../../lib/crm';
+
+interface Props {
+  list: { title: string; note: string; label: (key: string) => string; rows: { key: string; n: number; won: number; sum: number }[] };
+  /** deals in all: a full bar */
+  all: number;
+}
+const { list: l, all } = Astro.props;
+---
+
+<section class="card">
+  <h3>{l.title}</h3>
+  <p class="note">{l.note}</p>
+  <div class="meters">
+    {l.rows.map((x) => (
+      <div class="meter" title={`${l.label(x.key)}: ${many(x.n, 'deal')}, ${x.won} won, ${usd.format(x.sum)}`}>
+        <span>{l.label(x.key)}</span>
+        <i style={`width:${all ? Math.min(100, (x.n / all) * 100) : 0}%`}></i>
+        <span>{many(x.n, 'deal')} · {x.won} won{x.sum > 0 && ` · ${usd.format(x.sum)}`}</span>
+      </div>
+    ))}
+  </div>
+</section>

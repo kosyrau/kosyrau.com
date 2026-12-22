@@ -1,9 +1,11 @@
 ---
 // All deals as a table: the board's filters plus the stage and the contact, sorting, one action for many deals, export.
+// With ?status=chat: the website chats, by what was asked, how long they went on and how promising they are.
 import Crm from '../../layouts/Crm.astro';
 import Filters from '../../components/crm/Filters.astro';
 import { isClosed, tagsOf, CHAT, type Lead } from '../../lib/db';
-import { store, sourceLabel, serviceName, usd, due, ago, when, filterOf, heatLabel, move } from '../../lib/crm';
+import { store, sourceLabel, serviceName, usd, due, waits, many, when, filterOf, heatLabel, move } from '../../lib/crm';
+import { cash } from '../../lib/money';
 import { briefOf } from '../../lib/brief';
 import { str } from '../../lib/http';
 
@@ -26,21 +28,32 @@ if (Astro.request.method === 'POST') {
 
 const stages = store.stages();
 const name = Object.fromEntries(stages.map((s) => [s.key, s.name]));
-const status = p.get('status') === CHAT ? CHAT : stages.find((s) => s.key === p.get('status'))?.key;
+const chats = p.get('status') === CHAT;
+const status = chats ? CHAT : stages.find((s) => s.key === p.get('status'))?.key;
 const client = Number(p.get('client')) || undefined;
 const stats = store.stats();
+const asked = chats ? store.chatLines() : undefined;
+// the quiz in the chat rates the visitor itself (lib/quiz.ts)
+const rating = chats ? store.fields().find((x) => x.name === 'Lead temperature')?.id : undefined;
+const heatOf = (l: Lead) => (rating && JSON.parse(l.extra)[rating]) || heatLabel[briefOf(l)?.hot as keyof typeof heatLabel] || '';
 
 /** what each column sorts by; text sorts A to Z first, the rest from the largest or the most urgent */
 const SORTS: Record<string, { label: string; key: (l: Lead) => string | number; up?: boolean }> = {
   created: { label: 'Received', key: (l) => l.created_at },
   name: { label: 'Client', key: (l) => l.name.toLowerCase(), up: true },
-  waiting: { label: 'Waiting and tags', key: (l) => l.waiting_at ?? '9', up: true },
+  waiting: { label: 'Waiting and tags', key: (l) => (waits(l) ? l.waiting_at! : '9'), up: true },
   task: { label: 'Next task', key: (l) => l.next_due ?? '9', up: true },
   amount: { label: 'Budget', key: (l) => l.amount },
   stage: { label: 'Stage', key: (l) => stages.findIndex((s) => s.key === l.status), up: true },
 };
-const sort = p.get('sort') && Object.hasOwn(SORTS, p.get('sort')!) ? p.get('sort')! : 'created';
-const { key, up = false } = SORTS[sort];
+const CHAT_SORTS: typeof SORTS = {
+  created: { label: 'Started', key: (l) => l.created_at },
+  lines: { label: 'Messages', key: (l) => asked?.get(l.id) ?? 0 },
+  heat: { label: 'Interest', key: (l) => ['Hot', 'Warm', 'Cold', ''].indexOf(heatOf(l)), up: true },
+};
+const sorts = chats ? CHAT_SORTS : SORTS;
+const sort = p.get('sort') && Object.hasOwn(sorts, p.get('sort')!) ? p.get('sort')! : 'created';
+const { key, up = false } = sorts[sort];
 const flip = p.has('flip');
 const leads = store.leads({ ...filterOf(p), status, client }).sort((a, b) => {
   const [x, y] = [key(a), key(b)];
@@ -54,42 +67,54 @@ const go = (change: Record<string, string>, to = '/crm/list') => {
 };
 ---
 
-<Crm title="Deal list">
+<Crm title={chats ? 'Website chats' : 'Deal list'}>
   <div class="crm-head">
-    <h1>{status === CHAT ? 'Website chats' : client && leads[0] ? `Deals: ${leads[0].name}` : 'Pipeline'}</h1>
-    <span class="muted">Found {leads.length}{leads.length > 0 && status !== CHAT && ` · ${usd.format(leads.reduce((a, l) => a + l.amount, 0))}`}</span>
-    {status !== CHAT && <span class="seg"><a href={go({ status: '', sort: '', flip: '' }, '/crm')}>Board</a><a href={go({})} aria-current="page">List</a></span>}
-    <a class="btn btn-ghost btn-s" href={go({}, '/crm/export.csv')} title="These deals as a spreadsheet">Export CSV</a>
+    <h1>{chats ? 'Website chats' : client && leads[0] ? `Deals: ${leads[0].name}` : 'Pipeline'}</h1>
+    <span class="muted">{many(leads.length, chats ? 'chat' : 'deal')}{leads.length > 0 && !chats && ` · ${usd.format(leads.reduce((a, l) => a + l.amount, 0))}`}</span>
+    {!chats && <span class="seg"><a href={go({ status: '', sort: '', flip: '' }, '/crm')}>Board</a><a href={go({})} aria-current="page">List</a></span>}
+    <a class="btn btn-ghost btn-s" href={go({}, '/crm/export.csv')} title="This list as a spreadsheet">Export CSV</a>
   </div>
-  <Filters keep={{ status, client, sort: p.get('sort') ?? undefined, flip: p.get('flip') ?? undefined }} />
+  <Filters chats={chats} keep={{ status, client, sort: p.get('sort') ?? undefined, flip: p.get('flip') ?? undefined }} />
 
-  <nav class="filters" aria-label="Stage" style="margin-bottom:16px">
+  {!chats && <nav class="filters" aria-label="Stage" style="margin-bottom:16px">
     <a class="pill" class:list={{ 'pill-on': !status }} href={go({ status: '' })}>All stages · {stats.total}</a>
     {stages.map((s) => <a class="pill" class:list={{ 'pill-on': status === s.key }} href={go({ status: s.key })}>{s.name} · {stats.count[s.key]}</a>)}
-    <a class="pill" class:list={{ 'pill-on': status === CHAT }} href={go({ status: CHAT })}>Website chats · {stats.chats}</a>
-  </nav>
-  {status === CHAT && (
-    <p class="note" style="margin-bottom:16px">Conversations with the AI consultant where the visitor has left no contact yet. They stay out of the pipeline, its rules and alerts. A chat joins the first stage when the visitor sends the form or books a call, or when you pick a stage on its page.</p>
+  </nav>}
+  {chats && (
+    <p class="note" style="margin-bottom:16px">Talks with the AI consultant where the visitor has left no contact yet. They stay out of the pipeline, its rules and alerts. A chat becomes a deal when the visitor sends the form or books a call, or when you move it to the pipeline from its page.</p>
   )}
 
   {leads.length === 0 ? (
-    <p class="card muted">No deals match these filters.</p>
+    <p class="card">{chats ? 'No chats here. A talk appears as soon as a visitor asks the AI consultant something.' : 'No deals match these filters.'}</p>
   ) : (
     <form method="post" action={go({})} class="many">
       <table class="rows">
         <thead>
           <tr>
-            <th><input type="checkbox" data-all aria-label="Select all deals" autocomplete="off" /></th>
-            {Object.entries(SORTS).map(([k, x]) => (
+            <th><input type="checkbox" data-all aria-label="Select all" autocomplete="off" /></th>
+            {chats && <th>What they asked</th>}
+            {Object.entries(sorts).map(([k, x]) => (
               <th aria-sort={sort === k ? ((x.up ?? false) !== flip ? 'ascending' : 'descending') : undefined}><a href={go({ sort: k, flip: sort === k && !flip ? '1' : '' })}>{x.label}</a></th>
             ))}
+            {chats && <th>Language</th>}
           </tr>
         </thead>
         <tbody>
-          {leads.map((l) => {
+          {chats && leads.map((l) => (
+            <tr>
+              <td><input type="checkbox" name="id" value={l.id} aria-label={`Select: ${l.message.slice(0, 60)}`} autocomplete="off" /></td>
+              <td class="grow"><a href={`/crm/lead/${l.id}`}><span class="asked">{l.message}</span></a>{l.origin && l.origin !== 'direct' && <span class="note">From {l.origin}</span>}</td>
+              <td class="mono-s muted">{when.format(new Date(l.created_at))}</td>
+              <td class="mono-s">{asked!.get(l.id) ?? 0}<span class="only-phone"> {asked!.get(l.id) === 1 ? 'message' : 'messages'}</span></td>
+              <td>{heatOf(l) && <span class="chip" data-heat={heatOf(l).toLowerCase()}>{heatOf(l)}</span>}</td>
+              <td class="mono-s muted">{l.lang.toUpperCase()}</td>
+            </tr>
+          ))}
+          {!chats && leads.map((l) => {
+            const wait = waits(l);
             const task = due(l.next_due);
             const heat = briefOf(l);
-            const out = isClosed(l.status) || l.status === CHAT;
+            const out = isClosed(l.status);
             return (
               <tr>
                 <td><input type="checkbox" name="id" value={l.id} aria-label={`Select ${l.name}`} autocomplete="off" /></td>
@@ -97,15 +122,15 @@ const go = (change: Record<string, string>, to = '/crm/list') => {
                 <td><a href={`/crm/lead/${l.id}`}><b>{l.name}</b>{l.company && ` · ${l.company}`}</a><span class="cut muted">{l.message || sourceLabel[l.source] || l.source}</span></td>
                 <td>
                   <span class="chips">
-                    {l.waiting_at && l.status !== CHAT && <span class="chip hot">Waiting {ago(l.waiting_at)}</span>}
+                    {wait && <span class="chip hot">{wait}</span>}
                     {heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}
                     <span class="chip">{l.service ? serviceName(l.service) : (sourceLabel[l.source] ?? l.source)}</span>
                     {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
                   </span>
                 </td>
                 <td>{out ? <span class="due">{l.lost_reason}</span> : <span class="due" data-state={task.state}>{task.text}</span>}</td>
-                <td class="mono-s num-cell">{l.amount > 0 && usd.format(l.amount)}</td>
-                <td><span class="pill" class:list={{ 'pill-on': l.status === 'won' }}>{l.status === CHAT ? 'Chat' : (name[l.status] ?? l.status)}</span></td>
+                <td class="mono-s">{l.amount > 0 && usd.format(l.amount)}{l.paid > 0 && <><br /><span class="muted">paid {l.paid === l.amount * 100 ? 'in full' : cash(l.paid)}</span></>}</td>
+                <td><span class="pill" class:list={{ 'pill-on': l.status === 'won' }}>{name[l.status] ?? l.status}</span></td>
               </tr>
             );
           })}
@@ -116,9 +141,9 @@ const go = (change: Record<string, string>, to = '/crm/list') => {
         <select name="status" aria-label="Stage to move to">{stages.map((s) => <option value={s.key}>{s.name}</option>)}</select>
         <input name="reason" maxlength="200" placeholder="Reason for loss" aria-label="Reason for loss" />
         <button class="btn btn-s" name="do" value="move">Move</button>
-        <input name="tag" maxlength="60" placeholder="Tag" aria-label="Tag to add" />
-        <button class="btn btn-ghost btn-s" name="do" value="tag">Add tag</button>
-        <button class="x" name="do" value="delete" onclick="return confirm('Delete the selected deals with their feeds and tasks? This cannot be undone.')">Delete</button>
+        {!chats && <input name="tag" maxlength="60" placeholder="Tag" aria-label="Tag to add" />}
+        {!chats && <button class="btn btn-ghost btn-s" name="do" value="tag">Add tag</button>}
+        <button class="x" name="do" value="delete" onclick="return confirm('Delete the selected ones with their feeds, tasks and expected payments? Money already received stays in the books. This cannot be undone.')">Delete</button>
       </div>
     </form>
   )}

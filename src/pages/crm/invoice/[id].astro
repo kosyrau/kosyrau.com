@@ -1,0 +1,114 @@
+---
+// One payment as an invoice: a sheet to print or save as PDF. The number is given on the deal's page, once (store.invoice).
+// An invoice paid in parts keeps its sum: it shows what came and what is left.
+import { Font } from 'astro:assets';
+import { store, seller, serviceName, payLink } from '../../../lib/crm';
+import { exactly, dueNow } from '../../../lib/money';
+
+export const prerender = false;
+
+const m = store.moneyLine(Number(Astro.params.id));
+if (!m?.invoice) return Astro.redirect('/crm/money');
+const lines = store.invoiceLines(m.invoice);
+const got = lines.filter((x) => x.paid);
+const open = lines.find((x) => !x.paid);
+const total = lines.reduce((a, x) => a + x.cents, 0);
+const left = lines.reduce((a, x) => a + (x.paid ? 0 : x.cents), 0);
+const deal = m.lead_id ? store.lead(m.lead_id) : undefined;
+const client = deal && store.client(deal.client_id);
+const to = client?.billing || [m.name, client?.company, client?.email && !client.email.endsWith('.invalid') && client.email].filter(Boolean).join('\n');
+const bank = store.kv('bank');
+const date = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
+const on = (d: string) => date.format(new Date(`${d}T12:00`));
+// the pay link asks for the deal's nearest expected payment: it goes on the invoice when that is this one
+const pay = deal && open && dueNow(deal.amount, store.moneyOf(deal.id)).line?.id === open.id ? payLink(deal) : '';
+const back = deal ? `/crm/lead/${deal.id}#money` : '/crm/money';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    {/* the name the browser offers for the PDF */}
+    <title>Invoice {m.invoice} {m.name}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-sans" />
+  </head>
+  <body>
+    <nav aria-label="Invoice">
+      <a href={back}>← {deal ? deal.name : 'Money'}</a>
+      {!bank && open && <a class="warn" href="/crm/setup#invoices">No bank details yet: add them in Settings</a>}
+      {client && !client.billing && <a href={`/crm/contact/${client.id}#billing`}>Add the client's address and tax number</a>}
+      <button type="button" onclick="print()">Print or save as PDF</button>
+    </nav>
+    <main>
+      <header>
+        <div><h1>Invoice</h1><p>{m.invoice}</p></div>
+        {!open && <p class="paid">Paid {on(got.at(-1)!.paid!)}</p>}
+      </header>
+      <div class="two">
+        <section><h2>From</h2><p>{seller()}</p></section>
+        <section><h2>Bill to</h2><p>{to}</p></section>
+      </div>
+      <dl>
+        <div><dt>Invoice date</dt><dd>{on(m.invoiced!)}</dd></div>
+        {open && <div><dt>Due date</dt><dd>{open.due < m.invoiced! ? 'On receipt' : on(open.due)}</dd></div>}
+        {!open && m.method && <div><dt>Paid by</dt><dd>{m.method}</dd></div>}
+      </dl>
+      <table>
+        <thead><tr><th>Description</th><th>Amount, USD</th></tr></thead>
+        <tbody><tr><td><b>{m.service ? serviceName(m.service) : 'Services'}</b>{m.what && <><br />{m.what}</>}</td><td>{exactly(total)}</td></tr></tbody>
+        <tfoot>
+          {open && got.map((x) => <tr class="part"><th>Paid {on(x.paid!)}</th><td>−{exactly(x.cents)}</td></tr>)}
+          <tr><th>{!open ? 'Paid' : got.length ? 'Left to pay' : 'Total due'}</th><td>{exactly(open ? left : total)}</td></tr>
+        </tfoot>
+      </table>
+      {open && (bank || pay) && (
+        <section class="how">
+          <h2>How to pay</h2>
+          {bank && <p>{bank}</p>}
+          {bank && <p>Payment reference: {m.invoice}</p>}
+          {pay && <p>{bank ? 'Or online by card or PayPal' : 'Online by card or PayPal'}: <a href={pay}>{pay}</a></p>}
+        </section>
+      )}
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @view-transition { navigation: auto; }
+  /* paper: black on white in both themes */
+  *, *::before { box-sizing: border-box; }
+  body { margin: 0; background: #e9e9e6; color: #16181d; font: 400 15px/1.5 var(--font-sans), system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  h1, h2, p, dl, dd { margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: flex-end; max-width: 210mm; margin: 0 auto; padding: 16px 20px; }
+  nav a { color: #33405c; text-underline-offset: 3px; }
+  nav a:first-child { margin-right: auto; text-decoration: none; }
+  nav .warn { color: #a3231c; }
+  nav button { padding: 9px 16px; border: 0; border-radius: 6px; background: #062b8a; color: #fff; font: 600 14px var(--font-sans), sans-serif; cursor: pointer; }
+  :focus-visible { outline: 2px solid #062b8a; outline-offset: 3px; }
+  main { max-width: 210mm; min-height: 280mm; margin: 0 auto 40px; padding: 18mm; background: #fff; box-shadow: 0 12px 40px -20px #000; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14mm; }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  header p { font-size: 18px; color: #4a5162; }
+  header .paid { padding: 6px 12px; border: 2px solid #1b6b3a; border-radius: 6px; color: #1b6b3a; font-size: 15px; font-weight: 600; }
+  h2 { margin-bottom: 4px; font-size: 13px; font-weight: 600; color: #4a5162; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-bottom: 10mm; }
+  .two p, .how p { white-space: pre-line; overflow-wrap: anywhere; }
+  dl { display: flex; flex-wrap: wrap; gap: 6px 12mm; margin-bottom: 10mm; }
+  dt { font-size: 13px; color: #4a5162; }
+  dd { font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12mm; }
+  th, td { padding: 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d3d6dd; }
+  thead th { font-size: 13px; font-weight: 600; color: #4a5162; }
+  :is(th, td):last-child { text-align: right; white-space: nowrap; }
+  tfoot :is(th, td) { border-bottom: 0; font-size: 20px; font-weight: 600; }
+  tfoot .part :is(th, td) { padding-bottom: 0; font-size: 15px; font-weight: 400; }
+  .how { display: grid; gap: 8px; }
+  .how a { color: inherit; }
+  @media (max-width: 600px) { main { padding: 24px 20px; min-height: 0; } .two { grid-template-columns: 1fr; gap: 20px; } }
+  @page { size: A4; margin: 0; }
+  @media print { body { background: #fff; } nav { display: none; } main { margin: 0; box-shadow: none; min-height: 0; } }
+</style>

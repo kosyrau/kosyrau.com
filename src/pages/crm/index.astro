@@ -4,15 +4,14 @@ import Crm from '../../layouts/Crm.astro';
 import Filters from '../../components/crm/Filters.astro';
 import Lost from '../../components/crm/Lost.astro';
 import { isClosed, tagsOf } from '../../lib/db';
-import { store, serviceName, usd, due, ago, daysSince, move, runRules, filterOf, heatLabel } from '../../lib/crm';
-import { services, plans } from '../../data/services';
+import { store, serviceName, usd, due, waits, daysSince, move, runRules, filterOf, heatLabel } from '../../lib/crm';
+import { cash } from '../../lib/money';
 import { briefOf } from '../../lib/brief';
 import { str } from '../../lib/http';
 
 export const prerender = false;
 
 const CLOSED_ON_BOARD = 15;
-let error = '';
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   // a card dropped on another column (the script below)
@@ -41,13 +40,10 @@ if (Astro.request.method === 'POST') {
     await runRules();
     return Astro.redirect(`/crm/lead/${id}?ok=added`);
   }
-  error = 'A name is required; an email, if given, must be valid.';
+  return Astro.redirect('/crm?new&ok=no-deal');
 }
 
-const q = Astro.url.searchParams;
-// a new deal for a contact the CRM knows (the button on the contact's page)
-const known = store.client(Number(q.get('client')));
-const leads = store.leads(filterOf(q));
+const leads = store.leads(filterOf(Astro.url.searchParams));
 const stages = store.stages();
 const stats = store.stats();
 const open = stages.filter((s) => !isClosed(s.key)).reduce((a, s) => a + stats.sum[s.key], 0);
@@ -55,12 +51,12 @@ const open = stages.filter((s) => !isClosed(s.key)).reduce((a, s) => a + stats.s
 const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
 ---
 
-<Crm title="Pipeline" wide>
+<Crm title="Pipeline">
   <div class="crm-head">
     <h1>Pipeline</h1>
     <span class="muted" id="sums">Open {usd.format(open)} · won {usd.format(stats.sum.won)}</span>
     <span class="seg"><a href={`/crm${Astro.url.search}`} aria-current="page">Board</a><a href={`/crm/list${Astro.url.search}`}>List</a></span>
-    <button class="btn btn-s" type="button" data-add="">New deal</button>
+    <button class="btn btn-s" type="button" data-dialog="new">New deal</button>
   </div>
   <Filters />
 
@@ -76,25 +72,27 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
             <span>{all.length}</span>
             <span class="sum">{usd.format(all.reduce((a, l) => a + l.amount, 0))}</span>
           </header>
-          {!closed && <button class="col-add" type="button" data-add={s.key}>+ Deal</button>}
+          {!closed && <button class="col-add" type="button" data-dialog="new" data-stage={s.key}>+ Deal</button>}
           <div class="deals">
             {shown.map((l) => {
               const task = due(l.next_due);
               const heat = briefOf(l);
+              const wait = waits(l);
               return (
-                <article class="deal" draggable="true" data-id={l.id} data-waiting={l.waiting_at ? '' : undefined}>
-                  <span class="deal-top"><a class="cover-link" href={`/crm/lead/${l.id}`} draggable="false"><b>{l.name}</b></a>{l.amount > 0 && <span>{usd.format(l.amount)}</span>}</span>
+                <article class="deal" draggable="true" data-id={l.id} data-waiting={wait ? '' : undefined}>
+                  <span class="deal-top"><a class="cover-link" href={`/crm/lead/${l.id}`} draggable="false"><b>{l.name}</b></a>{l.amount > 0 ? <span>{usd.format(l.amount)}</span> : !closed && <span class="muted">No budget</span>}</span>
                   {l.company && <span class="muted">{l.company}</span>}
-                  {(l.waiting_at || l.service || l.tags || heat) && (
+                  {(wait || l.service || l.tags || heat) && (
                     <span class="chips">
-                      {l.waiting_at && <span class="chip hot">Waiting {ago(l.waiting_at)}</span>}
+                      {wait && <span class="chip hot">{wait}</span>}
                       {heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}
                       {l.service && <span class="chip">{serviceName(l.service)}</span>}
                       {tagsOf(l.tags).map((t) => <span class="chip">{t}</span>)}
                     </span>
                   )}
+                  {s.key !== 'lost' && l.next_task && <span class="deal-task">{l.next_task}</span>}
                   <span class="deal-foot">
-                    {closed ? <span class="due">{l.lost_reason}</span> : <span class="due" data-state={task.state}>{task.text}</span>}
+                    {s.key === 'lost' ? <span class="due">{l.lost_reason}</span> : closed ? <span class="due">{!l.amount ? 'No budget' : l.amount * 100 > l.paid ? `Paid ${cash(l.paid)} of ${usd.format(l.amount)}` : 'Paid in full'}</span> : <span class="due" data-state={task.state}>{task.text}</span>}
                     <span title="Days the deal has been in this stage">{daysSince(l.stage_at)} d</span>
                   </span>
                   <select class="deal-move" aria-label={`Move ${l.name} to another stage`} autocomplete="off">
@@ -111,39 +109,6 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
   </div>
   {leads.length === 0 && <p class="muted" style="margin-top:8px">{Astro.url.search ? 'No deals match these filters.' : 'No deals yet. They come from the website form, PayPal payments, Telegram bot messages, or are added by hand.'}</p>}
 
-  <dialog class="card" id="new" data-open={error || q.has('new') ? '' : undefined}>
-    <form method="post" class="form">
-      <h2>New deal</h2>
-      <input type="hidden" name="status" />
-      {known ? (
-        <>
-          <p class="note">For {known.name}{known.company && `, ${known.company}`}</p>
-          <input type="hidden" name="client" value={known.id} />
-        </>
-      ) : (
-        <>
-          <label>Name<input name="name" maxlength="120" required autofocus /></label>
-          <div class="pair">
-            <label>Email<input name="email" type="email" maxlength="200" /></label>
-            <label>Phone or messenger<input name="phone" maxlength="40" /></label>
-          </div>
-          <label>Company<input name="company" maxlength="200" /></label>
-        </>
-      )}
-      <div class="pair">
-        <label>Service<select name="service"><option value="">Not chosen</option>{[...services, ...plans].map((x) => <option value={x.id}>{serviceName(x.id)}</option>)}</select></label>
-        <label>Budget, USD<input type="number" name="amount" min="0" step="1" /></label>
-      </div>
-      <label>Where they came from<input name="origin" maxlength="100" list="origins" placeholder="Referral, Instagram, an event" /></label>
-      <datalist id="origins">{store.origins().map((x) => <option value={x} />)}</datalist>
-      <label>What they need<textarea name="message" rows="3" maxlength="5000"></textarea></label>
-      <div class="row">
-        <button class="btn btn-s" type="submit">Create deal</button>
-        <button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button>
-      </div>
-      {error && <p class="status" data-state="err" role="alert">{error}</p>}
-    </form>
-  </dialog>
   <Lost />
 </Crm>
 
@@ -152,13 +117,6 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
   // rules, then the board is redrawn from the server's page without a reload.
   const board = document.querySelector<HTMLElement>('.board')!;
   const lost = document.querySelector<HTMLDialogElement>('#lost')!;
-  const fresh = document.querySelector<HTMLDialogElement>('#new')!;
-  if (fresh.dataset.open !== undefined) {
-    fresh.showModal();
-    const url = new URL(location.href);
-    url.searchParams.delete('new');
-    history.replaceState(history.state, '', url);
-  }
   let dragged: HTMLElement | null = null;
   const colOf = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('.col');
   const calm = () => board.querySelectorAll('.over').forEach((c) => c.classList.remove('over'));
@@ -220,12 +178,4 @@ const steps = stages.filter((s) => s.key !== 'lost').map((s) => s.key);
     lost.close();
   });
   lost.addEventListener('close', redraw);
-
-  // "+ Deal" in a column creates the deal in that stage
-  document.addEventListener('click', (e) => {
-    const add = (e.target as HTMLElement).closest<HTMLElement>('[data-add]');
-    if (!add) return;
-    fresh.querySelector<HTMLInputElement>('[name=status]')!.value = add.dataset.add!;
-    fresh.showModal();
-  });
 </script>

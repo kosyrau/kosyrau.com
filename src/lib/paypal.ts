@@ -86,14 +86,19 @@ export async function captureOrder(cfg: PayPalCfg, orderId: string, priceOf: (se
     amount: capture.amount.value as string,
     captureId: capture.id as string,
     captureStatus: capture.status as string,
+    /** cents PayPal kept; it names them once the payment is complete, a payment under review has none yet */
+    fee: Math.round(Number(capture.seller_receivable_breakdown?.paypal_fee?.value ?? 0) * 100) || 0,
     payerEmail: data.payer?.email_address as string | undefined,
     payerName: [data.payer?.name?.given_name, data.payer?.name?.surname].filter(Boolean).join(' '),
     ref: (unit.custom_id ?? capture.custom_id) as string | undefined,
   };
 }
 
-/** The deal and the amount in a pay link's order reference ("deal-<id>-<cents>", made by /api/paypal/order). */
+/**
+ * The deal, the amount and the expected payment it covers, if any, in a pay link's order reference
+ * ("deal-<id>-<cents>" or "deal-<id>-<cents>-<line>", made by /api/paypal/order).
+ */
 export function dealRef(ref: unknown) {
-  const m = typeof ref === 'string' ? /^deal-(\d{1,12})-(\d{1,12})$/.exec(ref) : null;
-  return m && Number(m[2]) > 0 ? { id: Number(m[1]), price: Number(m[2]) / 100 } : undefined;
+  const m = typeof ref === 'string' ? /^deal-(\d{1,12})-(\d{1,12})(?:-(\d{1,12}))?$/.exec(ref) : null;
+  return m && Number(m[2]) > 0 ? { id: Number(m[1]), price: Number(m[2]) / 100, ...(m[3] && { line: Number(m[3]) }) } : undefined;
 }

@@ -1173,6 +1173,7 @@
   "checkout": {
     "h1": "Pago",
     "total": "Total",
+    "part": "Pago {n} de {m}",
     "paid": "Pago recibido. Gracias.",
     "next": "Le escribiré por correo para programar el trabajo.",
     "failed": "El pago no se completó. No se le ha cobrado nada.",

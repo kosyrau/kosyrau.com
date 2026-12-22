@@ -15,6 +15,8 @@ import { brief, briefOf, dealText, parse } from './brief.ts';
 import { aged, back, issue, valid, same } from './auth.ts';
 import { nextUp, recipes } from './queue.ts';
 
+/** takes migration 8 back, for the tests that start from an older file */
+const UNDO_8 = 'DROP TABLE money; ALTER TABLE clients DROP COLUMN billing;';
 const cfg: PayPalCfg = { clientId: 'id', secret: 'secret', env: 'sandbox' };
 
 /** Fake PayPal: answers the token call, then the queued API response; records request bodies. */
@@ -131,7 +133,7 @@ test('crm keeps one contact per email, logs stage moves and filters deals', asyn
 
   assert.equal(crm.clients().length, 3, 'same email in another case is one contact; no email is always a new one');
   const ann = crm.clients().find((c) => c.email === 'ann@example.com')!;
-  assert.deepEqual([ann.name, ann.company, ann.leads, ann.paid], ['Ann Lee', 'Acme', 2, 950]);
+  assert.deepEqual([ann.name, ann.company, ann.leads, ann.paid], ['Ann Lee', 'Acme', 2, 0], 'won is agreed, not paid: money counts once it is in the books (lib/money.test.ts)');
   assert.equal(crm.leads({ q: 'боб' }).length, 1, 'search ignores case in Cyrillic too');
   assert.equal(crm.leads({ client: ann.id }).length, 2);
   assert.equal(crm.leads({ status: 'new' }).length, 3, 'an unknown stage falls back to the first one');
@@ -286,7 +288,7 @@ test('crm moves website chats without a contact out of the first stage', () => {
   // what a release before the chats list left: every dialog a deal in the first stage, with the task its rule gave it
   db.exec(`
     PRAGMA user_version = 3;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; -- later migrations add them back
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; ${UNDO_8} -- later migrations add them back
     INSERT INTO clients (id, email, name, phone, company, created_at) VALUES
       (1, NULL, 'Chat visitor', '', '', '2026-12-01'), (2, 'bob@example.com', 'Bob', '', '', '2026-12-01'), (3, NULL, 'Chat visitor', '', '', '2026-12-01'), (4, NULL, 'Eve', '+1 555', '', '2026-12-01');
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status) VALUES
@@ -346,7 +348,7 @@ test('crm moves its own Russian texts to English and keeps what the owner typed'
   // the state a release before English left: its default texts, plus the owner's own
   db.exec(`
     PRAGMA user_version = 2;
-    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; -- later migrations add them back
+    ALTER TABLE leads DROP COLUMN origin; ALTER TABLE leads DROP COLUMN landing; ALTER TABLE leads DROP COLUMN ai; ALTER TABLE rules DROP COLUMN event; ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; ${UNDO_8} -- later migrations add them back
     UPDATE stages SET name = CASE key WHEN 'new' THEN 'Новая заявка' WHEN 'contacted' THEN 'Звонок' WHEN 'proposal' THEN 'Предложение' WHEN 'won' THEN 'Сделка' ELSE 'Отказ' END;
     UPDATE rules SET arg = 'Связаться с клиентом' WHERE stage = 'new';
     INSERT INTO clients VALUES (1, NULL, 'Посетитель чата', '', '', '2026-12-01T10:00:00.000Z', NULL), (2, NULL, 'Боб', '', '', '2026-12-01T10:00:00.000Z', NULL);
@@ -536,7 +538,8 @@ test("the AI's read of a deal: it sees the request and the feed oldest first, an
 
 test("a pay link's order names its deal and the amount in cents; anything else is no deal", () => {
   assert.deepEqual(dealRef('deal-12-150050'), { id: 12, price: 1500.5 });
-  for (const junk of ['deal-12-0', 'deal-x-100', 'site', 'deal-1-100-2', undefined, 7]) assert.equal(dealRef(junk), undefined, String(junk));
+  assert.deepEqual(dealRef('deal-12-150050-7'), { id: 12, price: 1500.5, line: 7 }, 'and the payment of the plan it covers');
+  for (const junk of ['deal-12-0', 'deal-x-100', 'site', 'deal-1-100-2-3', undefined, 7]) assert.equal(dealRef(junk), undefined, String(junk));
 });
 
 test('a letter that came as HTML only is read as text', () => {
@@ -599,7 +602,7 @@ test('the upgrade marks who was waiting: unread messages and unanswered requests
   const db = new DatabaseSync(file);
   db.exec(`
     PRAGMA user_version = 6;
-    ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off;
+    ALTER TABLE leads DROP COLUMN waiting_at; ALTER TABLE leads DROP COLUMN offer; ALTER TABLE rules DROP COLUMN off; ${UNDO_8}
     INSERT INTO clients (id, email, name, phone, company, created_at) VALUES (1, 'ann@example.com', 'Ann', '', '', '2026-12-01');
     INSERT INTO leads (id, client_id, created_at, updated_at, source, status, unread) VALUES
       (1, 1, '2026-12-01', '2026-12-05', 'form', 'contacted', 1), (2, 1, '2026-12-02', '2026-12-02', 'form', 'new', 0), (3, 1, '2026-12-02', '2026-12-02', 'form', 'new', 0),
@@ -637,7 +640,19 @@ test('the desk: every deal once, under its strongest reason, the most urgent fir
   crm.doneTask(crm.tasks(fine)[0].id);
   assert.deepEqual(list(new Date(Date.now() + 8 * 86_400_000)).find(([n]) => n === 'Fine'), ['Fine', 'cold']);
   crm.move(fine, 'won');
-  assert.equal(list().some(([n]) => n === 'Fine'), false, 'a closed deal needs nothing');
+  assert.equal(list().some(([n]) => n === 'Fine'), false, 'a closed deal with nothing to do or to pay is out');
+  const of = (id: number) => nextUp(crm).find((n) => n.lead.id === id);
+  crm.updateLead(fine, { amount: 1000 });
+  assert.deepEqual([of(fine)?.why, of(fine)?.rest], ['bill', 100_000], 'agreed, and nobody has asked for the money');
+  const half = crm.addMoney({ dir: 'in', lead_id: fine, cents: 50_000, due: day(-2) })!;
+  assert.deepEqual([of(fine)?.why, of(fine)?.owes?.id], ['owed', half]);
+  crm.payMoney(half, { cents: 50_000, fee: 0, method: '', paid: day() });
+  assert.equal(of(fine)?.rest, 50_000);
+  crm.addTask(fine, 'Ask for a review', day());
+  crm.addTask(fine, 'Hand over', day(-1));
+  assert.deepEqual([of(fine)?.why, of(fine)?.task?.text, of(fine)?.more], ['late', 'Hand over', 1], 'the work of a won deal is work too');
+  crm.addTask(null, 'Pay the taxes', day(-1));
+  assert.deepEqual(crm.tasks().filter((t) => t.lead_id === null).map((t) => [t.text, t.name]), [['Pay the taxes', '']], 'a task without a deal');
 });
 
 test('tasks move, change, reopen and go; a paused rule rests and then leaves the deals there alone', async () => {
