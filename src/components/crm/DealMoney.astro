@@ -41,7 +41,7 @@ const t = totals(lines);
       {[...income, ...costs].map((m) => (
         <div class="pays">
           <span>{m.what || (m.dir === 'out' ? m.cat : 'Payment')}{m.dir === 'out' && <span class="chip">{m.cat === REFUND ? 'Refund' : 'Cost'}</span>}<br />
-            <span class="due" data-state={late(m) ? 'late' : undefined}>{m.paid ? `${m.dir === 'in' ? 'Received' : 'Paid'} ${on(m.paid)}` : `${late(m) ? 'Overdue since' : 'Expected'} ${on(m.due)}`}{m.method && ` · ${m.method}`}{m.fee > 0 && ` · fee ${cash(m.fee)}`}</span>
+            <span class="due" data-state={late(m) ? 'late' : undefined}>{m.paid ? `${m.dir === 'in' ? 'Received' : 'Paid'} ${on(m.paid)}${m.dir === 'out' && m.who ? ` to ${m.who}` : ''}` : `${late(m) ? 'Overdue since' : 'Expected'} ${on(m.due)}`}{m.method && ` · ${m.method}`}{m.fee > 0 && ` · fee ${cash(m.fee)}`}</span>
           </span>
           <b class="sum">{m.dir === 'out' && '−'}{cash(m.cents)}</b>
           <details class="more"><summary aria-label={`Change: ${m.what || m.cat || 'payment'}, ${cash(m.cents)}`}>⋯</summary><MoneyForm dir={m.dir} line={m} deal /></details>

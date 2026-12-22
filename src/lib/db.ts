@@ -208,6 +208,8 @@ const ASKS = ['form', 'chat', 'telegram', 'payment'];
 export const leftCheckout = (l: Pick<Lead, 'source' | 'waiting_at' | 'created_at'>) => l.source === 'payment' && l.waiting_at === l.created_at;
 /** the same in SQL, turned around: someone waits for the owner's answer */
 const WAITS = `l.waiting_at IS NOT NULL AND NOT (l.source = 'payment' AND l.waiting_at = l.created_at)`;
+/** a cost goes by whom it was paid to; a payment and a refund by the client */
+const COST = `m.dir = 'out' AND m.cat != '${REFUND}'`;
 /** cents a deal has brought, refunds taken off */
 const PAID = `COALESCE((SELECT SUM(CASE WHEN m.dir = 'in' THEN m.cents WHEN m.cat = '${REFUND}' THEN -m.cents ELSE 0 END) FROM money m WHERE m.lead_id = l.id AND m.paid IS NOT NULL), 0)`;
 /**
@@ -281,7 +283,7 @@ export function createStore(path: string) {
   };
 
   const TASKS = `SELECT t.*, COALESCE(c.name, '') AS name, COALESCE(c.company, '') AS company FROM tasks t LEFT JOIN leads l ON l.id = t.lead_id LEFT JOIN clients c ON c.id = l.client_id`;
-  const MONEY = `SELECT m.*, COALESCE(c.name, m.who) AS name, COALESCE(c.company, '') AS company, COALESCE(l.service, '') AS service, l.status FROM money m LEFT JOIN leads l ON l.id = m.lead_id LEFT JOIN clients c ON c.id = l.client_id`;
+  const MONEY = `SELECT m.*, CASE WHEN ${COST} THEN m.who ELSE COALESCE(c.name, m.who) END AS name, CASE WHEN ${COST} THEN '' ELSE COALESCE(c.company, '') END AS company, COALESCE(l.service, '') AS service, l.status FROM money m LEFT JOIN leads l ON l.id = m.lead_id LEFT JOIN clients c ON c.id = l.client_id`;
   const moneyLine = (id: number) => one<Money>(`${MONEY} WHERE m.id = ?`, id);
 
   const addTag = (id: number, tag: string) => void run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(id)?.tags ?? ''), ...tagsOf(tag)])].join(', '), id);
@@ -417,7 +419,7 @@ export function createStore(path: string) {
     deleteClient(id: number) {
       run(`DELETE FROM money WHERE paid IS NULL AND lead_id IN (SELECT id FROM leads WHERE client_id = ?)`, id);
       // a line whose deal was deleted before knows them only by name
-      run(`UPDATE money SET who = 'Erased client' WHERE dir = 'in' AND (lead_id IN (SELECT id FROM leads WHERE client_id = ?1) OR (lead_id IS NULL AND who = (SELECT name FROM clients WHERE id = ?1)))`, id);
+      run(`UPDATE money AS m SET who = 'Erased client' WHERE (NOT (${COST}) AND lead_id IN (SELECT id FROM leads WHERE client_id = ?1)) OR (lead_id IS NULL AND who = (SELECT name FROM clients WHERE id = ?1))`, id);
       run(`DELETE FROM clients WHERE id = ?`, id);
     },
     waitingCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads l WHERE ${WAITS} AND l.status != '${CHAT}'`)!.n,
@@ -490,7 +492,7 @@ export function createStore(path: string) {
     addMoney: (m: NewMoney) =>
       one<{ id: number }>(
         `INSERT INTO money (lead_id, dir, who, what, cat, cents, fee, due, paid, method, ref, created_at, invoice, invoiced)
-         VALUES (?1, ?2, COALESCE(NULLIF(?3, ''), (SELECT c.name FROM leads l JOIN clients c ON c.id = l.client_id WHERE l.id = ?1), ''), ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14) ON CONFLICT(ref) DO NOTHING RETURNING id`,
+         VALUES (?1, ?2, COALESCE(NULLIF(?3, ''), (SELECT c.name FROM leads l JOIN clients c ON c.id = l.client_id WHERE l.id = ?1 AND (?2 = 'in' OR ?5 = '${REFUND}')), ''), ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14) ON CONFLICT(ref) DO NOTHING RETURNING id`,
         m.lead_id ?? null, m.dir, m.who ?? '', m.what ?? '', m.cat ?? '', m.cents, m.fee ?? 0, m.due, m.paid ?? null, m.method ?? '', m.ref ?? null, now(), m.invoice ?? null, m.invoiced ?? null,
       )?.id,
     moneyLine,

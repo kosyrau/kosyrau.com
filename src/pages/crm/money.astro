@@ -106,7 +106,7 @@ const lists = [
                 {lines.map((m) => (
                   <tr>
                     <td class="nowrap wide-only">{on(m.paid!)}</td>
-                    <td>{m.lead_id ? <a href={`/crm/lead/${m.lead_id}#money`}><b>{m.name}</b></a> : <b>{m.name || m.cat || 'No name'}</b>}<span class="note"> <span class="only-phone">{on(m.paid!)}{m.fee > 0 && ` · fee ${cash(m.fee)}`} · </span>{[m.dir === 'out' && m.name && m.cat, m.what, m.invoice && <a href={`/crm/invoice/${m.id}`}>invoice {m.invoice}</a>].filter(Boolean).map((x, i) => <>{i > 0 && ' · '}{x}</>)}</span></td>
+                    <td>{m.lead_id ? <a href={`/crm/lead/${m.lead_id}#money`}><b>{m.name || m.cat}</b></a> : <b>{m.name || m.cat || 'No name'}</b>}<span class="note"> <span class="only-phone">{on(m.paid!)}{m.fee > 0 && ` · fee ${cash(m.fee)}`} · </span>{[m.dir === 'out' && m.name && m.cat, m.what, m.invoice && <a href={`/crm/invoice/${m.id}`}>invoice {m.invoice}</a>].filter(Boolean).map((x, i) => <>{i > 0 && ' · '}{x}</>)}</span></td>
                     <td class="muted wide-only">{m.method}</td>
                     <td class="num">{m.dir === 'in' && exactly(m.cents)}</td>
                     <td class="num muted wide-only">{m.fee > 0 && exactly(m.fee)}</td>

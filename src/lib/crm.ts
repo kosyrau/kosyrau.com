@@ -381,7 +381,7 @@ export async function onMoney(f: FormData, lead?: Lead): Promise<{ ok: string; e
   // a cost is written down once it is paid; a payment may still be expected
   const paid = dir === 'out' || f.has('paid') ? paidOn : null;
   const line = { cents, fee: toCents(f.get('fee')), what: str(f.get('what'), 200), cat: dir === 'out' ? str(f.get('cat'), 40) : '', who: str(f.get('who'), 200), due: was && paid && was.due < paid ? was.due : paidOn, paid, method: str(f.get('method'), 40) };
-  if (was) store.editMoney(id, { ...line, who: line.who || was.who });
+  if (was) store.editMoney(id, { ...line, who: f.has('who') ? line.who : was.who });
   else {
     const deal = lead?.id ?? picked(f)?.id ?? null;
     store.addMoney({ ...line, dir, lead_id: deal });

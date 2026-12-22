@@ -54,7 +54,7 @@ const back = deal ? `/crm/lead/${deal.id}#money` : '/crm/money';
       </div>
       <dl>
         <div><dt>Invoice date</dt><dd>{on(m.invoiced!)}</dd></div>
-        <div><dt>Due date</dt><dd>{on((open ?? m).due)}</dd></div>
+        {open && <div><dt>Due date</dt><dd>{open.due < m.invoiced! ? 'On receipt' : on(open.due)}</dd></div>}
         {!open && m.method && <div><dt>Paid by</dt><dd>{m.method}</dd></div>}
       </dl>
       <table>

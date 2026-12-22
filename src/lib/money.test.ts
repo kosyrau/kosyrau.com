@@ -52,7 +52,8 @@ test('a deal paid in parts: what the link asks for, what is owed, what came', ()
   assert.deepEqual([crm.unplanned().map((x) => x.cents), now().cents], [[175_000], 175_000], 'nobody asked for the rest');
 
   crm.addMoney({ dir: 'out', cat: REFUND, lead_id: id, cents: 5_000, due: day(), paid: day() });
-  crm.addMoney({ dir: 'out', cat: 'Software and AI', who: 'Host', cents: 2_000, due: day(), paid: day() });
+  crm.addMoney({ dir: 'out', cat: 'Contractor', who: 'Host', lead_id: id, cents: 2_000, due: day(), paid: day() });
+  assert.deepEqual(crm.moneyOf(id).map((m) => m.name), ['Ann', 'Ann', 'Host'], 'a cost goes by whom it was paid to, a refund by the client');
   assert.deepEqual([crm.lead(id)!.paid, paidOf(crm.moneyOf(id))], [170_000, 170_000], 'a refund lowers what is paid, a cost does not');
   assert.deepEqual(totals(crm.moneyIn(day(), day(1))), { got: 175_000, fees: 6_155, costs: 7_000, profit: 161_845 });
   assert.deepEqual(crm.moneyMonths().map((m) => ({ ...m })), [{ month: day().slice(0, 7), got: 175_000, fees: 6_155, costs: 7_000 }]);
@@ -74,13 +75,15 @@ test('the books outlive the deal: what is paid stays without it, what is expecte
     const id = crm.addLead({ name: 'Ann', email: 'ann@example.com', source: 'manual', amount: 100 });
     crm.addMoney({ dir: 'in', lead_id: id, cents: 5_000, due: day(), paid: day() });
     crm.addMoney({ dir: 'in', lead_id: id, cents: 5_000, due: day() });
+    crm.addMoney({ dir: 'out', cat: REFUND, lead_id: id, cents: 1_000, due: day(), paid: day() });
+    crm.addMoney({ dir: 'out', cat: 'Contractor', lead_id: id, cents: 2_000, due: day(), paid: day() });
     return id;
   };
   crm.deleteLead(add());
-  assert.deepEqual(crm.moneyIn('', '9').map((m) => [m.lead_id, m.name, m.cents]), [[null, 'Ann', 5_000]]);
+  assert.deepEqual(crm.moneyIn('', '9').map((m) => [m.lead_id, m.name, m.cents]), [[null, '', 2_000], [null, 'Ann', 1_000], [null, 'Ann', 5_000]], 'a cost nobody named is not put on the client');
   assert.equal(crm.owed().length, 0);
   crm.deleteClient(crm.lead(add())!.client_id);
-  assert.deepEqual(crm.moneyIn('', '9').map((m) => m.name), ['Erased client', 'Erased client']);
+  assert.deepEqual(crm.moneyIn('', '9').map((m) => m.name), ['', 'Erased client', 'Erased client', '', 'Erased client', 'Erased client']);
 });
 
 test('the upgrade makes a payment of every won deal, once, and drops the task a rule gave twice', async () => {
