@@ -1,0 +1,22 @@
+---
+// A new task: on the deal's page about that deal, on the task list about any deal or none. The page's POST goes to addTask (lib/crm.ts).
+import { TASK_KINDS, day, type Lead } from '../../lib/db';
+import { taskLabel, dealPick } from '../../lib/crm';
+
+const { deals } = Astro.props as { /** the deals to choose from; without them the page's own deal is meant */ deals?: Lead[] };
+---
+
+<form method="post" class="form add-task">
+  <input type="hidden" name="do" value="task" />
+  <input name="text" maxlength="300" placeholder="New task: what to do" aria-label="Task text" required />
+  {deals && (
+    <>
+      <input name="deal" list="task-deals" maxlength="400" placeholder="Deal, if it is about one" aria-label="Deal" autocomplete="off" />
+      <datalist id="task-deals">{deals.map((l) => <option value={dealPick(l)} />)}</datalist>
+    </>
+  )}
+  <select name="kind" aria-label="Task type">{TASK_KINDS.map((k) => <option value={k}>{taskLabel[k]}</option>)}</select>
+  <input type="date" name="due" value={day(deals ? 0 : 1)} min={day()} aria-label="Due date" required />
+  <input type="time" name="time" aria-label="Time" />
+  <button class="btn btn-s" type="submit">Add</button>
+</form>

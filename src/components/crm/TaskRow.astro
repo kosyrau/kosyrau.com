@@ -19,7 +19,7 @@ const d = due(t.due, t.time);
   </form>
   <div>
     <p>{t.text}</p>
-    <p class="due" data-state={d.state}>{taskLabel[t.kind]} · {d.text}{deal && <> · <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && `, ${t.company}`}</a></>}</p>
+    <p class="due" data-state={d.state}>{taskLabel[t.kind]} · {d.text}{deal && t.lead_id && <> · <a href={`/crm/lead/${t.lead_id}`}>{t.name}{t.company && `, ${t.company}`}</a></>}</p>
   </div>
   <details class="more">
     <summary aria-label={`Move or change: ${t.text}`}>⋯</summary>

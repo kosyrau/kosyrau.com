@@ -1,8 +1,9 @@
 ---
-// One contact: details, their deals and what they paid, merging with a second contact of the same person, erasing.
+// One contact: their deals, what they paid and owe, the last of the correspondence across deals, details, merging, erasing.
 import Crm from '../../../layouts/Crm.astro';
 import Reach from '../../../components/crm/Reach.astro';
-import { store, stageNames, serviceName, sourceLabel, usd, when, due } from '../../../lib/crm';
+import { store, stageNames, serviceName, sourceLabel, usd, when, due, many, waits } from '../../../lib/crm';
+import { cash } from '../../../lib/money';
 import { isClosed, CHAT } from '../../../lib/db';
 import { str } from '../../../lib/http';
 
@@ -29,7 +30,7 @@ if (Astro.request.method === 'POST') {
   } else {
     const [name, email] = [str(f.get('name'), 120), str(f.get('email'), 200)];
     if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) error = 'A name is required; an email, if given, must be valid.';
-    else if (!store.updateClient(id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200) })) error = 'This email already belongs to another contact.';
+    else if (!store.updateClient(id, { name, email, phone: str(f.get('phone'), 40), company: str(f.get('company'), 200), billing: str(f.get('billing'), 1000) })) error = 'This email already belongs to another contact.';
   }
   if (!error) return Astro.redirect(`/crm/contact/${id}?ok=${ok}`);
 }
@@ -37,40 +38,58 @@ if (Astro.request.method === 'POST') {
 const stage = stageNames();
 // website chats included: erasing a person must not leave one out of sight
 const deals = [...store.leads({ client: id }), ...store.leads({ client: id, status: CHAT })];
-const won = deals.filter((l) => l.status === 'won');
-const others = store.clients().filter((x) => x.id !== id);
+const contacts = store.clients();
+const { paid = 0, owed = 0 } = contacts.find((x) => x.id === id) ?? {};
+const others = contacts.filter((x) => x.id !== id);
+const KINDS: Record<string, string> = { mail_in: 'Email from them', mail_out: 'Email to them', tg_in: 'Telegram from them', tg_out: 'Telegram to them', call_out: 'Call', note: 'Note', chat_in: 'Website chat' };
+const talk = deals.flatMap((l) => store.events(l.id)).filter((e) => KINDS[e.kind]).sort((a, b) => b.id - a.id).slice(0, 12);
 const namesakes = store.namesakes(id);
+const since = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
 const pick = (x: { id: number; name: string; email: string | null; tg: string | null }) => `${x.name}${x.email ? ` · ${x.email}` : x.tg ? ' · Telegram' : ''} · #${x.id}`;
 ---
 
-<Crm title={c.name}>
+<Crm title={c.name} client={c}>
   <p class="crm-back"><a class="muted" href="/crm/clients">← Contacts</a></p>
   <div class="crm-head" style="margin-top:8px">
     <h1>{c.name}{c.company && <span class="muted"> · {c.company}</span>}</h1>
     <Reach phone={c.phone} email={c.email} />
-    <a class="btn btn-s" href={`/crm?new&client=${id}`}>New deal</a>
+    <button class="btn btn-s" type="button" data-dialog="new">New deal</button>
   </div>
   {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
 
   <div class="deal-grid">
-    <section class="card">
-      <h2>Deals · {deals.length}</h2>
-      <p class="note">{won.length ? `Paid ${usd.format(won.reduce((a, l) => a + l.amount, 0))} in ${won.length} ${won.length === 1 ? 'deal' : 'deals'}. ` : ''}In the CRM since {when.format(new Date(c.created_at))}.{c.tg && ' Telegram is connected.'}</p>
-      {deals.length === 0 && <p>No deals yet.</p>}
-      <div class="lines">
-        {deals.map((l) => {
-          const task = due(l.next_due);
-          return (
-            <a href={`/crm/lead/${l.id}`}>
-              <span><b>{l.service ? serviceName(l.service) : (sourceLabel[l.source] ?? l.source)}</b><span class="cut muted">{l.message}</span></span>
-              {!isClosed(l.status) && l.status !== CHAT && <span class="due" data-state={task.state}>{task.text}</span>}
-              <span class="chip">{stage[l.status] ?? 'Website chat'}</span>
-              <span class="mono-s">{l.amount > 0 && usd.format(l.amount)}</span>
-            </a>
-          );
-        })}
+    <div class="grid">
+      <div class="kpis" style="margin:0">
+        <div class="card"><span class="muted">Paid</span><span class="kpi">{cash(paid)}</span></div>
+        <div class="card" data-alert={owed ? '' : undefined}><span class="muted">Owes</span><span class="kpi">{cash(owed)}</span></div>
+        <div class="card"><span class="muted">In the CRM since</span><span class="kpi">{since.format(new Date(c.created_at))}</span></div>
       </div>
-    </section>
+      <section class="card">
+        <h2>Deals · {deals.length}</h2>
+        {deals.length === 0 && <p>No deals yet.</p>}
+        <div class="lines">
+          {deals.map((l) => {
+            const task = due(l.next_due);
+            return (
+              <a href={`/crm/lead/${l.id}`}>
+                <span><b>{l.service ? serviceName(l.service) : (sourceLabel[l.source] ?? l.source)}</b><span class="cut muted">{l.message}</span></span>
+                {waits(l) ? <span class="chip hot">{waits(l)}</span> : !isClosed(l.status) && l.status !== CHAT && <span class="due" data-state={task.state}>{task.text}</span>}
+                <span class="chip">{stage[l.status] ?? 'Website chat'}</span>
+                <span class="mono-s">{l.paid > 0 && l.paid !== l.amount * 100 ? `${cash(l.paid)} of ` : ''}{l.amount > 0 && usd.format(l.amount)}</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+      {talk.length > 0 && (
+        <section class="card">
+          <h2>Last messages and notes</h2>
+          <div class="lines">
+            {talk.map((e) => <a href={`/crm/lead/${e.lead_id}`}><span><b>{KINDS[e.kind]}</b><span class="cut muted">{e.subject ? `${e.subject}: ` : ''}{e.text}</span></span><span class="due">{when.format(new Date(e.at))}</span></a>)}
+          </div>
+        </section>
+      )}
+    </div>
 
     <div class="grid">
       <form method="post" class="card form">
@@ -80,6 +99,8 @@ const pick = (x: { id: number; name: string; email: string | null; tg: string | 
         <label>Email<input name="email" type="email" maxlength="200" value={c.email} /></label>
         <label>Phone or messenger<input name="phone" maxlength="40" value={c.phone} /></label>
         <label>Company<input name="company" maxlength="200" value={c.company} /></label>
+        <label id="billing">Billing details, as an invoice should print them<textarea name="billing" rows="3" maxlength="1000" placeholder={'Legal name, address, tax number'}>{c.billing}</textarea></label>
+        {c.tg && <p class="note">Telegram is connected.</p>}
         <div class="row"><button class="btn btn-s" type="submit">Save</button></div>
       </form>
       {others.length > 0 && (
@@ -94,7 +115,7 @@ const pick = (x: { id: number; name: string; email: string | null; tg: string | 
           </form>
         </details>
       )}
-      <form method="post" onsubmit={`return confirm('Erase this contact with all their deals (${deals.length}), letters and tasks? This cannot be undone.')`}>
+      <form method="post" onsubmit={`return confirm('Erase this contact with ${many(deals.length, 'deal')}, letters and tasks? Payments already received stay in the books without the name. This cannot be undone.')`}>
         <input type="hidden" name="do" value="delete" />
         <button class="x" type="submit">Erase contact and all their data</button>
       </form>

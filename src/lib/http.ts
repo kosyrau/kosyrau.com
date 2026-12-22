@@ -13,6 +13,14 @@ export async function readJson(request: Request, maxBytes = 20_000): Promise<Rec
   }
 }
 
+/** A spreadsheet file. A leading ' stops Excel from running a cell that a visitor typed as a formula; the BOM makes it read non-Latin text. */
+export function csv(file: string, head: readonly string[], rows: unknown[][]) {
+  const cell = (v: unknown) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replaceAll('"', '""')}"`;
+  return new Response('\ufeff' + [head, ...rows].map((r, i) => (i ? r.map(cell) : r).join(',')).join('\r\n'), {
+    headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="${file}"`, 'cache-control': 'no-store' },
+  });
+}
+
 export const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /** POST a payload to the automation webhook (Zapier / Make / n8n → Kitchen.co, email, Telegram…). */

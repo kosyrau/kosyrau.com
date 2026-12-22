@@ -1173,6 +1173,7 @@
   "checkout": {
     "h1": "Checkout",
     "total": "Total",
+    "part": "Payment {n} of {m}",
     "paid": "Payment received. Thank you.",
     "next": "I will email you to schedule the work.",
     "failed": "The payment did not go through. You have not been charged.",

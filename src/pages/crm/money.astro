@@ -1,0 +1,161 @@
+---
+// Money: what came, what it cost, what is left and who owes, by calendar periods. Every total is the sum of the lines under it.
+import Crm from '../../layouts/Crm.astro';
+import MoneyForm from '../../components/crm/MoneyForm.astro';
+import GotForm from '../../components/crm/GotForm.astro';
+import { day } from '../../lib/db';
+import { store, onMoney, serviceName, many } from '../../lib/crm';
+import { cash, exactly, period, PERIODS, totals } from '../../lib/money';
+
+export const prerender = false;
+
+const key = Astro.url.searchParams.get('p');
+let error = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  const r = await onMoney(f);
+  if (r?.ok === 'invoice') return Astro.redirect(`/crm/invoice/${Number(f.get('line'))}`);
+  if (!r?.error) return Astro.redirect(`/crm/money?${new URLSearchParams({ ...(key && { p: key }), ok: r?.ok ?? '' })}`);
+  error = r.error;
+}
+
+const p = period(key);
+const lines = store.moneyIn(p.from, p.to);
+const t = totals(lines);
+const was = p.before && totals(store.moneyIn(p.before.from, p.before.to));
+const edit = store.moneyLine(Number(Astro.url.searchParams.get('edit')));
+const today = day();
+const owed = store.owed();
+const late = owed.filter((m) => m.due < today);
+const sum = (list: { cents: number }[]) => list.reduce((a, m) => a + m.cents, 0);
+const rest = store.unplanned();
+const months = store.moneyMonths().slice(0, 12);
+const monthName = (m: string) => new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' }).format(new Date(`${m}-15T12:00`));
+const date = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: p.key === 'all' ? 'numeric' : undefined });
+const on = (d: string) => date.format(new Date(`${d}T12:00`));
+/** the period's lines added up by one of their sides, the largest first */
+const by = (dir: 'in' | 'out', of: (m: (typeof lines)[number]) => string) => {
+  const sums = new Map<string, number>();
+  for (const m of lines) if (m.dir === dir) sums.set(of(m), (sums.get(of(m)) ?? 0) + m.cents);
+  return [...sums].sort((a, b) => b[1] - a[1]).slice(0, 8);
+};
+const lists = [
+  { title: 'Who paid', all: t.got, rows: by('in', (m) => m.name || 'No name') },
+  { title: 'What for', all: t.got, rows: by('in', (m) => (m.service ? serviceName(m.service) : 'No service')) },
+  { title: 'Where costs go', all: t.costs, rows: by('out', (m) => m.cat || 'Other') },
+].filter((l) => l.rows.length > 0 && l.all > 0);
+---
+
+<Crm title="Money">
+  <div class="crm-head">
+    <h1>Money</h1>
+    <span class="seg">{PERIODS.map(([k, label]) => <a href={k ? `/crm/money?p=${k}` : '/crm/money'} aria-current={k === p.key ? 'page' : undefined}>{label}</a>)}</span>
+    <button class="btn btn-s" type="button" data-dialog="add-in">Add payment</button>
+    <button class="btn btn-ghost btn-s" type="button" data-dialog="add-out">Add cost</button>
+  </div>
+  {error && <p class="status" data-state="err" role="alert" style="margin-bottom:12px">{error}</p>}
+
+  <div class="kpis">
+    <div class="card"><span class="muted">Received</span><span class="kpi">{cash(t.got)}</span><span class="due">{was ? `${p.before!.label}: ${cash(was.got)}` : many(lines.filter((m) => m.dir === 'in').length, 'payment')}</span></div>
+    <div class="card"><span class="muted">Costs and fees</span><span class="kpi">{cash(t.costs + t.fees)}</span><span class="due">{t.fees > 0 ? `Of them fees: ${cash(t.fees)}` : was ? `${p.before!.label}: ${cash(was.costs + was.fees)}` : 'No fees'}</span></div>
+    <div class="card"><span class="muted">Profit</span><span class="kpi">{cash(t.profit)}</span><span class="due">{t.got > 0 ? `${Math.round((t.profit / t.got) * 100)}% of what came` : 'Received minus costs and fees'}</span></div>
+    <a class="card" href="#owed" data-alert={late.length ? '' : undefined}><span class="muted">Owed to you</span><span class="kpi">{cash(sum(owed))}</span><span class="due" data-state={late.length ? 'late' : undefined}>{late.length ? `Overdue: ${cash(sum(late))}` : owed.length ? 'Nothing is overdue' : 'Nobody owes'}</span></a>
+  </div>
+
+  <div class="desk">
+    <div class="grid">
+      {(owed.length > 0 || rest.length > 0) && (
+        <section class="card" id="owed">
+          <h2>Owed to you · {cash(sum(owed))}</h2>
+          <div class="lines">
+            {owed.map((m) => (
+              <div class="owe">
+                <span>{m.lead_id ? <a href={`/crm/lead/${m.lead_id}#money`}><b>{m.name}</b>{m.company && `, ${m.company}`}</a> : <b>{m.name || 'No name'}</b>}<br /><span class="note">{[m.what, m.invoice && `invoice ${m.invoice}`].filter(Boolean).join(' · ')}</span></span>
+                <span class="due" data-state={m.due < today ? 'late' : m.due === today ? 'today' : undefined}>{m.due < today ? 'Overdue since' : 'Due'} {on(m.due)}</span>
+                <b class="sum">{cash(m.cents)}</b>
+                <span class="acts">
+                  {m.lead_id && m.due <= today && <a class="btn btn-ghost btn-s" href={`/crm/lead/${m.lead_id}?remind=${m.id}#reply`}>Remind</a>}
+                  <GotForm line={m} />
+                </span>
+              </div>
+            ))}
+            {rest.map((x) => (
+              <div class="owe">
+                <span><a href={`/crm/lead/${x.id}#money`}><b>{x.name}</b>{x.company && `, ${x.company}`}</a><br /><span class="note">Won, but no payment is planned for this part of the budget</span></span>
+                <span></span>
+                <b class="sum">{cash(x.cents)}</b>
+                <span class="acts"><a class="btn btn-ghost btn-s" href={`/crm/lead/${x.id}#money`}>Plan it</a></span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="card">
+        <div class="crm-head" style="margin:0">
+          <h2 style="margin-right:auto">{p.label}</h2>
+          {lines.length > 0 && <a class="btn btn-ghost btn-s" href={`/crm/money.csv${key ? `?p=${key}` : ''}`} title="These lines as a spreadsheet for the accountant">Export CSV</a>}
+        </div>
+        {lines.length === 0 ? (
+          <p>Nothing came or went in this period. PayPal payments are written here by themselves; a bank transfer or a cost is added with the buttons above.</p>
+        ) : (
+          <div class="table-scroll" tabindex="0" role="region" aria-label={`Money, ${p.label}`}>
+            <table class="books">
+              <thead><tr><th class="wide-only">Day</th><th>Who and what for</th><th class="wide-only">How</th><th class="num">In</th><th class="num wide-only">Fee</th><th class="num">Out</th><th><span class="sr-only">Change</span></th></tr></thead>
+              <tbody>
+                {lines.map((m) => (
+                  <tr>
+                    <td class="nowrap wide-only">{on(m.paid!)}</td>
+                    <td>{m.lead_id ? <a href={`/crm/lead/${m.lead_id}#money`}><b>{m.name}</b></a> : <b>{m.name || m.cat || 'No name'}</b>}<span class="note"> <span class="only-phone">{on(m.paid!)}{m.fee > 0 && ` · fee ${cash(m.fee)}`} · </span>{[m.dir === 'out' && m.name && m.cat, m.what, m.invoice && <a href={`/crm/invoice/${m.id}`}>invoice {m.invoice}</a>].filter(Boolean).map((x, i) => <>{i > 0 && ' · '}{x}</>)}</span></td>
+                    <td class="muted wide-only">{m.method}</td>
+                    <td class="num">{m.dir === 'in' && exactly(m.cents)}</td>
+                    <td class="num muted wide-only">{m.fee > 0 && exactly(m.fee)}</td>
+                    <td class="num">{m.dir === 'out' && exactly(m.cents)}</td>
+                    <td><a class="x" href={`/crm/money?${new URLSearchParams({ ...(key && { p: key }), edit: String(m.id) })}`} aria-label={`Change: ${m.name || m.cat}, ${cash(m.cents)}`} title="Change or delete">⋯</a></td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><td class="wide-only"></td><th>Total</th><td class="wide-only"></td><td class="num">{exactly(t.got)}</td><td class="num wide-only">{exactly(t.fees)}</td><td class="num">{exactly(t.costs)}</td><td></td></tr>
+                <tr><td class="wide-only"></td><th>Profit: in, less fees and out</th><td class="wide-only"></td><td class="num wide-only"></td><td class="num" colspan="2"><b>{exactly(t.profit)}</b></td><td></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+
+    <div class="grid">
+      {months.length > 0 && (
+        <section class="card">
+          <h2>By month</h2>
+          <table class="books">
+            <thead><tr><th>Month</th><th class="num">Received</th><th class="num">Costs</th><th class="num">Profit</th></tr></thead>
+            <tbody>
+              {months.map((m) => (
+                <tr aria-current={key === m.month ? 'true' : undefined}>
+                  <td class="nowrap"><a href={`/crm/money?p=${m.month}`}>{monthName(m.month)}</a></td>
+                  <td class="num">{exactly(m.got)}</td>
+                  <td class="num">{exactly(m.costs + m.fees)}</td>
+                  <td class="num"><b>{exactly(m.got - m.costs - m.fees)}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {lists.map((l) => (
+        <section class="card">
+          <h2>{l.title}</h2>
+          <div class="meters">
+            {l.rows.map(([name, cents]) => <div class="meter"><span>{name}</span><i style={`width:${(cents / l.all) * 100}%`}></i><span>{cash(cents)} · {Math.round((cents / l.all) * 100)}%</span></div>)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="card" id="add-in"><h2>Add a payment</h2><p class="note">A bank transfer, cash or anything PayPal did not bring here by itself.</p><MoneyForm dir="in"><button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button></MoneyForm></dialog>
+  <dialog class="card" id="add-out"><h2>Add a cost</h2><MoneyForm dir="out"><button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button></MoneyForm></dialog>
+  {edit && <dialog class="card" data-open=""><h2>{edit.dir === 'in' ? 'Payment' : 'Cost'}{edit.name && `: ${edit.name}`}</h2><MoneyForm dir={edit.dir} line={edit}><button class="btn btn-ghost btn-s" type="button" onclick="this.closest('dialog').close()">Cancel</button></MoneyForm></dialog>}
+</Crm>

@@ -1,8 +1,10 @@
 ---
-// Desk: one list of what to do next, the most urgent first (lib/queue.ts), beside today's calls and the month's result.
+// Desk: one list of what to do next, the most urgent first (lib/queue.ts), beside own tasks, calls and what clients did last.
 import Crm from '../../layouts/Crm.astro';
+import TaskRow from '../../components/crm/TaskRow.astro';
 import { day, isClosed } from '../../lib/db';
-import { store, ago, due, usd, daysSince, stageNames, onTask, median, since, forecast, heatLabel, taskLabel } from '../../lib/crm';
+import { store, ago, due, usd, daysSince, stageNames, onTask, median, since, forecast, heatLabel, taskLabel, sourceLabel, many } from '../../lib/crm';
+import { cash, period, totals } from '../../lib/money';
 import { nextUp, type Next } from '../../lib/queue';
 import { briefOf } from '../../lib/brief';
 
@@ -18,77 +20,106 @@ const open = store.leads().filter((l) => !isClosed(l.status));
 const all = store.tasks();
 const tasks = all.filter((t) => t.due <= today);
 const late = tasks.filter((t) => t.due < today).length;
+const own = tasks.filter((t) => !t.lead_id);
 const calls = all.filter((t) => (t.kind === 'call' || t.kind === 'meet') && t.due >= today && t.due <= day(7));
-const waiting = open.filter((l) => l.waiting_at).sort((a, b) => a.waiting_at!.localeCompare(b.waiting_at!));
-const month = store.kpi(new Date(now.getFullYear(), now.getMonth(), 1).toISOString());
+const waiting = store.leads({ waiting: true }).sort((a, b) => a.waiting_at!.localeCompare(b.waiting_at!));
+const month = period(null);
+const money = totals(store.moneyIn(month.from, month.to));
+const owed = store.owed();
+const lateMoney = owed.filter((m) => m.due < today).reduce((a, m) => a + m.cents, 0);
 const reply = median(store.report(since(30)).replies.filter((d) => d !== null));
+const news = store.latest(8);
 const hello = now.getHours() < 12 ? 'Good morning' : now.getHours() < 18 ? 'Good afternoon' : 'Good evening';
 const dateLine = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+const onDay = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' });
 
-/** the reason, and what it is about */
-const say = ({ lead: l, why, task }: Next): [label: string, text: string] => {
-  if (why === 'waiting') return [`Waiting ${ago(l.waiting_at!)}`, store.events(l.id).find((e) => e.kind.endsWith('_in'))?.text || l.message];
-  if (why === 'checkout') return [`Did not pay · ${ago(l.waiting_at!)}`, 'Went to PayPal and did not finish. Ask if something went wrong.'];
-  if (task) return [due(task.due, task.time).text, `${taskLabel[task.kind]}: ${task.text}`];
-  if (why === 'cold') return [`Quiet ${daysSince(l.updated_at)} d`, briefOf(l)?.next || 'Write first: ask where things stand.'];
-  return ['No next step', briefOf(l)?.next || 'Add a task, or the deal may get lost.'];
+type Row = { label: string; text: string; act?: [name: string, url: string]; loud?: boolean };
+/** the reason, what it is about, and the one thing to press */
+const say = ({ lead: l, why, task, owes, rest }: Next): Row => {
+  const at = `/crm/lead/${l.id}`;
+  if (why === 'waiting') return { label: `Waiting ${ago(l.waiting_at!)}`, text: store.events(l.id).find((e) => e.kind.endsWith('_in'))?.text || l.message, act: ['Reply', `${at}?reply#reply`], loud: true };
+  if (why === 'checkout') return { label: `Did not pay · ${ago(l.waiting_at!)}`, text: 'Went to PayPal and did not finish. Ask if something went wrong.', act: ['Write', `${at}?reply#reply`], loud: true };
+  if (owes) return { label: 'Payment is late', text: `${cash(owes.cents)} was due ${onDay.format(new Date(`${owes.due}T12:00`))}${owes.what && ` · ${owes.what}`}`, act: ['Remind', `${at}?remind=${owes.id}#reply`], loud: true };
+  if (task) return { label: due(task.due, task.time).text, text: `${taskLabel[task.kind]}: ${task.text}` };
+  if (rest) return { label: 'Not billed', text: `Won, but no payment is planned for ${cash(rest)} of the budget.`, act: ['Plan payments', `${at}#money`] };
+  if (why === 'cold') return { label: `Quiet ${daysSince(l.updated_at)} d`, text: briefOf(l)?.next || 'Write first: ask where things stand.', act: ['Write', `${at}?reply#reply`] };
+  return { label: 'No next step', text: briefOf(l)?.next || 'Add a task, or the deal may get lost.', act: ['Plan', `${at}#tasks`] };
 };
 const queue = nextUp(store).map((n) => ({ ...n, say: say(n) }));
 const parts = [queue.slice(0, SHOWN), queue.slice(SHOWN)];
 ---
 
 <Crm title="Desk">
-  <div class="crm-head"><h1>{hello}</h1><span class="muted">{dateLine}</span><a class="btn btn-s" href="/crm?new">New deal</a></div>
+  <div class="crm-head"><h1>{hello}</h1><span class="muted">{dateLine}</span><button class="btn btn-s" type="button" data-dialog="new">New deal</button></div>
   <div class="kpis">
     <a class="card" href="/crm/list?waiting=on&sort=waiting" data-alert={waiting.length ? '' : undefined}><span class="muted">Waiting for you</span><span class="kpi">{waiting.length}</span><span class="due">{waiting[0] ? `Longest: ${ago(waiting[0].waiting_at!)}` : 'Everyone is answered'}</span></a>
-    <a class="card" href="/crm/tasks"><span class="muted">Tasks for today</span><span class="kpi">{tasks.length}</span><span class="due" data-state={late ? 'late' : undefined}>Overdue: {late}</span></a>
-    <a class="card" href="/crm"><span class="muted">Open deals</span><span class="kpi">{usd.format(open.reduce((a, l) => a + l.amount, 0))}</span><span class="due">{open.length} deals · expected {usd.format(forecast().expected)}</span></a>
-    <a class="card" href="/crm/stats?days=30"><span class="muted">Won this month</span><span class="kpi">{usd.format(month.sum)}</span><span class="due">{month.won} deals · {month.created} new requests</span></a>
+    <a class="card" href="/crm/tasks"><span class="muted">Tasks for today</span><span class="kpi">{tasks.length}</span><span class="due" data-state={late ? 'late' : undefined}>{late ? `Overdue of them: ${late}` : 'Nothing is overdue'}</span></a>
+    <a class="card" href="/crm"><span class="muted">Open deals</span><span class="kpi">{usd.format(open.reduce((a, l) => a + l.amount, 0))}</span><span class="due">{many(open.length, 'deal')} · likely {usd.format(forecast().expected)}</span></a>
+    <a class="card" href="/crm/money"><span class="muted">Received this month</span><span class="kpi">{cash(money.got)}</span><span class="due">Profit: {cash(money.profit)}</span></a>
+    <a class="card" href="/crm/money#owed"><span class="muted">Owed to you</span><span class="kpi">{cash(owed.reduce((a, m) => a + m.cents, 0))}</span><span class="due" data-state={lateMoney ? 'late' : undefined}>{lateMoney ? `Overdue: ${cash(lateMoney)}` : 'Nothing is overdue'}</span></a>
   </div>
 
   <div class="desk">
-    <section class="card">
-      <h2>What to do next{queue.length > 0 && ` · ${queue.length}`}</h2>
-      {queue.length === 0 && <p>Nobody is waiting, nothing is due and every deal has a next step.</p>}
-      {parts.map((part, i) => {
-        const rows = part.map(({ lead: l, why, task, say: [label, text] }) => {
-          const heat = briefOf(l);
-          return (
-            <li class="next" data-why={why}>
-              <div class="next-in">
-                <p class="next-top"><span class="why">{label}</span>{heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}<span class="chip">{stage[l.status]}</span></p>
-                <p class="who"><a href={`/crm/lead/${l.id}`}><b>{l.name}</b>{l.company && ` · ${l.company}`}</a>{l.amount > 0 && <span class="mono-s">{usd.format(l.amount)}</span>}</p>
-                <p class="what">{text}</p>
-              </div>
-              {task ? (
-                <form method="post" class="next-act">
-                  <input type="hidden" name="task" value={task.id} />
-                  <button class="btn btn-ghost btn-s" name="do" value="done">Done</button>
-                  <button class="btn btn-ghost btn-s" name="do" value="snooze" title="Move to tomorrow">Tomorrow</button>
-                </form>
-              ) : (
-                <div class="next-act"><a class="btn btn-s" class:list={{ 'btn-ghost': why === 'cold' || why === 'idle' }} href={`/crm/lead/${l.id}${why === 'idle' ? '#tasks' : '?reply#reply'}`}>{why === 'waiting' ? 'Reply' : why === 'idle' ? 'Plan' : 'Write'}</a></div>
-              )}
-            </li>
-          );
-        });
-        return i === 0 ? <ol class="queue">{rows}</ol> : part.length > 0 && <details><summary>{part.length} more</summary><ol class="queue">{rows}</ol></details>;
-      })}
-    </section>
+    <div class="grid">
+      {own.length > 0 && (
+        <section class="card">
+          <h2>Your own tasks · {own.length}</h2>
+          <div>{own.map((t) => <TaskRow task={t} />)}</div>
+        </section>
+      )}
+      <section class="card">
+        <h2>What to do next{queue.length > 0 && ` · ${many(queue.length, 'deal')}`}</h2>
+        {queue.length === 0 && <p>Nobody is waiting, nothing is due and every deal has a next step.</p>}
+        {parts.map((part, i) => {
+          const rows = part.map(({ lead: l, why, task, more, say: { label, text, act, loud } }) => {
+            const heat = briefOf(l);
+            return (
+              <li class="next" data-why={why}>
+                <div class="next-in">
+                  <p class="next-top"><span class="why">{label}</span>{heat && <span class="chip" data-heat={heat.hot} title={heat.why}>{heatLabel[heat.hot]}</span>}<span class="chip">{stage[l.status]}</span>{more > 0 && <a class="note" href={`/crm/lead/${l.id}#tasks`}>+{many(more, 'more task')}</a>}</p>
+                  <p class="who"><a href={`/crm/lead/${l.id}`}><b>{l.name}</b>{l.company && ` · ${l.company}`}</a>{l.amount > 0 && <span class="mono-s">{usd.format(l.amount)}</span>}</p>
+                  <p class="what">{text}</p>
+                </div>
+                {task ? (
+                  <form method="post" class="next-act">
+                    <input type="hidden" name="task" value={task.id} />
+                    <button class="btn btn-ghost btn-s" name="do" value="done">Done</button>
+                    <button class="btn btn-ghost btn-s" name="do" value="snooze" title="Move to tomorrow">Tomorrow</button>
+                  </form>
+                ) : act && (
+                  <div class="next-act"><a class="btn btn-s" class:list={{ 'btn-ghost': !loud }} href={act[1]}>{act[0]}</a></div>
+                )}
+              </li>
+            );
+          });
+          return i === 0 ? <ol class="queue">{rows}</ol> : part.length > 0 && <details><summary>{part.length} more</summary><ol class="queue">{rows}</ol></details>;
+        })}
+      </section>
+    </div>
 
     <div class="grid">
       <section class="card">
         <h2>Calls this week</h2>
         {calls.length === 0 && <p class="note">None planned. Calls booked in Cal.com appear here.</p>}
         <div class="lines">
-          {calls.map((t) => <a href={`/crm/lead/${t.lead_id}`}><span><b>{t.name}</b><br /><span class="note">{t.text}</span></span><span class="due" data-state={due(t.due).state}>{due(t.due, t.time).text}</span></a>)}
+          {calls.map((t) => <a href={t.lead_id ? `/crm/lead/${t.lead_id}` : '/crm/tasks'}><span><b>{t.name || t.text}</b>{t.name && <><br /><span class="note">{t.text}</span></>}</span><span class="due" data-state={due(t.due).state}>{due(t.due, t.time).text}</span></a>)}
         </div>
       </section>
-      <section class="card">
-        <h2>Your first reply</h2>
-        <p class="kpi">{reply === null ? '—' : ago(new Date(Date.now() - reply * 86_400_000).toISOString())}</p>
-        <p class="note">Half of the answered requests of the last 30 days waited less than this.</p>
-      </section>
+      {news.length > 0 && (
+        <section class="card">
+          <h2>Latest from clients</h2>
+          <div class="lines">
+            {news.map((e) => <a href={`/crm/lead/${e.lead_id}`}><span><b>{e.name}</b><span class="cut muted">{e.kind === 'created' ? `New deal · ${sourceLabel[e.text] ?? e.text}` : e.text}</span></span><span class="due">{ago(e.at)}</span></a>)}
+          </div>
+        </section>
+      )}
+      {reply !== null && (
+        <section class="card">
+          <h2>Your first reply</h2>
+          <p class="kpi">{ago(new Date(Date.now() - reply * 86_400_000).toISOString())}</p>
+          <p class="note">Half of the answered requests of the last 30 days waited less than this.</p>
+        </section>
+      )}
     </div>
   </div>
 </Crm>

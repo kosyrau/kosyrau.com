@@ -1,0 +1,76 @@
+---
+// The money of one deal: how much of the budget is paid, each payment expected or received, the plan the client pays by, costs.
+import type { Lead, Money } from '../../lib/db';
+import { day, REFUND } from '../../lib/db';
+import { store, usd, many } from '../../lib/crm';
+import { cash, paidOf, split, totals, PLANS } from '../../lib/money';
+import MoneyForm from './MoneyForm.astro';
+import GotForm from './GotForm.astro';
+
+const { lead: l } = Astro.props as { lead: Lead };
+const lines = store.moneyOf(l.id);
+const income = lines.filter((m) => m.dir === 'in');
+const costs = lines.filter((m) => m.dir === 'out');
+const budget = Math.round(l.amount * 100);
+const paid = paidOf(lines);
+const rest = budget - income.reduce((a, m) => a + m.cents, 0);
+const today = day();
+const date = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' });
+const on = (d: string) => date.format(new Date(`${d}T12:00`));
+// before the client says yes a payment is only a plan: it is late, or owed, once the deal is won or an invoice is out
+const agreed = l.status === 'won';
+const late = (m: Money) => !m.paid && m.due < today && l.status !== 'lost' && (agreed || !!m.invoice);
+const plans = { full: 'One payment', half: 'Half and half', stages: 'Three stages' } as const;
+const t = totals(lines);
+---
+
+<section class="card" id="money">
+  <div class="crm-head" style="margin:0">
+    <h2 style="margin-right:auto">Money</h2>
+    {(budget > 0 || paid > 0) && <span class="due" data-state={budget > 0 && paid >= budget ? 'today' : undefined}>{budget > 0 && paid >= budget ? 'Paid in full' : `Paid ${cash(paid)}${budget > 0 ? ` of ${cash(budget)}` : ''}`}</span>}
+  </div>
+  {budget > 0 && <div class="bar-paid" role="img" aria-label={`${Math.round((paid / budget) * 100)}% paid`}><i style={`width:${Math.min(100, (paid / budget) * 100)}%`}></i></div>}
+  <form method="post" class="inline">
+    <input type="hidden" name="do" value="offer" />
+    <label>Budget, USD<input type="number" name="amount" min="0" step="1" value={l.amount || ''} placeholder="0" /></label>
+    <button class="btn btn-ghost btn-s" type="submit">Save</button>
+  </form>
+
+  {[...income, ...costs].length > 0 && (
+    <div class="lines">
+      {[...income, ...costs].map((m) => (
+        <div class="pays">
+          <span>{m.what || (m.dir === 'out' ? m.cat : 'Payment')}{m.dir === 'out' && <span class="chip">{m.cat === REFUND ? 'Refund' : 'Cost'}</span>}<br />
+            <span class="due" data-state={late(m) ? 'late' : undefined}>{m.paid ? `${m.dir === 'in' ? 'Received' : 'Paid'} ${on(m.paid)}` : `${late(m) ? 'Overdue since' : 'Expected'} ${on(m.due)}`}{m.method && ` · ${m.method}`}{m.fee > 0 && ` · fee ${cash(m.fee)}`}</span>
+          </span>
+          <b class="sum">{m.dir === 'out' && '−'}{cash(m.cents)}</b>
+          <details class="more"><summary aria-label={`Change: ${m.what || m.cat || 'payment'}, ${cash(m.cents)}`}>⋯</summary><MoneyForm dir={m.dir} line={m} deal /></details>
+          {m.dir === 'in' && (
+            <span class="acts">
+              {!m.paid && <GotForm line={m} />}
+              {m.invoice ? <a class="btn btn-ghost btn-s" href={`/crm/invoice/${m.id}`}>Invoice {m.invoice}</a> : <form method="post"><input type="hidden" name="line" value={m.id} /><button class="btn btn-ghost btn-s" name="do" value="invoice" title="Gives the payment the next invoice number and opens the invoice">Make invoice</button></form>}
+              {late(m) && <a class="btn btn-ghost btn-s" href={`/crm/lead/${l.id}?remind=${m.id}#reply`}>Remind</a>}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {rest > 0 && l.status !== 'lost' && (
+    <form method="post" class="plan">
+      <input type="hidden" name="do" value="plan" />
+      <p>{income.length ? `${cash(rest)} of the budget is not planned yet. How will they pay it?` : 'How will the client pay?'}</p>
+      {(Object.keys(PLANS) as (keyof typeof PLANS)[]).map((k) => (
+        <button name="plan" value={k}><b>{plans[k]}</b><span>{split(rest, k).map((x) => cash(x.cents)).join(' + ')}</span></button>
+      ))}
+    </form>
+  )}
+  {rest < 0 && budget > 0 && <p class="due" data-state="late">The payments add up to {cash(-rest)} more than the budget of {usd.format(l.amount)}. Correct one of them.</p>}
+  {costs.length > 0 && t.got > 0 && <p class="note">This deal has brought {cash(t.got)}, less {many(costs.length, 'cost')} and fees of {cash(t.costs + t.fees)}: <b>{cash(t.profit)}</b> is left.</p>}
+
+  <div class="adds">
+    <details><summary>Add a payment</summary><MoneyForm dir="in" deal /></details>
+    <details><summary>Add a cost</summary><MoneyForm dir="out" deal /></details>
+  </div>
+</section>

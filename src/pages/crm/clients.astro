@@ -1,34 +1,40 @@
 ---
 import Crm from '../../layouts/Crm.astro';
-import { store, usd } from '../../lib/crm';
+import { store, many } from '../../lib/crm';
+import { cash } from '../../lib/money';
 import { str } from '../../lib/http';
 
 export const prerender = false;
 
 const q = str(Astro.url.searchParams.get('q'), 100).toLowerCase();
 const all = store.clients();
-const clients = q ? all.filter((c) => [c.name, c.email, c.phone, c.company].join(' ').toLowerCase().includes(q)) : all;
+// the address of the list keeps what it is sorted by; the biggest payers or debtors first
+const sort = Astro.url.searchParams.get('sort');
+const clients = (q ? all.filter((c) => [c.name, c.email, c.phone, c.company].join(' ').toLowerCase().includes(q)) : all).toSorted((a, b) => (sort === 'paid' ? b.paid - a.paid : sort === 'owed' ? b.owed - a.owed : 0));
+const owed = all.reduce((a, c) => a + c.owed, 0);
+const go = (s: string) => `/crm/clients?${new URLSearchParams({ ...(q && { q }), ...(s && { sort: s }) })}`;
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium' });
 ---
 
 <Crm title="Contacts">
   <div class="crm-head">
     <h1>Contacts</h1>
-    <span class="muted">Total {all.length} · paid {usd.format(all.reduce((a, c) => a + c.paid, 0))}</span>
+    <span class="muted">{many(all.length, 'contact')} · paid {cash(all.reduce((a, c) => a + c.paid, 0))}{owed > 0 && ` · owe ${cash(owed)}`}</span>
     <form method="get" role="search"><input type="search" name="q" value={q} placeholder="Search: name, email, company" aria-label="Search contacts" /></form>
   </div>
   {clients.length === 0 ? (
     <p class="card muted">{q ? 'No contacts match this search.' : 'No contacts yet. A contact is created automatically from its first deal.'}</p>
   ) : (
     <table class="rows">
-      <thead><tr><th>Name</th><th>Reach</th><th>Deals</th><th>Paid</th><th>Last deal</th></tr></thead>
+      <thead><tr><th>Name</th><th>Reach</th><th>Deals</th><th aria-sort={sort === 'paid' ? 'descending' : undefined}><a href={go('paid')}>Paid</a></th><th aria-sort={sort === 'owed' ? 'descending' : undefined}><a href={go('owed')}>Owes</a></th><th aria-sort={sort !== 'paid' && sort !== 'owed' ? 'descending' : undefined}><a href={go('')}>Last deal</a></th></tr></thead>
       <tbody>
         {clients.map((c) => (
           <tr>
             <td><a href={`/crm/contact/${c.id}`}><b>{c.name}</b>{c.company && ` · ${c.company}`}</a></td>
             <td class="muted">{[c.email, c.phone, c.tg && 'Telegram'].filter(Boolean).join(' · ')}</td>
             <td class="mono-s">{c.leads}<span class="only-phone"> {c.leads === 1 ? 'deal' : 'deals'}</span></td>
-            <td class="mono-s">{c.paid > 0 && usd.format(c.paid)}</td>
+            <td class="mono-s">{c.paid > 0 && <><span class="only-phone">paid </span>{cash(c.paid)}</>}</td>
+            <td class="mono-s">{c.owed > 0 && <><span class="only-phone">owes </span>{cash(c.owed)}</>}</td>
             <td class="mono-s muted">{date.format(new Date(c.last_at))}</td>
           </tr>
         ))}

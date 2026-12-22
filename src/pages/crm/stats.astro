@@ -1,8 +1,10 @@
 ---
-// Analytics for a period: the result, how far deals get in the pipeline, where they wait, where they come from and why they are lost.
+// Analytics for a period in three parts: sales, where clients come from, the website. A card with nothing to show is left out.
+// The money itself, received and spent, is on its own page (money.astro).
 import Crm from '../../layouts/Crm.astro';
 import Funnel from '../../components/crm/Funnel.astro';
-import { store, sourceLabel, serviceName, usd, since, median as mid, forecast } from '../../lib/crm';
+import Lines from '../../components/crm/Lines.astro';
+import { store, sourceLabel, serviceName, usd, since, median as mid, forecast, many } from '../../lib/crm';
 
 export const prerender = false;
 
@@ -33,11 +35,12 @@ const { rows: expect, open: inWork, expected } = forecast();
 const most = Math.max(0, ...expect.map((f) => f.brings));
 const talk = r.chats;
 const lists = [
-  { title: 'Sources', note: 'How deals in the period came in and what share turned into payment.', rows: r.sources, label: (k: string) => sourceLabel[k] ?? k },
-  { title: 'Channels', note: 'Where the visitor first came from: the site that sent them, or the tags of the link. Requests and chats from the website; deals from before it was tracked show as Not tracked.', rows: r.origins, label: (k: string) => k || 'Not tracked' },
+  { title: 'Sources', note: 'How deals came in and what share was won.', rows: r.sources, label: (k: string) => sourceLabel[k] ?? k },
+  { title: 'Channels', note: 'The site or the tagged link that first sent the visitor. Older deals show as Not tracked.', rows: r.origins, label: (k: string) => k || 'Not tracked' },
   { title: 'First pages', note: 'The page of the website the visitor opened first.', rows: r.landings, label: (k: string) => k },
   { title: 'Services', note: 'The service the request was about.', rows: r.services, label: (k: string) => (k ? serviceName(k) : 'Not chosen') },
-];
+].filter((l) => l.rows.length > 0);
+const [services, from] = [lists.filter((l) => l.title === 'Services'), lists.filter((l) => l.title !== 'Services')];
 ---
 
 <Crm title="Analytics">
@@ -45,24 +48,23 @@ const lists = [
     <h1>Analytics</h1>
     <span class="seg">{PERIODS.map(([d, label]) => <a href={d ? `/crm/stats?days=${d}` : '/crm/stats'} aria-current={d === days ? 'page' : undefined}>{label}</a>)}</span>
   </div>
+
+  <h2 class="part">Sales</h2>
   <div class="kpis">
     <div class="card"><span class="muted">New deals</span><span class="kpi">{kpi.created}</span><span class="due">{than(kpi.created, before?.created) || 'Created in the period'}</span></div>
-    <div class="card"><span class="muted">Won</span><span class="kpi">{usd.format(kpi.sum)}</span><span class="due">{kpi.won} deals{before && ` · ${than(kpi.sum, before.sum, usd.format)}`}</span></div>
-    <div class="card"><span class="muted">Win rate</span><span class="kpi">{pct(kpi.won, closed)}</span><span class="due">Of closed: {closed}</span></div>
-    <div class="card"><span class="muted">Average deal</span><span class="kpi">{kpi.won ? usd.format(kpi.sum / kpi.won) : '—'}</span><span class="due">Across won deals</span></div>
+    <div class="card"><span class="muted">Won, agreed budgets</span><span class="kpi">{usd.format(kpi.sum)}</span><span class="due">{many(kpi.won, 'deal')}{before && ` · ${than(kpi.sum, before.sum, usd.format)}`}</span></div>
+    <div class="card"><span class="muted">Win rate</span><span class="kpi">{pct(kpi.won, closed)}</span><span class="due">{closed ? `${kpi.won} of ${closed} closed` : 'No closed deals'}</span></div>
+    <div class="card"><span class="muted">Average deal</span><span class="kpi">{kpi.won ? usd.format(kpi.sum / kpi.won) : '—'}</span><span class="due">{kpi.won ? `Across ${many(kpi.won, 'won deal')}` : 'No won deals'}</span></div>
     <div class="card"><span class="muted">Sales cycle</span><span class="kpi">{kpi.cycle === null ? '—' : span(kpi.cycle)}</span><span class="due">From request to win</span></div>
     <div class="card" title="From a request (form, chat, bot) to the first email or Telegram message sent from the CRM: the middle value">
-      <span class="muted">First reply</span><span class="kpi">{median === null ? '—' : span(median)}</span><span class="due">Within a day: {answered.filter((d) => d <= 1).length} of {r.replies.length}</span>
+      <span class="muted">First reply</span><span class="kpi">{median === null ? '—' : span(median)}</span><span class="due">{r.replies.length ? `Within a day: ${answered.filter((d) => d <= 1).length} of ${r.replies.length}` : 'No requests'}</span>
     </div>
   </div>
-
-  <Funnel days={days} />
-
-  <div class="grid cols-2">
-    <div class="grid">
-      <div class="card">
-        <h2>How far deals get</h2>
-        <p class="note">How many deals created in the period reached each stage, their share of all, and what share of the stage before went on: the smallest “on” is where deals are lost.</p>
+  <div class="grid cols-2 even">
+    {top > 0 && (
+      <section class="card">
+        <h3>How far deals get</h3>
+        <p class="note">Deals of the period that reached each stage. “On” is the share that went on from the stage before: the smallest one is where deals are lost.</p>
         <div class="meters">
           {r.reached.map((s, i) => (
             <div class="meter" title={`${s.name}: ${s.n} of ${top}${i ? `, ${pct(s.n, r.reached[i - 1].n)} of those who reached the stage before` : ''}`}>
@@ -72,25 +74,42 @@ const lists = [
             </div>
           ))}
         </div>
-      </div>
-      <div class="card">
-        <h2>Forecast</h2>
-        <p class="note">What the open deals should bring: the budget in each stage times the share of closed deals from that stage that were won. Deals without a budget add nothing.</p>
+      </section>
+    )}
+    {inWork > 0 && (
+      <section class="card">
+        <h3>What the open deals may bring: {usd.format(expected)}</h3>
+        <p class="note">The budget in each stage times the share of closed deals from that stage that were won. In all {usd.format(inWork)} is open. A stage no closed deal has passed yet has no share to go by.</p>
         <div class="meters">
           {expect.map((f) => (
-            <div class="meter wide" title={`${f.name}: ${f.n} open, ${usd.format(f.sum)}; of ${f.closed} closed deals that got this far, ${f.won} won`}>
+            <div class="meter" title={`${f.name}: ${f.n} open, ${usd.format(f.sum)}; of ${f.closed} closed deals that got this far, ${f.won} won`}>
               <span>{f.name}</span>
               <i style={width(f.brings, most)}></i>
               <span>{usd.format(f.sum)} × {f.chance === null ? '—' : pct(f.won, f.closed)} = {usd.format(f.brings)}</span>
             </div>
           ))}
         </div>
-        <p class="note" style="margin-top:12px">Expected: <b>{usd.format(expected)}</b> of {usd.format(inWork)} open. A stage with no closed deals yet has no chance to go by.</p>
-      </div>
-      <div class="card">
-        <h2>Time in each stage</h2>
-        <p class="note">Average time in open stages: where deals wait longest.</p>
-        {r.stageDays.length === 0 && <p class="muted">No data yet.</p>}
+      </section>
+    )}
+    {months.length > 0 && (
+      <section class="card">
+        <h3>Won by month, USD</h3>
+        <p class="note">Agreed budgets by the day the client said yes. What was really received is under <a href="/crm/money">Money</a>.</p>
+        <div class="cols-chart" role="img" aria-label={`Won by month: ${months.map((m) => `${m.month} — ${usd.format(m.sum)}`).join(', ')}`}>
+          {months.map((m) => (
+            <div title={`${m.month}: ${usd.format(m.sum)}, ${many(m.n, 'deal')}`}>
+              <b>{short.format(m.sum)}</b>
+              <i style={`height:${(m.sum / best) * 100}%`}></i>
+              <span>{month.format(new Date(`${m.month}-15`))}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {waits.length > 0 && (
+      <section class="card">
+        <h3>Time in each stage</h3>
+        <p class="note">The average: where deals wait longest.</p>
         <div class="meters">
           {waits.map((s) => (
             <div class="meter" title={`${s.name}: ${s.days.toFixed(1)} d on average`}>
@@ -100,10 +119,11 @@ const lists = [
             </div>
           ))}
         </div>
-      </div>
-      <div class="card">
-        <h2>Reasons for loss</h2>
-        {r.lost.length === 0 && <p class="muted">No lost deals in the period.</p>}
+      </section>
+    )}
+    {r.lost.length > 0 && (
+      <section class="card">
+        <h3>Reasons for loss</h3>
         <div class="meters">
           {r.lost.map((x) => (
             <div class="meter" data-status="lost" title={`${x.reason || 'No reason given'}: ${x.n}`}>
@@ -113,68 +133,31 @@ const lists = [
             </div>
           ))}
         </div>
-      </div>
-      {lists.slice(3).map((l) => (
-        <div class="card">
-          <h2>{l.title}</h2>
-          <p class="note">{l.note}</p>
-          {l.rows.length === 0 && <p class="muted">No data yet.</p>}
-          <div class="meters">
-            {l.rows.map((x) => (
-              <div class="meter wide" title={`${l.label(x.key)}: ${x.n} deals, ${x.won} won, ${usd.format(x.sum)}`}>
-                <span>{l.label(x.key)}</span>
-                <i style={width(x.n, kpi.created)}></i>
-                <span>{x.n} · won {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+      </section>
+    )}
+    {services.map((l) => <Lines list={l} all={kpi.created} />)}
+  </div>
 
-    <div class="grid">
-      <div class="card">
-        <h2>From the site chat to a client</h2>
-        <p class="note">Conversations with the AI consultant in the period. What it says is set in the <a href="/crm/assistant">AI Center</a>.</p>
-        {talk.n === 0 && <p class="muted">No conversations in the period.</p>}
-        <div class="meters">
-          {talk.n > 0 && ([['Conversations', talk.n], ['Left a contact', talk.contacts], ['Became clients', talk.won]] as const).map(([name, n]) => (
-            <div class="meter"><span>{name}</span><i style={width(n, talk.n)}></i><span>{n} · {pct(n, talk.n)}</span></div>
-          ))}
-        </div>
-      </div>
-      <div class="card">
-        <h2>Won by month, USD</h2>
-        {months.length === 0 ? (
-          <p class="muted">No won deals yet.</p>
-        ) : (
-          <div class="cols-chart" role="img" aria-label={`Won by month: ${months.map((m) => `${m.month} — ${usd.format(m.sum)}`).join(', ')}`}>
-            {months.map((m) => (
-              <div title={`${m.month}: ${usd.format(m.sum)}, ${m.n} deals`}>
-                <b>{short.format(m.sum)}</b>
-                <i style={`height:${(m.sum / best) * 100}%`}></i>
-                <span>{month.format(new Date(`${m.month}-15`))}</span>
-              </div>
-            ))}
-          </div>
+  {(from.length > 0 || talk.n > 0) && (
+    <>
+      <h2 class="part">Where clients come from</h2>
+      <div class="grid cols-2 even">
+        {from.map((l) => <Lines list={l} all={kpi.created} />)}
+        {talk.n > 0 && (
+          <section class="card">
+            <h3>From the site chat to a client</h3>
+            <p class="note">Talks with the AI consultant. What it says is set in the <a href="/crm/assistant">AI Center</a>.</p>
+            <div class="meters">
+              {([['Conversations', talk.n], ['Left a contact', talk.contacts], ['Became clients', talk.won]] as const).map(([name, n]) => (
+                <div class="meter"><span>{name}</span><i style={width(n, talk.n)}></i><span>{n} · {pct(n, talk.n)}</span></div>
+              ))}
+            </div>
+          </section>
         )}
       </div>
-      {lists.slice(0, 3).map((l) => (
-        <div class="card">
-          <h2>{l.title}</h2>
-          <p class="note">{l.note}</p>
-          {l.rows.length === 0 && <p class="muted">No data yet.</p>}
-          <div class="meters">
-            {l.rows.map((x) => (
-              <div class="meter wide" title={`${l.label(x.key)}: ${x.n} deals, ${x.won} won, ${usd.format(x.sum)}`}>
-                <span>{l.label(x.key)}</span>
-                <i style={width(x.n, kpi.created)}></i>
-                <span>{x.n} · won {pct(x.won, x.n)} · {usd.format(x.sum)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
+    </>
+  )}
+
+  <h2 class="part">Website</h2>
+  <Funnel days={days} />
 </Crm>

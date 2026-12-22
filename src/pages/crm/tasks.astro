@@ -1,15 +1,17 @@
 ---
-// Every open task across deals: overdue first, then today, then later.
+// Every open task across deals and the owner's own: overdue first, then today, then later; what is done stays a week.
 import Crm from '../../layouts/Crm.astro';
 import TaskRow from '../../components/crm/TaskRow.astro';
-import { day } from '../../lib/db';
-import { store, onTask } from '../../lib/crm';
+import TaskForm from '../../components/crm/TaskForm.astro';
+import { day, isClosed } from '../../lib/db';
+import { store, onTask, since, when } from '../../lib/crm';
 
 export const prerender = false;
 
 if (Astro.request.method === 'POST') return Astro.redirect(`/crm/tasks?ok=${onTask(await Astro.request.formData()) ?? ''}`);
 
 const tasks = store.tasks();
+const done = store.tasksDone(since(7));
 const today = day();
 const groups = [
   { title: 'Overdue', items: tasks.filter((t) => t.due < today) },
@@ -21,13 +23,38 @@ const groups = [
 
 <Crm title="Tasks">
   <div class="crm-head"><h1>Tasks</h1><span class="muted">Open: {tasks.length}</span></div>
-  {groups.length === 0 && <p class="card muted">No open tasks. Tasks are created on a deal page and by automation rules.</p>}
-  <div class="grid narrow">
-    {groups.map((g) => (
+  <div class="desk">
+    <div class="grid">
+      {groups.length === 0 && <p class="card">No open tasks. Add one here, on a deal's page, or let a rule in Automation create them.</p>}
+      {groups.map((g) => (
+        <section class="card">
+          <div class="crm-head" style="margin:0">
+            <h2 style="margin-right:auto">{g.title} · {g.items.length}</h2>
+            {g.title === 'Overdue' && <form method="post"><button class="btn btn-ghost btn-s" name="do" value="pull">Move all to today</button></form>}
+          </div>
+          <div>{g.items.map((t) => <TaskRow task={t} deal />)}</div>
+        </section>
+      ))}
+    </div>
+    <div class="grid">
       <section class="card">
-        <h2>{g.title} · {g.items.length}</h2>
-        <div>{g.items.map((t) => <TaskRow task={t} deal />)}</div>
+        <h2>Add a task</h2>
+        <TaskForm deals={store.leads().filter((l) => !isClosed(l.status) || l.status === 'won').slice(0, 300)} />
       </section>
-    ))}
+      {done.length > 0 && (
+        <section class="card">
+          <h2>Done in 7 days · {done.length}</h2>
+          <div class="lines">
+            {done.map((t) => (
+              <form method="post">
+                <input type="hidden" name="task" value={t.id} />
+                <span>{t.text}<br /><span class="note">{when.format(new Date(t.done_at!))}{t.lead_id && <> · <a href={`/crm/lead/${t.lead_id}`}>{t.name}</a></>}</span></span>
+                <button class="x" name="do" value="undone" aria-label={`Open again: ${t.text}`}>Reopen</button>
+              </form>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
   </div>
 </Crm>

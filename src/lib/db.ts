@@ -1,4 +1,4 @@
-// CRM storage in one SQLite file (built into Node, no dependency): contacts, deals, each deal's feed and tasks,
+// CRM storage in one SQLite file (built into Node, no dependency): contacts, deals, each deal's feed and tasks, the money,
 // and the owner's setup — pipeline stages, custom fields, message templates and automation rules.
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync } from 'node:fs';
@@ -37,16 +37,38 @@ export type Lead = {
   tg: string | null;
   /** due date of the nearest open task, null when the deal has none */
   next_due: string | null;
+  /** what that task is */
+  next_task: string | null;
   /** when the deal entered its current stage */
   stage_at: string;
+  /** cents received for the deal, refunds taken off */
+  paid: number;
 };
 /** A website chat whose visitor has left no contact yet: its deal waits outside the pipeline in this status, which is not a stage. */
 export const CHAT = 'chat';
-export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; created_at: string; leads: number; paid: number; last_at: string };
+export type Client = { id: number; name: string; email: string | null; phone: string; company: string; tg: string | null; /** legal name, address, tax number: the "Bill to" of an invoice */ billing: string; created_at: string; leads: number; paid: number; owed: number; last_at: string };
 /** chat_in is the visitor's line in the site's AI chat, chat_bot the consultant's answer; call_out is a call or an answer given outside the CRM */
 export type EventKind = 'created' | 'note' | 'status' | 'task' | 'mail_out' | 'mail_in' | 'tg_out' | 'tg_in' | 'call_out' | 'chat_in' | 'chat_bot' | 'auto';
 export type Event = { id: number; lead_id: number; at: string; kind: EventKind; subject: string; text: string };
-export type Task = { id: number; lead_id: number; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
+/** lead_id is null for the owner's own task, one about no deal */
+export type Task = { id: number; lead_id: number | null; due: string; time: string; kind: (typeof TASK_KINDS)[number]; text: string; done_at: string | null; name: string; company: string };
+/**
+ * One line of the money: `in` from a client, `out` a cost. Whole cents, never a fraction. An `in` line without `paid` is money expected
+ * by `due`. `who` keeps the name as it was, so the line outlives the deal it came from.
+ */
+export type Money = {
+  id: number; lead_id: number | null; dir: 'in' | 'out'; who: string; what: string; cat: string; cents: number;
+  /** what the payment system kept of it */
+  fee: number;
+  due: string; paid: string | null; method: string;
+  /** PayPal's own number of the payment: one payment is one line, however many times PayPal's page is reloaded */
+  ref: string | null; /** its number; two lines share one when a client paid an invoice in parts */ invoice: string | null; /** the day the invoice got its number: the date printed on it */ invoiced: string | null; created_at: string;
+  /** of the deal, when there is one */
+  name: string; company: string; service: string; status: string | null;
+};
+export type NewMoney = Pick<Money, 'dir' | 'cents' | 'due'> & Partial<Pick<Money, 'lead_id' | 'who' | 'what' | 'cat' | 'fee' | 'paid' | 'method' | 'ref' | 'invoice' | 'invoiced'>>;
+/** the cost that gives a client their money back: it lowers what the deal has paid */
+export const REFUND = 'Refund';
 export type Field = { id: number; name: string; kind: (typeof FIELD_KINDS)[number]; options: string };
 export type Template = { id: number; name: string; subject: string; body: string };
 /**
@@ -154,9 +176,45 @@ const MIGRATIONS = [
    UPDATE leads SET waiting_at = created_at WHERE waiting_at IS NULL AND source IN ('form', 'chat', 'telegram', 'payment') AND status = (SELECT key FROM stages ORDER BY pos LIMIT 1)
      AND NOT EXISTS (SELECT 1 FROM events e WHERE e.lead_id = leads.id AND e.kind IN ('mail_out', 'tg_out'))
      AND NOT EXISTS (SELECT 1 FROM tasks t WHERE t.lead_id = leads.id AND t.kind = 'call')`,
+  // 8: money received, expected and spent, line by line (till now a won deal's budget was taken for its payment, so each becomes one);
+  // tasks without a deal; what an invoice says about the client; the same task a rule gave a deal twice goes
+  `CREATE TABLE money (
+     id INTEGER PRIMARY KEY, lead_id INTEGER REFERENCES leads(id) ON DELETE SET NULL, dir TEXT NOT NULL, who TEXT NOT NULL DEFAULT '', what TEXT NOT NULL DEFAULT '',
+     cat TEXT NOT NULL DEFAULT '', cents INTEGER NOT NULL, fee INTEGER NOT NULL DEFAULT 0, due TEXT NOT NULL, paid TEXT, method TEXT NOT NULL DEFAULT '',
+     ref TEXT UNIQUE, invoice TEXT, invoiced TEXT, created_at TEXT NOT NULL
+   );
+   CREATE INDEX money_lead ON money(lead_id);
+   CREATE INDEX money_paid ON money(paid);
+   CREATE INDEX money_invoice ON money(invoice);
+   INSERT INTO money (lead_id, dir, who, what, cents, due, paid, method, created_at)
+     SELECT l.id, 'in', c.name, 'Payment', COALESCE(k.v + 0, ROUND(l.amount * 100)), substr(COALESCE(l.closed_at, l.updated_at), 1, 10), substr(COALESCE(l.closed_at, l.updated_at), 1, 10),
+       CASE WHEN k.v IS NOT NULL OR l.source = 'payment' THEN 'PayPal' ELSE '' END, COALESCE(l.closed_at, l.updated_at)
+     FROM leads l JOIN clients c ON c.id = l.client_id LEFT JOIN kv k ON k.k = 'paid:' || l.id WHERE k.v IS NOT NULL OR (l.status = 'won' AND l.amount > 0);
+   ALTER TABLE clients ADD COLUMN billing TEXT NOT NULL DEFAULT '';
+   DELETE FROM tasks WHERE done_at IS NULL AND text IN (SELECT arg FROM rules WHERE action = 'task')
+     AND EXISTS (SELECT 1 FROM tasks t WHERE t.lead_id = tasks.lead_id AND t.text = tasks.text AND t.done_at IS NULL AND t.id < tasks.id);
+   CREATE TABLE tasks_new (
+     id INTEGER PRIMARY KEY, lead_id INTEGER REFERENCES leads(id) ON DELETE CASCADE, due TEXT NOT NULL, text TEXT NOT NULL, done_at TEXT,
+     kind TEXT NOT NULL DEFAULT 'todo', time TEXT NOT NULL DEFAULT ''
+   );
+   INSERT INTO tasks_new SELECT id, lead_id, due, text, done_at, kind, time FROM tasks;
+   DROP TABLE tasks;
+   ALTER TABLE tasks_new RENAME TO tasks;
+   CREATE INDEX tasks_open ON tasks(done_at, due)`,
 ];
 /** a deal the client started by writing: they wait for an answer from its first minute (a payment: until the money comes) */
 const ASKS = ['form', 'chat', 'telegram', 'payment'];
+/** a buyer who went to PayPal and did not finish: waits for no letter, but nobody is closer to paying */
+export const leftCheckout = (l: Pick<Lead, 'source' | 'waiting_at' | 'created_at'>) => l.source === 'payment' && l.waiting_at === l.created_at;
+/** the same in SQL, turned around: someone waits for the owner's answer */
+const WAITS = `l.waiting_at IS NOT NULL AND NOT (l.source = 'payment' AND l.waiting_at = l.created_at)`;
+/** cents a deal has brought, refunds taken off */
+const PAID = `COALESCE((SELECT SUM(CASE WHEN m.dir = 'in' THEN m.cents WHEN m.cat = '${REFUND}' THEN -m.cents ELSE 0 END) FROM money m WHERE m.lead_id = l.id AND m.paid IS NOT NULL), 0)`;
+/**
+ * An expected line the client really owes: the deal is agreed, or an invoice is out, or there is no deal to wait for.
+ * A plan written before the client said yes is not a debt yet, and a lost deal owes nothing.
+ */
+const OWED = `m.dir = 'in' AND m.paid IS NULL AND COALESCE(l.status, 'won') != 'lost' AND (COALESCE(l.status, 'won') = 'won' OR m.invoice IS NOT NULL)`;
 
 export function createStore(path: string) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
@@ -184,6 +242,8 @@ export function createStore(path: string) {
 
   const select = `SELECT l.*, c.name, c.email, c.phone, c.company, c.tg,
     (SELECT MIN(due) FROM tasks t WHERE t.lead_id = l.id AND t.done_at IS NULL) AS next_due,
+    (SELECT text FROM tasks t WHERE t.lead_id = l.id AND t.done_at IS NULL ORDER BY due, time = '', time, id LIMIT 1) AS next_task,
+    ${PAID} AS paid,
     (SELECT at FROM stage_log g WHERE g.lead_id = l.id AND g.left_at IS NULL) AS stage_at
     FROM leads l JOIN clients c ON c.id = l.client_id`;
   const now = () => new Date().toISOString();
@@ -191,7 +251,7 @@ export function createStore(path: string) {
   const touch = (lead: number) => void run(`UPDATE leads SET updated_at = ? WHERE id = ?`, now(), lead);
   const stages = () => all<Stage>(`SELECT * FROM stages ORDER BY pos`);
   const lead = (id: number) => one<Lead>(`${select} WHERE l.id = ?`, id);
-  const addTask = (lead: number, text: string, due: string, kind: Task['kind'] = 'todo', time = '') =>
+  const addTask = (lead: number | null, text: string, due: string, kind: Task['kind'] = 'todo', time = '') =>
     Number(run(`INSERT INTO tasks (lead_id, due, text, kind, time) VALUES (?, ?, ?, ?, ?)`, lead, due, text, kind, time).lastInsertRowid);
 
   /** The contact with this email, made or renamed; without an email it is always a new contact. */
@@ -220,6 +280,10 @@ export function createStore(path: string) {
     return from;
   };
 
+  const TASKS = `SELECT t.*, COALESCE(c.name, '') AS name, COALESCE(c.company, '') AS company FROM tasks t LEFT JOIN leads l ON l.id = t.lead_id LEFT JOIN clients c ON c.id = l.client_id`;
+  const MONEY = `SELECT m.*, COALESCE(c.name, m.who) AS name, COALESCE(c.company, '') AS company, COALESCE(l.service, '') AS service, l.status FROM money m LEFT JOIN leads l ON l.id = m.lead_id LEFT JOIN clients c ON c.id = l.client_id`;
+  const moneyLine = (id: number) => one<Money>(`${MONEY} WHERE m.id = ?`, id);
+
   const addTag = (id: number, tag: string) => void run(`UPDATE leads SET tags = ? WHERE id = ?`, [...new Set([...tagsOf(lead(id)?.tags ?? ''), ...tagsOf(tag)])].join(', '), id);
 
   type Send = (rule: Rule, lead: Lead) => Promise<string>;
@@ -228,7 +292,8 @@ export function createStore(path: string) {
     // claimed before it runs: a rule that fails is reported in the feed, not repeated every ten minutes
     if (run(`INSERT OR IGNORE INTO rule_runs VALUES (?, ?)`, r.id, logId).changes !== 1) return;
     try {
-      if (r.action === 'task') addTask(id, r.arg, day(r.due));
+      // a deal that comes back to a stage may still have that stage's task open: one is enough
+      if (r.action === 'task') one(`SELECT 1 FROM tasks WHERE lead_id = ? AND text = ? AND done_at IS NULL`, id, r.arg) || addTask(id, r.arg, day(r.due));
       else if (r.action === 'move') move(id, r.arg, r.arg !== 'lost' ? '' : r.days ? `Automation: no activity for ${r.days} days` : 'Automation');
       else if (r.action === 'tag') addTag(id, r.arg);
       else log(id, 'auto', await send(r, lead(id)!));
@@ -260,7 +325,7 @@ export function createStore(path: string) {
         where.push(`${column} :${key}`);
         params[key] = f[key]!;
       }
-      if (f.waiting) where.push('l.waiting_at IS NOT NULL');
+      if (f.waiting) where.push(WAITS);
       if (!f.status) where.push(`l.status != '${CHAT}'`);
       const rows = db.prepare(`${select} ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY l.created_at DESC LIMIT 2000`).all(params) as Lead[];
       // shortcut: search, tag and task filters scan the latest 2000 deals in memory (SQLite LIKE ignores case only for Latin letters), move to FTS5 beyond that
@@ -284,9 +349,9 @@ export function createStore(path: string) {
     },
     addTag,
     /** false when the email already belongs to another contact */
-    updateClient(id: number, patch: { name: string; email?: string; phone: string; company: string }) {
+    updateClient(id: number, patch: { name: string; email?: string; phone: string; company: string; billing?: string }) {
       try {
-        run(`UPDATE clients SET name = ?, email = ?, phone = ?, company = ? WHERE id = ?`, patch.name, patch.email?.trim().toLowerCase() || null, patch.phone, patch.company, id);
+        run(`UPDATE clients SET name = ?, email = ?, phone = ?, company = ?, billing = COALESCE(?, billing) WHERE id = ?`, patch.name, patch.email?.trim().toLowerCase() || null, patch.phone, patch.company, patch.billing ?? null, id);
         return true;
       } catch {
         return false;
@@ -310,7 +375,7 @@ export function createStore(path: string) {
      * Telegram, phone and company it lacks, and `drop` is removed. false when they are the same or one is gone.
      */
     mergeClients(keep: number, drop: number) {
-      const get = (id: number) => one<{ name: string; email: string | null; tg: string | null; phone: string; company: string; created_at: string }>(`SELECT * FROM clients WHERE id = ?`, id);
+      const get = (id: number) => one<{ name: string; email: string | null; tg: string | null; phone: string; company: string; billing: string; created_at: string }>(`SELECT * FROM clients WHERE id = ?`, id);
       const [a, b] = [get(keep), get(drop)];
       if (keep === drop || !a || !b) return false;
       db.exec('BEGIN');
@@ -319,8 +384,9 @@ export function createStore(path: string) {
         run(`UPDATE clients SET email = NULL, tg = NULL WHERE id = ?`, drop);
         run(
           `UPDATE clients SET email = CASE WHEN email IS NULL OR email LIKE '%.invalid' THEN COALESCE(?, email) ELSE email END, tg = COALESCE(tg, ?),
-             phone = CASE WHEN phone = '' THEN ? ELSE phone END, company = CASE WHEN company = '' THEN ? ELSE company END, created_at = MIN(created_at, ?) WHERE id = ?`,
-          b.email, b.tg, b.phone, b.company, b.created_at, keep,
+             phone = CASE WHEN phone = '' THEN ? ELSE phone END, company = CASE WHEN company = '' THEN ? ELSE company END,
+             billing = CASE WHEN billing = '' THEN ? ELSE billing END, created_at = MIN(created_at, ?) WHERE id = ?`,
+          b.email, b.tg, b.phone, b.company, b.billing, b.created_at, keep,
         );
         const moved = all<{ id: number }>(`UPDATE leads SET client_id = ? WHERE client_id = ? RETURNING id`, keep, drop);
         run(`DELETE FROM clients WHERE id = ?`, drop);
@@ -338,11 +404,23 @@ export function createStore(path: string) {
         `SELECT id, name, email, tg FROM clients WHERE id != ?1 AND lower(trim(name)) = (SELECT lower(trim(name)) FROM clients WHERE id = ?1) ORDER BY id LIMIT 5`,
         client,
       ),
-    deleteLead: (id: number) => void run(`DELETE FROM leads WHERE id = ?`, id),
-    client: (id: number) => one<Omit<Client, 'leads' | 'paid' | 'last_at'>>(`SELECT * FROM clients WHERE id = ?`, id),
-    /** the contact with everything the CRM holds about them: deals, feeds, tasks go too (a person may ask to be erased) */
-    deleteClient: (id: number) => void run(`DELETE FROM clients WHERE id = ?`, id),
-    waitingCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads WHERE waiting_at IS NOT NULL AND status != '${CHAT}'`)!.n,
+    /** what the deal has paid stays in the books, what it had yet to pay goes with it */
+    deleteLead(id: number) {
+      run(`DELETE FROM money WHERE lead_id = ? AND paid IS NULL`, id);
+      run(`DELETE FROM leads WHERE id = ?`, id);
+    },
+    client: (id: number) => one<Omit<Client, 'leads' | 'paid' | 'owed' | 'last_at'>>(`SELECT * FROM clients WHERE id = ?`, id),
+    /**
+     * The contact with everything the CRM holds about them: deals, feeds, tasks go too (a person may ask to be erased).
+     * What they paid stays in the books, without their name; what they had yet to pay goes.
+     */
+    deleteClient(id: number) {
+      run(`DELETE FROM money WHERE paid IS NULL AND lead_id IN (SELECT id FROM leads WHERE client_id = ?)`, id);
+      // a line whose deal was deleted before knows them only by name
+      run(`UPDATE money SET who = 'Erased client' WHERE dir = 'in' AND (lead_id IN (SELECT id FROM leads WHERE client_id = ?1) OR (lead_id IS NULL AND who = (SELECT name FROM clients WHERE id = ?1)))`, id);
+      run(`DELETE FROM clients WHERE id = ?`, id);
+    },
+    waitingCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM leads l WHERE ${WAITS} AND l.status != '${CHAT}'`)!.n,
     /** values the filters offer */
     tags: () => [...new Set(all<{ tags: string }>(`SELECT DISTINCT tags FROM leads WHERE tags != ''`).flatMap((r) => tagsOf(r.tags)))].sort(),
     sources: () => all<{ source: string }>(`SELECT DISTINCT source FROM leads ORDER BY source`).map((r) => r.source),
@@ -373,8 +451,8 @@ export function createStore(path: string) {
 
     addTask,
     doneTask(id: number, result = '') {
-      const t = one<{ lead_id: number; text: string }>(`UPDATE tasks SET done_at = ? WHERE id = ? AND done_at IS NULL RETURNING lead_id, text`, now(), id);
-      if (!t) return;
+      const t = one<{ lead_id: number | null; text: string }>(`UPDATE tasks SET done_at = ? WHERE id = ? AND done_at IS NULL RETURNING lead_id, text`, now(), id);
+      if (!t?.lead_id) return;
       log(t.lead_id, 'task', result ? `${t.text} — ${result}` : t.text);
       touch(t.lead_id);
     },
@@ -389,17 +467,79 @@ export function createStore(path: string) {
     deleteTask: (id: number) => void run(`DELETE FROM tasks WHERE id = ?`, id),
     /** open tasks, nearest first (within a day: the timed ones, then the rest): of one deal or of all */
     tasks(lead?: number) {
-      const sql = `SELECT t.*, c.name, c.company FROM tasks t JOIN leads l ON l.id = t.lead_id JOIN clients c ON c.id = l.client_id WHERE t.done_at IS NULL`;
+      const sql = `${TASKS} WHERE t.done_at IS NULL`;
       const order = `ORDER BY t.due, t.time = '', t.time, t.id`;
       return lead ? all<Task>(`${sql} AND t.lead_id = ? ${order}`, lead) : all<Task>(`${sql} ${order} LIMIT 1000`);
     },
+    /** tasks done since a moment, the last one first; a lost deal's were closed with it, not done */
+    tasksDone: (since: string) => all<Task>(`${TASKS} WHERE t.done_at >= ? AND COALESCE(l.status, '') != 'lost' ORDER BY t.done_at DESC LIMIT 50`, since),
+    /** everything overdue becomes a task for today */
+    pullTasks: () => void run(`UPDATE tasks SET due = ?1 WHERE done_at IS NULL AND due < ?1`, day()),
     /** open tasks due today or earlier */
     dueCount: () => one<{ n: number }>(`SELECT COUNT(*) AS n FROM tasks WHERE done_at IS NULL AND due <= ?`, day())!.n,
+    /** `paid` and `owed` in cents */
     clients: () =>
       all<Client>(
-        `SELECT c.*, COUNT(l.id) AS leads, COALESCE(SUM(CASE WHEN l.status = 'won' THEN l.amount END), 0) AS paid, COALESCE(MAX(l.created_at), c.created_at) AS last_at
+        `SELECT c.*, COUNT(l.id) AS leads, COALESCE(SUM(${PAID}), 0) AS paid, COALESCE(SUM((SELECT SUM(m.cents) FROM money m WHERE m.lead_id = l.id AND ${OWED})), 0) AS owed,
+           COALESCE(MAX(l.created_at), c.created_at) AS last_at
          FROM clients c LEFT JOIN leads l ON l.client_id = c.id GROUP BY c.id
          HAVING COUNT(l.id) = 0 OR SUM(l.status != '${CHAT}') > 0 ORDER BY last_at DESC LIMIT 2000`,
+      ),
+
+    /** A line of the money; its id, or undefined when PayPal's payment is in the books already. */
+    addMoney: (m: NewMoney) =>
+      one<{ id: number }>(
+        `INSERT INTO money (lead_id, dir, who, what, cat, cents, fee, due, paid, method, ref, created_at, invoice, invoiced)
+         VALUES (?1, ?2, COALESCE(NULLIF(?3, ''), (SELECT c.name FROM leads l JOIN clients c ON c.id = l.client_id WHERE l.id = ?1), ''), ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14) ON CONFLICT(ref) DO NOTHING RETURNING id`,
+        m.lead_id ?? null, m.dir, m.who ?? '', m.what ?? '', m.cat ?? '', m.cents, m.fee ?? 0, m.due, m.paid ?? null, m.method ?? '', m.ref ?? null, now(), m.invoice ?? null, m.invoiced ?? null,
+      )?.id,
+    moneyLine,
+    editMoney: (id: number, m: Pick<Money, 'who' | 'what' | 'cat' | 'cents' | 'fee' | 'due' | 'paid' | 'method'>) =>
+      void run(`UPDATE money SET who = ?, what = ?, cat = ?, cents = ?, fee = ?, due = ?, paid = ?, method = ? WHERE id = ?`, m.who, m.what, m.cat, m.cents, m.fee, m.due, m.paid, m.method, id),
+    /** An expected line came in. false when it was paid before (or PayPal's payment is in the books already). */
+    payMoney(id: number, p: Pick<Money, 'cents' | 'fee' | 'method'> & { paid: string; ref?: string }) {
+      if (p.ref && one(`SELECT 1 FROM money WHERE ref = ?`, p.ref)) return false;
+      return run(`UPDATE money SET cents = ?, fee = ?, method = ?, paid = ?, ref = ? WHERE id = ? AND paid IS NULL`, p.cents, p.fee, p.method, p.paid, p.ref ?? null, id).changes === 1;
+    },
+    deleteMoney: (id: number) => void run(`DELETE FROM money WHERE id = ?`, id),
+    /** a deal's lines: what is paid first, then what is expected, each by its day */
+    moneyOf: (lead: number) => all<Money>(`${MONEY} WHERE m.lead_id = ? ORDER BY m.paid IS NULL, COALESCE(m.paid, m.due), m.id`, lead),
+    /** what moved from one day to before another, newest first */
+    moneyIn: (from: string, to: string) => all<Money>(`${MONEY} WHERE m.paid >= ? AND m.paid < ? ORDER BY m.paid DESC, m.id DESC`, from, to),
+    /** what clients owe, the oldest debt first */
+    owed: () => all<Money>(`${MONEY} WHERE ${OWED} ORDER BY m.due, m.id`),
+    /** Agreed deals whose lines, paid and expected, add up to less than the budget: nobody has asked for the rest. `cents` is the rest. */
+    unplanned: () =>
+      all<{ id: number; name: string; company: string; service: string; cents: number }>(
+        `SELECT * FROM (SELECT l.id, c.name, c.company, l.service, CAST(ROUND(l.amount * 100) AS INTEGER) - COALESCE((SELECT SUM(m.cents) FROM money m WHERE m.lead_id = l.id AND m.dir = 'in'), 0) AS cents
+         FROM leads l JOIN clients c ON c.id = l.client_id WHERE l.status = 'won') WHERE cents > 0 ORDER BY id`,
+      ),
+    /** each month that saw money: received, fees, costs, the deals it paid for */
+    moneyMonths: () =>
+      all<{ month: string; got: number; fees: number; costs: number }>(
+        `SELECT substr(paid, 1, 7) AS month, SUM(CASE WHEN dir = 'in' THEN cents ELSE 0 END) AS got, SUM(fee) AS fees, SUM(CASE WHEN dir = 'out' THEN cents ELSE 0 END) AS costs
+         FROM money WHERE paid IS NOT NULL GROUP BY month ORDER BY month DESC`,
+      ),
+    /** Gives the line an invoice number, once: the year and the next number in it. The count is kept, so the number of a deleted line is never given again. */
+    invoice(id: number) {
+      const m = moneyLine(id);
+      if (!m || m.invoice || m.dir === 'out') return m?.invoice;
+      const year = day().slice(0, 4);
+      const { v } = one<{ v: string }>(`INSERT INTO kv VALUES ('invoices:' || ?, '1') ON CONFLICT(k) DO UPDATE SET v = v + 1 RETURNING v`, year)!;
+      const no = `${year}-${v.padStart(3, '0')}`;
+      run(`UPDATE money SET invoice = ?, invoiced = ? WHERE id = ?`, no, day(), id);
+      return no;
+    },
+    /** the lines of one invoice: one, or what came of it and what is still expected */
+    invoiceLines: (no: string) => all<Money>(`${MONEY} WHERE m.invoice = ? ORDER BY m.paid IS NULL, m.paid, m.id`, no),
+    /** how many lines the visitor wrote in each website chat */
+    chatLines: () => new Map(all<{ id: number; n: number }>(`SELECT e.lead_id AS id, COUNT(*) AS n FROM events e JOIN leads l ON l.id = e.lead_id WHERE l.status = '${CHAT}' AND e.kind = 'chat_in' GROUP BY e.lead_id`).map((r) => [r.id, r.n])),
+    /** the last things clients did, across deals: requests, letters, messages, payments, a look at the pay page */
+    latest: (limit: number) =>
+      all<Event & { name: string; company: string }>(
+        `SELECT e.*, c.name, c.company FROM events e JOIN leads l ON l.id = e.lead_id JOIN clients c ON c.id = l.client_id
+         WHERE l.status != '${CHAT}' AND (e.kind IN ('created', 'mail_in', 'tg_in') OR (e.kind = 'note' AND e.text LIKE 'Paid online%') OR (e.kind = 'auto' AND e.text LIKE 'The client %')) ORDER BY e.at DESC, e.id DESC LIMIT ?`,
+        limit,
       ),
 
     stages,

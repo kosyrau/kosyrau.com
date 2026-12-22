@@ -1,6 +1,6 @@
 ---
 // The way from a visit to a request, from the site's own daily totals (lib/hits.ts). `days` as on the Analytics page: 0 is all time.
-import { store } from '../../lib/crm';
+import { store, many } from '../../lib/crm';
 import { day } from '../../lib/db';
 import { tally, type Hit } from '../../lib/hits';
 
@@ -34,14 +34,14 @@ const pct = (n: number) => (visits ? `${((n / visits) * 100).toFixed(n && n < vi
 const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100) : 0}%`;
 ---
 
-<div class="grid cols-2 funnel">
+<div class="grid cols-2 even">
   <div class="card">
-    <h2>From visit to request</h2>
+    <h3>From visit to request</h3>
     <p class="note">What visitors did on the website in the period, and the share of all visits. Counted without cookies; robots and any browser where you have signed in here are left out.</p>
-    {steps.every((s) => !s.n) && <p class="muted">No data yet: counting starts with the first visitor after this update.</p>}
+    {steps.every((s) => !s.n) && <p>Nobody has come in this period yet.</p>}
     <div class="meters">
-      {steps.map((s) => (
-        <div class="meter wide" title={`${s.label}: ${s.n}`}>
+      {steps.some((s) => s.n) && steps.map((s) => (
+        <div class="meter" title={`${s.label}: ${s.n}`}>
           <span>{s.label}</span>
           <i style={width(s.n)}></i>
           <span>{s.n} · {pct(s.n)}</span>
@@ -50,21 +50,17 @@ const width = (n: number) => `width:${visits ? Math.min(100, (n / visits) * 100)
     </div>
   </div>
   <div class="card">
-    <h2>Where visits start</h2>
+    <h3>Where visits start</h3>
     <p class="note">The section of the website a visit began in, and the requests and bookings made from its pages.</p>
-    {sections.length === 0 && <p class="muted">No data yet.</p>}
+    {sections.length === 0 && <p>Nothing to show yet.</p>}
     <div class="meters">
       {sections.map((s) => (
-        <div class="meter wide" title={`${s.name}: ${s.visits} visits, ${s.asked} requests`}>
+        <div class="meter" title={`${s.name}: ${many(s.visits, 'visit')}, ${many(s.asked, 'request')}`}>
           <span>{s.name[0].toUpperCase() + s.name.slice(1)}</span>
           <i style={width(s.visits)}></i>
-          <span>{s.visits} visits · {s.asked} requests</span>
+          <span>{many(s.visits, 'visit')} · {many(s.asked, 'request')}</span>
         </div>
       ))}
     </div>
   </div>
 </div>
-
-<style>
-  .funnel { margin-bottom: 16px; }
-</style>

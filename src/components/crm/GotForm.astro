@@ -1,0 +1,26 @@
+---
+// "Received": an expected payment came in, on what day, how and how much. The page's POST goes to onMoney (lib/crm.ts).
+import { type Money, day } from '../../lib/db';
+import { METHODS } from '../../lib/crm';
+import { cash } from '../../lib/money';
+import { plans } from '../../data/services';
+
+const { line: m } = Astro.props as { line: Money };
+const monthly = plans.some((x) => x.id === m.service);
+---
+
+<details class="more got">
+  <summary class="btn btn-ghost btn-s" aria-label={`Received: ${cash(m.cents)} from ${m.name}`}>Received</summary>
+  <form method="post" class="form">
+    <input type="hidden" name="line" value={m.id} />
+    <div class="pair">
+      <label>Amount, USD<input name="amount" inputmode="decimal" maxlength="16" value={(m.cents / 100).toFixed(m.cents % 100 ? 2 : 0)} required /></label>
+      <label>Day<input type="date" name="date" value={day()} max={day()} required /></label>
+      <label>How<select name="method"><option value="">Not said</option>{METHODS.map((x) => <option selected={x === (m.method || (m.invoice ? 'Bank transfer' : ''))}>{x}</option>)}</select></label>
+      <label>Fee taken, USD<input name="fee" inputmode="decimal" maxlength="16" placeholder="0" /></label>
+    </div>
+    <label class="check"><input type="checkbox" name="rest" checked /><span>If it is less than {cash(m.cents)}, keep expecting the rest</span></label>
+    <label class="check"><input type="checkbox" name="again" checked={monthly} /><span>Expect the same in a month</span></label>
+    <div class="row"><button class="btn btn-s" name="do" value="money-paid">Save</button></div>
+  </form>
+</details>

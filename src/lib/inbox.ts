@@ -1,6 +1,7 @@
 // What comes into the CRM from outside: Telegram messages and letters, and what the owner writes or presses in the
 // alerts chat. No network here: the caller sends the replies.
 import { day, isClosed, type Event, type Lead, type Store } from './db.ts';
+import { cash } from './money.ts';
 
 export type TgMessage = { chat: string; name: string; text: string; lang?: string };
 
@@ -128,12 +129,14 @@ export function today(store: Store, base: string) {
   const now = day();
   const due = store.tasks().filter((t) => t.due <= now);
   const tasks = due.slice(0, 10);
+  const late = store.owed().filter((m) => m.due < now);
   const waiting = store.leads({ waiting: true }).sort((a, b) => a.waiting_at!.localeCompare(b.waiting_at!));
   const deal = (id: number) => `${base}/crm/lead/${id}`;
   const lines = [
-    ...(due.length ? [`Tasks for today: ${due.length}`, ...tasks.map((t, i) => `${i + 1}. ${t.due < now ? 'Overdue · ' : ''}${t.time && `${t.time} `}${t.text} · ${t.name} ${deal(t.lead_id)}`)] : []),
+    ...(due.length ? [`Tasks for today: ${due.length}`, ...tasks.map((t, i) => `${i + 1}. ${t.due < now ? 'Overdue · ' : ''}${t.time && `${t.time} `}${t.text}${t.lead_id ? ` · ${t.name} ${deal(t.lead_id)}` : ''}`)] : []),
     ...(due.length > tasks.length ? [`…and ${due.length - tasks.length} more`] : []),
     ...(waiting.length ? [...(due.length ? [''] : []), `Awaiting your answer: ${waiting.length}`, ...waiting.slice(0, 10).map((l) => `• ${l.name}${l.company && `, ${l.company}`} ${deal(l.id)}`)] : []),
+    ...(late.length ? [...(due.length || waiting.length ? [''] : []), `Overdue payments: ${late.length}`, ...late.slice(0, 10).map((m) => `• ${cash(m.cents)} · ${m.name}, due ${m.due}${m.lead_id ? ` ${deal(m.lead_id)}` : ''}`)] : []),
   ];
   return {
     empty: !lines.length,

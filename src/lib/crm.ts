@@ -7,7 +7,9 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { gzipSync } from 'node:zlib';
 import Anthropic from '@anthropic-ai/sdk';
 import { ANTHROPIC_API_KEY, CRM_DB_PATH, LEAD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, MAIL_USER, MAIL_PASS, MAIL_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, IMAP_HOST } from 'astro:env/server';
-import { createStore, day, isClosed, isDay, isTaskKind, isTime, CHAT, type Filter, type Lead, type Rule, type Task, type Field } from './db';
+import { createStore, day, isClosed, isDay, isTaskKind, isTime, leftCheckout, CHAT, REFUND, type Filter, type Lead, type Money, type Rule, type Task, type Field } from './db';
+import { addMonths, cash, dueNow, isPlan, paidOf, split, toCents } from './money';
+import type { captureOrder } from './paypal';
 import { postWebhook, str } from './http';
 import { sendMail, fetchMail, type MailCfg } from './mail';
 import { onMail, onTelegram, onOwner, dealButtons, today, type Button } from './inbox';
@@ -59,6 +61,10 @@ export const ago = (iso: string) => {
   const min = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60_000));
   return min < 60 ? `${min} min` : min < 48 * 60 ? `${Math.round(min / 60)} h` : `${Math.round(min / 1440)} d`;
 };
+/** "Waiting 3 d", or for a buyer who left PayPal "Did not pay · 3 d"; '' when nobody waits */
+export const waits = (l: Lead) => (!l.waiting_at || l.status === CHAT ? '' : `${leftCheckout(l) ? 'Did not pay ·' : 'Waiting'} ${ago(l.waiting_at)}`);
+/** "1 deal", "3 deals" */
+export const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 /** What the open deals should bring: each stage's money times the share of closed deals from there that were won. */
 export function forecast() {
   const names = stageNames();
@@ -91,13 +97,13 @@ export function filterOf(p: URLSearchParams): Filter {
   };
 }
 
-/** The deal's own pay link: the client pays its budget at PayPal, in the language they wrote in (pages/[...lang]/pay). */
+/** The deal's own pay link: the client pays what is due now (dueNow) at PayPal, in the language they wrote in (pages/[...lang]/pay). */
 export const payLink = (l: Pick<Lead, 'id' | 'lang'>) => `${import.meta.env.SITE}${href(isLang(l.lang) ? l.lang : 'en', `/pay/${dealToken(store, l.id)}`)}`;
 
-/** {name}, {company}, {service}, {amount}, {booking}, {pay} in a template → the deal's values */
+/** {name}, {company}, {service}, {amount}, {due}, {booking}, {pay} in a template → the deal's values; {due} is what {pay} asks for */
 export const fill = (text: string, l: Lead) =>
-  text.replace(/\{(name|company|service|amount|booking|pay)\}/g, (_, k: string) =>
-    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'booking' ? bookingLink(store, calLink(), l) : k === 'pay' ? payLink(l) : l[k as 'name' | 'company'],
+  text.replace(/\{(name|company|service|amount|due|booking|pay)\}/g, (_, k: string) =>
+    k === 'service' ? serviceName(l.service) : k === 'amount' ? usd.format(l.amount) : k === 'due' ? cash(dueNow(l.amount, store.moneyOf(l.id)).cents) : k === 'booking' ? bookingLink(store, calLink(), l) : k === 'pay' ? payLink(l) : l[k as 'name' | 'company'],
   );
 
 // ── channels ───────────────────────────────────────────────────────────────
@@ -304,20 +310,122 @@ export const fire = (id: number, event: Rule['event']) =>
   store.fire(id, event, send).then(runRules, (err) => console.error('[rules]', String(err)));
 
 /**
- * What the buttons of a task row do (components/crm/TaskRow.astro), on the Desk, the task list and the deal page.
- * Returns the page's note about it (Crm.astro), or undefined when the form was not a task's.
+ * What the task forms do (components/crm/TaskRow.astro, TaskForm.astro), on the Desk, the task list and the deal page; `lead` is the deal
+ * of the page. Returns the page's note about it (Crm.astro), or undefined when the form was not a task's.
  */
-export function onTask(f: FormData) {
+export function onTask(f: FormData, lead?: number) {
   const act = f.get('do');
   const id = Number(f.get('task'));
+  if (act === 'pull') return store.pullTasks(), 'pulled';
   if (act === 'done') return store.doneTask(id, str(f.get('result'), 300)), `done&task=${id}`;
   if (act === 'undone') return store.reopenTask(id), 'undone';
   if (act === 'snooze') return store.snoozeTask(id, day(Math.min(365, Math.max(1, Number(f.get('days')) || 1)))), 'snoozed';
   if (act === 'task-del') return store.deleteTask(id), 'task-del';
-  if (act !== 'task-save') return;
-  const [text, due, kind, time] = [str(f.get('text'), 300), f.get('due'), f.get('kind'), f.get('time')];
-  if (text && isDay(due)) store.editTask(id, { text, due, time: isTime(time) ? time : '', kind: isTaskKind(kind) ? kind : 'todo' });
-  return 'saved';
+  if (act !== 'task-save' && act !== 'task') return;
+  const [text, due, k, at] = [str(f.get('text'), 300), f.get('due'), f.get('kind'), f.get('time')];
+  if (!text || !isDay(due)) return 'no-task';
+  const [kind, time] = [isTaskKind(k) ? k : 'todo', isTime(at) ? at : ''];
+  if (act === 'task-save') return store.editTask(id, { text, due, time, kind }), 'saved';
+  return store.addTask(lead ?? picked(f)?.id ?? null, text, due, kind, time), 'task';
+}
+/** a deal as a list of suggestions shows it, and the deal picked there: the number at the end says which */
+export const dealPick = (l: Lead) => `${[l.name, l.company].filter(Boolean).join(', ')}${l.service && ` · ${serviceName(l.service)}`} · #${l.id}`;
+const picked = (f: FormData) => store.lead(Number(/#(\d+)\s*$/.exec(str(f.get('deal'), 400))?.[1]));
+
+// ── money ──────────────────────────────────────────────────────────────────
+/** who the invoices are from: written in Settings, till then the entity in the site's footer */
+export const seller = () => store.kv('seller') || `${en.footer.entity.replaceAll(', ', '\n')}\n${site.email}`;
+export const METHODS = ['PayPal', 'Bank transfer', 'Wise', 'Payoneer', 'Card', 'Cash', 'Other'];
+export const COSTS = ['Software and AI', 'Contractor', 'Advertising', 'Taxes', 'Bank and transfers', REFUND, 'Other'];
+/** The first money from a client is their yes: an open deal is won. */
+const paidUp = async (lead: number | null) => {
+  const l = lead ? store.lead(lead) : undefined;
+  if (l && l.status !== 'won') await move(l.id, 'won');
+};
+
+/**
+ * What the money forms do (components/crm/MoneyForm.astro, the deal page, the Money page). `lead` is the deal of the page.
+ * Returns the page's note and an error to show, or undefined when the form was not about money.
+ */
+export async function onMoney(f: FormData, lead?: Lead): Promise<{ ok: string; error?: string } | undefined> {
+  const act = f.get('do');
+  const id = Number(f.get('line'));
+  if (act === 'plan') {
+    const plan = f.get('plan');
+    const left = lead ? Math.round(lead.amount * 100) - store.moneyOf(lead.id).filter((m) => m.dir === 'in').reduce((a, m) => a + m.cents, 0) : 0;
+    if (!lead || !isPlan(plan) || left <= 0) return { ok: '', error: 'Set the budget first: the plan divides what is left of it.' };
+    for (const p of split(left, plan)) store.addMoney({ ...p, dir: 'in', lead_id: lead.id });
+    return { ok: 'plan' };
+  }
+  if (act === 'money-del') return store.deleteMoney(id), { ok: 'deleted' };
+  if (act === 'invoice') return store.invoice(id), { ok: 'invoice' };
+  const paidOn = f.get('date');
+  if (act === 'money-paid') {
+    const m = store.moneyLine(id);
+    if (!m || !isDay(paidOn)) return { ok: '', error: 'Say on what day the money came.' };
+    const cents = toCents(f.get('amount'));
+    if (!cents) return { ok: '', error: 'Say how much came.' };
+    if (!store.payMoney(id, { cents, fee: toCents(f.get('fee')), method: str(f.get('method'), 40), paid: paidOn })) return { ok: 'saved' };
+    // a part of what was expected: the rest stays expected on the same day, on the same invoice; for a monthly plan the next month is expected at once
+    if (cents < m.cents && f.has('rest')) store.addMoney({ ...m, cents: m.cents - cents, fee: 0, paid: null, ref: null });
+    if (f.has('again')) store.addMoney({ ...m, fee: 0, paid: null, ref: null, invoice: null, invoiced: null, due: addMonths(m.due, 1) });
+    if (m.lead_id) store.say(m.lead_id, 'note', `Received ${cash(cents)}${m.what && ` · ${m.what}`}`);
+    await paidUp(m.lead_id);
+    return { ok: 'paid' };
+  }
+  if (act !== 'money-add' && act !== 'money-save') return;
+  const was = act === 'money-save' ? store.moneyLine(id) : undefined;
+  const dir: Money['dir'] = (was?.dir ?? f.get('dir')) === 'out' ? 'out' : 'in';
+  const cents = toCents(f.get('amount'));
+  if (!cents || !isDay(paidOn)) return { ok: '', error: 'A payment needs an amount and a day.' };
+  // a cost is written down once it is paid; a payment may still be expected
+  const paid = dir === 'out' || f.has('paid') ? paidOn : null;
+  const line = { cents, fee: toCents(f.get('fee')), what: str(f.get('what'), 200), cat: dir === 'out' ? str(f.get('cat'), 40) : '', who: str(f.get('who'), 200), due: was && paid && was.due < paid ? was.due : paidOn, paid, method: str(f.get('method'), 40) };
+  if (was) store.editMoney(id, { ...line, who: line.who || was.who });
+  else {
+    const deal = lead?.id ?? picked(f)?.id ?? null;
+    store.addMoney({ ...line, dir, lead_id: deal });
+    if (dir === 'in' && paid) {
+      if (deal) store.say(deal, 'note', `Received ${cash(cents)}${line.what && ` · ${line.what}`}`);
+      await paidUp(deal);
+    }
+  }
+  return { ok: 'saved' };
+}
+
+/** A polite reminder of a payment, in the language the client wrote in, ready to read over and send from the deal page. */
+export function reminder(l: Lead, m: Money): { subject: string; text: string } {
+  const lang = isLang(l.lang) ? l.lang : 'en';
+  const date = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${m.due}T12:00`));
+  const [sum, no] = [cash(m.cents), m.invoice ?? ''];
+  // the pay link asks for the nearest expected payment: it is offered when that is this one
+  const pay = dueNow(l.amount, store.moneyOf(l.id)).line?.id === m.id ? payLink(l) : '';
+  const say: Record<typeof lang, [subject: string, hello: string, what: string, pay: string, end: string]> = {
+    en: ['Payment reminder', `Hi ${l.name},`, `A short reminder: ${sum}${no && ` (invoice ${no})`} was due on ${date}.`, 'You can pay online here:', 'If you have already paid, please ignore this letter. If something is in the way, tell me and we will find a solution.'],
+    ru: ['Напоминание об оплате', `Здравствуйте, ${l.name}!`, `Напоминаю об оплате: ${sum}${no && ` (счёт ${no})`}, срок был ${date}.`, 'Оплатить онлайн можно здесь:', 'Если вы уже оплатили, просто не обращайте внимания на это письмо. Если что-то мешает, напишите, найдём решение.'],
+    de: ['Zahlungserinnerung', `Guten Tag ${l.name},`, `eine kurze Erinnerung: ${sum}${no && ` (Rechnung ${no})`} war am ${date} fällig.`, 'Online bezahlen können Sie hier:', 'Falls Sie schon bezahlt haben, betrachten Sie diese Nachricht bitte als gegenstandslos. Falls etwas dazwischenkommt, schreiben Sie mir, wir finden eine Lösung.'],
+    es: ['Recordatorio de pago', `Hola, ${l.name}:`, `Un breve recordatorio: el pago de ${sum}${no && ` (factura ${no})`} vencía el ${date}.`, 'Puede pagar en línea aquí:', 'Si ya ha pagado, ignore este mensaje. Si hay algún problema, escríbame y buscaremos una solución.'],
+    fr: ['Rappel de paiement', `Bonjour ${l.name},`, `Un petit rappel : le paiement de ${sum}${no && ` (facture ${no})`} était dû le ${date}.`, 'Vous pouvez payer en ligne ici :', 'Si vous avez déjà payé, ne tenez pas compte de ce message. En cas de difficulté, écrivez-moi et nous trouverons une solution.'],
+  };
+  const [subject, hello, what, online, end] = say[lang];
+  return { subject, text: [hello, what, pay && `${online}\n${pay}`, end, site.name].filter(Boolean).join('\n\n') };
+}
+
+type Captured = Extract<Awaited<ReturnType<typeof captureOrder>>, { ok: true }>;
+/** PayPal took a payment for a deal: a line in the books (the expected one it covers, when there is one), a note in the feed, the deal is won. */
+export async function paidOnline(lead: number, r: Captured, orderId: string, what: string, expected?: number) {
+  const p = { cents: Math.round(Number(r.amount) * 100), fee: r.fee, method: 'PayPal', paid: day(), ref: r.captureId };
+  if (!expected || !store.payMoney(expected, p)) store.addMoney({ ...p, dir: 'in', lead_id: lead, what, due: day() });
+  store.say(lead, 'note', `Paid online: ${r.amount} USD. PayPal order ${orderId}, capture ${r.captureId} (${r.captureStatus}). Payer: ${[r.payerName, r.payerEmail].filter(Boolean).join(', ')}`);
+  void alertOwner(`Payment ${r.amount} USD · ${store.lead(lead)!.name}`, `/crm/lead/${lead}`);
+  await move(lead, 'won');
+}
+/** true when the order must not be taken: the payment it was made for came in through another tab */
+export function paidAlready(ref: { id: number; price: number; line?: number } | undefined) {
+  const l = ref && store.lead(ref.id);
+  if (!l) return false;
+  if (ref.line) return !!store.moneyLine(ref.line)?.paid;
+  return Math.round(l.amount * 100) - paidOf(store.moneyOf(l.id)) < Math.round(ref.price * 100);
 }
 
 /** Moves a deal to a stage and runs that stage's rules; a won deal lets the outgoing hook invite the client to Kitchen.co. */
@@ -392,9 +500,9 @@ function digest() {
 
 /** An hour after a buyer went to PayPal and has not paid: the owner hears about it once, while a letter can still bring them back. */
 function checkouts() {
-  for (const l of store.leads({ source: 'payment', waiting: true })) {
+  for (const l of store.leads({ source: 'payment' })) {
     const key = `left:${l.id}`;
-    if (l.waiting_at !== l.created_at || Date.now() - Date.parse(l.created_at) < 3_600_000 || store.kv(key)) continue;
+    if (!leftCheckout(l) || Date.now() - Date.parse(l.created_at) < 3_600_000 || store.kv(key)) continue;
     store.setKv(key, '1');
     // a deal from before this check existed is old news
     if (daysSince(l.created_at) < 2) void alertOwner(`Went to pay ${usd.format(l.amount)} and did not finish · ${l.name}: ${serviceName(l.service)}`, `/crm/lead/${l.id}`);
