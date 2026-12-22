@@ -372,7 +372,11 @@ const undo = q.get('ok') === 'done' && Number(q.get('task'));
   .fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
   .fbar input[type='search'] { width: 250px; }
   .fbar select { width: auto; max-width: 190px; }
-  @media (max-width: 560px) { .fbar { display: grid; grid-template-columns: 1fr 1fr; } .fbar :is(input[type='search'], select) { width: 100%; max-width: none; } .fbar input[type='search'] { grid-column: 1 / -1; } }
+  @media (max-width: 820px) {
+    .fbar > :is(input[type='search'], select) { flex: 1 1 40%; width: auto; max-width: none; }
+    .fbar > input[type='search'] { flex-basis: 60%; }
+    .fbar:has([aria-expanded='false']) > :is(select, .check):not([data-on]) { display: none; }
+  }
   .fbar select[data-on] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
   /* pipeline board: a column is a drop zone under a bar that gets darker stage by stage */
