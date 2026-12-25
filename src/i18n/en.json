@@ -596,6 +596,16 @@
         "Development started on 10 October 2026; at the end of November the apps reached the App Store and Google Play, and the launch on Product Hunt was on 27 November. Payments and refunds, revenue, AI spending, a weekly digest and alerts in Telegram run by themselves."
       ]
     },
+    "typeasme": {
+      "d": "Native macOS app that finishes your sentences in your own writing style. The AI model runs on the Mac, not in the cloud.",
+      "scope": "Swift and SwiftUI app, AI models on the Mac itself, visual style, product website in five languages, licensing, updates and payments.",
+      "market": "International",
+      "story": [
+        "typeAsMe shows the next words in grey at the cursor, in the Mac apps people already use, and Tab takes them. It also fixes, shortens, translates or rewrites selected text in the user's own style: thirteen actions are ready, and anyone can add their own.",
+        "The AI model runs on the Mac, so the app works with the internet off and what you type stays on the computer. A cloud model is used only if you connect your own account. Claude, ChatGPT and other AI apps can read your writing style through MCP, once you allow it.",
+        "The first version came out on 22 December 2026. The suggestions were checked by hand in nine apps, from Mail and Word to Telegram and WhatsApp. A licence for one Mac is a single payment with no subscription, after 7 free days. The app needs Apple silicon and macOS 26 or later."
+      ]
+    },
     "dotwatt": {
       "d": "Native macOS app that manages battery charging and power use on Apple Silicon Macs.",
       "scope": "Swift and SwiftUI app, product website, localisation, licensing, updates and payments.",

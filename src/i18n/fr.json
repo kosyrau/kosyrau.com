@@ -596,6 +596,16 @@
         "Le développement a commencé le 10 octobre 2026 ; fin novembre, les applications sont arrivées sur l'App Store et Google Play, et le lancement sur Product Hunt a eu lieu le 27 novembre. Les paiements et les remboursements, le chiffre d'affaires, les dépenses d'IA, un récapitulatif hebdomadaire et les alertes dans Telegram tournent tout seuls."
       ]
     },
+    "typeasme": {
+      "d": "Application macOS native qui termine les phrases dans le style de celui qui écrit. Le modèle d'IA tourne sur le Mac, pas dans le cloud.",
+      "scope": "Application Swift et SwiftUI, modèles d'IA sur le Mac lui-même, style visuel, site du produit en cinq langues, licences, mises à jour et paiements.",
+      "market": "International",
+      "story": [
+        "typeAsMe affiche en gris, près du curseur, les mots suivants dans les applications Mac habituelles, et Tab les accepte. Elle corrige, raccourcit, traduit ou réécrit aussi le texte sélectionné dans le style de l'utilisateur : treize actions sont prêtes, et chacun peut ajouter les siennes.",
+        "Le modèle d'IA tourne sur le Mac : l'application fonctionne donc sans internet et le texte tapé reste sur l'ordinateur. Un modèle dans le cloud n'est utilisé que si l'utilisateur connecte son propre compte. Claude, ChatGPT et d'autres applications d'IA peuvent lire son style d'écriture via MCP, s'il l'autorise.",
+        "La première version est sortie le 22 décembre 2026. Les suggestions ont été vérifiées à la main dans neuf applications, de Mail et Word à Telegram et WhatsApp. La licence pour un Mac est un paiement unique, sans abonnement, après 7 jours gratuits. Il faut une puce Apple Silicon et macOS 26 ou une version ultérieure."
+      ]
+    },
     "dotwatt": {
       "d": "Application macOS native qui gère la charge de la batterie et la consommation d'énergie des Mac Apple Silicon.",
       "scope": "Application Swift et SwiftUI, site du produit, localisation, licences, mises à jour et paiements.",

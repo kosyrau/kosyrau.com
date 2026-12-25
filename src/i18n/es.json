@@ -596,6 +596,16 @@
         "El desarrollo empezó el 10 de octubre de 2026; a finales de noviembre las aplicaciones llegaron a App Store y Google Play, y el 27 de noviembre fue el lanzamiento en Product Hunt. Los pagos y reembolsos, los ingresos, el gasto en IA, un resumen semanal y los avisos en Telegram funcionan solos."
       ]
     },
+    "typeasme": {
+      "d": "Aplicación nativa para macOS que termina las frases con el estilo de quien escribe. El modelo de IA funciona en el Mac, no en la nube.",
+      "scope": "Aplicación en Swift y SwiftUI, modelos de IA en el propio Mac, estilo visual, sitio web del producto en cinco idiomas, licencias, actualizaciones y pagos.",
+      "market": "Internacional",
+      "story": [
+        "typeAsMe muestra en gris, junto al cursor, las palabras siguientes en las aplicaciones de Mac de siempre, y el tabulador las acepta. También corrige, acorta, traduce o reescribe el texto seleccionado con el estilo del usuario: hay trece acciones listas y se pueden añadir otras propias.",
+        "El modelo de IA funciona en el Mac, así que la aplicación trabaja sin conexión a internet y lo que se escribe se queda en el ordenador. Solo se usa un modelo en la nube si el usuario conecta su propia cuenta. Claude, ChatGPT y otras aplicaciones de IA pueden leer su estilo de escritura a través de MCP, si él lo permite.",
+        "La primera versión salió el 22 de diciembre de 2026. Las sugerencias se comprobaron a mano en nueve aplicaciones, de Mail y Word a Telegram y WhatsApp. La licencia para un Mac es un pago único, sin suscripción, tras 7 días gratis. Requiere Apple Silicon y macOS 26 o posterior."
+      ]
+    },
     "dotwatt": {
       "d": "Aplicación nativa para macOS que gestiona la carga de la batería y el consumo de energía en los Mac con Apple Silicon.",
       "scope": "Aplicación en Swift y SwiftUI, sitio web del producto, localización, licencias, actualizaciones y pagos.",

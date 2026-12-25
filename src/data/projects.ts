@@ -38,6 +38,7 @@ export const projects: Project[] = [
     ],
   },
   { slug: 'edstone-design-studio', name: 'EdStone Design Studio', url: 'https://edstone.netlify.app/', tags: 'Generative AI · Lead generation', pillar: 'automate', kind: 'client', featured: true, detailed: true },
+  { slug: 'typeasme', name: 'typeAsMe', url: 'https://typeasme.com/', tags: 'macOS · AI autocomplete · Native app', pillar: 'build', kind: 'own', status: 'live', featured: true, detailed: true },
   { slug: 'vernu', name: 'Vernu', url: 'https://vernu.by/', tags: 'B2B SaaS · Document automation', pillar: 'automate', kind: 'own', status: 'development', featured: true, detailed: true },
   { slug: 'reviewbooster', name: 'ReviewBooster AI', url: 'https://reviewbooster.ai/', tags: 'AI SaaS · Reputation management', pillar: 'automate', kind: 'worked', featured: true, detailed: true },
   { slug: 'dotwatt', name: 'Dotwatt', url: 'https://dotwatt.app/', tags: 'macOS · Native app', pillar: 'build', kind: 'own', status: 'built', featured: true, detailed: true },
