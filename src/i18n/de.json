@@ -596,6 +596,16 @@
         "Die Entwicklung begann am 10. Oktober 2026, Ende November erschienen die Apps im App Store und bei Google Play, und am 27. November folgte der Start auf Product Hunt. Zahlungen und Rückerstattungen, Umsatz, KI-Ausgaben, ein Wochenbericht und Meldungen in Telegram laufen von selbst."
       ]
     },
+    "typeasme": {
+      "d": "Native macOS-App, die Sätze im eigenen Schreibstil des Nutzers zu Ende führt. Das KI-Modell läuft auf dem Mac, nicht in der Cloud.",
+      "scope": "App in Swift und SwiftUI, KI-Modelle direkt auf dem Mac, visueller Stil, Produkt-Website in fünf Sprachen, Lizenzierung, Updates und Zahlungen.",
+      "market": "International",
+      "story": [
+        "typeAsMe zeigt in den gewohnten Mac-Apps die nächsten Wörter grau am Cursor an, und Tab übernimmt sie. Markierten Text korrigiert, kürzt, übersetzt oder formuliert die App im Stil des Nutzers um: Dreizehn Aktionen sind fertig, eigene lassen sich ergänzen.",
+        "Das KI-Modell läuft auf dem Mac. Die App arbeitet deshalb auch ohne Internet, und der getippte Text bleibt auf dem Rechner. Ein Cloud-Modell kommt nur zum Einsatz, wenn der Nutzer ein eigenes Konto verbindet. Claude, ChatGPT und andere KI-Apps können den Schreibstil über MCP lesen, sobald er es erlaubt.",
+        "Die erste Version erschien am 22. Dezember 2026. Die Vorschläge wurden von Hand in neun Apps geprüft, von Mail und Word bis Telegram und WhatsApp. Die Lizenz für einen Mac ist eine einmalige Zahlung ohne Abo, nach 7 kostenlosen Tagen. Nötig sind Apple Silicon und macOS 26 oder neuer."
+      ]
+    },
     "dotwatt": {
       "d": "Native macOS-App, die das Laden des Akkus und den Stromverbrauch auf Macs mit Apple Silicon steuert.",
       "scope": "App in Swift und SwiftUI, Produkt-Website, Lokalisierung, Lizenzierung, Updates und Zahlungen.",
