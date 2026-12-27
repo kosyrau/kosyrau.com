@@ -24,7 +24,7 @@ Sur une ligne professionnelle, un agent vocal fait bien cinq choses.
 
 1. **Répondre.** Chaque appel est décroché tout de suite, à 14 h quand les deux lignes sont occupées comme à 2 h du matin quand il n'y a personne.
 2. **Qualifier.** Il pose les 3 ou 4 questions que poserait votre bureau : de quel travail il s'agit, où, et avec quelle urgence.
-3. **Prendre rendez-vous.** Il trouve un créneau libre dans l'agenda, le confirme à voix haute et envoie un SMS avec l'heure.
+3. **Prendre rendez-vous.** Il trouve un créneau libre dans l'agenda, le confirme à voix haute et envoie un SMS avec l'heure. Ce qui fait que la personne vient vraiment est dans [réduire les rendez-vous manqués](/fr/blog/reduce-no-shows).
 4. **Prendre un message.** Le nom, le numéro et le motif arrivent par écrit, adressés à la bonne personne.
 5. **Passer la main.** Pendant les heures d'ouverture, il transfère l'appel à une personne avec un résumé d'une ligne. En dehors, il promet un rappel et crée la tâche.
 

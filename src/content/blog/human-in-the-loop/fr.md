@@ -150,7 +150,7 @@ Cela veut dire qu'une personne contrôle, corrige ou valide le travail d'un syst
 
 ### Quelle part d'un poste l'IA peut-elle automatiser ?
 
-Comptez les tâches, pas les postes. Pour des tâches fondées sur des règles, avec des documents et de la saisie de données, prévoyez 60 à 80 % des heures, le reste demeurant sous forme de vérification et d'exceptions. Mesurez votre propre processus avant de vous fier à un chiffre général.
+Comptez les tâches, pas les postes. Pour des tâches fondées sur des règles, avec des documents et de la saisie de données, prévoyez 60 à 80 % des heures, le reste demeurant sous forme de vérification et d'exceptions. Mesurez votre propre processus avant de vous fier à un chiffre général. Le même décompte aide avant une offre d'emploi : [employé IA ou embauche](/fr/blog/ai-employee-or-new-hire).
 
 ### La vérification humaine annule-t-elle les gains de l'automatisation ?
 

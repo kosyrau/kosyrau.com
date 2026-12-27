@@ -50,7 +50,7 @@ The build side:
 - hosting and, if the tool uses AI, the usage fees;
 - the move: importing data and training the team.
 
-Per-seat pricing is what makes the two lines cross. A subscription's cost grows with every hire. A custom tool costs the same for 5 users or 50.
+Per-seat pricing is what makes the two lines cross. A subscription's cost grows with every hire. A custom tool costs the same for 5 users or 50. A fee per use crosses them too: [AI support, sold per solved ticket](/blog/ai-customer-support-cost), is the clearest example.
 
 ## Data, integration, speed and vendor risk
 

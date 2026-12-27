@@ -50,7 +50,7 @@ El lado del desarrollo:
 - el hosting y, si la herramienta usa IA, las tarifas de uso;
 - el traslado: importar los datos y formar al equipo.
 
-El precio por usuario es lo que hace que las dos líneas se crucen. El costo de una suscripción crece con cada contratación. Una herramienta a medida cuesta lo mismo para 5 usuarios que para 50.
+El precio por usuario es lo que hace que las dos líneas se crucen. El costo de una suscripción crece con cada contratación. Una herramienta a medida cuesta lo mismo para 5 usuarios que para 50. Una tarifa por uso también las cruza: [el soporte con IA, que se vende por consulta resuelta](/es/blog/ai-customer-support-cost), es el ejemplo más claro.
 
 ## Datos, integración, rapidez y riesgo del proveedor
 

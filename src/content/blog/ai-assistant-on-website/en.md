@@ -161,7 +161,7 @@ Do not launch when every price is negotiated and nothing is published, when the 
 
 ### How much does an AI chatbot for a website cost to run?
 
-The running cost depends on the number of messages and the model, and for a small site it is usually modest next to the cost of building and maintaining it. Vendors change their prices, so check the current price list and do the three calculations above with your own numbers.
+The running cost depends on the number of messages and the model, and for a small site it is usually modest next to the cost of building and maintaining it. Vendors change their prices, so check the current price list and do the three calculations above with your own numbers. If you would rather buy a support tool that charges per solved question, [what that really costs](/blog/ai-customer-support-cost) is a separate sum.
 
 ### Can an AI assistant give wrong answers to customers?
 

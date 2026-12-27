@@ -148,7 +148,7 @@ El desarrollo es el costo principal, y depende de a cuántos sistemas tenga que 
 
 ### ¿Puede un agente de IA reemplazar a un empleado?
 
-Reemplaza tareas, y normalmente solo una parte de ellas. En tareas basadas en reglas, con documentos y carga de datos, un 60-80% es una parte realista, y el resto queda en manos de personas, como revisión y excepciones. Cuente con las mismas personas tecleando menos.
+Reemplaza tareas, y normalmente solo una parte de ellas. En tareas basadas en reglas, con documentos y carga de datos, un 60-80% es una parte realista, y el resto queda en manos de personas, como revisión y excepciones. Cuente con las mismas personas tecleando menos. Si estaba a punto de contratar, [reparta antes el puesto entre una persona y el software](/es/blog/ai-employee-or-new-hire).
 
 ### ¿Es seguro darle a un agente de IA acceso a mi CRM?
 

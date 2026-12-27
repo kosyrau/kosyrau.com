@@ -150,7 +150,7 @@ Significa que una persona comprueba, corrige o aprueba el trabajo de un sistema 
 
 ### ¿Qué parte de un puesto de trabajo puede automatizar la IA?
 
-Cuente tareas, no puestos. Para tareas basadas en reglas con documentos y carga de datos, planifique entre el 60 y el 80% de las horas, y el resto queda como revisión y excepciones. Mida su propio proceso antes de fiarse de cualquier cifra general.
+Cuente tareas, no puestos. Para tareas basadas en reglas con documentos y carga de datos, planifique entre el 60 y el 80% de las horas, y el resto queda como revisión y excepciones. Mida su propio proceso antes de fiarse de cualquier cifra general. La misma cuenta ayuda antes de publicar una oferta: [empleado de IA o contratar](/es/blog/ai-employee-or-new-hire).
 
 ### ¿La revisión humana anula el ahorro de la automatización?
 

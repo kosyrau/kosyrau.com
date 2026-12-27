@@ -150,7 +150,7 @@ It means a person checks, corrects or approves the work of an automated system a
 
 ### How much of a job can AI automate?
 
-Count tasks, not jobs. For rule-based tasks with documents and data entry, plan for 60 to 80% of the hours, with the rest staying as review and exceptions. Measure your own process before you trust any general figure.
+Count tasks, not jobs. For rule-based tasks with documents and data entry, plan for 60 to 80% of the hours, with the rest staying as review and exceptions. Measure your own process before you trust any general figure. The same count helps before a job ad: [an AI employee or a new hire](/blog/ai-employee-or-new-hire).
 
 ### Does human review cancel out the savings from automation?
 
