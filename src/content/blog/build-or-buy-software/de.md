@@ -50,7 +50,7 @@ Die Bau-Seite:
 - Hosting und, falls das Tool KI nutzt, die Nutzungsgebühren;
 - der Umzug: Daten importieren und das Team schulen.
 
-Der Preis pro Nutzer sorgt dafür, dass sich die beiden Linien kreuzen. Die Kosten eines Abos wachsen mit jeder Einstellung. Ein eigenes Tool kostet für 5 Nutzer dasselbe wie für 50.
+Der Preis pro Nutzer sorgt dafür, dass sich die beiden Linien kreuzen. Die Kosten eines Abos wachsen mit jeder Einstellung. Ein eigenes Tool kostet für 5 Nutzer dasselbe wie für 50. Eine Gebühr pro Nutzung kreuzt sie ebenfalls: [KI-Support, der pro gelöster Anfrage verkauft wird](/de/blog/ai-customer-support-cost), ist das klarste Beispiel.
 
 ## Daten, Integration, Tempo und Anbieterrisiko
 

@@ -50,7 +50,7 @@ Le côté sur-mesure :
 - l'hébergement et, si l'outil utilise l'IA, les frais d'utilisation ;
 - la migration : l'import des données et la formation de l'équipe.
 
-C'est le prix par utilisateur qui fait se croiser les deux courbes. Le coût d'un abonnement augmente à chaque embauche. Un outil sur mesure coûte la même chose pour 5 utilisateurs ou pour 50.
+C'est le prix par utilisateur qui fait se croiser les deux courbes. Le coût d'un abonnement augmente à chaque embauche. Un outil sur mesure coûte la même chose pour 5 utilisateurs ou pour 50. Un prix à l'usage les croise aussi : [le support par IA, vendu à la demande résolue](/fr/blog/ai-customer-support-cost), en est l'exemple le plus clair.
 
 ## Données, intégration, rapidité et risque fournisseur
 

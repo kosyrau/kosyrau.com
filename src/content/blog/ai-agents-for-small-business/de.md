@@ -148,7 +148,7 @@ Der größte Posten ist die Umsetzung, und er hängt davon ab, an wie viele Syst
 
 ### Kann ein KI-Agent einen Mitarbeiter ersetzen?
 
-Er ersetzt Aufgaben, und meist nur einen Teil davon. Bei regelbasierter Arbeit mit Dokumenten und Dateneingabe sind 60–80 Prozent ein realistischer Anteil; der Rest bleibt als Kontrolle und Sonderfälle bei den Mitarbeitern. Planen Sie mit denselben Leuten, die weniger tippen.
+Er ersetzt Aufgaben, und meist nur einen Teil davon. Bei regelbasierter Arbeit mit Dokumenten und Dateneingabe sind 60–80 Prozent ein realistischer Anteil; der Rest bleibt als Kontrolle und Sonderfälle bei den Mitarbeitern. Planen Sie mit denselben Leuten, die weniger tippen. Wollten Sie gerade jemanden einstellen, [teilen Sie die Stelle zuerst zwischen Mensch und Software auf](/de/blog/ai-employee-or-new-hire).
 
 ### Ist es sicher, einem KI-Agenten Zugriff auf mein CRM zu geben?
 

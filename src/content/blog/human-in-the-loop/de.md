@@ -150,7 +150,7 @@ Es bedeutet, dass ein Mensch die Arbeit eines automatisierten Systems an festgel
 
 ### Wie viel von einer Stelle kann KI automatisieren?
 
-Zählen Sie Aufgaben, nicht Stellen. Bei regelbasierten Aufgaben mit Dokumenten und Dateneingabe planen Sie mit 60 bis 80 Prozent der Stunden, der Rest bleibt als Prüfung und Sonderfälle. Messen Sie Ihren eigenen Prozess, bevor Sie einer allgemeinen Zahl vertrauen.
+Zählen Sie Aufgaben, nicht Stellen. Bei regelbasierten Aufgaben mit Dokumenten und Dateneingabe planen Sie mit 60 bis 80 Prozent der Stunden, der Rest bleibt als Prüfung und Sonderfälle. Messen Sie Ihren eigenen Prozess, bevor Sie einer allgemeinen Zahl vertrauen. Dieselbe Rechnung hilft vor einer Stellenanzeige: [KI-Mitarbeiter oder neue Einstellung](/de/blog/ai-employee-or-new-hire).
 
 ### Frisst die Prüfung durch Menschen die Ersparnis der Automatisierung auf?
 

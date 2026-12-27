@@ -161,7 +161,7 @@ Ne lancez pas quand chaque prix se négocie et que rien n'est publié, quand les
 
 ### Combien coûte le fonctionnement d'un chatbot IA sur un site web ?
 
-Le coût de fonctionnement dépend du nombre de messages et du modèle, et pour un petit site il est en général modeste à côté du coût de réalisation et de maintenance. Les fournisseurs changent leurs prix, vérifiez donc la grille tarifaire actuelle et faites les trois calculs ci-dessus avec vos propres chiffres.
+Le coût de fonctionnement dépend du nombre de messages et du modèle, et pour un petit site il est en général modeste à côté du coût de réalisation et de maintenance. Les fournisseurs changent leurs prix, vérifiez donc la grille tarifaire actuelle et faites les trois calculs ci-dessus avec vos propres chiffres. Si vous préférez acheter un outil de support facturé à la demande résolue, [ce que cela coûte vraiment](/fr/blog/ai-customer-support-cost) est un autre calcul.
 
 ### Un assistant IA peut-il donner de mauvaises réponses aux clients ?
 

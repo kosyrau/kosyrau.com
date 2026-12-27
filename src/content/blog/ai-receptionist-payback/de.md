@@ -24,7 +24,7 @@ Ein Sprachagent an einem Geschäftsanschluss erledigt fünf Dinge gut.
 
 1. **Annehmen.** Jeder Anruf wird sofort angenommen, um 14 Uhr, wenn beide Leitungen besetzt sind, und um 2 Uhr nachts, wenn niemand da ist.
 2. **Qualifizieren.** Er stellt die 3 oder 4 Fragen, die Ihr Büro stellen würde: worum es geht, wo es ist und wie dringend.
-3. **Buchen.** Er findet einen freien Termin im Kalender, bestätigt ihn laut und schickt eine SMS mit der Uhrzeit.
+3. **Buchen.** Er findet einen freien Termin im Kalender, bestätigt ihn laut und schickt eine SMS mit der Uhrzeit. Was dafür sorgt, dass der Mensch auch kommt, steht in [No-Shows reduzieren](/de/blog/reduce-no-shows).
 4. **Eine Nachricht aufnehmen.** Name, Nummer und Anliegen kommen schriftlich an, adressiert an die richtige Person.
 5. **Übergeben.** Während der Öffnungszeiten stellt er den Anruf mit einer Zusammenfassung in einem Satz zu einem Menschen durch. Außerhalb verspricht er einen Rückruf und legt die Aufgabe an.
 

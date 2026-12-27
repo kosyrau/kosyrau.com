@@ -148,7 +148,7 @@ The build is the main cost, and it depends on how many systems the agent has to 
 
 ### Can an AI agent replace an employee?
 
-It replaces tasks, and usually only a share of them. For rule-based work with documents and data entry, 60-80% is a realistic share, and the rest stays with people as review and exceptions. Plan for the same people doing less typing.
+It replaces tasks, and usually only a share of them. For rule-based work with documents and data entry, 60-80% is a realistic share, and the rest stays with people as review and exceptions. Plan for the same people doing less typing. If you were about to hire, [split the job between a person and software first](/blog/ai-employee-or-new-hire).
 
 ### Is it safe to give an AI agent access to my CRM?
 

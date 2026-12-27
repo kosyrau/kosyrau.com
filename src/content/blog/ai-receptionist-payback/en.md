@@ -24,7 +24,7 @@ A voice agent on a business line does five things well.
 
 1. **Answer.** Every call is picked up at once, at 2 pm when both lines are busy and at 2 am when nobody is in.
 2. **Qualify.** It asks the 3 or 4 questions your office would ask: what the job is, where it is and how urgent.
-3. **Book.** It finds a free slot in the calendar, confirms it out loud and sends a text with the time.
+3. **Book.** It finds a free slot in the calendar, confirms it out loud and sends a text with the time. What makes the person actually come is in [how to reduce no-shows](/blog/reduce-no-shows).
 4. **Take a message.** Name, number and reason arrive in writing, addressed to the right person.
 5. **Hand over.** During opening hours it transfers the call to a person with a one-line summary. Outside them it promises a call back and creates the task.
 

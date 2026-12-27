@@ -24,7 +24,7 @@ Un agente de voz en la línea de un negocio hace bien cinco cosas.
 
 1. **Atender.** Cada llamada se contesta al momento, a las 2 de la tarde cuando las dos líneas están ocupadas y a las 2 de la madrugada cuando no hay nadie.
 2. **Calificar.** Hace las 3 o 4 preguntas que haría su oficina: cuál es el trabajo, dónde es y con qué urgencia.
-3. **Reservar.** Encuentra un hueco libre en el calendario, lo confirma en voz alta y envía un mensaje de texto con la hora.
+3. **Reservar.** Encuentra un hueco libre en el calendario, lo confirma en voz alta y envía un mensaje de texto con la hora. Qué hace que la persona venga de verdad está en [cómo reducir las citas perdidas](/es/blog/reduce-no-shows).
 4. **Tomar un mensaje.** El nombre, el número y el motivo llegan por escrito, dirigidos a la persona correcta.
 5. **Derivar.** En horario de atención transfiere la llamada a una persona con un resumen de una línea. Fuera de él promete devolver la llamada y crea la tarea.
 

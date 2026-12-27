@@ -161,7 +161,7 @@ Starten Sie nicht, wenn jeder Preis verhandelt wird und nichts veröffentlicht i
 
 ### Was kostet der Betrieb eines KI-Chatbots auf einer Website?
 
-Die laufenden Kosten hängen von der Zahl der Nachrichten und vom Modell ab, und bei einer kleinen Website sind sie meist bescheiden neben den Kosten für Aufbau und Pflege. Die Anbieter ändern ihre Preise. Prüfen Sie also die aktuelle Preisliste und machen Sie die drei Rechnungen von oben mit Ihren eigenen Zahlen.
+Die laufenden Kosten hängen von der Zahl der Nachrichten und vom Modell ab, und bei einer kleinen Website sind sie meist bescheiden neben den Kosten für Aufbau und Pflege. Die Anbieter ändern ihre Preise. Prüfen Sie also die aktuelle Preisliste und machen Sie die drei Rechnungen von oben mit Ihren eigenen Zahlen. Wenn Sie lieber ein Support-Tool kaufen, das pro gelöster Anfrage abrechnet, ist [was das wirklich kostet](/de/blog/ai-customer-support-cost) eine eigene Rechnung.
 
 ### Kann ein KI-Assistent Kunden falsche Antworten geben?
 

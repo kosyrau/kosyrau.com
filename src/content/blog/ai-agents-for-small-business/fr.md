@@ -148,7 +148,7 @@ La réalisation est le coût principal, et elle dépend du nombre de systèmes a
 
 ### Un agent IA peut-il remplacer un salarié ?
 
-Il remplace des tâches, et en général une partie seulement. Pour un travail fondé sur des règles, avec des documents et de la saisie de données, 60 à 80 % est une part réaliste, et le reste revient aux personnes, pour le contrôle et les exceptions. Prévoyez les mêmes personnes, avec moins de saisie.
+Il remplace des tâches, et en général une partie seulement. Pour un travail fondé sur des règles, avec des documents et de la saisie de données, 60 à 80 % est une part réaliste, et le reste revient aux personnes, pour le contrôle et les exceptions. Prévoyez les mêmes personnes, avec moins de saisie. Si vous alliez embaucher, [partagez d'abord le poste entre un humain et un logiciel](/fr/blog/ai-employee-or-new-hire).
 
 ### Est-il prudent de donner à un agent IA l'accès à mon CRM ?
 
